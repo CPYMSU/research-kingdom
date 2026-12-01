@@ -13,11 +13,15 @@ Use the criterion and gate definitions in the [review rubric](rubric.md).
 
 ```json
 {
+  "rubric_version": "2.1",
   "review_depth": "R0",
   "scope": "passage",
   "criteria": {
-    "A01": {"score": 77, "location": "p. 2, Research question", "reason": "The question specifies the intervention and response."},
-    "A02": {"score": null, "reason": "Prior work section unavailable."}
+    "A01": {"score": 77, "location": "p. 2, Research question", "reason": "The question specifies the intervention and response."}
+  },
+  "novelty": {
+    "criteria": {"N01": {"score": null, "reason": "Prior work section unavailable."}},
+    "search_scope": "Supplied excerpt only"
   },
   "visuals": {"status": "not_inspected"},
   "gates": {
@@ -28,14 +32,16 @@ Use the criterion and gate definitions in the [review rubric](rubric.md).
 
 - `review_depth` is `R0`, `R1`, `R2`, or `R3`. `R0` is incomplete. `R1` covers the full main document and available visuals. `R2` adds checks of needed appendices, core derivations, result/source consistency, and representative provenance. `R3` adds an independent rerun of the core computation or independent verification of the proof. The reviewer establishes and records the depth.
 - `scope` is optional. Use `full_document`, `passage`, `abstract`, `visual`, or `mixed`. At `R1` and above, an omitted scope uses the full-document scoring rules.
-- `criteria` accepts `A01`–`A05` as numbers from 0 to 100. For every score, record the exact `location` and a short `reason`. A criterion may be omitted, set to `null`, or supplied with `score: null` and available context. Zero is a scored judgment and carries the criterion's weight.
+- Set `rubric_version` to `"2.1"` for the current rules. Legacy records with `"2.0"` or an omitted version retain direct A02 scoring.
+- Under V2.1, `criteria` accepts `A01` and `A03`–`A05` as numbers from 0 to 100. For every score, record the exact `location` and a short `reason`. A criterion may be omitted, set to `null`, or supplied with `score: null` and available context. Zero is a scored judgment and carries the criterion's weight.
+- Under V2.1, `novelty.criteria` accepts `N01`–`N05` with the same score, location, and reason fields. A scored N01 requires a `novelty.comparators` entry with `reference` and `location`. Include `prior_result`, `advance`, `limits`, and `testable_difference` as available. Record `search_scope` and `search_date` in the novelty object. Complete novelty supplies A02. Optional `novelty.minimum_score` applies a local threshold to the exact novelty score and returns a separate gate. A missing total leaves that gate on hold.
 - `visuals.status` accepts `inspected`, `not_inspected`, or `not_applicable`. `visuals.criteria` accepts `V01`–`V05` as numbers from 0 to 100 after inspection. A directly observed table or diagram can provide the visual evidence. The calculator derives `A06` from the complete visual rubric. Unobserved and inapplicable visuals leave `A06` unscored.
 - For an optional thesis defense, provide `defense.criteria` with `E01`–`E16` as integers from 0 to 5. Use the same location, reason, and missing-evidence fields. Defense scores summarize the defense record independently of the document's review depth.
 - `gates` maps an identifier to `pass`, `fail`, or `hold` with a `reason` and evidence `location`. Use `hold` for the rubric's UNKNOWN status. A hold can omit its location when evidence is unavailable. The result preserves these gate judgments separately from rubric scores and review depth.
 
 The academic rubric uses weights of 25, 20, 20, 15, 10, and 10 for `A01`–`A06`. The visual weights for `V01`–`V05` are 25, 20, 25, 20, and 10. The defense weights for `E01`–`E16` are 8, 5, 7, 6, 9, 8, 8, 7, 6, 8, 5, 6, 4, 5, 5, and 3.
 
-Each output section gives `assessed_weight`, `unscored_weight`, and `weighted_points`. A scored criterion contributes its weight multiplied by the score as a fraction of the criterion's maximum. `partial_score` reports the points earned at the original weights and is `null` when no criteria are scored. The academic `score`, `raw_score`, and `grade` require all academic criteria and full-document coverage at `R1` or higher. The visual and defense sections report their own scores when all their criteria are scored. `score` and `partial_score` display up to two decimal places. `raw_score` gives the exact total used to assign the grade.
+Each output section gives `assessed_weight`, `unscored_weight`, and `weighted_points`. A scored criterion contributes its weight multiplied by the score as a fraction of the criterion's maximum. `partial_score` reports the points earned at the original weights and is `null` when no criteria are scored. The academic `score`, `raw_score`, and `grade` require all academic criteria and full-document coverage at `R1` or higher. The novelty, visual, and defense sections report their own scores when all their criteria are scored. V2.1 novelty and academic totals display one decimal place. The other scores display up to two. `raw_score` gives the exact total used to assign the grade.
 
 | Grade | Minimum raw score, inclusive |
 | --- | ---: |

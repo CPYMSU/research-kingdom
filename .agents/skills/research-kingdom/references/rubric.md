@@ -2,18 +2,32 @@
 
 Choose a rubric and version before scoring. These defaults support review within a field. A discipline profile can refine the evidence needed for each dimension. Record local changes before comparing works. Calibrate fields separately when the evidence standards differ substantially.
 
-## Default article review
+## Default article review · V2.1
 
 | ID | Dimension | Weight | Evidence to look for |
 |---|---|---:|---|
 | A01 | Core question and claim | 25% | A consequential, clear research question, a coherent central claim, and conditions under which it can be evaluated |
-| A02 | Originality | 20% | What the closest prior work already establishes and the precise advance in this work |
+| A02 | Core contribution novelty | 20% | The independent N01–N05 assessment below |
 | A03 | Significance | 20% | Who or what the result affects, its scale, and the conditions that matter for use |
 | A04 | Claim and evidence | 15% | Evidence supports the stated strength of the claim, including uncertainty, rival explanations and failed checks |
 | A05 | Methods and reasoning | 10% | Definitions, assumptions, study design, derivation and validation appropriate to the question |
 | A06 | Scientific communication | 10% | The independent visual and scientific-display review below |
 
-A01–A05 and the visual criteria use 0–100. A06 is the weighted visual result. State the expected evidence and actual gap for each deduction. Cite the location of the main claim and of the closest comparator where available. A clever formulation alone cannot establish scientific priority.
+A01, A03–A05, and the visual and novelty criteria use 0–100. A02 and A06 use their respective weighted results. State the expected evidence and actual gap for each deduction.
+
+## Core contribution novelty
+
+| ID | Dimension | Weight | Evidence to look for |
+|---|---|---:|---|
+| N01 | Novelty of the core proposition | 30% | A specific claim, result, theorem, or method beyond the closest prior work |
+| N02 | Newly identified regularity or result | 25% | A new empirical, theoretical, or methodological result with evidence appropriate to the field |
+| N03 | Change in understanding | 20% | What the result clarifies, revises, or deepens about the subject |
+| N04 | New mechanism or boundary | 15% | Evidence of a mechanism, condition, limit, or source of heterogeneity that prior work leaves open |
+| N05 | Testable extensions | 10% | Distinguishable predictions, falsifiable claims, or concrete follow-up tests |
+
+Record the selected comparator, inspected source and location, date, and search scope. For each core claim, compare the earlier result, the precise advance, its support and limits, and a testable difference. Use NE whenever evidence is insufficient for the particular dimension. Base claims of priority on the material actually inspected.
+
+The complete weighted novelty score supplies A02 at 20% of the article total. An incomplete novelty assessment leaves A02 unscored. Use the exact novelty score for its independent grade and any locally configured appointment threshold. For a thesis, report novelty as supporting evidence for E06. Score E06 independently on its existing 0–5 scale.
 
 ## Visual and scientific displays
 

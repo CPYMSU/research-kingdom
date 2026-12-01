@@ -1,4 +1,5 @@
 {
+  "rubric_version": "2.1",
   "review_depth": "R1",
   "scope": "full_document",
   "criteria": {
@@ -6,11 +7,6 @@
       "score": 90,
       "location": "rain-garden-study.md, Research question and Methods",
       "reason": "The question identifies the routing strategies, measured outcome, bench setting, and paired runs."
-    },
-    "A02": {
-      "score": 40,
-      "location": "rain-garden-study.md, Design log entry and Parker and Iles (2023), Methods, p. 4",
-      "reason": "The log chronology supports independent formulation in this case. Parker and Iles already documented the same rule, threshold, and comparison. A plausible contribution is additional bench measurements."
     },
     "A03": {
       "score": 65,
@@ -26,6 +22,46 @@
       "score": 67,
       "location": "rain-garden-study.md, Methods and Results",
       "reason": "The paired design and alternating run order support a descriptive comparison on one apparatus. Reuse of the cells limits inference across installations."
+    }
+  },
+  "novelty": {
+    "search_scope": "The study and two supplied synthetic excerpts.",
+    "comparators": [
+      {
+        "reference": "Parker and Iles (2023), Flow routing for paired roadside bioretention cells (synthetic report)",
+        "location": "rain-garden-study.md, Earlier work excerpts, Methods, p. 4",
+        "prior_result": "The same depth-based routing rule and switch threshold were compared with a fixed 50:50 split.",
+        "advance": "The new study records paired overflow measurements at four inflow volumes on its bench apparatus.",
+        "limits": "The apparatus was reused. Meter uncertainty remains unknown.",
+        "testable_difference": "Test whether the recorded advantage holds across independent cell pairs and calibrated flowmeters."
+      }
+    ],
+    "criteria": {
+      "N01": {
+        "score": 20,
+        "location": "rain-garden-study.md, Design log and Parker and Iles (2023), Methods, p. 4",
+        "reason": "The dated log supports independent formulation. The comparator had already documented the same rule, threshold and comparison."
+      },
+      "N02": {
+        "score": 40,
+        "location": "rain-garden-study.md, Results, Table 1",
+        "reason": "The four paired measurements add context-specific results for this apparatus."
+      },
+      "N03": {
+        "score": 50,
+        "location": "rain-garden-study.md, Results",
+        "reason": "The comparison shows how the measured difference changes across the supplied inflow volumes."
+      },
+      "N04": {
+        "score": 40,
+        "location": "rain-garden-study.md, Methods and Results",
+        "reason": "The study defines the measurement window and inflow range. The tested apparatus provides limited evidence of the mechanism or wider boundary conditions."
+      },
+      "N05": {
+        "score": 80,
+        "location": "rain-garden-study.md, Methods and Results",
+        "reason": "The stated apparatus and measurement limits suggest a direct replication test across independent cell pairs with calibrated flowmeters."
+      }
     }
   },
   "visuals": {

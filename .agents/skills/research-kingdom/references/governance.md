@@ -18,7 +18,7 @@ Report three counts independently. Use submitted works for portfolio progress. U
 ## Form a council
 
 1. Match work to a concrete responsibility before ranking candidates. In a methods seat, the relevant contribution might be reliable identification. In an applications seat, it might be a demonstrated change in decisions or practice.
-2. Use the unrounded score and published seat thresholds. Keep vacancies where evidence, fit, or score is insufficient. Use the same work in at most one formal seat.
+2. Use the unrounded score and published seat thresholds. A charter may set an independent novelty minimum for a seat. Verify it against the exact V2.1 novelty score, alongside overall score, visual evidence, and other applicable gates. Keep vacancies where evidence, fit, or score is insufficient. Use the same work in at most one formal seat.
 3. Record a candidate as nominated with the reason and remaining checks. Approval is a distinct event. To count a formal appointment, verify relevant gates and required review depth, link the exact version, and record the owner's explicit approval. A higher score never clears a failed gate. Preserve earlier votes or assignments in the audit trail.
 4. Recheck a seat after a material manuscript revision, withdrawal, or discovered integrity or correctness issue. Preserve the reason and history for any change.
 

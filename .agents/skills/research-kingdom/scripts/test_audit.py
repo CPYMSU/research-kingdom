@@ -3,7 +3,7 @@
 from decimal import Decimal
 import unittest
 
-from audit import DEFENSE, DOCUMENT_CRITERIA, GRADE_MINIMA, VISUAL, portfolio, review
+from audit import DEFENSE, DOCUMENT_CRITERIA, GRADE_MINIMA, NOVELTY, VISUAL, portfolio, review
 
 
 def observation(score):
@@ -77,6 +77,45 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(review(record)["defense"]["score"], 80)
         record["defense"]["criteria"]["E01"]["score"] = Decimal("4.5")
         with self.assertRaisesRegex(ValueError, "integer"):
+            review(record)
+
+    def test_current_novelty_derives_a02_and_checks_exact_threshold(self):
+        record = complete_review(100)
+        record["rubric_version"] = "2.1"
+        del record["criteria"]["A02"]
+        record["novelty"] = {
+            "criteria": {key: observation(Decimal("79.99")) for key in NOVELTY},
+            "comparators": [{"reference": "Synthetic comparator", "location": "p. 2, Section 1"}],
+            "minimum_score": 80,
+        }
+        record["defense"] = {"criteria": {key: observation(4) for key in DEFENSE}}
+
+        result = review(record)
+        self.assertEqual(result["novelty"]["score"], 80)
+        self.assertEqual(result["novelty"]["raw_score"], "79.99")
+        self.assertEqual(result["novelty"]["grade"], 5)
+        self.assertEqual(result["novelty"]["gate"]["status"], "fail")
+        self.assertEqual(result["academic"]["raw_score"], "95.998")
+        self.assertEqual(result["academic"]["criteria"]["A02"]["score"], 80)
+        self.assertEqual(result["defense"]["criteria"]["E06"]["score"], 4)
+
+        record["novelty"]["criteria"]["N05"] = None
+        result = review(record)
+        self.assertEqual(result["novelty"]["assessed_weight"], 90)
+        self.assertEqual(result["novelty"]["gate"]["status"], "hold")
+        self.assertIsNone(result["academic"]["criteria"]["A02"])
+        self.assertEqual(result["academic"]["assessed_weight"], 80)
+        self.assertIsNone(result["academic"]["score"])
+
+    def test_current_records_require_explicit_novelty_source_and_forbid_direct_a02(self):
+        record = complete_review(90)
+        self.assertEqual(review(record)["academic"]["score"], 90)
+        record["rubric_version"] = "2.1"
+        with self.assertRaisesRegex(ValueError, "A02"):
+            review(record)
+        record["criteria"].pop("A02")
+        record["novelty"] = {"criteria": {"N01": observation(90)}}
+        with self.assertRaisesRegex(ValueError, "novelty.comparators"):
             review(record)
 
 

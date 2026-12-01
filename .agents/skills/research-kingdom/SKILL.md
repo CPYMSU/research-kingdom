@@ -16,7 +16,7 @@ Identify the requested outcome and the work's stable ID, manuscript version, dis
 ## Review with evidence
 
 1. State the prior understanding, the new claim, the evidence supporting it, and the conditions where it may fail. Match the evaluation to the study's stated aim and method.
-2. For originality, locate the closest prior work available. Identify what carries over and what changed in the claim, proof, method, data, interpretation, or evidence. Qualify the conclusion when the search is limited. Report originality separately from the importance and clarity of the core question.
+2. For originality, compare the core contribution with the closest prior work. Record where it was checked and what changed in the claim, result, mechanism, or method. Use the [V2.1 novelty criteria](references/rubric.md#core-contribution-novelty) to derive A02. Use NE where comparison evidence is missing.
 3. Give each score a reason and source location. Use NE when a dimension lacks sufficient evidence. Report scope, review depth, missing items, and gate status. Keep a major contradiction open until a corrected artifact is checked. A failed hypothesis can be a sound research result when disclosed and interpreted accurately.
 4. Use [the record format](references/records.md) and run the bundled script for weighted arithmetic or portfolio counts. Report the strongest contribution, the most consequential limitation, and the smallest concrete check that would change the assessment.
 

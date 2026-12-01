@@ -2,7 +2,7 @@
 """Calculate research review scores and count documented portfolio outcomes."""
 
 import argparse
-from decimal import Decimal, localcontext
+from decimal import Decimal, ROUND_HALF_UP, localcontext
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -11,6 +11,7 @@ import sys
 
 ACADEMIC = dict(zip((f"A{i:02}" for i in range(1, 7)), (25, 20, 20, 15, 10, 10)))
 DOCUMENT_CRITERIA = {key: weight for key, weight in ACADEMIC.items() if key != "A06"}
+NOVELTY = dict(zip((f"N{i:02}" for i in range(1, 6)), (30, 25, 20, 15, 10)))
 VISUAL = dict(zip((f"V{i:02}" for i in range(1, 6)), (25, 20, 25, 20, 10)))
 DEFENSE = dict(zip(
     (f"E{i:02}" for i in range(1, 17)),
@@ -88,11 +89,14 @@ def decimal_value(value):
         return Decimal(value.numerator) / Decimal(value.denominator)
 
 
-def display(value):
-    return None if value is None else float(round(decimal_value(value), 2))
+def display(value, decimal_places=2):
+    if value is None:
+        return None
+    number = decimal_value(value)
+    return float(number.quantize(Decimal("0.1"), rounding=ROUND_HALF_UP) if decimal_places == 1 else round(number, 2))
 
 
-def score_section(criteria, weights, maximum, *, complete_depth):
+def score_section(criteria, weights, maximum, *, complete_depth, decimal_places=2):
     scored = {
         key: entry["score"] for key, entry in criteria.items()
         if entry is not None and entry["score"] is not None
@@ -106,21 +110,54 @@ def score_section(criteria, weights, maximum, *, complete_depth):
         rank for rank, minimum in enumerate(GRADE_MINIMA, start=1) if official >= minimum
     )
     return {
-        "score": display(official),
+        "score": display(official, decimal_places),
         "raw_score": None if official is None else format(decimal_value(official), "f"),
         "grade": grade,
-        "partial_score": display(partial),
+        "partial_score": display(partial, decimal_places),
         "assessed_weight": assessed,
         "unscored_weight": unscored,
-        "weighted_points": display(weighted),
+        "weighted_points": display(weighted, decimal_places),
         "criteria": {
-            key: None if entry is None else {**entry, "score": display(entry["score"])}
+            key: None if entry is None else {**entry, "score": display(entry["score"], decimal_places)}
             for key, entry in criteria.items()
         },
     }, official
 
 
+def novelty_section(record):
+    criteria = read_criteria(record.get("criteria", {}), NOVELTY, 100, "novelty.criteria")
+    comparators = []
+    for index, item in enumerate(array(record.get("comparators", []), "novelty.comparators")):
+        path = f"novelty.comparators[{index}]"
+        item = obj(item, path)
+        comparators.append({
+            "reference": label(item.get("reference"), f"{path}.reference"),
+            "location": label(item.get("location"), f"{path}.location"),
+            **{field: label(item.get(field), f"{path}.{field}", optional=True)
+               for field in ("prior_result", "advance", "limits", "testable_difference")},
+        })
+    proposition = criteria["N01"]
+    if proposition is not None and proposition["score"] is not None and not comparators:
+        raise ValueError("novelty.comparators is required for a scored N01")
+
+    result, score = score_section(criteria, NOVELTY, 100, complete_depth=True, decimal_places=1)
+    result["comparators"] = comparators
+    for field in ("search_scope", "search_date"):
+        result[field] = label(record.get(field), f"novelty.{field}", optional=True)
+    minimum = record.get("minimum_score")
+    if minimum is not None:
+        if type(minimum) not in (int, Decimal) or not 0 <= minimum <= 100:
+            raise ValueError("novelty.minimum_score must be a number from 0 to 100, or null")
+        status = "hold" if score is None else "pass" if score >= Fraction(minimum) else "fail"
+        result["gate"] = {"minimum_score": float(minimum), "status": status}
+    return result, score
+
+
 def review(record):
+    version = option(record.get("rubric_version", "2.0"), ("2.0", "2.1"), "rubric_version")
+    current = version == "2.1"
+    if "novelty" in record and not current:
+        raise ValueError("novelty requires rubric_version 2.1")
     depth = option(record.get("review_depth"), ("R0", "R1", "R2", "R3"), "review_depth")
     scope = record.get("scope")
     if scope is not None:
@@ -139,16 +176,27 @@ def review(record):
         raise ValueError("visuals.status must be inspected before assigning a visual score")
     visuals, visual_score = score_section(visual_criteria, VISUAL, 100, complete_depth=True)
 
-    academic_criteria = read_criteria(
-        record.get("criteria", {}), DOCUMENT_CRITERIA, 100, "criteria",
-    )
+    article_weights = DOCUMENT_CRITERIA
+    if current:
+        article_weights = {key: weight for key, weight in DOCUMENT_CRITERIA.items() if key != "A02"}
+    academic_criteria = read_criteria(record.get("criteria", {}), article_weights, 100, "criteria")
+    if current:
+        novelty, novelty_score = novelty_section(obj(record.get("novelty", {}), "novelty"))
+        academic_criteria["A02"] = None if novelty_score is None else {
+            "score": novelty_score,
+            "location": "novelty.criteria.N01–N05",
+            "reason": "Weighted score from the core contribution novelty assessment.",
+        }
     academic_criteria["A06"] = None if visual_score is None else {
         "score": visual_score,
         "location": "visuals.criteria.V01–V05",
         "reason": "Weighted score from the inspected visual rubric.",
     }
     full_review = depth != "R0" and scope in (None, "full_document")
-    academic, _ = score_section(academic_criteria, ACADEMIC, 100, complete_depth=full_review)
+    ordered_criteria = {key: academic_criteria[key] for key in ACADEMIC}
+    academic, _ = score_section(
+        ordered_criteria, ACADEMIC, 100, complete_depth=full_review, decimal_places=1 if current else 2,
+    )
 
     gates = {}
     for key, value in obj(record.get("gates", {}), "gates").items():
@@ -162,12 +210,15 @@ def review(record):
         }
 
     output = {
+        "rubric_version": version,
         "review_depth": depth,
         "scope": scope,
         "academic": academic,
         "visuals": {"status": visual_status, **visuals},
         "gates": gates,
     }
+    if current:
+        output["novelty"] = novelty
     if "defense" in record:
         defense = obj(record["defense"], "defense")
         defense_criteria = read_criteria(defense.get("criteria", {}), DEFENSE, 5, "defense.criteria")
