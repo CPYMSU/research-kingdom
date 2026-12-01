@@ -1,0 +1,3 @@
+edge_id,from_id,to_id,chapter_id,kind,relation,premises,logic,evidence_type,validity,L03,reason,revision
+E1,S1,S2,C1,sentence,R08,All pairs reused the apparatus,The same apparatus limits the reach of the reported comparison,D,成立,4,,
+E2,S2,S3,C1,sentence,R08,One apparatus and missing measurement records,The result leaves field performance and uncertainty open,D,成立,4,,

@@ -1,0 +1,106 @@
+# Academic language and argumentation
+
+L-V1.0 is the internal language and argumentation review in MK V2.3. Use it for articles, conference papers, theses, dissertations, and their relevant abstracts, captions, defense materials, and appendices. Apply it to the manuscript's intended language and disciplinary audience. Assess what a reader can understand, how the argument works, and how faithfully the wording represents evidence. Handle publication disclosures through G1, G4, and the venue's applicable rules. The thresholds are internal and pending calibration across manuscripts.
+
+## Lock the version and inventory
+
+1. Record the work and review IDs, manuscript version and SHA-256, rubric versions, language, intended audience, inspected sources, and missing materials. Use a separate review directory for each version. A chapter, excerpt, or abstract can receive a scoped diagnosis. Keep full-manuscript acceptance UNKNOWN unless a confirmed failure applies.
+2. Establish the evidence-supported CP01–CP06 and map local propositions (`B01`, `B02`, and so on) to it. Assign each chapter an explicit task and mark main chapters before scoring. Record the evidence type and location for each material claim. Record failed hypotheses, conflicting evidence, and limitations where they qualify the proposition. For a dissertation, associate the chapters with the applicable C1–C3 blocks.
+3. Inventory each in-scope sentence or other proposition-bearing text, each paragraph or standalone explanation, each necessary logical link, and each verifiable claim. Include substantive titles, abstract, main text, footnotes, figures and table captions, and necessary appendix text. Log exclusions with reasons for pure bibliography, bare formulas, and mechanical labels. Include definitions and prose reasoning about formulas. Count inaccessible material as missing coverage.
+4. Give all units stable IDs and locators. Keep original text and preserve contiguous reading order within each source. Use source IDs such as `DOC`, `ABS`, `SLIDES`, and `APP-A`. Resolve sentence boundaries in context, including abbreviations, decimals, and page breaks. Freeze the inventory and applicability before scoring. Have a human independently reconcile it with the actual manuscript, including its sentence, paragraph, link, claim, and chapter counts. Merge long reviews by ID and reconcile all batches with this inventory.
+
+Use `cp_map.csv` to tie local propositions to CP and `evidence.csv` to register locatable sources, equations, tables, and figures. Keep the exclusion and revision logs in `excluded.csv` and `revisions.csv` where applicable. [Machine-readable records and templates](records.md)
+
+## Inspect five levels
+
+**Sentences.** Record a faithful plain-language restatement, then check relevant details in context. S01 identifies the subject. S02 identifies the action, change, or relationship. S03 checks the object, time, conditions, and scope. S04 checks the comparator, denominator, and units. S05 finds missing explanation and excessive compression. S06 checks whether a plain restatement preserves the original meaning and evidence strength. Use only the details each sentence's function requires. Referents can be resolved by surrounding text or a clear cross-reference.
+
+Assign a sentence function and trace `sentence → paragraph → chapter task → local proposition → CP`. `DIRECT` states or tests a proposition. `INDIRECT` supplies necessary background, definitions, data, methods, or robustness. `BOUNDARY` supplies a limitation, counterexample, or failed test. `STRUCTURAL` helps readers navigate a specific task. `SUMMARY` gathers claims previously established. `UNLINKED` marks a sentence with neither a traceable argument nor a necessary function. Locate these defects for L04.
+
+**Links.** For every consecutive pair within a continuous source, record one immediate reading edge. Classify it as `sentence`, `paragraph`, or `section` according to the boundary crossed. Add a `dependency` for each necessary earlier claim, figure, equation, or premise and for material consistency across documents. Preserve all jointly necessary premises and count each relation once. Record FROM and TO IDs, relation, actual logic, assumptions, missing premises, evidence type, and validity. A readable transition and a valid inference require separate judgments.
+
+| Code | Relation to verify |
+| --- | --- |
+| R01 | Definition gives the term, notation, and scale. |
+| R02 | Elaboration adds information the preceding point needs. |
+| R03 | Evidence supports the asserted claim and its strength. |
+| R04 | Causation connects mechanism, direction, timing, and identification assumptions to evidence. |
+| R05 | Deduction follows from the stated premises and assumptions. |
+| R06 | Contrast uses comparable measurements or explains material differences. |
+| R07 | Illustration explains the concept and identifies its source as an example, simulation, or observation. |
+| R08 | Qualification states meaningful assumptions, exceptions, and boundaries. |
+| R09 | Counterevidence adjusts the claim in light of a failed test or counterexample. |
+| R10 | Transition leads the reader between related questions in a sensible order. |
+| R11 | Conclusion follows from cited premises or evidence. |
+| R12 | Coordination advances the same local purpose at a comparable level. |
+
+These codes describe argument relationships. R0–R3 in the academic rubric describe verification depth. For L03 of 0 or 1, inspect the edge for a P0 or P1 defect and locate the actual gap.
+
+**Paragraphs.** In the local diagnosis, P01 identifies the purpose and proposition, P02 explains why the paragraph follows its predecessors, P03 checks the claim, evidence, conditions, and inference, P04 checks internal coherence, P05 identifies the new information or reader guidance, and P06 shows what later reasoning depends on it. A purely structural paragraph can use N/A for L05 with a reason. Retain necessary definitions, reproducibility details, counterevidence, limitations, navigation, and purposeful summaries.
+
+**Chapters.** Diagnose whether each section performs its declared task. Adapt tasks to the manuscript. Typical tasks include framing a knowledge gap, explaining concepts or mechanisms, describing data and design, presenting findings and failed tests, discussing boundaries, and drawing supported conclusions. Attribute cross-chapter links to the chapter containing the target sentence. Apply the separate audience, format, and time constraints of defense presentations while checking consistency with the manuscript.
+
+**Whole work.** Reconcile the core proposition, claims, figures, numerical values, periods, assumptions, strength of evidence, and limits across the manuscript and relevant companion documents. Review each verifiable statement within a compound sentence as its own claim. Mark verification scope as manuscript consistency, source verification, or independent re-execution or proof check. If essential sources are unavailable, use NE for the relevant L06 judgment and state what you could compare.
+
+| Evidence type | Meaning |
+| --- | --- |
+| T | Theoretical deduction or conditional model result, with assumptions and scope. |
+| D | Descriptive observation, summary, or decomposition. |
+| A | Statistical association, regression, or before-and-after contrast with relevant uncertainty and limitations. |
+| I | Causal evidence with a credible identification strategy, assumptions, and checks. |
+| U | Untested, conjectural, or unavailable evidence. |
+
+Use multiple evidence types when needed. Match the wording to the evidence the claim actually requires. Escalate underlying source, inference, integrity, or claim-support defects to the applicable academic gate. Preserve the research protocol and the outcome of the original test.
+
+## Score against located evidence
+
+| ID | Weight | Unit | Judgment |
+| --- | ---: | --- | --- |
+| L01 | 15% | Sentence | Can a reader restate the intended meaning accurately with necessary context? |
+| L02 | 10% | Applicable sentence | Can a reader identify terms, referents, units, and comparisons precisely? |
+| L03 | 25% | Logical edge | Does the connection hold, including the premises and reasoning it relies on? |
+| L04 | 20% | Sentence | Does the sentence contribute a traceable function to the argument or a necessary task? |
+| L05 | 10% | Applicable paragraph or explanation | Is the local argument or the meaning of a result sufficiently explained? |
+| L06 | 10% | Verifiable claim | Do wording, values, assumptions, and uncertainty match the available evidence? |
+| L07 | 10% | Sentence | Is the language precise, natural, and economical for its audience? |
+
+Use the appropriate test for each unit. A score of **4** means complete and precise. **3** means a located minor issue with meaning and reasoning intact. **2** means a material issue that requires rereading or an intermediate explanation. **1** means key information or reasoning is missing. **0** means the unit is unintelligible, functionless, invalid, or seriously misleading for the assessed dimension. For example, an L03 edge with a recoverable intermediate step scores 2, one with a missing essential premise scores 1, and an invalid inference scores 0. For L06, a unit or qualifier needing correction scores 2, materially overstated evidence scores 1, and a reversed or fabricated finding scores 0.
+
+Use **NE** for unreviewed or insufficient evidence. Use **N/A** only for verified inapplicability, with a reason, in L02 or L05. Record exact locators, reasons, and concrete revisions for scores below 4. Keep the locator and function or evidence for scores of 4. Judge naturalness by its effect on comprehension and precision. A defect can inform different dimensions once per applicable unit in each dimension.
+
+For each dimension, divide scored units by applicable units for coverage. NE counts in the denominator. At 100% coverage with at least one applicable unit, convert the mean of the 0–4 ratings to a percentage. Incomplete dimensions can show a scored-subset mean and its coverage. Report the full weighted L score only after all seven dimensions are complete and the inventory and scope are verified. Use one decimal place for display and exact values for thresholds. A dimension with no applicable units leaves the full score unavailable. Chapter diagnostics normalize weights over genuinely applicable dimensions only. An applicable NE leaves that chapter total incomplete. Report the applicable dimensions and weight with each chapter result.
+
+The internal quality bands are exceptional at 95–100, excellent at 90–<95, good at 85–<90, adequate at 80–<85, insufficient at 70–<80, severely insufficient at 60–<70, and ineffective below 60. An acceptance decision uses all checks below.
+
+## Revise and verify defects
+
+| Priority | Effect and action |
+| --- | --- |
+| P0 | Material distortion, such as a false causal claim or reversed value. Verify the underlying evidence and escalate to the appropriate academic gates before finalizing. |
+| P1 | A barrier to understanding or an essential argument. Repair it and recheck the local proposition and dependent text. |
+| P2 | Increased reading effort with the main argument intact. Make a targeted revision or record a reason to retain the text. |
+| P3 | A local style or format issue. Apply the relevant publication or defense requirements. |
+
+Use defect codes `SEM` (meaning), `REF` (reference), `LOG` (logic), `REL` (relevance), `EXP` (explanation), `EVI` (evidence), and `STY` (style). Set priority from consequence and use a stable issue ID. Record the original wording, problem, action, revision, and verification. Use `KEEP`, `CLARIFY`, `SPLIT`, `MERGE`, `MOVE`, `ADD`, `DELETE`, or `ESCALATE`. Keep old-to-new IDs for moved, split, merged, or deleted units and recheck affected dependencies. Preserve meaning, values, assumptions, evidence type, and research protocol, documenting any correction with evidence. Substantive new analyses or claims require an authorized research task. Close an issue only after rechecking the revised artifact and recording evidence, reviewer, and date. Stop when the acceptance checks pass and any remaining P2/P3 items have a recorded disposition.
+
+## Conduct the independent reader test
+
+Before testing, prepare six questions and answer keys with manuscript locations for the core proposition, principal evidence, key measure, mechanism or explanatory reasoning, causal or evidentiary boundary, and practical significance. Mark the core proposition, key measure, and evidence boundary questions critical. Use an actual human with suitable general disciplinary knowledge who took no part in writing or revising the manuscript. Give the reader the manuscript and questions, withhold the CP summary, answer key, and review notes, and ask them to respond in their own words. Score each answer 0 for incorrect, 1 for partial, or 2 for fully correct. Preserve the actual answers, scoring reasons, locations, reader role, evidence of independence, and date. AI test answers can support a preliminary diagnosis. Keep the independent human reader result UNKNOWN until actual evidence is available.
+
+## Decide acceptance and report findings
+
+| Check | Full-manuscript requirement |
+| --- | --- |
+| Weighted L | At least 90. |
+| Dimension thresholds | L03 and L04 each at least 90. L01, L02, L05, L06, and L07 each at least 80. |
+| Main chapters | Each chapter diagnostic is at least 85 and its declared task is complete. |
+| Defects | No open P0 or P1 issues. |
+| Coverage and trace | All applicable units are reviewed. Human verification reconciles the inventory and checks traceability to CP or a necessary task. |
+| Semantic fidelity | Verified preservation or evidence-backed correction of intended meaning, results, assumptions, evidence type, and protocol. Relevant companion documents agree. |
+| Human reader | At least 11/12 overall, with 2/2 on every critical question and no material misunderstanding of those points. |
+
+Use **PASS** when every check has evidence and meets the requirement. Use **FAIL** for a confirmed unmet requirement, including an open P0 or P1, and list any additional unknowns. Use **UNKNOWN** when evidence is incomplete and there is no confirmed failure. Record attestation flags only after checking the underlying artifacts. Audit output reports supplied records and arithmetic. A passing calculation requires the independently verified inventory, fidelity, trace, companion-document consistency, and human reader evidence to support actual acceptance. Treat structural errors as items to resolve before relying on a computed score.
+
+For a full V2.3 report, lead with the core proposition and its six checks followed by academic, novelty and visual findings and G/R. Then give each L dimension with coverage, chapter results and task status, the consequential gaps and their original text and proposed revision, and the reader test and L decision. Cite specific sentences or edges for weak L03/L04 findings. Retain the full unit ledger for audit. For a standalone or partial L review, report the inspected scope and only the findings that scope supports.
+
+Give an internal READY recommendation only after L and all applicable academic readiness checks pass. When L is UNKNOWN, report language acceptance as pending and any academic assessment as provisional for finalization. Keep academic scoring, submission history and formal appointments independent of the L result. [Academic rubric](rubric.md) · [Portfolio governance](governance.md)

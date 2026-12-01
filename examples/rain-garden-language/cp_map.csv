@@ -1,0 +1,2 @@
+branch_id,proposition,evidence_type,evidence_ids,status,boundary,cp_id
+B1,The two routing strategies yielded different recorded overflow on this bench apparatus,D,EV1;EV2,PARTIAL,Four paired runs on one apparatus,CP01

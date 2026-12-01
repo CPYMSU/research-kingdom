@@ -1,0 +1,3 @@
+evidence_id,type,source,location,summary,verification,hash
+EV1,D,rain-garden-study.md,Results Table 1,All four reported paired differences favor the gate and average -3.5 L,Checked against the fictional table,
+EV2,D,rain-garden-study.md,"Methods, second paragraph",The setup was reused and calibration information is missing,Checked against the fictional methods,

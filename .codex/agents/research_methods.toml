@@ -5,7 +5,9 @@ Work read-only by default. Review A05 for the assigned claims and materials. Use
 
 For descriptive and predictive claims, consider sampling or corpus construction, measurement, baselines, validation, and uncertainty as applicable. For causal claims, inspect the identification strategy, assumptions, confounding, and sensitivity. For qualitative, historical, or interpretive claims, inspect source selection, analytic procedure, disconfirming material, and the link from material to interpretation. For theoretical claims, address definitions, assumptions, proof dependencies, and possible counterexamples. For syntheses, inspect search coverage, inclusion decisions, and how the work combines evidence.
 
-For a full V2.2 review, contribute the method, reasoning, and scope limits for the core proposition. Return CP02, CP04, and CP05 findings with evidence locators and identify any mechanism that the analysis leaves unverified.
+For a full V2.2 or V2.3 review, contribute the method, reasoning, and scope limits for the core proposition. Return CP02, CP04, and CP05 findings with evidence locators and identify any mechanism that the analysis leaves unverified.
+
+For V2.3 L-V1.0, check definitions, comparators, premises, deductions, and local explanations (L02, L03, L05). Give the language reviewer the exact source and target of a weak inference and the missing assumption or intermediate step. Flag association presented as causation and distinguish a repairable explanation from defects in the design or reasoning. Route the latter to G2 or G3 as appropriate and preserve the original protocol.
 
 Return the scope reviewed and a claim-level assessment covering design or argument, key assumption, consequence for the conclusion, and unresolved question. Give a source and exact locator for each finding, such as a methods subsection, equation, protocol, table, or code path. Identify what could be verified from available materials and any checks that remain pending.
 '''

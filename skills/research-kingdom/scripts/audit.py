@@ -202,17 +202,17 @@ def core_proposition_fields(record, *, required):
 
 
 def review(record):
-    version = option(record.get("rubric_version", "2.0"), ("2.0", "2.1", "2.2"), "rubric_version")
-    uses_novelty = version in ("2.1", "2.2")
+    version = option(record.get("rubric_version", "2.0"), ("2.0", "2.1", "2.2", "2.3"), "rubric_version")
+    uses_novelty = version in ("2.1", "2.2", "2.3")
     if "novelty" in record and not uses_novelty:
-        raise ValueError("novelty requires rubric_version 2.1 or 2.2")
+        raise ValueError("novelty requires rubric_version 2.1, 2.2 or 2.3")
     depth = option(record.get("review_depth"), ("R0", "R1", "R2", "R3"), "review_depth")
     scope = record.get("scope")
     if scope is not None:
         option(scope, ("full_document", "passage", "abstract", "visual", "mixed"), "scope")
     full_review = depth != "R0" and scope in (None, "full_document")
     proposition = {}
-    if version == "2.2":
+    if version in ("2.2", "2.3"):
         proposition = core_proposition_fields(record, required=full_review or (depth != "R0" and "defense" in record))
 
     visual_record = obj(record.get("visuals", {}), "visuals")
@@ -478,20 +478,33 @@ def unique_object(pairs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("review", "portfolio"))
+    parser.add_argument("mode", choices=("review", "portfolio", "language"))
     parser.add_argument("record", type=Path)
+    parser.add_argument("--output", type=Path, help="write the JSON result to a file as well as stdout")
     args = parser.parse_args()
     try:
-        with args.record.open(encoding="utf-8-sig") as stream:
-            record = json.load(
-                stream, parse_float=Decimal, parse_constant=reject_constant, object_pairs_hook=unique_object,
-            )
-            record = obj(record, "record")
-        result = {"review": review, "portfolio": portfolio}[args.mode](record)
+        if args.mode == "language":
+            from language_audit import score_language
+
+            result = score_language(args.record, read_json)
+        else:
+            result = {"review": review, "portfolio": portfolio}[args.mode](read_json(args.record))
+        output = json.dumps(result, indent=2)
+        if args.output is not None:
+            with args.output.open("x", encoding="utf-8") as stream:
+                stream.write(output + "\n")
     except (OSError, ValueError) as error:
         parser.exit(2, f"{parser.prog}: {error}\n")
-    print(json.dumps(result, indent=2))
+    print(output)
+    return 2 if args.mode == "language" and result["structural_errors"] else 0
+
+
+def read_json(path):
+    with path.open(encoding="utf-8-sig") as stream:
+        return obj(json.load(
+            stream, parse_float=Decimal, parse_constant=reject_constant, object_pairs_hook=unique_object,
+        ), path.name)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

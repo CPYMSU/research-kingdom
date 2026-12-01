@@ -1,0 +1,23 @@
+{
+  "rubric_version": "V2.3",
+  "language_rubric_version": "L-V1.0",
+  "review_id": "rain-garden-excerpt-l1",
+  "work_id": "rain-garden-study",
+  "review_type": "A",
+  "manuscript_path": "../rain-garden-study.md",
+  "version": "synthetic-v1",
+  "sha256": "7a2f19b88d2fe8dceb327a6dc7b1322c2968b1f503b7bcbd30189177d2d7e9b5",
+  "date": "2026-12-02",
+  "review_depth": "R0",
+  "review_scope": "partial",
+  "reviewer": "Synthetic worked example",
+  "core_proposition": "The gate was associated with lower recorded overflow on one bench apparatus. These measurements motivate calibrated tests on independent pairs of cells.",
+  "inventory_verified": "UNKNOWN",
+  "full_scope_verified": "UNKNOWN",
+  "cp_trace_verified": "UNKNOWN",
+  "fidelity_verified": "UNKNOWN",
+  "cross_document_verified": "UNKNOWN",
+  "reader_kind": "UNKNOWN",
+  "reader_independent": "UNKNOWN",
+  "inventory_counts": {"sentences": 3, "paragraphs": 1, "links": 2, "claims": 3, "chapters": 1}
+}

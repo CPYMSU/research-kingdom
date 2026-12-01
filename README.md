@@ -2,7 +2,7 @@
 
 [繁體中文](README.zh-Hant.md) · [Try a case](#the-first-case) · [Install](#install-the-skill) · [Discussions](https://github.com/CPYMSU/research-kingdom/discussions)
 
-**Which claim survives peer review?** Research Kingdom gives your paper a council of seven specialist Codex agents. Follow each judgment back to the manuscript, figure, or prior work that supports it. Then use the findings to decide what to revise, verify, or submit. Created and maintained by [@CPYMSU](https://github.com/CPYMSU).
+**Which claim survives peer review?** Research Kingdom gives your paper a council of eight specialist Codex agents. Follow each judgment back to the manuscript, figure, or prior work that supports it. Then use the findings to decide what to revise, verify, or submit. Created and maintained by [@CPYMSU](https://github.com/CPYMSU).
 
 [![Research Kingdom. Which claim survives peer review? An open-source research council by CPYMSU.](examples/council-challenge.png)](#the-first-case)
 
@@ -30,10 +30,11 @@ What is one claim your field sees too often, and what evidence would settle it? 
 | Research task | What to provide | What you get |
 | --- | --- | --- |
 | Peer-review a manuscript or assess thesis defense readiness | Draft with figures and tables, plus the thesis abstract or slides when relevant | A core proposition, evidence locations, weighted scores, and unresolved checks |
+| Review academic language and argumentation | An exact manuscript version and its core proposition | Passage-level findings, a separate language score and readiness decision, and any outstanding reader checks |
 | Check the originality of a paper or compare draft revisions | The core claim and closest prior work, or two identified manuscript versions | A traceable comparison of prior results and new contributions, or a revision assessment on the same rubric |
 | Audit submissions and publication stages | Work IDs with versioned submission and publication records | Counts of unique works, verified stages and outstanding confirmations |
 
-[Skill instructions](skills/research-kingdom/SKILL.md) · [Runnable example with expected findings](examples/README.md) · [Seven Codex subagents](.codex/agents)
+[Skill instructions](skills/research-kingdom/SKILL.md) · [Runnable example with expected findings](examples/README.md) · [Eight Codex subagents](.codex/agents)
 
 ## Install the skill
 
@@ -45,7 +46,7 @@ With GitHub CLI you can also install it using `gh skill install CPYMSU/research-
 
 ### Try it in Codex
 
-The Skill works in a single agent session. For the seven Codex subagents and the example, install the Skill into a checkout of the full repository.
+The Skill works in a single agent session. For the eight Codex subagents and the example, install the Skill into a checkout of the full repository.
 
 ```sh
 git clone https://github.com/CPYMSU/research-kingdom.git
@@ -61,7 +62,8 @@ For an existing research workspace, install the Skill there and copy the relevan
 
 ## What it reviews
 
-- **Manuscripts and theses.** Open the review with one paragraph connecting the claim, method, evidence, mechanism, limits, and value. The V2.2 audit records completeness for each part alongside the existing weighted rubric. [Core proposition rules](skills/research-kingdom/references/rubric.md#core-proposition-v22)
+- **Manuscripts and theses.** Open the review with one paragraph connecting the claim, method, evidence, mechanism, limits, and value. The audit records completeness for each part alongside the weighted rubric. [Core proposition rules](skills/research-kingdom/references/rubric.md#core-proposition-v22)
+- **Academic language and argumentation.** V2.3 checks sentences, transitions, paragraphs, claims and chapters against the source text. The L assessment gives a language score and a separate verdict for internal readiness. Full passage coverage and an independent human reader test are part of acceptance. [Language review rules](skills/research-kingdom/references/language.md)
 - **Verification.** Track which materials were checked, which claims are supported, and which gates require more evidence. Compare revisions against the same rubric.
 - **Portfolios.** Deduplicate manuscripts by work ID and record submission stages. A strong overall score and relevant research can qualify a work for key-seat candidacy while the novelty threshold is still pending. Track submission-based rank and approved appointments independently. [Governance rules](skills/research-kingdom/references/governance.md)
 - **Disciplines.** Start with profiles for formal work, experimental science, quantitative social science, engineering and computing, interpretive and qualitative work, or evidence synthesis.
@@ -73,6 +75,7 @@ For an existing research workspace, install the Skill there and copy the relevan
 | `research_methods` | Design, assumptions, derivations and alternative explanations |
 | `research_evidence` | Sources, claim support, integrity gates and verification depth |
 | `research_visuals` | Direct inspection of figures, tables and other displays |
+| `research_language` | Sentence meaning, argument progression, claim–evidence links and source fidelity |
 | `research_publication` | Verified publication stages, versions and duplicates |
 | `research_council` | Research responsibilities, nominations and open seats |
 
@@ -83,9 +86,10 @@ The Python helper calculates from evidence records you supply. Python 3.10+ is s
 ```sh
 python skills/research-kingdom/scripts/audit.py review examples/rain-garden-review.json
 python skills/research-kingdom/scripts/audit.py portfolio examples/rain-garden-portfolio.json
+python skills/research-kingdom/scripts/audit.py language /path/to/language-review
 ```
 
-[Rubric](skills/research-kingdom/references/rubric.md) · [Discipline profiles](skills/research-kingdom/references/discipline-profiles.md) · [Record format](skills/research-kingdom/references/records.md) · [Governance](skills/research-kingdom/references/governance.md)
+For an L review, copy the blank records to a private work folder, fill them for the exact manuscript version, then point `language` at that folder. [Language review templates](skills/research-kingdom/assets/language-review) · [Rubric](skills/research-kingdom/references/rubric.md) · [Discipline profiles](skills/research-kingdom/references/discipline-profiles.md) · [Record format](skills/research-kingdom/references/records.md) · [Governance](skills/research-kingdom/references/governance.md)
 
 ## Bonfire BIU integration
 
