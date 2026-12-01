@@ -7,12 +7,15 @@ from decimal import Decimal, ROUND_HALF_UP, localcontext
 from fractions import Fraction
 import json
 from pathlib import Path
+import re
 import sys
 
 
 ACADEMIC = dict(zip((f"A{i:02}" for i in range(1, 7)), (25, 20, 20, 15, 10, 10)))
 DOCUMENT_CRITERIA = {key: weight for key, weight in ACADEMIC.items() if key != "A06"}
 NOVELTY = dict(zip((f"N{i:02}" for i in range(1, 6)), (30, 25, 20, 15, 10)))
+CORE_PROPOSITION = tuple(f"CP{i:02}" for i in range(1, 7))
+PROPOSITION_STATUSES = ("SUFFICIENT", "PARTIAL", "MISSING", "NE")
 VISUAL = dict(zip((f"V{i:02}" for i in range(1, 6)), (25, 20, 25, 20, 10)))
 DEFENSE = dict(zip(
     (f"E{i:02}" for i in range(1, 17)),
@@ -163,15 +166,54 @@ def novelty_section(record):
     return result, score
 
 
+def core_proposition_fields(record, *, required):
+    paragraph = label(record.get("core_proposition"), "core_proposition", optional=not required)
+    if paragraph is not None:
+        lines = paragraph.splitlines()
+        if any(not line.strip() or re.match(r"^\s*(?:#{1,6}\s|[>+*-]\s|\d+[.)]\s)", line) for line in lines):
+            raise ValueError("core_proposition must be one prose paragraph")
+        paragraph = " ".join(line.strip() for line in lines)
+        if required and len(re.findall(r"\*\*[^\s*](?:[^*]*?[^\s*])?\*\*", paragraph)) < 2:
+            raise ValueError("core_proposition must mark the opening claim and closing implication in bold")
+
+    field = "core_proposition_checks"
+    checks = obj(record.get(field, {}), field)
+    unknown = checks.keys() - set(CORE_PROPOSITION)
+    if unknown:
+        raise ValueError(f"{field} contains unsupported IDs: {', '.join(sorted(unknown))}")
+    if required and len(checks) != len(CORE_PROPOSITION):
+        raise ValueError(f"{field} must include CP01 through CP06")
+
+    normalized = {}
+    for key in CORE_PROPOSITION:
+        if key not in checks:
+            continue
+        path = f"{field}.{key}"
+        check = obj(checks[key], path)
+        status = option(check.get("status"), PROPOSITION_STATUSES, f"{path}.status")
+        has_evidence = status in ("SUFFICIENT", "PARTIAL")
+        normalized[key] = {"status": status}
+        for name, optional in (("location", not has_evidence), ("reason", has_evidence)):
+            value = check.get(name)
+            if optional and isinstance(value, str) and not value.strip():
+                value = None
+            normalized[key][name] = label(value, f"{path}.{name}", optional=optional)
+    return {"core_proposition": paragraph, field: normalized}
+
+
 def review(record):
-    version = option(record.get("rubric_version", "2.0"), ("2.0", "2.1"), "rubric_version")
-    current = version == "2.1"
-    if "novelty" in record and not current:
-        raise ValueError("novelty requires rubric_version 2.1")
+    version = option(record.get("rubric_version", "2.0"), ("2.0", "2.1", "2.2"), "rubric_version")
+    uses_novelty = version in ("2.1", "2.2")
+    if "novelty" in record and not uses_novelty:
+        raise ValueError("novelty requires rubric_version 2.1 or 2.2")
     depth = option(record.get("review_depth"), ("R0", "R1", "R2", "R3"), "review_depth")
     scope = record.get("scope")
     if scope is not None:
         option(scope, ("full_document", "passage", "abstract", "visual", "mixed"), "scope")
+    full_review = depth != "R0" and scope in (None, "full_document")
+    proposition = {}
+    if version == "2.2":
+        proposition = core_proposition_fields(record, required=full_review or (depth != "R0" and "defense" in record))
 
     visual_record = obj(record.get("visuals", {}), "visuals")
     visual_status = option(
@@ -187,10 +229,10 @@ def review(record):
     visuals, visual_score = score_section(visual_criteria, VISUAL, 100, complete_depth=True)
 
     article_weights = DOCUMENT_CRITERIA
-    if current:
+    if uses_novelty:
         article_weights = {key: weight for key, weight in DOCUMENT_CRITERIA.items() if key != "A02"}
     academic_criteria = read_criteria(record.get("criteria", {}), article_weights, 100, "criteria")
-    if current:
+    if uses_novelty:
         novelty, novelty_score = novelty_section(obj(record.get("novelty", {}), "novelty"))
         academic_criteria["A02"] = None if novelty_score is None else {
             "score": novelty_score,
@@ -202,10 +244,9 @@ def review(record):
         "location": "visuals.criteria.V01–V05",
         "reason": "Weighted score from the inspected visual rubric.",
     }
-    full_review = depth != "R0" and scope in (None, "full_document")
     ordered_criteria = {key: academic_criteria[key] for key in ACADEMIC}
     academic, _ = score_section(
-        ordered_criteria, ACADEMIC, 100, complete_depth=full_review, decimal_places=1 if current else 2,
+        ordered_criteria, ACADEMIC, 100, complete_depth=full_review, decimal_places=1 if uses_novelty else 2,
     )
 
     gates = {}
@@ -223,11 +264,12 @@ def review(record):
         "rubric_version": version,
         "review_depth": depth,
         "scope": scope,
+        **proposition,
         "academic": academic,
         "visuals": {"status": visual_status, **visuals},
         "gates": gates,
     }
-    if current:
+    if uses_novelty:
         output["novelty"] = novelty
     if "defense" in record:
         defense = obj(record["defense"], "defense")

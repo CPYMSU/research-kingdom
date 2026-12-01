@@ -1,10 +1,10 @@
 ---
 name: research-kingdom
-description: Review an academic paper, thesis, or dissertation and assess defense readiness. Use for peer-review feedback, comparing manuscript revisions, checking novelty against the closest prior work, tracing claims to data and figures, or auditing a research portfolio and its publication stages. Produces evidence-linked scores and specific checks still needed.
+description: Review an academic paper, thesis, or dissertation and assess defense readiness. Use for peer-review feedback, explaining the core proposition, comparing manuscript revisions, checking novelty against the closest prior work, tracing claims to evidence, or auditing a research portfolio and its publication stages.
 license: MIT
 metadata:
   author: CPYMSU
-  version: "0.2.2"
+  version: "0.2.4"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -20,8 +20,8 @@ Identify the requested outcome and the work's stable ID, manuscript version, dis
 
 ## Review with evidence
 
-1. State the prior understanding, the new claim, the evidence supporting it, and the conditions where it may fail. Match the evaluation to the study's stated aim and method.
-2. For originality, compare the core contribution with the closest prior work. Record where it was checked and what changed in the claim, result, mechanism, or method. Use the [V2.1 novelty criteria](references/rubric.md#core-contribution-novelty) to derive A02. Use NE where comparison evidence is missing.
+1. Begin a full V2.2 article or thesis review with a [core proposition](references/rubric.md#core-proposition-v22). Write one self-contained paragraph with a bold opening claim and closing significance. Record the six completeness checks independently of the scores. Use the same proposition to guide the novelty assessment.
+2. Compare the core contribution with the closest prior work. Record where you checked it and what changed in the claim, result, mechanism, or method. Apply the [novelty criteria](references/rubric.md#core-contribution-novelty) to derive A02. Use NE where comparison evidence is missing.
 3. Give each score a reason and source location. Use NE when a dimension lacks sufficient evidence. Report scope, review depth, missing items, and gate status. Keep a major contradiction open until a corrected artifact is checked. A failed hypothesis can be a sound research result when disclosed and interpreted accurately.
 4. Use [the record format](references/records.md) and run the bundled script for weighted arithmetic or portfolio counts. Report the strongest contribution, the most consequential limitation, and the smallest concrete check that would change the assessment.
 

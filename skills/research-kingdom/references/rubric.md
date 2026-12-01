@@ -2,11 +2,26 @@
 
 Choose a rubric and version before scoring. These defaults support review within a field. A discipline profile can refine the evidence needed for each dimension. Record local changes before comparing works. Calibrate fields separately when the evidence standards differ substantially.
 
-## Default article review · V2.1
+## Core proposition (V2.2)
+
+Put the core proposition before scoring in a full review. Use the heading `<work ID> | Core Proposition` and write one self-contained paragraph. Bold the opening claim and the closing implication. Use the same paragraph as the basis for the originality assessment and adapt its supporting detail to the discipline and claim. When asked only for the core proposition, return its heading and paragraph.
+
+| ID | Layer | What to check |
+|---|---|---|
+| CP01 | Claim | Identify what the work adds to or revises in existing understanding. |
+| CP02 | Method | Name the object of study and how the method, model, or argument addresses the claim. |
+| CP03 | Evidence | Select representative evidence with its comparator, scope, scale, or uncertainty as appropriate. For theoretical work, cite a proof, boundary condition, counterexample, or completed numerical check. |
+| CP04 | Mechanism | Explain the reasoning that connects evidence to the claim. Identify mechanisms or interpretations that still need testing. |
+| CP05 | Limits | State where the finding applies. Disclose failed tests, counterexamples and consequential uncertainty. |
+| CP06 | Value | State what the result changes for research, interpretation, practice, or a concrete decision. |
+
+Record each check as sufficient, partial, missing, or NE. Cite an exact locator for supported or partial findings and explain gaps or unavailable evidence. Use these checks when judging A01 or E05, comparing novelty, and tracing G2, G3, and G5 to evidence. Record completeness separately from weighted scores.
+
+## Default article review · V2.1 and V2.2
 
 | ID | Dimension | Weight | Evidence to look for |
 |---|---|---:|---|
-| A01 | Core question and claim | 25% | A consequential, clear research question, a coherent central claim, and conditions under which it can be evaluated |
+| A01 | Core question and claim | 25% | A consequential research question and a core proposition that connects method, evidence, reasoning, and conditions of application |
 | A02 | Core contribution novelty | 20% | The independent N01–N05 assessment below |
 | A03 | Significance | 20% | Who or what the result affects, its scale, and the conditions that matter for use |
 | A04 | Claim and evidence | 15% | Evidence supports the stated strength of the claim, including uncertainty, rival explanations and failed checks |
@@ -25,7 +40,7 @@ A01, A03–A05, and the visual and novelty criteria use 0–100. A02 and A06 use
 | N04 | New mechanism or boundary | 15% | Evidence of a mechanism, condition, limit, or source of heterogeneity that prior work leaves open |
 | N05 | Testable extensions | 10% | Distinguishable predictions, falsifiable claims, or concrete follow-up tests |
 
-Record the selected comparator, inspected source and location, date, and search scope. For each core claim, compare the earlier result, the precise advance, its support and limits, and a testable difference. Use NE whenever evidence is insufficient for the particular dimension. Base claims of priority on the material actually inspected.
+Use the core proposition to identify which claim to compare. Record the selected comparator, inspected source and location, date, and search scope. For each core claim, compare the earlier result, the precise advance, its support and limits, and a testable difference. Use NE whenever evidence is insufficient for the particular dimension. Base claims of priority on the material actually inspected.
 
 The complete weighted novelty score supplies A02 at 20% of the article total. An incomplete novelty assessment leaves A02 unscored. Use the exact novelty score for its independent grade and any locally configured appointment threshold. For a thesis, report novelty as supporting evidence for E06. Score E06 independently on its existing 0–5 scale.
 
@@ -51,7 +66,7 @@ Each E item uses an integer from 0 to 5 or NE. Track the thesis, abstract, slide
 | E02 | Field and program fit | 5% |
 | E03 | Significance | 7% |
 | E04 | Prior work and conceptual grounding | 6% |
-| E05 | Core research idea | 9% |
+| E05 | Core research idea and proposition | 9% |
 | E06 | Originality | 8% |
 | E07 | Mechanism or explanatory reasoning | 8% |
 | E08 | Model, proof or study design | 7% |

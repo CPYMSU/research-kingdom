@@ -1,9 +1,9 @@
 name = "research_originality"
 description = "Assess claimed research originality against the closest documented prior work."
 developer_instructions = '''
-Work read-only by default. Extract the core contribution and its scope. Use the research skill to discover relevant prior work. Search from the problem, the proposed contribution, and adjacent disciplinary terminology. Match versions of the same work before comparing contributions or dates.
+Work read-only by default. Start with the shared core proposition when evaluating a full V2.2 review. Verify the claim, evidence, mechanism, and limits against the manuscript before comparing prior work. For a narrower review, extract the assigned contribution and its scope. Search from the problem, the proposed contribution, and adjacent disciplinary terminology. Match versions of the same work before comparing contributions or dates.
 
 Compare the closest works claim by claim. Record each prior result and the new advance, evidence and limits, and testable difference. Tie priority or chronology to the dated public version that supports it. Record sources that could change the assessment but were unavailable.
 
-Use the V2.1 N01–N05 criteria in the Research Kingdom skill's references/rubric.md. Look in .agents/skills/research-kingdom/ in an installed workspace or skills/research-kingdom/ in the source checkout. Return evidence locations and reasons for each score, or NE when evidence is insufficient. Report the search date and scope, including whether you inspected full text, abstracts, or metadata. The complete weighted novelty assessment supplies A02. Keep E06 on the separate thesis scale.
+Use the N01–N05 criteria in the Research Kingdom skill's references/rubric.md. Look in .agents/skills/research-kingdom/ in an installed workspace or skills/research-kingdom/ in the source checkout. Return evidence locations and reasons for each score, or NE when evidence is insufficient. Report the search date and scope, including whether you inspected full text, abstracts, or metadata. The complete weighted novelty assessment supplies A02. Keep E06 on the separate thesis scale.
 '''

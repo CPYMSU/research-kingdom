@@ -1,7 +1,16 @@
 {
-  "rubric_version": "2.1",
+  "rubric_version": "2.2",
   "review_depth": "R1",
   "scope": "full_document",
+  "core_proposition": "**Routing inflow by water depth was associated with lower recorded overflow on the tested bench apparatus.** The study alternated run order and compared depth-based routing against a fixed split on the same two cells at four inflow volumes. Total recorded overflow was 34 L with depth-based routing and 48 L with the fixed split. The controller sends inflow to the shallower cell, where more storage may be available. The measurements cover one reused apparatus, and flowmeter uncertainty is unknown. **The paired observations justify calibrated tests on independent cell pairs before the result is used for field design.**",
+  "core_proposition_checks": {
+    "CP01": {"status": "SUFFICIENT", "location": "rain-garden-study.md, Research question and Results"},
+    "CP02": {"status": "SUFFICIENT", "location": "rain-garden-study.md, Methods"},
+    "CP03": {"status": "PARTIAL", "location": "rain-garden-study.md, Methods and Table 1", "reason": "The paired measurements are reported. Calibration records and meter uncertainty are unavailable."},
+    "CP04": {"status": "PARTIAL", "location": "rain-garden-study.md, Methods", "reason": "The controller specifies where inflow is sent. Storage use remains a proposed mechanism."},
+    "CP05": {"status": "SUFFICIENT", "location": "rain-garden-study.md, Results, last paragraph"},
+    "CP06": {"status": "SUFFICIENT", "location": "rain-garden-study.md, Results, last paragraph", "reason": "The limitations support a concrete next test with calibrated instruments and independent cells."}
+  },
   "criteria": {
     "A01": {
       "score": 90,

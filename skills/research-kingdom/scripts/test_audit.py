@@ -3,7 +3,7 @@
 from decimal import Decimal
 import unittest
 
-from audit import DEFENSE, DOCUMENT_CRITERIA, GRADE_MINIMA, NOVELTY, VISUAL, portfolio, review
+from audit import CORE_PROPOSITION, DEFENSE, DOCUMENT_CRITERIA, GRADE_MINIMA, NOVELTY, VISUAL, portfolio, review
 
 
 def observation(score):
@@ -116,6 +116,68 @@ class ReviewTests(unittest.TestCase):
         record["criteria"].pop("A02")
         record["novelty"] = {"criteria": {"N01": observation(90)}}
         with self.assertRaisesRegex(ValueError, "novelty.comparators"):
+            review(record)
+
+    def test_v22_core_proposition_preserves_v21_scores(self):
+        record = complete_review(90)
+        record["rubric_version"] = "2.1"
+        del record["criteria"]["A02"]
+        record["novelty"] = {
+            "criteria": {key: observation(84) for key in NOVELTY},
+            "comparators": [{"reference": "Synthetic comparison", "location": "p. 2"}],
+        }
+        record["defense"] = {"criteria": {key: observation(4) for key in DEFENSE}}
+        prior = review(record)
+        self.assertNotIn("core_proposition", prior)
+        self.assertNotIn("core_proposition_checks", prior)
+        record.update({
+            "rubric_version": "2.2",
+            "core_proposition": "**A synthetic claim.** Methods and evidence support it within stated bounds.\n"
+                                "**The result supports a narrow decision.**",
+            "core_proposition_checks": {
+                key: {"status": "SUFFICIENT", "location": "p. 2", "reason": ""} for key in CORE_PROPOSITION
+            },
+        })
+        result = review(record)
+        self.assertEqual(result["rubric_version"], "2.2")
+        self.assertNotIn("\n", result["core_proposition"])
+        self.assertEqual(result["core_proposition_checks"]["CP01"],
+                         {"status": "SUFFICIENT", "location": "p. 2", "reason": None})
+        for section in ("academic", "novelty", "visuals", "defense", "gates"):
+            self.assertEqual(result[section], prior[section])
+
+    def test_v22_requires_proposition_for_full_review_or_defense(self):
+        record = {"rubric_version": "2.2", "review_depth": "R1"}
+        with self.assertRaisesRegex(ValueError, "core_proposition"):
+            review(record)
+        visual_only = {**record, "scope": "visual"}
+        self.assertIsNone(review(visual_only)["core_proposition"])
+        with self.assertRaisesRegex(ValueError, "core_proposition"):
+            review({**visual_only, "defense": {"criteria": {}}})
+
+        record["core_proposition"] = "**Claim.**\n\n**Implication.**"
+        with self.assertRaisesRegex(ValueError, "one prose paragraph"):
+            review(record)
+        record["core_proposition"] = "**Claim.** Implication."
+        with self.assertRaisesRegex(ValueError, "bold"):
+            review(record)
+        record["core_proposition"] = "**Claim.** **Implication.**"
+        with self.assertRaisesRegex(ValueError, "CP01 through CP06"):
+            review(record)
+
+    def test_v22_partial_checks_require_evidence_or_reason(self):
+        record = {"rubric_version": "2.2", "review_depth": "R0"}
+        self.assertEqual(review(record)["core_proposition_checks"], {})
+        record["core_proposition_checks"] = {"CP05": {"status": "PARTIAL"}}
+        with self.assertRaisesRegex(ValueError, r"CP05\.location"):
+            review(record)
+        record["core_proposition_checks"]["CP05"] = {"status": "NE"}
+        with self.assertRaisesRegex(ValueError, r"CP05\.reason"):
+            review(record)
+        record["core_proposition_checks"]["CP05"]["reason"] = "Only the abstract is available."
+        self.assertEqual(review(record)["core_proposition_checks"]["CP05"]["status"], "NE")
+        record["core_proposition_checks"]["CP07"] = {"status": "MISSING", "reason": "Unsupported ID."}
+        with self.assertRaisesRegex(ValueError, "unsupported IDs"):
             review(record)
 
 

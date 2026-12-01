@@ -4,9 +4,13 @@ This example uses an invented civil engineering study, two invented prior-work e
 
 ## Mini-review
 
-- **Question and core idea.** On one pair of bench-scale rain garden cells, how does routing the inlet to the shallower cell change overflow relative to a fixed split? The archived log and reading-log chronology support independent formulation within the case. [Study and dated design log](rain-garden-study.md#study)
+### Rain garden study｜Core Proposition
+
+**Routing inflow by water depth was associated with lower recorded overflow on the tested bench apparatus.** The study alternated run order and compared depth-based routing against a fixed split on the same two cells at four inflow volumes. Total recorded overflow was 34 L with depth-based routing and 48 L with the fixed split. The controller sends inflow to the shallower cell, where more storage may be available. The measurements cover one reused apparatus, and flowmeter uncertainty is unknown. **The paired observations justify calibrated tests on independent cell pairs before the result is used for field design.**
+
+- **Completeness checks.** The source record locates the claim and method, records the evidence and mechanism as partial, and traces the limits and next test to the study. [Six-layer review record](rain-garden-review.json)
 - **Originality.** Parker and Iles documented the same routing rule, threshold, and comparison in 2023. The plausible contribution is a new set of measurements from this apparatus. Tran's study supplies ecological context for paired cells and measures ponding duration. The source review covers the two supplied excerpts. [Earlier work excerpts](rain-garden-study.md#earlier-work-excerpts)
-- **V2.1 novelty assessment.** The five novelty criteria give this case 40.0 out of 100. That score supplies the originality dimension, worth 20% of the paper assessment. The overall score is 67.3. [Scored evidence record](rain-garden-review.json)
+- **V2.2 novelty assessment.** The five novelty criteria give this case 40.0 out of 100. That score supplies the originality dimension, worth 20% of the paper assessment. The overall score is 67.3. [Scored evidence record](rain-garden-review.json)
 - **Evidence and visuals.** Table 1 compares paired overflow values in litres at each inflow volume. The four differences sum to -14 L and the mean is -3.5 L. Column labels, row order, and the caption make the comparison traceable. Meter uncertainty is unavailable. [Results and Table 1](rain-garden-study.md#results)
 - **Verification `R1` and gate `G1`.** The review inspected the full synthetic study and its table and recomputed the displayed summary. The provenance gate is on hold pending the flowmeter calibration records and a meter uncertainty estimate. [Methods](rain-garden-study.md#methods)
 

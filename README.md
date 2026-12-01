@@ -29,7 +29,7 @@ What is one claim your field sees too often, and what evidence would settle it? 
 
 | Research task | What to provide | What you get |
 | --- | --- | --- |
-| Peer-review a manuscript or assess thesis defense readiness | Draft with figures and tables, plus the thesis abstract or slides when relevant | Claim-by-claim review, evidence locations, weighted scores, and unresolved checks |
+| Peer-review a manuscript or assess thesis defense readiness | Draft with figures and tables, plus the thesis abstract or slides when relevant | A core proposition, evidence locations, weighted scores, and unresolved checks |
 | Check the originality of a paper or compare draft revisions | The core claim and closest prior work, or two identified manuscript versions | A traceable comparison of prior results and new contributions, or a revision assessment on the same rubric |
 | Audit submissions and publication stages | Work IDs with versioned submission and publication records | Counts of unique works, verified stages and outstanding confirmations |
 
@@ -61,7 +61,7 @@ For an existing research workspace, install the Skill there and copy the relevan
 
 ## What it reviews
 
-- **Manuscripts and theses.** Separate the core idea, originality, significance, evidence, methods, and scientific displays. Include a precise source for each scored dimension.
+- **Manuscripts and theses.** Open the review with one paragraph connecting the claim, method, evidence, mechanism, limits, and value. The V2.2 audit records completeness for each part alongside the existing weighted rubric. [Core proposition rules](skills/research-kingdom/references/rubric.md#core-proposition-v22)
 - **Verification.** Track which materials were checked, which claims are supported, and which gates require more evidence. Compare revisions against the same rubric.
 - **Portfolios.** Deduplicate manuscripts by work ID and record submission stages. A strong overall score and relevant research can qualify a work for key-seat candidacy while the novelty threshold is still pending. Track submission-based rank and approved appointments independently. [Governance rules](skills/research-kingdom/references/governance.md)
 - **Disciplines.** Start with profiles for formal work, experimental science, quantitative social science, engineering and computing, interpretive and qualitative work, or evidence synthesis.
