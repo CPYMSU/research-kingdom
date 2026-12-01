@@ -1,6 +1,6 @@
 {
   "rubric_version": "V2.4",
-  "language_rubric_version": "L-V1.0",
+  "language_rubric_version": "L-V1.1",
   "review_id": "rain-garden-excerpt-l1",
   "work_id": "rain-garden-study",
   "review_type": "A",
@@ -19,5 +19,11 @@
   "cross_document_verified": "UNKNOWN",
   "reader_kind": "UNKNOWN",
   "reader_independent": "UNKNOWN",
+  "reader_isolated": "UNKNOWN",
+  "reader_agent": "",
+  "reader_run_id": "",
+  "reader_manuscript_sha256": "",
+  "reader_date": "",
+  "reader_evidence": "",
   "inventory_counts": {"sentences": 3, "paragraphs": 1, "links": 2, "claims": 3, "chapters": 1}
 }

@@ -1,8 +1,8 @@
 # Research Kingdom
 
-[繁體中文](README.zh-Hant.md) · [Try a case](#the-first-case) · [Install](#install-the-skill) · [Discussions](https://github.com/CPYMSU/research-kingdom/discussions)
+[Traditional Chinese](README.zh-Hant.md) · [Try a case](#the-first-case) · [Install](#install-the-skill) · [Author and research](#author-and-research) · [Discussions](https://github.com/CPYMSU/research-kingdom/discussions)
 
-**Which claim survives peer review?** Research Kingdom gives your paper a council of eight specialist Codex agents. Follow each judgment back to the manuscript, figure, or prior work that supports it. Then use the findings to decide what to revise, verify, or submit. Created and maintained by [@CPYMSU](https://github.com/CPYMSU).
+**Which claim survives peer review?** Research Kingdom gives your paper a council of nine specialist Codex agents. Follow each judgment back to the manuscript, figure, or prior work that supports it. Then use the findings to decide what to revise, verify, or submit. Created and maintained by Peiyuan Cai. [Author and research](#author-and-research)
 
 [![Research Kingdom. Which claim survives peer review? An open-source research council by CPYMSU.](examples/council-challenge.png)](#the-first-case)
 
@@ -34,7 +34,7 @@ What is one claim your field sees too often, and what evidence would settle it? 
 | Check the originality of a paper or compare draft revisions | The core claim and closest prior work, or two identified manuscript versions | A traceable comparison of prior results and new contributions, or a revision assessment on the same rubric |
 | Audit submissions and publication stages | Work IDs with versioned submission and publication records | Counts of unique works, verified stages and outstanding confirmations |
 
-[Skill instructions](skills/research-kingdom/SKILL.md) · [Runnable example with expected findings](examples/README.md) · [Eight Codex subagents](.codex/agents)
+[Skill instructions](skills/research-kingdom/SKILL.md) · [Runnable example with expected findings](examples/README.md) · [Nine Codex subagents](.codex/agents)
 
 ## Install the skill
 
@@ -46,7 +46,7 @@ With GitHub CLI you can also install it using `gh skill install CPYMSU/research-
 
 ### Try it in Codex
 
-The Skill works in a single agent session. For the eight Codex subagents and the example, install the Skill into a checkout of the full repository.
+The main review can run in a single Agent session. Formal comprehension testing uses a fresh reader session. For the nine Codex subagents and the example, install the Skill into a checkout of the full repository.
 
 ```sh
 git clone https://github.com/CPYMSU/research-kingdom.git
@@ -63,7 +63,7 @@ For an existing research workspace, install the Skill there and copy the relevan
 ## What it reviews
 
 - **Manuscripts and theses.** Open the review with one paragraph connecting the claim, method, evidence, mechanism, limits, and value. The audit records completeness for each part alongside the weighted rubric. [Core proposition rules](skills/research-kingdom/references/rubric.md#core-proposition-v22)
-- **Academic language and argumentation.** The L assessment checks sentences, transitions, paragraphs, claims and chapters against the source text. Full coverage and an independent human reader test are part of acceptance. [Language review rules](skills/research-kingdom/references/language.md)
+- **Academic language and argumentation.** The L assessment checks sentences, transitions, paragraphs, claims and chapters against the source text. L-V1.1 uses an independent Agent reader given only the locked manuscript and six fixed questions. A separate reviewer grades the answers. Passing requires at least 11/12 and full credit on every critical question. [Language review rules](skills/research-kingdom/references/language.md)
 - **Statement validity.** V2.4 applies six checks to every sentence in the same review records. A confirmed false, unsupported, meaningless, or unnecessary statement blocks finalization at any language score. [Q audit rules](skills/research-kingdom/references/statement-validity.md)
 - **Verification.** Track which materials were checked, which claims are supported, and which gates require more evidence. Compare revisions against the same rubric.
 - **Portfolios.** Deduplicate manuscripts by work ID and record submission stages. A strong overall score and relevant research can qualify a work for key-seat candidacy while the novelty threshold is still pending. Track submission-based rank and approved appointments independently. [Governance rules](skills/research-kingdom/references/governance.md)
@@ -77,6 +77,7 @@ For an existing research workspace, install the Skill there and copy the relevan
 | `research_evidence` | Sources, claim support, integrity gates and verification depth |
 | `research_visuals` | Direct inspection of figures, tables and other displays |
 | `research_language` | Sentence meaning, argument progression, claim–evidence links and the statement validity audit |
+| `research_reader` | Independent comprehension test on the locked manuscript |
 | `research_publication` | Verified publication stages, versions and duplicates |
 | `research_council` | Research responsibilities, nominations and open seats |
 
@@ -101,6 +102,17 @@ python skills/research-kingdom/scripts/biu_quickstart.py "My Research Kingdom" -
 ```
 
 Add `--register` for a new BIU account or `--rubric path/to/rubric.json` for a custom assessment system. The broader API for teams and manuscript reviews remains a draft. [Quickstart and API contract](api/README.md)
+
+## Author and research
+
+**Peiyuan Cai** is the author and maintainer. His academic affiliation is the Department of Economic and Mathematical Modeling, Faculty of Economics, RUDN University. [Author on GitHub](https://github.com/CPYMSU) · [RUDN department information](https://eng.rudn.ru/science/conferences/international-competition-of-student-project-management-quotskyrocket-projectquot) · [RUDN affiliation in the journal record](https://1economic.ru/lib/127434)
+
+His research goal is to build a **mathematical bridge from micro to macro**. He studies how firms' pricing, production, and trading decisions add up to changes in inflation, industrial output, and trade, and which mechanisms can be inferred from aggregate data.
+
+- **Production and trade diversion.** A two-market model describes how an additional export order can be met by expanding output or redirecting existing sales, depending on supply conditions and other buyers' demand. [Market size and industrial significance](https://1economic.ru/lib/127433)
+- **Shock size and duration.** A co-authored preprint uses event windows and a volatility model to distinguish the size of market shocks from how long they last. [Differentiated crisis transmission in sanctioned markets](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5943490)
+
+For a workflow focused on economics papers and theses, see the [Economics Research Evaluation companion Skill](https://github.com/CPYMSU/econ-research-evaluation).
 
 ## Contribute
 

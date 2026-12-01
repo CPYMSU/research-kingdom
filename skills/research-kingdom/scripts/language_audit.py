@@ -1,4 +1,4 @@
-"""Check L-V1.0 review ledgers and V2.4 language readiness."""
+"""Check L-V1.0 and L-V1.1 review ledgers and V2.4 language readiness."""
 
 from collections import Counter, defaultdict
 import csv
@@ -82,33 +82,132 @@ def read_rows(folder, name, errors, pending):
     return rows
 
 
+def read_score(value, limit, location, errors):
+    if value in UNSCORED:
+        return None
+    if value in tuple(map(str, range(limit + 1))):
+        return int(value)
+    errors.append(f"{location}: expected an integer from 0 to {limit}, or NE.")
+    return None
+
+
+def score_reader(rows, meta, required_kind, manuscript_digest, worksheet_errors, errors):
+    pending, failures = [], []
+    scores, critical = {}, []
+    error_start = len(errors)
+
+    def recorded(value):
+        if not isinstance(value, str):
+            return False
+        value = value.strip()
+        if required_kind == "AGENT":
+            return value.upper() not in (*UNSCORED, "N/A")
+        return value not in UNSCORED
+
+    if rows.keys() != QUESTIONS:
+        pending.append("Reader test needs exactly Q1 through Q6.")
+    for uid, row in rows.items():
+        for field in ("question", "expected_answer", "source_location", "actual_answer", "reason"):
+            if not recorded(row[field]):
+                pending.append(f"{uid}: missing {field}.")
+        scores[uid] = read_score(row["score"], 2, uid, errors)
+        if row["critical"] == "YES":
+            critical.append(uid)
+        elif row["critical"] != "NO":
+            pending.append(f"{uid}: critical must be YES or NO.")
+    if len(critical) < 3:
+        pending.append("Mark the core proposition, key measure and limits of evidence as critical in the reader test.")
+    has_answers = not pending
+    recorded_total = (
+        sum(scores.values()) if scores.keys() == QUESTIONS and all(score is not None for score in scores.values())
+        else None
+    )
+    kind = meta.get("reader_kind", "UNKNOWN")
+    independent = meta.get("reader_independent", "UNKNOWN")
+    isolated = meta.get("reader_isolated")
+    reader_digest = meta.get("reader_manuscript_sha256")
+    confirmed = False
+    if required_kind == "HUMAN":
+        if kind not in ("HUMAN", "AI", "UNKNOWN") or independent not in REVIEW_STATUSES:
+            errors.append("Invalid reader_kind or reader_independent value.")
+        attested = kind == "HUMAN" and independent == "PASS" and all(
+            recorded(meta.get(key)) for key in ("reader_date", "reader_evidence")
+        )
+        if not attested:
+            pending.append("An actual independent human reader, date and validation record are required.")
+        confirmed = attested and has_answers
+    elif required_kind == "AGENT":
+        if kind != "AGENT":
+            pending.append("A formal Agent reader test requires reader_kind AGENT.")
+        if independent != "PASS":
+            pending.append("Agent reader independence requires verification (reader_independent must be PASS).")
+        if isolated != "PASS":
+            pending.append("Agent reader isolation requires verification (reader_isolated must be PASS).")
+        for key in ("reader_agent", "reader_run_id", "reader_date", "reader_evidence"):
+            if not recorded(meta.get(key)):
+                pending.append(f"Agent reader record lacks {key}.")
+        if not (manuscript_digest and isinstance(reader_digest, str)
+                and reader_digest.lower() == manuscript_digest.lower()):
+            pending.append("reader_manuscript_sha256 must match the valid SHA-256 in review.json.")
+        if worksheet_errors or len(errors) != error_start:
+            pending.append("Reader worksheet has structural errors.")
+        confirmed = not pending and recorded_total is not None
+    else:
+        pending.append("Reader test rule version mismatch.")
+    if recorded_total is None:
+        pending.append("Reader test scoring is incomplete.")
+
+    total = recorded_total if confirmed else None
+    if confirmed:
+        reader = "human" if required_kind == "HUMAN" else "Agent"
+        if total is not None and total < 11:
+            failures.append(f"Independent {reader} reader result is below 11/12.")
+        for uid in critical:
+            if scores[uid] is not None and scores[uid] < 2:
+                failures.append(f"{uid}: independent {reader} reader did not pass a critical question.")
+    return total, recorded_total, scores, {
+        "gate": "FAIL" if failures else "UNKNOWN" if pending else "PASS",
+        "required_kind": required_kind,
+        "kind": meta.get("reader_kind"),
+        "agent": meta.get("reader_agent"),
+        "run_id": meta.get("reader_run_id"),
+        "date": meta.get("reader_date"),
+        "evidence": meta.get("reader_evidence"),
+        "independent": meta.get("reader_independent"),
+        "isolated": isolated,
+        "manuscript_sha256": reader_digest,
+        "critical_questions": critical,
+        "pending": pending,
+        "known_failures": failures,
+    }
+
+
 def score_language(folder, read_json):
     if not folder.is_dir():
         raise ValueError("language requires a review directory")
     errors, pending, failures = [], [], []
     review_path = folder / "review.json"
-    if review_path.is_file():
+    has_metadata = review_path.is_file()
+    if has_metadata:
         meta = read_json(review_path)
     else:
         meta = {}
         pending.append("Missing review.json.")
     version = meta.get("rubric_version")
-    if review_path.is_file() and (version not in ("V2.3", "V2.4") or meta.get("language_rubric_version") != "L-V1.0"):
-        errors.append("Expected rubric_version V2.3 or V2.4 and language_rubric_version L-V1.0.")
+    language_version = meta.get("language_rubric_version") if has_metadata else "L-V1.0"
+    required_reader_kind = None
+    if language_version == "L-V1.0" and (version in ("V2.3", "V2.4") or not has_metadata):
+        required_reader_kind = "HUMAN"
+    elif language_version == "L-V1.1" and version == "V2.4":
+        required_reader_kind = "AGENT"
+    else:
+        errors.append("Expected V2.3 with L-V1.0, or V2.4 with L-V1.0 or L-V1.1.")
 
     def require(row, fields, location):
         for field in fields:
             value = row.get(field)
             if not isinstance(value, str) or not value.strip() or value.strip() in UNSCORED:
                 pending.append(f"{location}: missing {field}.")
-
-    def read_score(value, limit, location):
-        if value in UNSCORED:
-            return None
-        if value in tuple(map(str, range(limit + 1))):
-            return int(value)
-        errors.append(f"{location}: expected an integer from 0 to {limit}, or NE.")
-        return None
 
     def check_refs(value, registry, location, field, *, required=False):
         if value in UNSCORED:
@@ -137,7 +236,8 @@ def score_language(folder, read_json):
     require(meta, ("review_id", "work_id", "version", "sha256", "reviewer", "date", "review_scope",
                    "core_proposition"), "review.json")
     digest = meta.get("sha256", "")
-    if digest and (not isinstance(digest, str) or not re.fullmatch("[0-9a-fA-F]{64}", digest)):
+    valid_digest = isinstance(digest, str) and re.fullmatch("[0-9a-fA-F]{64}", digest) is not None
+    if digest and not valid_digest:
         errors.append("review.json: sha256 must contain 64 hexadecimal characters.")
     inventory_ok = attestation("inventory_verified")
     scope_ok = attestation("full_scope_verified") and bool(digest)
@@ -148,7 +248,10 @@ def score_language(folder, read_json):
     for field in ("cp_trace_verified", "fidelity_verified", "cross_document_verified"):
         attestation(field)
 
-    tables = {name: read_rows(folder, name, errors, pending) for name in LEDGER_IDS}
+    tables = {name: read_rows(folder, name, errors, pending) for name in LEDGER_IDS if name != "reader_test"}
+    reader_errors = []
+    reader_rows = read_rows(folder, "reader_test", reader_errors, pending)
+    errors.extend(reader_errors)
     chapters, paragraphs, sentences, links, claims = (tables[name] for name in INVENTORIES)
     branches, evidence = (tables[name] for name in ("cp_map", "evidence"))
     counts = meta.get("inventory_counts", {})
@@ -187,7 +290,7 @@ def score_language(folder, read_json):
             errors.append(f"{uid}/{key}: N/A requires a reason.")
             value = None
         else:
-            value = read_score(row[key], 4, f"{uid}/{key}")
+            value = read_score(row[key], 4, f"{uid}/{key}", errors)
         per_chapter[chapter][key].append(value)
         if value is None:
             pending.append(f"{uid}/{key}: not assessed.")
@@ -354,49 +457,11 @@ def score_language(folder, read_json):
     if open_high:
         failures.append(f"Unclosed P0/P1 defects: {', '.join(open_high)}.")
 
-    reader_rows = tables["reader_test"]
-    reader_scores, critical = {}, []
-    reader_has_answers = True
-    if reader_rows.keys() != QUESTIONS:
-        pending.append("Reader test needs exactly Q1 through Q6.")
-        reader_has_answers = False
-    for uid, row in reader_rows.items():
-        fields = ("question", "expected_answer", "source_location", "actual_answer", "reason")
-        require(row, fields, uid)
-        if not all(row[key] not in UNSCORED for key in fields):
-            reader_has_answers = False
-        reader_scores[uid] = read_score(row["score"], 2, uid)
-        if row["critical"] == "YES":
-            critical.append(uid)
-        elif row["critical"] != "NO":
-            pending.append(f"{uid}: critical must be YES or NO.")
-            reader_has_answers = False
-    if len(critical) < 3:
-        pending.append("Mark the core proposition, key measure and limits of evidence as critical in the reader test.")
-        reader_has_answers = False
-    recorded_reader_total = (
-        sum(reader_scores.values()) if reader_scores.keys() == QUESTIONS
-        and all(score is not None for score in reader_scores.values()) else None
+    reader_total, recorded_reader_total, reader_scores, reader_test = score_reader(
+        reader_rows, meta, required_reader_kind, digest if valid_digest else None, reader_errors, errors,
     )
-    reader_kind = meta.get("reader_kind", "UNKNOWN")
-    reader_independence = meta.get("reader_independent", "UNKNOWN")
-    if reader_kind not in ("HUMAN", "AI", "UNKNOWN") or reader_independence not in REVIEW_STATUSES:
-        errors.append("Invalid reader_kind or reader_independent value.")
-    reader_attested = reader_kind == "HUMAN" and reader_independence == "PASS"
-    for key in ("reader_date", "reader_evidence"):
-        value = meta.get(key)
-        reader_attested = reader_attested and isinstance(value, str) and value.strip() not in UNSCORED
-    if not reader_attested:
-        pending.append("An actual independent human reader, date and validation record are required.")
-    if recorded_reader_total is None:
-        pending.append("Reader test scoring is incomplete.")
-    reader_total = recorded_reader_total if reader_attested and reader_has_answers else None
-    if reader_attested and reader_has_answers:
-        if reader_total is not None and reader_total < 11:
-            failures.append("Independent human reader result is below 11/12.")
-        for uid in critical:
-            if reader_scores[uid] is not None and reader_scores[uid] < 2:
-                failures.append(f"{uid}: independent human reader did not pass a critical question.")
+    pending.extend(reader_test["pending"])
+    failures.extend(reader_test["known_failures"])
 
     inventory_confirmed = inventory_ok and scope_ok and not errors
     total = recorded if inventory_confirmed else None
@@ -409,7 +474,7 @@ def score_language(folder, read_json):
         failures.extend(f"{uid}: major chapter score is below 85." for uid in low_chapters)
     result = {
         "rule_version": "V2.4" if version == "V2.4" else "V2.3",
-        "language_version": "L-V1.0",
+        "language_version": language_version,
         "review_id": meta.get("review_id"),
         "language": {
             "dimension_results": dimensions, "total": rounded_score(total), "raw_total": str(total) if total is not None else None,
@@ -429,9 +494,16 @@ def score_language(folder, read_json):
     if version == "V2.4":
         statement_validity = score_statement_validity(folder, meta)
         language = result["language"]
+        language["reader_test"] = reader_test
         language["base_gate"] = language["gate"]
         gates = (language["base_gate"], statement_validity["gate"])
         language["gate"] = "FAIL" if "FAIL" in gates else "UNKNOWN" if "UNKNOWN" in gates else "PASS"
         result["statement_validity"] = statement_validity
         result["language_readiness"] = language["gate"]
+        if language_version == "L-V1.1":
+            result["notice"] = (
+                "Checks arithmetic and recorded structure. Reviewers verify manuscript coverage, evidence fidelity "
+                "and independent Agent reader provenance. See language.reader_test.gate for the reader result. "
+                "Academic scores and appointments are independent."
+            )
     return result

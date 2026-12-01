@@ -22,7 +22,7 @@ class LanguageAuditTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.path = Path(directory.name) / "review"
         shutil.copytree(EXAMPLES / "rain-garden-language", self.path)
-        self.write_metadata(rubric_version="V2.3")
+        self.write_metadata(rubric_version="V2.3", language_rubric_version="L-V1.0")
 
     def write_metadata(self, **changes):
         path = self.path / "review.json"
@@ -58,6 +58,15 @@ class LanguageAuditTests(unittest.TestCase):
 
         self.update_rows("reader_test", score_synthetic_answers)
 
+    def complete_synthetic_agent_fixture(self):
+        self.complete_synthetic_fixture()
+        self.write_metadata(
+            rubric_version="V2.4", language_rubric_version="L-V1.1",
+            sha256="a1" * 32, reader_kind="AGENT", reader_isolated="PASS",
+            reader_agent="Synthetic reader fixture", reader_run_id="fixture-only",
+            reader_manuscript_sha256="A1" * 32,
+        )
+
     def calculate(self):
         return score_language(self.path, read_json)
 
@@ -73,6 +82,117 @@ class LanguageAuditTests(unittest.TestCase):
         self.assertEqual(result["language"]["total"], 99.2)
         self.assertEqual(result["language"]["raw_total"], "595/6")
         self.assertEqual(result["language"]["gate"], "PASS")
+
+    def test_current_template_and_worked_excerpt_leave_independent_reader_unverified(self):
+        for path in (TEMPLATES, EXAMPLES / "rain-garden-language"):
+            with self.subTest(path=path):
+                result = score_language(path, read_json)
+                self.assertEqual(result["rule_version"], "V2.4")
+                self.assertEqual(result["language_version"], "L-V1.1")
+                self.assertEqual(result["structural_errors"], [])
+                self.assertIsNone(result["language"]["reader_total"])
+                self.assertEqual(result["language"]["reader_test"]["gate"], "UNKNOWN")
+                self.assertEqual(result["language"]["reader_test"]["required_kind"], "AGENT")
+                self.assertEqual(result["statement_validity"]["gate"], "UNKNOWN")
+                self.assertEqual(result["language_readiness"], "UNKNOWN")
+
+    def test_agent_reader_requires_eleven_points_and_full_credit_on_critical_questions(self):
+        self.complete_synthetic_agent_fixture()
+        for question, score, total, gate in (
+            ("Q2", "1", 11, "PASS"), ("Q1", "1", 11, "FAIL"), ("Q2", "0", 10, "FAIL"),
+        ):
+            with self.subTest(question=question, score=score):
+                def update_scores(rows):
+                    for row in rows:
+                        row["score"] = score if row["question_id"] == question else "2"
+
+                self.update_rows("reader_test", update_scores)
+                result = self.calculate()
+                language = result["language"]
+                self.assertEqual(result["structural_errors"], [])
+                self.assertEqual(language["reader_total"], total)
+                self.assertEqual(language["recorded_reader_total"], total)
+                self.assertEqual(language["reader_scores"][question], int(score))
+                self.assertEqual(language["base_gate"], gate)
+                self.assertEqual(result["language_readiness"], gate)
+                self.assertEqual(result["statement_validity"], score_statement_validity(self.path))
+                self.assertEqual(result["statement_validity"]["gate"], "PASS")
+                self.assertEqual(language["reader_test"], {
+                    "gate": gate, "required_kind": "AGENT", "kind": "AGENT",
+                    "agent": "Synthetic reader fixture", "run_id": "fixture-only", "date": "2026-12-02",
+                    "evidence": "Synthetic fixture only. No actual reader or manuscript claimed.",
+                    "independent": "PASS", "isolated": "PASS", "manuscript_sha256": "A1" * 32,
+                    "critical_questions": ["Q1", "Q3", "Q5"], "pending": [],
+                    "known_failures": result["known_failures"],
+                })
+                self.assertEqual(bool(result["known_failures"]), gate == "FAIL")
+
+    def test_unverified_agent_provenance_cannot_establish_reader_failure(self):
+        for field, value in (
+            ("reader_kind", "AI"), ("reader_kind", "HUMAN"), ("reader_independent", "FAIL"),
+            ("reader_independent", True), ("reader_isolated", "UNKNOWN"), ("reader_isolated", "YES"),
+            ("reader_agent", None), ("reader_run_id", " unknown "), ("reader_date", "NE"),
+            ("reader_evidence", "   "), ("reader_manuscript_sha256", "1" * 64),
+            ("sha256", "invalid"),
+        ):
+            with self.subTest(field=field, value=value):
+                self.complete_synthetic_agent_fixture()
+                self.write_metadata(**{field: value})
+                self.update_rows("reader_test", lambda rows: rows[0].update(score="0"))
+                result = self.calculate()
+                language = result["language"]
+                self.assertEqual(language["recorded_reader_total"], 10)
+                self.assertIsNone(language["reader_total"])
+                self.assertEqual(language["reader_test"]["gate"], "UNKNOWN")
+                self.assertEqual(language["reader_test"]["known_failures"], [])
+                self.assertEqual(result["known_failures"], [])
+                self.assertEqual(language["base_gate"], "UNKNOWN")
+                self.assertEqual(result["language_readiness"], "UNKNOWN")
+
+    def test_incomplete_agent_reader_worksheet_cannot_establish_reader_failure(self):
+        for update in (
+            lambda rows: rows.pop(),
+            lambda rows: rows.append(rows[0]),
+            lambda rows: rows[1].update(critical="yes"),
+            lambda rows: rows[2].update(critical="NO"),
+            lambda rows: rows[1].update(score="NE"),
+            lambda rows: rows[1].update(score="3"),
+            lambda rows: rows[1].update(actual_answer="N/A"),
+            lambda rows: rows[1].update(reason=" unknown "),
+        ):
+            self.complete_synthetic_agent_fixture()
+            self.update_rows("reader_test", lambda rows: rows[0].update(score="0"))
+            self.update_rows("reader_test", update)
+            result = self.calculate()
+            language = result["language"]
+            self.assertIsNone(language["reader_total"])
+            self.assertEqual(language["reader_test"]["gate"], "UNKNOWN")
+            self.assertEqual(language["reader_test"]["known_failures"], [])
+            self.assertEqual(result["known_failures"], [])
+            self.assertEqual(result["language_readiness"], "UNKNOWN")
+
+    def test_agent_reader_cannot_override_statement_validity(self):
+        self.complete_synthetic_agent_fixture()
+        self.update_rows("issues", lambda rows: rows[0].update(dimension="Q", code="Q02", unit_id="S3"))
+        result = self.calculate()
+        self.assertEqual(result["language"]["reader_test"]["gate"], "PASS")
+        self.assertEqual(result["language"]["base_gate"], "PASS")
+        self.assertEqual(result["statement_validity"]["gate"], "FAIL")
+        self.assertEqual(result["language_readiness"], "FAIL")
+
+    def test_incompatible_versions_do_not_certify_a_reader(self):
+        self.complete_synthetic_agent_fixture()
+        self.write_metadata(rubric_version="V2.3")
+        result = self.calculate()
+        self.assertTrue(result["structural_errors"])
+        self.assertEqual(result["language"]["gate"], "UNKNOWN")
+        self.assertIsNone(result["language"]["reader_total"])
+
+        self.write_metadata(rubric_version="V2.4", language_rubric_version="L-V1.2")
+        result = self.calculate()
+        self.assertTrue(result["structural_errors"])
+        self.assertEqual(result["language"]["reader_test"]["gate"], "UNKNOWN")
+        self.assertEqual(result["language_readiness"], "UNKNOWN")
 
     def test_ai_results_do_not_certify_human_reading(self):
         self.complete_synthetic_fixture()
@@ -132,6 +252,7 @@ class LanguageAuditTests(unittest.TestCase):
         self.assertNotIn("statement_validity", baseline)
         self.assertNotIn("language_readiness", baseline)
         self.assertNotIn("base_gate", baseline["language"])
+        self.assertNotIn("reader_test", baseline["language"])
 
     def test_all_q_issue_codes_override_a_high_l_score_even_at_p2(self):
         self.complete_synthetic_fixture()
@@ -153,7 +274,10 @@ class LanguageAuditTests(unittest.TestCase):
     def test_each_q_test_is_required_and_can_fail_independently(self):
         self.complete_synthetic_fixture()
         self.write_metadata(rubric_version="V2.4")
-        self.assertEqual(self.calculate()["language_readiness"], "PASS")
+        result = self.calculate()
+        self.assertEqual(result["language_readiness"], "PASS")
+        self.assertEqual(result["language"]["reader_test"]["gate"], "PASS")
+        self.assertEqual(result["language"]["reader_test"]["required_kind"], "HUMAN")
         for label, field in TEST_FIELDS.items():
             with self.subTest(test=label):
                 self.update_rows("sentences", lambda rows: rows[0].update({field: "UNKNOWN"}))

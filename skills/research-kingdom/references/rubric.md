@@ -83,7 +83,7 @@ Use 5 for fully evidenced, 4 for substantially met, 3 for partially met, 2 for a
 
 ## Language, argumentation, and statement validity
 
-V2.4 combines the L-V1.0 academic language assessment introduced in V2.3 with the Q-V1.0 statement validity gate. Internal submission or defense readiness requires both to pass alongside the applicable academic checks. Use findings from L to inform E15 and E16 where applicable, using the thesis's original 0–5 scale. Route substantive claim, reasoning, and evidence defects to the appropriate academic gates. [Language review workflow and thresholds](language.md) · [Statement validity tests and issue codes](statement-validity.md)
+New V2.4 reviews combine the L-V1.1 academic language assessment, which includes the independent Agent reader test, with the Q-V1.0 statement validity gate. Internal submission or defense readiness requires both to pass alongside the applicable academic checks. Use findings from L to inform E15 and E16 where applicable, using the thesis's original 0–5 scale. Route substantive claim, reasoning, and evidence defects to the appropriate academic gates. [Language review workflow and thresholds](language.md) · [Statement validity tests and issue codes](statement-validity.md)
 
 ## Scores and verification
 

@@ -316,8 +316,8 @@ def score_statement_validity(folder, meta=None):
     inventory_confirmed = False
     tests, issues, open_issues, closed_issues = {}, {}, [], []
     if meta.get("rubric_version") == "V2.4":
-        if meta.get("language_rubric_version") != "L-V1.0":
-            errors.append("Expected language_rubric_version L-V1.0 for V2.4 statement validity.")
+        if meta.get("language_rubric_version") not in ("L-V1.0", "L-V1.1"):
+            errors.append("Expected language_rubric_version L-V1.0 or L-V1.1 for V2.4 statement validity.")
         tables = {name: read_rows(folder, name, fields, errors, pending) for name, fields in INVENTORIES.items()}
         inventory_pending = len(pending)
         verify_inventory(folder, meta, tables, errors, pending)

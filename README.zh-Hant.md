@@ -2,7 +2,7 @@
 
 [English](README.md) · [試審第一案](#科研議會第一案) · [開始試用](#開始試用) · [加入討論](https://github.com/CPYMSU/research-kingdom/discussions)
 
-**這篇論文還能主張什麼？** 科研王國讓八位 Codex 專家 Agents 組成你的科研議會。每個判斷都能回到原文、圖表或前人研究，幫你決定下一步該修改、查證還是投稿。由 [@CPYMSU](https://github.com/CPYMSU) 發起與維護。
+**這篇論文還能主張什麼？** 科研王國讓九位 Codex 專家 Agents 組成你的科研議會。每個判斷都能回到原文、圖表或前人研究，幫你決定下一步該修改、查證還是投稿。由 Peiyuan Cai 發起與維護。 [作者與研究方向](README.md#author-and-research)
 
 [![Research Kingdom 科研王國。這篇論文還能主張什麼？](examples/council-challenge.png)](#科研議會第一案)
 
@@ -29,7 +29,7 @@
 
 全文評審先用一段核心論點連結立論、方法、證據、機制、邊界和價值。六項完整性查核各附證據位置或缺項理由。原創性再與最接近的文獻逐項比較，分數依既有權重計算。缺少證據的項目標記 NE。[核心論點規則](skills/research-kingdom/references/rubric.md#core-proposition-v22)
 
-L 語言與論證評審逐句、逐段檢查意思、銜接與論證推進，並核對各項主張的證據。正式通過須完成全文核對和獨立真人讀者測試。 [語言與論證規則](skills/research-kingdom/references/language.md)
+L 語言與論證評審逐句、逐段檢查意思、銜接與論證推進，並核對各項主張的證據。L-V1.1 由獨立 Agent 閱讀鎖定版稿件，回答六道預先固定的問題，再由另一位審閱者評分。總分須達 11／12，每道關鍵題須得 2／2。 [語言與論證規則](skills/research-kingdom/references/language.md)
 
 V2.4 在同一份底稿中加入 Q 表述有效性審查。每句必須通過六項測試。只要仍有已確認的錯誤、無效推論、空泛表述或無作用的冗餘，語言分數再高也不能定稿。 [Q 審查規則](skills/research-kingdom/references/statement-validity.md)
 
@@ -50,7 +50,7 @@ V2.4 在同一份底稿中加入 Q 表述有效性審查。每句必須通過六
 npx skills add CPYMSU/research-kingdom --skill research-kingdom --agent codex
 ```
 
-可以由單一 Agent 使用 Skill。要試用八位 Codex 專家 Agents 和範例，請下載完整倉庫並安裝 Skill。
+主評審可在單一 Agent 工作階段進行，正式讀者測試另開獨立工作階段。要試用九位 Codex 專家 Agents 和範例，請下載完整倉庫並安裝 Skill。
 
 ```sh
 git clone https://github.com/CPYMSU/research-kingdom.git

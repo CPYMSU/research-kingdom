@@ -1,6 +1,6 @@
 {
   "rubric_version": "V2.4",
-  "language_rubric_version": "L-V1.0",
+  "language_rubric_version": "L-V1.1",
   "review_id": "",
   "work_id": "",
   "review_type": "A",
@@ -29,6 +29,10 @@
   "cross_document_verified": "UNKNOWN",
   "reader_kind": "UNKNOWN",
   "reader_independent": "UNKNOWN",
+  "reader_isolated": "UNKNOWN",
+  "reader_agent": "",
+  "reader_run_id": "",
+  "reader_manuscript_sha256": "",
   "reader_date": "",
   "reader_evidence": "",
   "inventory_counts": {
