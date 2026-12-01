@@ -1,0 +1,68 @@
+{
+  "review_depth": "R1",
+  "scope": "full_document",
+  "criteria": {
+    "A01": {
+      "score": 90,
+      "location": "rain-garden-study.md, Research question and Methods",
+      "reason": "The question identifies the routing strategies, measured outcome, bench setting, and paired runs."
+    },
+    "A02": {
+      "score": 40,
+      "location": "rain-garden-study.md, Design log entry and Parker and Iles (2023), Methods, p. 4",
+      "reason": "The log chronology supports independent formulation in this case. Parker and Iles already documented the same rule, threshold, and comparison. A plausible contribution is additional bench measurements."
+    },
+    "A03": {
+      "score": 65,
+      "location": "rain-garden-study.md, Results and Tran (2024), Discussion, p. 7",
+      "reason": "The observations can guide additional bench tests. Field design and ecological implications require a wider set of measurements."
+    },
+    "A04": {
+      "score": 60,
+      "location": "rain-garden-study.md, Methods and Table 1, Events 1–4",
+      "reason": "The displayed differences sum to -14 L and average -3.5 L. The size of the differences relative to measurement error remains unresolved."
+    },
+    "A05": {
+      "score": 67,
+      "location": "rain-garden-study.md, Methods and Results",
+      "reason": "The paired design and alternating run order support a descriptive comparison on one apparatus. Reuse of the cells limits inference across installations."
+    }
+  },
+  "visuals": {
+    "status": "inspected",
+    "criteria": {
+      "V01": {
+        "score": 92,
+        "location": "rain-garden-study.md, Table 1, Events 1–4",
+        "reason": "Each row shows the paired overflow and difference, making the consistent direction visible."
+      },
+      "V02": {
+        "score": 85,
+        "location": "rain-garden-study.md, Table 1 caption and Strategy run first column",
+        "reason": "The caption explains pairing, and the first-strategy column shows how the run order alternated."
+      },
+      "V03": {
+        "score": 55,
+        "location": "rain-garden-study.md, Table 1, volume columns and Methods",
+        "reason": "Units and displayed precision are clear. Missing calibration records and uncertainty estimates limit interpretation of small differences."
+      },
+      "V04": {
+        "score": 88,
+        "location": "rain-garden-study.md, Table 1 and Results",
+        "reason": "All four reported conditions use the same comparison, and the caption specifies one apparatus and a fixed time window."
+      },
+      "V05": {
+        "score": 92,
+        "location": "rain-garden-study.md, Table 1, headers and Total row",
+        "reason": "The headers state units and give the subtraction order. The totals reproduce the values in the visible rows."
+      }
+    }
+  },
+  "gates": {
+    "G1": {
+      "status": "hold",
+      "location": "rain-garden-study.md, Methods, flowmeter paragraph",
+      "reason": "Obtain the flowmeter calibration records and a meter uncertainty estimate to verify the measurement provenance and interpret the paired differences."
+    }
+  }
+}

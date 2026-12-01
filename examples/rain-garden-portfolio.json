@@ -1,0 +1,36 @@
+{
+  "works": [
+    {
+      "work_id": "rain-garden",
+      "events": [
+        {
+          "status": "active_submission",
+          "manuscript_id": "rain-garden-v1",
+          "evidence": {
+            "reference": "governance-record.md, Submission receipt R1, SYN-014",
+            "verified": true
+          }
+        },
+        {
+          "status": "active_submission",
+          "manuscript_id": "rain-garden-v2",
+          "evidence": {
+            "reference": "governance-record.md, Replacement receipt R2, SYN-014",
+            "verified": true
+          }
+        }
+      ]
+    }
+  ],
+  "appointments": [
+    {
+      "name": "General of Stormwater Experiments",
+      "kind": "general",
+      "work_id": "rain-garden",
+      "manuscript_id": "rain-garden-v2",
+      "match_verified": true,
+      "owner_approved": false,
+      "eligibility_verified": false
+    }
+  ]
+}

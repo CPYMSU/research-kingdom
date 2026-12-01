@@ -1,0 +1,496 @@
+openapi: 3.1.0
+info:
+  title: Bonfire BIU Research Kingdoms
+  version: 0.1.0-draft
+  description: >-
+    Proposed private workspace API. The server and identity URLs are placeholders.
+    All resource lookups and writes are scoped to the authenticated BIU workspace.
+servers:
+  - url: https://api.example.invalid/v1
+security:
+  - BiuOAuth: [kingdoms:read]
+
+paths:
+  /kingdoms:
+    get:
+      operationId: listKingdoms
+      summary: List kingdoms visible to the caller
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Private kingdoms in the caller's workspace
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: {type: array, items: {$ref: '#/components/schemas/Kingdom'}}
+                  nextCursor: {$ref: '#/components/schemas/Cursor'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+    post:
+      operationId: createKingdom
+      summary: Create a private kingdom owned by the caller
+      security:
+        - BiuOAuth: [kingdoms:write]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/NamedResourceInput'}
+      responses:
+        '201':
+          description: Private kingdom created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Kingdom'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/InvalidInput'}
+
+  /kingdoms/{kingdomId}/rubric-versions:
+    parameters:
+      - $ref: '#/components/parameters/KingdomId'
+    get:
+      operationId: listRubricVersions
+      summary: List immutable rubric versions for this kingdom
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Rubric versions, newest first
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: {type: array, items: {$ref: '#/components/schemas/RubricVersion'}}
+                  nextCursor: {$ref: '#/components/schemas/Cursor'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    post:
+      operationId: publishRubricVersion
+      summary: Publish a new rubric version as the kingdom owner
+      security:
+        - BiuOAuth: [kingdoms:write]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RubricInput'}
+      responses:
+        '201':
+          description: Rubric version published
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RubricVersion'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/InvalidInput'}
+
+  /kingdoms/{kingdomId}/works:
+    parameters:
+      - $ref: '#/components/parameters/KingdomId'
+    post:
+      operationId: registerWork
+      summary: Register a work with a stable ID
+      security:
+        - BiuOAuth: [kingdoms:write]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/NamedResourceInput'}
+      responses:
+        '201':
+          description: Work registered
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Work'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/InvalidInput'}
+
+  /kingdoms/{kingdomId}/works/{workId}/manuscripts:
+    parameters:
+      - $ref: '#/components/parameters/KingdomId'
+      - name: workId
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/Id'}
+    post:
+      operationId: registerManuscript
+      summary: Register immutable metadata for one manuscript version
+      security:
+        - BiuOAuth: [kingdoms:write]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ManuscriptInput'}
+      responses:
+        '201':
+          description: Manuscript version registered
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Manuscript'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/InvalidInput'}
+
+  /kingdoms/{kingdomId}/reviews:
+    parameters:
+      - $ref: '#/components/parameters/KingdomId'
+    post:
+      operationId: saveReview
+      summary: Save a review tied to an exact manuscript and rubric version
+      description: >-
+        Resolve manuscriptId under workId, and workId and rubricVersionId under
+        this kingdom. Return 404 for an unavailable reference. Validate scores
+        and gate IDs against the pinned rubric. The caller supplies the review
+        findings and the service calculates weighted results.
+      security:
+        - BiuOAuth: [kingdoms:write]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ReviewInput'}
+      responses:
+        '201':
+          description: Private review saved
+          headers:
+            Location:
+              description: URL of the saved review under the same kingdom
+              schema: {type: string}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Review'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/InvalidInput'}
+
+  /kingdoms/{kingdomId}/reviews/{reviewId}:
+    parameters:
+      - $ref: '#/components/parameters/KingdomId'
+      - name: reviewId
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/Id'}
+    get:
+      operationId: getReview
+      summary: Read a saved review and any private report
+      responses:
+        '200':
+          description: Saved review
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Review'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+
+  /kingdoms/{kingdomId}/portfolio:
+    parameters:
+      - $ref: '#/components/parameters/KingdomId'
+    get:
+      operationId: getPortfolio
+      summary: Count distinct registered and reviewed works
+      responses:
+        '200':
+          description: Counts from this kingdom's work and review records
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Portfolio'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+
+components:
+  securitySchemes:
+    BiuOAuth:
+      type: oauth2
+      description: >-
+        Proposed BIU authorization code flow with PKCE. Validate the access
+        token's issuer, audience, expiry, and scopes. Resolve workspace membership
+        and roles server-side. A resource outside the authorized workspace is 404.
+        Within a visible kingdom, require the owner role to publish rubric versions,
+        the owner or editor role to save other records, and a reader, editor, or
+        owner role to read. Each client has its own user-delegated grant.
+      flows:
+        authorizationCode:
+          authorizationUrl: https://identity.example.invalid/oauth/authorize
+          tokenUrl: https://identity.example.invalid/oauth/token
+          scopes:
+            kingdoms:read: Read data in authorized kingdoms
+            kingdoms:write: Create kingdoms and write data where the caller's role permits
+
+  parameters:
+    KingdomId:
+      name: kingdomId
+      in: path
+      required: true
+      schema: {$ref: '#/components/schemas/Id'}
+    Cursor:
+      name: cursor
+      in: query
+      schema: {$ref: '#/components/schemas/Cursor'}
+      description: Opaque continuation cursor from the preceding page for this list and caller
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: {type: string, minLength: 16, maxLength: 128, pattern: '^[A-Za-z0-9._~-]+$'}
+      description: >-
+        For 24 hours, replay a successful create for the same authorized workspace,
+        principal, method, resource path and key when the request JSON is unchanged.
+        Recheck authorization on every retry. A changed body for the same key and
+        scope returns 409. Concurrent requests with that key create at most one record.
+
+  responses:
+    Unauthorized:
+      description: BIU access token missing, expired, or invalid
+      headers:
+        WWW-Authenticate:
+          description: OAuth bearer challenge
+          schema: {type: string}
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Forbidden:
+      description: The caller has visibility but lacks the required scope or role for this action
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    NotFound:
+      description: The resource or a referenced record is missing or outside the caller's authorized workspace or kingdom
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Conflict:
+      description: The same idempotency key was used with a different request body in its scope
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    InvalidInput:
+      description: Required input is missing or a rubric, score, or gate violates the contract
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+
+  schemas:
+    Id:
+      type: string
+      description: Opaque identifier assigned by the service
+      minLength: 1
+      maxLength: 128
+    Key:
+      type: string
+      pattern: '^[A-Za-z][A-Za-z0-9_-]{0,63}$'
+      description: Stable caller-defined identifier within a rubric
+    Cursor:
+      type: string
+      minLength: 1
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: {type: string}
+        message: {type: string}
+    NamedResourceInput:
+      type: object
+      required: [name]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 200}
+      additionalProperties: false
+    Kingdom:
+      type: object
+      required: [id, name, visibility]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        name: {type: string}
+        visibility: {const: private}
+    Work:
+      type: object
+      required: [id, kingdomId, name]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        kingdomId: {$ref: '#/components/schemas/Id'}
+        name: {type: string}
+    ManuscriptInput:
+      type: object
+      required: [versionLabel]
+      properties:
+        versionLabel: {type: string, minLength: 1, maxLength: 200}
+        sha256: {type: string, pattern: '^[a-f0-9]{64}$'}
+      additionalProperties: false
+    Manuscript:
+      type: object
+      required: [id, workId, versionLabel]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        workId: {$ref: '#/components/schemas/Id'}
+        versionLabel: {type: string}
+        sha256: {type: string, pattern: '^[a-f0-9]{64}$'}
+    ScoreScale:
+      type: object
+      description: >-
+        Closed numeric range with min strictly below max and (max minus min)
+        divisible by step. Each numeric score is min plus a whole number of steps.
+      required: [min, max, step]
+      properties:
+        min: {type: number}
+        max: {type: number}
+        step: {type: number, exclusiveMinimum: 0}
+        higherIsBetter: {type: boolean, default: true}
+      additionalProperties: false
+    Criterion:
+      type: object
+      description: Supply a scale for a scored criterion or a section ID for a derived criterion.
+      required: [id, label, weightBps]
+      properties:
+        id: {$ref: '#/components/schemas/Key'}
+        label: {type: string, minLength: 1, maxLength: 200}
+        weightBps: {type: integer, minimum: 1, maximum: 10000}
+        scale: {$ref: '#/components/schemas/ScoreScale'}
+        derivedFromSection: {$ref: '#/components/schemas/Key'}
+      oneOf:
+        - required: [scale]
+        - required: [derivedFromSection]
+      additionalProperties: false
+    Section:
+      type: object
+      required: [id, label, criteria]
+      properties:
+        id: {$ref: '#/components/schemas/Key'}
+        label: {type: string, minLength: 1, maxLength: 200}
+        criteria:
+          type: array
+          minItems: 1
+          items: {$ref: '#/components/schemas/Criterion'}
+          description: Criterion IDs are unique in the section and the weights total exactly 10000 basis points.
+      additionalProperties: false
+    Gate:
+      type: object
+      required: [id, check]
+      properties:
+        id: {$ref: '#/components/schemas/Key'}
+        check: {type: string, minLength: 1, maxLength: 2000}
+      additionalProperties: false
+    RubricInput:
+      type: object
+      description: >-
+        Section IDs and gate IDs are unique within a rubric. Derived criteria
+        reference another section in the same version. The section relationships
+        must be acyclic. Violating an invariant returns 422.
+      required: [name, sections, gates]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 200}
+        sections: {type: array, minItems: 1, items: {$ref: '#/components/schemas/Section'}}
+        gates: {type: array, items: {$ref: '#/components/schemas/Gate'}}
+      additionalProperties: false
+    RubricVersion:
+      type: object
+      required: [id, kingdomId, version, rubric]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        kingdomId: {$ref: '#/components/schemas/Id'}
+        version: {type: integer, minimum: 1, description: Monotonically increasing within the kingdom}
+        rubric: {$ref: '#/components/schemas/RubricInput'}
+    Assessment:
+      type: object
+      required: [sectionId, criterionId, score, reason]
+      properties:
+        sectionId: {$ref: '#/components/schemas/Key'}
+        criterionId: {$ref: '#/components/schemas/Key'}
+        score:
+          type: [number, 'null']
+          description: Raw value on the configured scale or null for unassessed evidence.
+        location: {type: string, minLength: 1}
+        reason: {type: string, minLength: 1}
+      if:
+        properties:
+          score: {type: number}
+      then:
+        required: [location]
+      additionalProperties: false
+    GateFinding:
+      type: object
+      required: [gateId, status, reason]
+      properties:
+        gateId: {$ref: '#/components/schemas/Key'}
+        status: {enum: [pass, fail, hold]}
+        location: {type: string, minLength: 1}
+        reason: {type: string, minLength: 1}
+      if:
+        properties:
+          status: {enum: [pass, fail]}
+      then:
+        required: [location]
+      additionalProperties: false
+    ReviewInput:
+      type: object
+      description: >-
+        Supply at most one assessment per section and criterion pair and at most
+        one finding per gate. Scores for derived criteria are calculated by the
+        service. Omitted assessments are unassessed and omitted gates are pending.
+      required: [workId, manuscriptId, rubricVersionId, verificationDepth, assessments, gateFindings]
+      properties:
+        workId: {$ref: '#/components/schemas/Id'}
+        manuscriptId: {$ref: '#/components/schemas/Id'}
+        rubricVersionId: {$ref: '#/components/schemas/Id'}
+        verificationDepth: {enum: [R0, R1, R2, R3]}
+        assessments: {type: array, items: {$ref: '#/components/schemas/Assessment'}}
+        gateFindings: {type: array, items: {$ref: '#/components/schemas/GateFinding'}}
+        reportMarkdown: {type: string, maxLength: 100000, description: Optional private report text}
+      additionalProperties: false
+    Review:
+      type: object
+      required: [id, kingdomId, review, sections]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        kingdomId: {$ref: '#/components/schemas/Id'}
+        review: {$ref: '#/components/schemas/ReviewInput'}
+        sections: {type: array, items: {$ref: '#/components/schemas/SectionResult'}}
+    SectionResult:
+      type: object
+      description: >-
+        Normalize each raw score to 0–100 using the range and direction of its
+        scale, then calculate the average weighted by assessed basis points.
+        A derived criterion uses the complete percentage of its source section.
+        Gate findings are independent of these scores.
+      required: [sectionId, assessedWeightBps, partialPercent, percent]
+      properties:
+        sectionId: {$ref: '#/components/schemas/Key'}
+        assessedWeightBps: {type: integer, minimum: 0, maximum: 10000}
+        partialPercent: {type: [number, 'null'], minimum: 0, maximum: 100, description: Null when there is no assessed weight}
+        percent: {type: [number, 'null'], minimum: 0, maximum: 100, description: Null for R0 or an incomplete section}
+    Portfolio:
+      type: object
+      required: [registeredWorks, reviewedWorks]
+      properties:
+        registeredWorks: {type: integer, minimum: 0}
+        reviewedWorks: {type: integer, minimum: 0, description: Distinct works with at least one saved review}

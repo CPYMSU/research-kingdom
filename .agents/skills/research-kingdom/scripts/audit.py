@@ -1,0 +1,330 @@
+#!/usr/bin/env python3
+"""Calculate research review scores and count documented portfolio outcomes."""
+
+import argparse
+from decimal import Decimal, localcontext
+from fractions import Fraction
+import json
+from pathlib import Path
+import sys
+
+
+ACADEMIC = dict(zip((f"A{i:02}" for i in range(1, 7)), (25, 20, 20, 15, 10, 10)))
+DOCUMENT_CRITERIA = {key: weight for key, weight in ACADEMIC.items() if key != "A06"}
+VISUAL = dict(zip((f"V{i:02}" for i in range(1, 6)), (25, 20, 25, 20, 10)))
+DEFENSE = dict(zip(
+    (f"E{i:02}" for i in range(1, 17)),
+    (8, 5, 7, 6, 9, 8, 8, 7, 6, 8, 5, 6, 4, 5, 5, 3),
+))
+GRADE_MINIMA = (95, 90, 85, 80, 75, 70, 60, 50, 0)
+TRACKED_STATUSES = ("active_submission", "accepted", "online_first", "issue_published")
+
+
+def obj(value, field):
+    if not isinstance(value, dict):
+        raise ValueError(f"{field} must be an object")
+    return value
+
+
+def array(value, field):
+    if not isinstance(value, list):
+        raise ValueError(f"{field} must be an array")
+    return value
+
+
+def label(value, field, *, optional=False):
+    if value is None and optional:
+        return None
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field} must be a non-empty string")
+    return value.strip()
+
+
+def option(value, choices, field):
+    if value not in choices:
+        raise ValueError(f"{field} must be one of: {', '.join(choices)}")
+    return value
+
+
+def flag(value, field):
+    if value is None:
+        return False
+    if type(value) is not bool:
+        raise ValueError(f"{field} must be true or false")
+    return value
+
+
+def read_criteria(values, weights, maximum, field):
+    values = obj(values, field)
+    unknown = values.keys() - weights.keys()
+    if unknown:
+        raise ValueError(f"{field} contains unsupported IDs: {', '.join(sorted(unknown))}")
+
+    criteria = dict.fromkeys(weights)
+    for key, entry in values.items():
+        if entry is None:
+            continue
+        path = f"{field}.{key}"
+        entry = obj(entry, path)
+        score = entry.get("score")
+        if score is not None:
+            number_types = (int,) if maximum == 5 else (int, Decimal)
+            if type(score) not in number_types or not 0 <= score <= maximum:
+                unit = "integer" if maximum == 5 else "number"
+                raise ValueError(f"{path}.score must be a {unit} from 0 to {maximum}, or null")
+        criteria[key] = {
+            "score": None if score is None else Fraction(score),
+            "location": label(entry.get("location"), f"{path}.location", optional=score is None),
+            "reason": label(entry.get("reason"), f"{path}.reason", optional=score is None),
+        }
+    return criteria
+
+
+def decimal_value(value):
+    with localcontext() as context:
+        # A complete score is a terminating decimal. Allow enough digits even
+        # when the reduced denominator is a large power of two.
+        context.prec = len(str(value.numerator)) + 4 * len(str(value.denominator)) + 6
+        return Decimal(value.numerator) / Decimal(value.denominator)
+
+
+def display(value):
+    return None if value is None else float(round(decimal_value(value), 2))
+
+
+def score_section(criteria, weights, maximum, *, complete_depth):
+    scored = {
+        key: entry["score"] for key, entry in criteria.items()
+        if entry is not None and entry["score"] is not None
+    }
+    assessed = sum(weights[key] for key in scored)
+    unscored = sum(weights.values()) - assessed
+    weighted = sum((score * weights[key] / maximum for key, score in scored.items()), Fraction())
+    partial = weighted if assessed else None
+    official = weighted if complete_depth and unscored == 0 else None
+    grade = None if official is None else next(
+        rank for rank, minimum in enumerate(GRADE_MINIMA, start=1) if official >= minimum
+    )
+    return {
+        "score": display(official),
+        "raw_score": None if official is None else format(decimal_value(official), "f"),
+        "grade": grade,
+        "partial_score": display(partial),
+        "assessed_weight": assessed,
+        "unscored_weight": unscored,
+        "weighted_points": display(weighted),
+        "criteria": {
+            key: None if entry is None else {**entry, "score": display(entry["score"])}
+            for key, entry in criteria.items()
+        },
+    }, official
+
+
+def review(record):
+    depth = option(record.get("review_depth"), ("R0", "R1", "R2", "R3"), "review_depth")
+    scope = record.get("scope")
+    if scope is not None:
+        option(scope, ("full_document", "passage", "abstract", "visual", "mixed"), "scope")
+
+    visual_record = obj(record.get("visuals", {}), "visuals")
+    visual_status = option(
+        visual_record.get("status", "not_inspected"),
+        ("inspected", "not_inspected", "not_applicable"),
+        "visuals.status",
+    )
+    visual_criteria = read_criteria(visual_record.get("criteria", {}), VISUAL, 100, "visuals.criteria")
+    if visual_status != "inspected" and any(
+        entry is not None and entry["score"] is not None for entry in visual_criteria.values()
+    ):
+        raise ValueError("visuals.status must be inspected before assigning a visual score")
+    visuals, visual_score = score_section(visual_criteria, VISUAL, 100, complete_depth=True)
+
+    academic_criteria = read_criteria(
+        record.get("criteria", {}), DOCUMENT_CRITERIA, 100, "criteria",
+    )
+    academic_criteria["A06"] = None if visual_score is None else {
+        "score": visual_score,
+        "location": "visuals.criteria.V01–V05",
+        "reason": "Weighted score from the inspected visual rubric.",
+    }
+    full_review = depth != "R0" and scope in (None, "full_document")
+    academic, _ = score_section(academic_criteria, ACADEMIC, 100, complete_depth=full_review)
+
+    gates = {}
+    for key, value in obj(record.get("gates", {}), "gates").items():
+        path = f"gates.{key}"
+        gate = obj(value, path)
+        status = option(gate.get("status"), ("pass", "fail", "hold"), f"{path}.status")
+        gates[key] = {
+            "status": status,
+            "location": label(gate.get("location"), f"{path}.location", optional=status == "hold"),
+            "reason": label(gate.get("reason"), f"{path}.reason"),
+        }
+
+    output = {
+        "review_depth": depth,
+        "scope": scope,
+        "academic": academic,
+        "visuals": {"status": visual_status, **visuals},
+        "gates": gates,
+    }
+    if "defense" in record:
+        defense = obj(record["defense"], "defense")
+        defense_criteria = read_criteria(defense.get("criteria", {}), DEFENSE, 5, "defense.criteria")
+        output["defense"], _ = score_section(defense_criteria, DEFENSE, 5, complete_depth=True)
+    return output
+
+
+def portfolio(record):
+    works = {}
+    manuscript_owners = {}
+    holds = []
+    for index, item in enumerate(array(record.get("works", []), "works")):
+        path = f"works[{index}]"
+        work = obj(item, path)
+        work_id = label(work.get("work_id"), f"{path}.work_id")
+        manuscripts = works.setdefault(work_id, {})
+        for event_index, item in enumerate(array(work.get("events", []), f"{path}.events")):
+            event_path = f"{path}.events[{event_index}]"
+            event = obj(item, event_path)
+            status = option(event.get("status"), (*TRACKED_STATUSES, "withdrawn", "rejected"), f"{event_path}.status")
+            manuscript_id = label(event.get("manuscript_id"), f"{event_path}.manuscript_id", optional=True)
+            evidence = obj(event.get("evidence", {}), f"{event_path}.evidence")
+            reference = label(evidence.get("reference"), f"{event_path}.evidence.reference", optional=True)
+            verified = flag(evidence.get("verified"), f"{event_path}.evidence.verified")
+            reasons = []
+            if not manuscript_id:
+                reasons.append("missing_manuscript_id")
+            if not reference:
+                reasons.append("missing_evidence_reference")
+            if not verified:
+                reasons.append("evidence_unverified")
+            if reasons:
+                holds.append({"work_id": work_id, "manuscript_id": manuscript_id, "status": status, "reasons": reasons})
+            if manuscript_id:
+                owner = manuscript_owners.setdefault(manuscript_id, work_id)
+                if owner != work_id:
+                    raise ValueError(f"{event_path}.manuscript_id already belongs to work {owner}")
+                manuscripts.setdefault(manuscript_id, []).append((status, reference, not reasons))
+
+    work_results = []
+    supported_manuscripts = set()
+    for work_id, manuscripts in works.items():
+        evidence_by_status = {status: [] for status in TRACKED_STATUSES}
+        current = []
+        for manuscript_id, events in manuscripts.items():
+            latest_status, reference, verified = events[-1]
+            if verified and latest_status in TRACKED_STATUSES:
+                current.append({"manuscript_id": manuscript_id, "status": latest_status, "reference": reference})
+                supported_manuscripts.add((work_id, manuscript_id))
+            for index, (status, reference, verified) in enumerate(events):
+                latest = index == len(events) - 1
+                if verified and status in TRACKED_STATUSES and (status != "active_submission" or latest):
+                    evidence_by_status[status].append({"manuscript_id": manuscript_id, "reference": reference})
+        work_results.append({"work_id": work_id, "evidence": evidence_by_status, "current_submissions": current})
+
+    appointment_results = []
+    formal = dict.fromkeys(("general", "minister", "county_governor", "pass_guardian"), 0)
+    territorial_limits = {"county_governor": 10, "pass_guardian": 5}
+    formal_seats = set()
+    formal_works = set()
+    for index, item in enumerate(array(record.get("appointments", []), "appointments")):
+        path = f"appointments[{index}]"
+        appointment = obj(item, path)
+        name = label(appointment.get("name"), f"{path}.name")
+        kind = option(appointment.get("kind"), formal, f"{path}.kind")
+        level = appointment.get("level")
+        if kind in territorial_limits:
+            maximum = territorial_limits[kind]
+            if type(level) is not int or not 1 <= level <= maximum:
+                raise ValueError(f"{path}.level must be an integer from 1 to {maximum} for {kind}")
+        work_id = label(appointment.get("work_id"), f"{path}.work_id", optional=True)
+        manuscript_id = label(appointment.get("manuscript_id"), f"{path}.manuscript_id", optional=True)
+        match = flag(appointment.get("match_verified"), f"{path}.match_verified")
+        eligible = flag(appointment.get("eligibility_verified"), f"{path}.eligibility_verified")
+        eligibility_reference = label(
+            appointment.get("eligibility_reference"), f"{path}.eligibility_reference", optional=True,
+        )
+        approved = flag(appointment.get("owner_approved"), f"{path}.owner_approved")
+        approval_reference = label(
+            appointment.get("approval_reference"), f"{path}.approval_reference", optional=True,
+        )
+        reasons = []
+        if (work_id, manuscript_id) not in supported_manuscripts:
+            reasons.append("no_confirmed_manuscript_match")
+        if not match:
+            reasons.append("match_unverified")
+        if not eligible or not eligibility_reference:
+            reasons.append("eligibility_unverified")
+        if not approved:
+            reasons.append("owner_approval_missing")
+        if not reasons:
+            seat = name.casefold()
+            if seat in formal_seats:
+                raise ValueError(f"{path}.name repeats the formal seat {name}")
+            if work_id in formal_works:
+                raise ValueError(f"{path}.work_id assigns work {work_id} to more than one formal seat")
+            formal_seats.add(seat)
+            formal_works.add(work_id)
+            formal[kind] += 1
+        appointment_results.append({
+            "name": name,
+            "kind": kind,
+            "level": level if kind in territorial_limits else None,
+            "work_id": work_id,
+            "manuscript_id": manuscript_id,
+            "eligibility_reference": eligibility_reference,
+            "approval_reference": approval_reference,
+            "status": "hold" if reasons else "formal",
+            "reasons": reasons,
+        })
+
+    counts = {
+        "unique_works": len(works),
+        "active_submissions": sum(bool(work["evidence"]["active_submission"]) for work in work_results),
+        "confirmed_submissions": sum(bool(work["current_submissions"]) for work in work_results),
+    }
+    counts.update({
+        status: sum(bool(work["evidence"][status]) for work in work_results)
+        for status in TRACKED_STATUSES[1:]
+    })
+    counts["published"] = sum(
+        bool(work["evidence"]["online_first"] or work["evidence"]["issue_published"])
+        for work in work_results
+    )
+    counts.update(formal)
+    return {"counts": counts, "works": work_results, "appointments": appointment_results, "holds": holds}
+
+
+def reject_constant(value):
+    raise ValueError(f"invalid JSON number: {value}")
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("review", "portfolio"))
+    parser.add_argument("record", type=Path)
+    args = parser.parse_args()
+    try:
+        with args.record.open(encoding="utf-8-sig") as stream:
+            record = json.load(
+                stream, parse_float=Decimal, parse_constant=reject_constant, object_pairs_hook=unique_object,
+            )
+            record = obj(record, "record")
+        result = {"review": review, "portfolio": portfolio}[args.mode](record)
+    except (OSError, ValueError) as error:
+        parser.exit(2, f"{parser.prog}: {error}\n")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

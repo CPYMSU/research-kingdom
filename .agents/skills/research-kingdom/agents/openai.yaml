@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Kingdom"
+  short_description: "Review and govern a research portfolio"
+  default_prompt: "Use $research-kingdom to review my manuscript and recommend evidence-based next steps."
