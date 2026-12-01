@@ -63,7 +63,7 @@ For an existing research workspace, install the Skill there and copy the relevan
 
 - **Manuscripts and theses.** Separate the core idea, originality, significance, evidence, methods, and scientific displays. Include a precise source for each scored dimension.
 - **Verification.** Track which materials were checked, which claims are supported, and which gates require more evidence. Compare revisions against the same rubric.
-- **Portfolios.** Deduplicate manuscripts by stable work ID. Keep submissions, acceptance, online-first publication, and issue publication in their own categories. Record candidate seats and approved appointments independently.
+- **Portfolios.** Deduplicate manuscripts by work ID and record submission stages. A strong overall score and relevant research can qualify a work for key-seat candidacy while the novelty threshold is still pending. Track submission-based rank and approved appointments independently. [Governance rules](skills/research-kingdom/references/governance.md)
 - **Disciplines.** Start with profiles for formal work, experimental science, quantitative social science, engineering and computing, interpretive and qualitative work, or evidence synthesis.
 
 | Agent | Focus |

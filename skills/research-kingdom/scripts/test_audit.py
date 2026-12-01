@@ -169,6 +169,84 @@ class PortfolioTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "1 to 5"):
             portfolio(ledger)
 
+    def test_key_seat_candidate_requires_fit_and_exact_overall_minimum(self):
+        appointment = {
+            "name": "Minister of Testing", "kind": "minister", "work_id": "study",
+            "manuscript_id": "study-v2", "match_verified": True,
+            "eligibility_verified": True, "eligibility_reference": "Review C3", "owner_approved": True,
+            "assessment": {
+                "overall_score": 90, "overall_minimum": 90, "novelty_score": Decimal("89.999"),
+                "novelty_minimum": 90, "reference": "Review C3", "hard_gates_passed": True,
+            },
+        }
+        ledger = {"works": [{"work_id": "study"}], "appointments": [appointment]}
+        result = portfolio(ledger)
+        self.assertEqual(result["works"][0]["submission_rank"], "acting")
+        self.assertEqual(result["appointments"][0]["status"], "candidate")
+        self.assertEqual(result["counts"]["minister"], 0)
+
+        evidence = event("active_submission", "study-v2")
+        ledger["works"][0]["events"] = [{"status": evidence["status"], "work_level": True,
+                                        "evidence": evidence["evidence"]}]
+        result = portfolio(ledger)
+        self.assertEqual(result["works"][0]["submission_rank"], "formal")
+        self.assertEqual(result["appointments"][0]["status"], "candidate")
+        self.assertEqual(result["appointments"][0]["reasons"],
+                         ["no_confirmed_manuscript_match", "novelty_below_threshold"])
+
+        ledger["works"][0]["events"].append(evidence)
+        assessment = appointment["assessment"]
+        assessment["novelty_score"] = None
+        self.assertEqual(portfolio(ledger)["appointments"][0]["reasons"], ["novelty_unverified"])
+        assessment["overall_score"] = Decimal("89.999")
+        self.assertEqual(portfolio(ledger)["appointments"][0]["status"], "hold")
+        assessment["overall_score"] = 90
+        assessment["hard_gates_passed"] = False
+        self.assertEqual(portfolio(ledger)["appointments"][0]["status"], "hold")
+        assessment["hard_gates_passed"] = True
+        appointment["match_verified"] = False
+        self.assertEqual(portfolio(ledger)["appointments"][0]["status"], "hold")
+        appointment["match_verified"] = True
+        assessment["novelty_score"] = 90
+        result = portfolio(ledger)
+        self.assertEqual(result["appointments"][0]["status"], "formal")
+        self.assertEqual(result["counts"]["minister"], 1)
+
+    def test_qualified_nomination_takes_priority_before_approval(self):
+        candidate = {
+            "name": "Minister of Testing", "kind": "minister", "work_id": "study",
+            "manuscript_id": "study-v2", "match_verified": True,
+            "assessment": {
+                "overall_score": 95, "overall_minimum": 85, "novelty_score": 80,
+                "novelty_minimum": 85, "reference": "Review C3", "hard_gates_passed": True,
+            },
+        }
+        qualified = {
+            **candidate, "work_id": "other", "manuscript_id": "other-v1",
+            "eligibility_verified": True, "eligibility_reference": "Review C4",
+            "assessment": {**candidate["assessment"], "overall_score": 85, "novelty_score": 85,
+                           "reference": "Review C4"},
+        }
+        ledger = {
+            "works": [{"work_id": "study"}, {"work_id": "other"}],
+            "appointments": [candidate, qualified],
+        }
+        result = portfolio(ledger)
+        self.assertEqual(result["appointments"][0]["status"], "hold")
+        self.assertIn("qualified_nomination_takes_priority", result["appointments"][0]["reasons"])
+        self.assertEqual(result["counts"]["minister"], 0)
+
+        for conflicting in (
+            {**candidate, "work_id": "other", "manuscript_id": "other-v1"},
+            {**candidate, "name": "Minister of Verification"},
+        ):
+            with self.subTest(conflicting=conflicting):
+                ledger["appointments"] = [candidate, conflicting]
+                results = portfolio(ledger)["appointments"]
+                self.assertEqual([row["status"] for row in results], ["hold", "hold"])
+                for row in results:
+                    self.assertIn("candidate_assignment_conflict", row["reasons"])
+
 
 if __name__ == "__main__":
     unittest.main()

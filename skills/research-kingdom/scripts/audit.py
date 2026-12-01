@@ -2,6 +2,7 @@
 """Calculate research review scores and count documented portfolio outcomes."""
 
 import argparse
+from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP, localcontext
 from fractions import Fraction
 import json
@@ -52,6 +53,15 @@ def flag(value, field):
         return False
     if type(value) is not bool:
         raise ValueError(f"{field} must be true or false")
+    return value
+
+
+def seat_score(value, field, *, optional=False):
+    if value is None and optional:
+        return None
+    if type(value) not in (int, Decimal) or not 0 <= value <= 100:
+        unit = "a number from 0 to 100, or null" if optional else "a number from 0 to 100"
+        raise ValueError(f"{field} must be {unit}")
     return value
 
 
@@ -240,11 +250,14 @@ def portfolio(record):
             event = obj(item, event_path)
             status = option(event.get("status"), (*TRACKED_STATUSES, "withdrawn", "rejected"), f"{event_path}.status")
             manuscript_id = label(event.get("manuscript_id"), f"{event_path}.manuscript_id", optional=True)
+            work_level = flag(event.get("work_level"), f"{event_path}.work_level")
+            if work_level and manuscript_id:
+                raise ValueError(f"{event_path}.work_level requires omitting manuscript_id")
             evidence = obj(event.get("evidence", {}), f"{event_path}.evidence")
             reference = label(evidence.get("reference"), f"{event_path}.evidence.reference", optional=True)
             verified = flag(evidence.get("verified"), f"{event_path}.evidence.verified")
             reasons = []
-            if not manuscript_id:
+            if not manuscript_id and not work_level:
                 reasons.append("missing_manuscript_id")
             if not reference:
                 reasons.append("missing_evidence_reference")
@@ -256,6 +269,7 @@ def portfolio(record):
                 owner = manuscript_owners.setdefault(manuscript_id, work_id)
                 if owner != work_id:
                     raise ValueError(f"{event_path}.manuscript_id already belongs to work {owner}")
+            if manuscript_id or work_level:
                 manuscripts.setdefault(manuscript_id, []).append((status, reference, not reasons))
 
     work_results = []
@@ -267,18 +281,26 @@ def portfolio(record):
             latest_status, reference, verified = events[-1]
             if verified and latest_status in TRACKED_STATUSES:
                 current.append({"manuscript_id": manuscript_id, "status": latest_status, "reference": reference})
-                supported_manuscripts.add((work_id, manuscript_id))
+                if manuscript_id is not None:
+                    supported_manuscripts.add((work_id, manuscript_id))
             for index, (status, reference, verified) in enumerate(events):
                 latest = index == len(events) - 1
                 if verified and status in TRACKED_STATUSES and (status != "active_submission" or latest):
                     evidence_by_status[status].append({"manuscript_id": manuscript_id, "reference": reference})
-        work_results.append({"work_id": work_id, "evidence": evidence_by_status, "current_submissions": current})
+        work_results.append({
+            "work_id": work_id,
+            "evidence": evidence_by_status,
+            "current_submissions": current,
+            "submission_rank": "formal" if current else "acting",
+        })
 
     appointment_results = []
     formal = dict.fromkeys(("general", "minister", "county_governor", "pass_guardian"), 0)
     territorial_limits = {"county_governor": 10, "pass_guardian": 5}
     formal_seats = set()
     formal_works = set()
+    qualified_seats = set()
+    qualified_works = set()
     for index, item in enumerate(array(record.get("appointments", []), "appointments")):
         path = f"appointments[{index}]"
         appointment = obj(item, path)
@@ -291,6 +313,9 @@ def portfolio(record):
                 raise ValueError(f"{path}.level must be an integer from 1 to {maximum} for {kind}")
         work_id = label(appointment.get("work_id"), f"{path}.work_id", optional=True)
         manuscript_id = label(appointment.get("manuscript_id"), f"{path}.manuscript_id", optional=True)
+        known_work_version = (
+            work_id in works and bool(manuscript_id) and manuscript_owners.get(manuscript_id, work_id) == work_id
+        )
         match = flag(appointment.get("match_verified"), f"{path}.match_verified")
         eligible = flag(appointment.get("eligibility_verified"), f"{path}.eligibility_verified")
         eligibility_reference = label(
@@ -309,8 +334,36 @@ def portfolio(record):
             reasons.append("eligibility_unverified")
         if not approved:
             reasons.append("owner_approval_missing")
+        provisional = False
+        assessment_reasons = []
+        assessment_reference = None
+        if "assessment" in appointment:
+            assessment_path = f"{path}.assessment"
+            assessment = obj(appointment["assessment"], assessment_path)
+            overall = seat_score(assessment.get("overall_score"), f"{assessment_path}.overall_score", optional=True)
+            overall_minimum = seat_score(assessment.get("overall_minimum"), f"{assessment_path}.overall_minimum")
+            novelty = seat_score(assessment.get("novelty_score"), f"{assessment_path}.novelty_score", optional=True)
+            novelty_minimum = seat_score(
+                assessment.get("novelty_minimum"), f"{assessment_path}.novelty_minimum", optional=True,
+            )
+            assessment_reference = label(assessment.get("reference"), f"{assessment_path}.reference")
+            gates_passed = flag(assessment.get("hard_gates_passed"), f"{assessment_path}.hard_gates_passed")
+            if overall is None:
+                assessment_reasons.append("overall_unverified")
+            elif overall < overall_minimum:
+                assessment_reasons.append("overall_below_threshold")
+            if not gates_passed:
+                assessment_reasons.append("hard_gates_not_cleared")
+
+            if novelty_minimum is not None and (novelty is None or novelty < novelty_minimum):
+                provisional = not assessment_reasons and known_work_version and match
+                assessment_reasons.append("novelty_unverified" if novelty is None else "novelty_below_threshold")
+        reasons.extend(assessment_reasons)
+        seat = name.casefold()
+        if known_work_version and match and eligible and eligibility_reference and not assessment_reasons:
+            qualified_seats.add(seat)
+            qualified_works.add(work_id)
         if not reasons:
-            seat = name.casefold()
             if seat in formal_seats:
                 raise ValueError(f"{path}.name repeats the formal seat {name}")
             if work_id in formal_works:
@@ -324,11 +377,32 @@ def portfolio(record):
             "level": level if kind in territorial_limits else None,
             "work_id": work_id,
             "manuscript_id": manuscript_id,
+            **({"assessment_reference": assessment_reference} if assessment_reference else {}),
             "eligibility_reference": eligibility_reference,
             "approval_reference": approval_reference,
-            "status": "hold" if reasons else "formal",
+            "status": "candidate" if provisional else "hold" if reasons else "formal",
             "reasons": reasons,
         })
+
+    candidate_seats = Counter()
+    candidate_works = Counter()
+    for appointment in appointment_results:
+        if appointment["status"] != "candidate":
+            continue
+        seat = appointment["name"].casefold()
+        work_id = appointment["work_id"]
+        if seat in qualified_seats or work_id in qualified_works:
+            appointment["status"] = "hold"
+            appointment["reasons"].append("qualified_nomination_takes_priority")
+        else:
+            candidate_seats[seat] += 1
+            candidate_works[work_id] += 1
+    for appointment in appointment_results:
+        if appointment["status"] == "candidate" and (
+            candidate_seats[appointment["name"].casefold()] > 1 or candidate_works[appointment["work_id"]] > 1
+        ):
+            appointment["status"] = "hold"
+            appointment["reasons"].append("candidate_assignment_conflict")
 
     counts = {
         "unique_works": len(works),
