@@ -12,7 +12,7 @@ from language_audit import score_language
 from statement_audit import Q_CODES, TEST_FIELDS, score_statement_validity
 
 
-EXAMPLES = Path(__file__).resolve().parents[3] / "examples"
+EXAMPLES = Path(__file__).resolve().parents[1] / "assets" / "examples"
 TEMPLATES = Path(__file__).resolve().parents[1] / "assets" / "language-review"
 
 

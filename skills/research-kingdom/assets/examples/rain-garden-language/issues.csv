@@ -1,0 +1,2 @@
+issue_id,unit_id,dimension,code,severity,original,problem,action,revision,status,verification,reviewer,date
+I1,S3,L07,STY,P2,They leave field performance and the size of the differences relative to measurement error open.,The verb phrase leaves two separate limitations implicit.,CLARIFY,The runs could not establish field performance or whether the differences exceeded measurement error.,OPEN,,,

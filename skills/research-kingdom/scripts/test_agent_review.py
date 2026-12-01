@@ -63,6 +63,15 @@ class AgentRecords(unittest.TestCase):
 
     def test_routes_and_bundled_roles(self):
         skill = Path(__file__).resolve().parents[1]
+        bundled = skill / "assets" / "examples"
+        checkout_examples = skill.parents[1] / "examples"
+        if (checkout_examples / "rain-garden-study.md").is_file():
+            for source in bundled.rglob("*"):
+                if source.is_file():
+                    original = checkout_examples / source.relative_to(bundled)
+                    self.assertEqual(
+                        source.read_text(encoding="utf8"), original.read_text(encoding="utf8")
+                    )
         for role in ROLES:
             local = skill / "agents" / f"research_{role}.toml"
             self.assertIn('name = "research_' + role + '"', local.read_text(encoding="utf8"))

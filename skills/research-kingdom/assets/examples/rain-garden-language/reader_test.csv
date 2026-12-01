@@ -1,0 +1,7 @@
+question_id,question,expected_answer,source_location,critical,actual_answer,score,reason
+Q1,What claim can this experiment support?,The recorded difference in overflow between strategies on the apparatus.,Results paragraph,YES,,NE,Independent reader pending.
+Q2,Which results support the comparison?,The gate recorded less overflow in all four paired runs and the respective totals were 34 L and 48 L.,Results Table 1,NO,,NE,Independent reader pending.
+Q3,What outcome was compared and in which unit?,Recorded overflow in litres.,Results Table 1,YES,,NE,Independent reader pending.
+Q4,How could the depth-based gate reduce overflow?,It sends water to the shallower cell where more storage may be available.,Methods paragraph 1,NO,,NE,Independent reader pending.
+Q5,Which conclusions remain open?,Field performance and the size of differences relative to meter error.,Results paragraph,YES,,NE,Independent reader pending.
+Q6,How should this result inform a decision to use the gate outdoors?,Use the bench result to plan further tests and verify performance in field conditions with calibrated measurements before relying on it.,Methods paragraph 2 and Results final paragraph,NO,,NE,Independent reader pending.

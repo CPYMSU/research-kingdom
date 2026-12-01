@@ -1,0 +1,113 @@
+{
+  "rubric_version": "2.4",
+  "review_depth": "R1",
+  "scope": "full_document",
+  "core_proposition": "**Routing inflow by water depth was associated with lower recorded overflow on the tested bench apparatus.** The study alternated run order and compared depth-based routing against a fixed split on the same two cells at four inflow volumes. Total recorded overflow was 34 L with depth-based routing and 48 L with the fixed split. The controller sends inflow to the shallower cell, where more storage may be available. The measurements cover one reused apparatus, and flowmeter uncertainty is unknown. **The paired observations justify calibrated tests on independent cell pairs before the result is used for field design.**",
+  "core_proposition_checks": {
+    "CP01": {"status": "SUFFICIENT", "location": "rain-garden-study.md, Research question and Results"},
+    "CP02": {"status": "SUFFICIENT", "location": "rain-garden-study.md, Methods"},
+    "CP03": {"status": "PARTIAL", "location": "rain-garden-study.md, Methods and Table 1", "reason": "The paired measurements are reported. Calibration records and meter uncertainty are unavailable."},
+    "CP04": {"status": "PARTIAL", "location": "rain-garden-study.md, Methods", "reason": "The controller specifies where inflow is sent. Storage use remains a proposed mechanism."},
+    "CP05": {"status": "SUFFICIENT", "location": "rain-garden-study.md, Results, last paragraph"},
+    "CP06": {"status": "SUFFICIENT", "location": "rain-garden-study.md, Results, last paragraph", "reason": "The limitations support a concrete next test with calibrated instruments and independent cells."}
+  },
+  "criteria": {
+    "A01": {
+      "score": 90,
+      "location": "rain-garden-study.md, Research question and Methods",
+      "reason": "The question identifies the routing strategies, measured outcome, bench setting, and paired runs."
+    },
+    "A03": {
+      "score": 65,
+      "location": "rain-garden-study.md, Results and Tran (2024), Discussion, p. 7",
+      "reason": "The observations can guide additional bench tests. Field design and ecological implications require a wider set of measurements."
+    },
+    "A04": {
+      "score": 60,
+      "location": "rain-garden-study.md, Methods and Table 1, Events 1–4",
+      "reason": "The displayed differences sum to -14 L and average -3.5 L. The size of the differences relative to measurement error remains unresolved."
+    },
+    "A05": {
+      "score": 67,
+      "location": "rain-garden-study.md, Methods and Results",
+      "reason": "The paired design and alternating run order support a descriptive comparison on one apparatus. Reuse of the cells limits inference across installations."
+    }
+  },
+  "novelty": {
+    "search_scope": "The study and two supplied synthetic excerpts.",
+    "comparators": [
+      {
+        "reference": "Parker and Iles (2023), Flow routing for paired roadside bioretention cells (synthetic report)",
+        "location": "rain-garden-study.md, Earlier work excerpts, Methods, p. 4",
+        "prior_result": "The same depth-based routing rule and switch threshold were compared with a fixed 50:50 split.",
+        "advance": "The new study records paired overflow measurements at four inflow volumes on its bench apparatus.",
+        "limits": "The apparatus was reused. Meter uncertainty remains unknown.",
+        "testable_difference": "Test whether the recorded advantage holds across independent cell pairs and calibrated flowmeters."
+      }
+    ],
+    "criteria": {
+      "N01": {
+        "score": 20,
+        "location": "rain-garden-study.md, Design log and Parker and Iles (2023), Methods, p. 4",
+        "reason": "The dated log supports independent formulation. The comparator had already documented the same rule, threshold and comparison."
+      },
+      "N02": {
+        "score": 40,
+        "location": "rain-garden-study.md, Results, Table 1",
+        "reason": "The four paired measurements add context-specific results for this apparatus."
+      },
+      "N03": {
+        "score": 50,
+        "location": "rain-garden-study.md, Results",
+        "reason": "The comparison shows how the measured difference changes across the supplied inflow volumes."
+      },
+      "N04": {
+        "score": 40,
+        "location": "rain-garden-study.md, Methods and Results",
+        "reason": "The study defines the measurement window and inflow range. The tested apparatus provides limited evidence of the mechanism or wider boundary conditions."
+      },
+      "N05": {
+        "score": 80,
+        "location": "rain-garden-study.md, Methods and Results",
+        "reason": "The stated apparatus and measurement limits suggest a direct replication test across independent cell pairs with calibrated flowmeters."
+      }
+    }
+  },
+  "visuals": {
+    "status": "inspected",
+    "criteria": {
+      "V01": {
+        "score": 92,
+        "location": "rain-garden-study.md, Table 1, Events 1–4",
+        "reason": "Each row shows the paired overflow and difference, making the consistent direction visible."
+      },
+      "V02": {
+        "score": 85,
+        "location": "rain-garden-study.md, Table 1 caption and Strategy run first column",
+        "reason": "The caption explains pairing, and the first-strategy column shows how the run order alternated."
+      },
+      "V03": {
+        "score": 55,
+        "location": "rain-garden-study.md, Table 1, volume columns and Methods",
+        "reason": "Units and displayed precision are clear. Missing calibration records and uncertainty estimates limit interpretation of small differences."
+      },
+      "V04": {
+        "score": 88,
+        "location": "rain-garden-study.md, Table 1 and Results",
+        "reason": "All four reported conditions use the same comparison, and the caption specifies one apparatus and a fixed time window."
+      },
+      "V05": {
+        "score": 92,
+        "location": "rain-garden-study.md, Table 1, headers and Total row",
+        "reason": "The headers state units and give the subtraction order. The totals reproduce the values in the visible rows."
+      }
+    }
+  },
+  "gates": {
+    "G1": {
+      "status": "hold",
+      "location": "rain-garden-study.md, Methods, flowmeter paragraph",
+      "reason": "Obtain the flowmeter calibration records and a meter uncertainty estimate to verify the measurement provenance and interpret the paired differences."
+    }
+  }
+}

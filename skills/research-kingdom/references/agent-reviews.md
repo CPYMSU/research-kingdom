@@ -2,6 +2,8 @@
 
 The Skill coordinates the review. At the start of each new assessment, record its scope, rubric revision, actual inputs, and the coordinator's host session identifier. Use the applicable specialist roles. A narrowly requested finding can be reported on its own. The numerical audits retain their existing rubrics and historical record formats.
 
+A Skill-only installation includes a fictional rain-garden manuscript and completed example records under `assets/examples/`. Use them to try the review, language and portfolio calculators or to run the regression suite locally.
+
 | Requested work | Plan profile | Evidence each Agent inspects |
 | --- | --- | --- |
 | Full article, thesis or change between drafts | `article`, `thesis`, `comparison` | Question and significance (CP01/06, A01/03), methods (CP02/04, A05), evidence (CP03/05, A04), originality (N and A02), visuals (V and A06), language (L/Q), blind reader, and council synthesis. For comparison supply both identified drafts. |

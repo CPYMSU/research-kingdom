@@ -1,0 +1,4 @@
+claim_id,sentence_id,chapter_id,branch_ids,claim,evidence_type,evidence_ids,verification_scope,status,boundary,L06,reason
+CL1,S1,C1,B1,Mean recorded difference was -3.5 L,D,EV1,Recomputed the four displayed paired differences,Supported,Applies to the recorded values,4,
+CL2,S2,C1,B1,All runs used one bench apparatus,D,EV2,Checked the study description,Supported,Device reuse limits generalization,4,
+CL3,S3,C1,B1,Field performance and measurement uncertainty remain open,D,EV1;EV2,Checked scope and missing calibration records,Supported,Limits of the available observations,4,
