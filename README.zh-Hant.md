@@ -25,7 +25,13 @@ cd research-kingdom
 
 ## Bonfire BIU API
 
-規格草案提供私人科研王國、自訂評分體系與版本管理的對接方式。正式服務上線後，研究者可以透過各自的 BIU 帳號授權工具使用。 [API 契約草案](api/README.md)
+在終端機建立自己的科研王國，並直接開啟 Bonfirework 專頁。
+
+```sh
+python .agents/skills/research-kingdom/scripts/biu_quickstart.py "我的科研王國" --open
+```
+
+已有 BIU 帳號可在終端機登入。新用戶加上 `--register` 即可在同一流程註冊。加上 `--rubric path/to/rubric.json` 可帶入自訂評估體系。專頁會檢查 BIU 登入狀態。 [快速通道與 API 規格](api/README.md)
 
 ## 一起改進
 

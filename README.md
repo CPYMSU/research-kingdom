@@ -49,7 +49,13 @@ python .agents/skills/research-kingdom/scripts/audit.py portfolio examples/rain-
 
 ## Bonfire BIU integration
 
-The proposed hosted API describes private per-user kingdoms, custom versioned rubrics, and reviews tied to the manuscript and rubric that produced them. The contract is available for feedback and client integration planning. A live BIU endpoint requires a separate service rollout. [Draft API contract](api/README.md)
+Create a private kingdom from the terminal and open its personal page in Bonfirework.
+
+```sh
+python .agents/skills/research-kingdom/scripts/biu_quickstart.py "My Research Kingdom" --open
+```
+
+Add `--register` for a new BIU account or `--rubric path/to/rubric.json` for a custom assessment system. The broader API for teams and manuscript reviews remains a draft. [Quickstart and API contract](api/README.md)
 
 ## Contribute
 

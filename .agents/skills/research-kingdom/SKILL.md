@@ -11,6 +11,7 @@ Identify the requested outcome and the work's stable ID, manuscript version, dis
 - **Thesis or defense readiness.** Use the thesis rubric and assess the actual chapter structure. Check the abstract and slides against the main text. Record institutional requirements and their source separately.
 - **Figures and tables.** Inspect the rendered artifact before judging it. Record unreadable or unavailable material as NE. Apply the visual criteria to meaningful figures, tables, maps, diagrams, or other scientific representations.
 - **Publication and portfolio governance.** Read [the governance rules](references/governance.md). Track evidence review, submission status, role nominations, and confirmed appointments independently.
+- **Host a private kingdom on Bonfire BIU.** Use [the terminal quickstart](scripts/biu_quickstart.py) when the researcher wants a hosted page, with optional rubric JSON. Have them sign in or explicitly choose terminal registration. Return the personal page URL. Keep credentials in the terminal prompt or the local process environment.
 
 ## Review with evidence
 
