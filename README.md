@@ -46,7 +46,7 @@ With GitHub CLI you can also install it using `gh skill install CPYMSU/research-
 
 ### Try it in Codex
 
-The main review can run in a single Agent session. Formal comprehension testing uses a fresh reader session. For the nine Codex subagents and the example, install the Skill into a checkout of the full repository.
+The installed Skill includes all nine specialist instructions. Ask it to evaluate a manuscript, thesis, passage, or portfolio. It assigns the relevant Agents, preserves their actual responses, and invokes the matching calculator. A full comprehension assessment uses a fresh, isolated Agent for each reader. A repository checkout also includes the worked example. [Agent review profiles and records](skills/research-kingdom/references/agent-reviews.md)
 
 ```sh
 git clone https://github.com/CPYMSU/research-kingdom.git
@@ -58,7 +58,7 @@ Start a new Codex session and try the bundled example with this prompt.
 
 > Use $research-kingdom to review examples/rain-garden-study.md. Use the originality and evidence agents to identify the closest supplied prior work and check the results table. Give me the scores, cited locations, and the checks still needed.
 
-For an existing research workspace, install the Skill there and copy the relevant TOML files into its `.codex/agents/` directory. Keep private manuscripts and records in a private workspace. Agent delegation uses the host's existing tools and permissions. [Codex skills](https://learn.chatgpt.com/docs/build-skills) · [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+In an existing workspace, named roles can be registered in `.codex/agents/`. A Skill-only installation can supply the bundled definitions to separately launched general-purpose Agents. Keep private manuscripts and records in a private workspace. Agent delegation uses the host's existing tools and permissions. [Codex skills](https://learn.chatgpt.com/docs/build-skills) · [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 
 ## What it reviews
 

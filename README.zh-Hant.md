@@ -50,7 +50,7 @@ V2.4 在同一份底稿中加入 Q 表述有效性審查。每句必須通過六
 npx skills add CPYMSU/research-kingdom --skill research-kingdom --agent codex
 ```
 
-主評審可在單一 Agent 工作階段進行，正式讀者測試另開獨立工作階段。要試用九位 Codex 專家 Agents 和範例，請下載完整倉庫並安裝 Skill。
+安裝 Skill 即包含九個專家 Agent 角色。直接要求評估論文、學位論文、段落或作品組合，Skill 會按範圍分派 Agent，保留其實際答覆及來源位置。每位正式盲讀者另開全新工作階段。下載完整倉庫也可試用範例。[任務對照與記錄](skills/research-kingdom/references/agent-reviews.md)
 
 ```sh
 git clone https://github.com/CPYMSU/research-kingdom.git
@@ -62,7 +62,7 @@ npx skills add . --skill research-kingdom --agent codex
 
 > 使用 $research-kingdom 審閱 examples/rain-garden-study.md。請原創性與證據 Agents 各自檢查最接近的既有研究和結果表，列出分數、引用位置與待核驗事項。
 
-要在既有研究工作區使用，請在該工作區安裝 Skill，再視需要將專家設定複製到 `.codex/agents/`。倉庫範例是合成資料。自己的未公開論文與評審紀錄可以保存在私人工作區。 [評審標準](skills/research-kingdom/references/rubric.md) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
+在既有研究工作區安裝 Skill 後，可直接向獨立啟動的 Agent 提供套件內的角色指引，也可在 `.codex/agents/` 登記具名角色。倉庫範例是合成資料。自己的未公開論文與評審紀錄可以保存在私人工作區。 [評審標準](skills/research-kingdom/references/rubric.md) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
 
 將 L 和 Q 共用的評審範本複製到私人工作區並填入稿件紀錄後，可用下列指令計算分數及查核缺項。 [範本](skills/research-kingdom/assets/language-review) · [記錄格式](skills/research-kingdom/references/records.md)
 

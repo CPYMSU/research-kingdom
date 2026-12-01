@@ -1,4 +1,4 @@
 interface:
   display_name: "Research Kingdom"
-  short_description: "Review manuscripts, arguments, and research portfolios"
+  short_description: "Coordinate Agent reviews of manuscripts, theses and portfolios"
   default_prompt: "Use $research-kingdom to review my manuscript, check statement validity and argumentation, and assess its readiness for submission."

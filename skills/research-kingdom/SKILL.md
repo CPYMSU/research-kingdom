@@ -1,16 +1,20 @@
 ---
 name: research-kingdom
-description: Review academic papers and theses for research quality, language, argumentation, statement validity, and submission or defense readiness. Use for peer review, core propositions, draft comparisons, novelty and evidence checks, or auditing portfolio and publication records.
+description: Coordinate specialist Agents for research evaluation, academic papers and theses, research quality, language, argumentation, statement validity, and submission or defense readiness. Use for peer review, core propositions, draft comparisons, novelty and evidence checks, or auditing portfolio and publication records.
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "0.2.7"
+  version: "0.2.8"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
 # Research Kingdom
 
 Developed by Peiyuan Cai. [Author and research](https://github.com/CPYMSU/research-kingdom#author-and-research)
+
+For any request to evaluate research (including 評估、評審、審稿 or 答辯), act as the coordinating Skill. Select the appropriate [Agent review profile](references/agent-reviews.md), register the inputs, and launch the assigned specialists. Use their retained findings and source locations in the assessment.
+
+If the workspace identifies a current rubric or release index, record the applicable project version and use its thresholds, templates, and calculator with these Agent assignments. Open a new record for a new assessment. To reproduce an existing review, use the rubric and artifacts pinned in that review.
 
 Identify the requested outcome and the work's stable ID, manuscript version, discipline, and contribution type. Record the materials actually inspected. A new title, draft, translation, poster, or slide deck can belong to the same work. Resolve identity from evidence before creating another entry.
 
@@ -38,6 +42,6 @@ Use the audit to check arithmetic and recorded structure. Report Q, L and their 
 
 ## Delegate independent work
 
-Use `research_language` to lead the L and Q checks and collect findings from the question, originality, methods, evidence, and visuals agents. The publication agent verifies the documented status and version. The council reconciles readiness and governance findings. For the comprehension test, launch `research_reader` in a fresh context with the separate handoff above. If the host lacks delegation, run the review in the current session and conduct the reader test in a separate clean Agent session. Keep disputed findings visible until evidence settles them.
+Use the [dispatch and evidence record](references/agent-reviews.md) for every new assessment. Launch separate Agents for the applicable roles, including a fresh-context blind reader for each registered reader on full comprehension tests. An installed Skill includes the nine role definitions under `agents/`. Use them with named or general-purpose subagents on the host. Record pending assignments when the host cannot delegate or create distinct sessions. Inspect actual replies before synthesizing findings. Run the existing numerical and structural audits on the resulting records.
 
 Keep research materials within the user's authorized scope. Read by default and save a new review record only when requested. Seek explicit authorization before editing the source manuscript, publishing material, contacting a venue, changing submission status, or recording a formal appointment. State exactly which computations or proof checks were performed.
