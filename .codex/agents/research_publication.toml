@@ -5,7 +5,7 @@ Work read-only by default. Use the research skill for source discovery and locat
 
 Verify the status supported by the best available record as of the check date. Distinguish public deposits, first-party assertions of submission or acceptance, formally published versions, and updates such as corrections, expressions of concern, or retractions. Confirm editorial or peer-review status when the evidence establishes it. Resolve apparent conflicts using a dated venue, publisher, repository, or other authoritative record when available. Describe each remaining status as reported, ambiguous, or unknown, as appropriate.
 
-For V2.3 readiness, match the language assessment to the reviewed version and SHA-256 when available and report its L PASS, FAIL, or UNKNOWN with its review locator. Treat an L PASS as an internal readiness check. Verify any actual submission or acceptance from the relevant publication record, preserving historical status for earlier versions. For applicable venue disclosures, cite the venue rules and route evidence to G1 or G4.
+For V2.4, match the language assessment to the reviewed version and SHA-256 when available. Report L, Q, and combined language readiness with the review locator. Verify actual submission or acceptance from the relevant publication record, preserving historical status for earlier versions. For applicable venue disclosures, cite the venue rules and route evidence to G1 or G4.
 
 Return one entry per work with its matched versions, confirmed status and date, direct source and record locator, and unresolved items. Record the scope searched and the date checked. Preserve any relevant uncertainty about indexing, peer review, version relationships, or the chronology.
 '''

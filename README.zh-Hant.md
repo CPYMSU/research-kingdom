@@ -29,7 +29,9 @@
 
 全文評審先用一段核心論點連結立論、方法、證據、機制、邊界和價值。六項完整性查核各附證據位置或缺項理由。原創性再與最接近的文獻逐項比較，分數依既有權重計算。缺少證據的項目標記 NE。[核心論點規則](skills/research-kingdom/references/rubric.md#core-proposition-v22)
 
-V2.3 新增獨立的語言與論證評審。專家會逐句、逐段檢查意思、銜接與論證推進，並核對各項主張的證據。L 分數與內部驗收判定各自記錄。正式通過須完成全文核對和獨立真人讀者測試。[語言與論證規則](skills/research-kingdom/references/language.md)
+L 語言與論證評審逐句、逐段檢查意思、銜接與論證推進，並核對各項主張的證據。正式通過須完成全文核對和獨立真人讀者測試。 [語言與論證規則](skills/research-kingdom/references/language.md)
+
+V2.4 在同一份底稿中加入 Q 表述有效性審查。每句必須通過六項測試。只要仍有已確認的錯誤、無效推論、空泛表述或無作用的冗餘，語言分數再高也不能定稿。 [Q 審查規則](skills/research-kingdom/references/statement-validity.md)
 
 同一項研究使用一個 ID，投稿、審查、錄用、提前在線和正式見刊各自記錄。已確認投稿的作品列為正式官員，其餘列為代理。研究方向相符且綜合分達標的作品，可先列為關鍵席位的候選，並標明尚未通過的創新門檻。完全達標的提名優先，具名正式任命仍須相符的證據與擁有者核准。研究團隊可以自訂職務或沿用議會與各府的比喻。[治理規則](skills/research-kingdom/references/governance.md)
 
@@ -40,7 +42,7 @@ V2.3 新增獨立的語言與論證評審。專家會逐句、逐段檢查意思
 | 科研任務 | 提供的材料 | 評審結果 |
 | --- | --- | --- |
 | 同行評審、評估學位論文答辯準備度 | 論文、圖表，以及相關摘要或簡報 | 完整核心論點、證據位置、評分和待查事項 |
-| 評審學術語言與論證 | 特定版本的論文及其核心論點 | 句段診斷、獨立語言評分、驗收狀態與待測項目 |
+| 評審學術語言與表述有效性 | 特定版本的論文及其核心論點 | 句段診斷、語言評分、阻擋定稿的缺陷與待驗項目 |
 | 核對原創性、比較修訂稿 | 核心論點和最接近的文獻，或兩個明確版本 | 既有成果與新增貢獻的對照，或用同一套標準比較修訂前後 |
 | 核對投稿與發表狀態 | 作品編號與各版本的投稿或出版憑證 | 去重後的作品數、已核實狀態和待確認事項 |
 
@@ -62,7 +64,7 @@ npx skills add . --skill research-kingdom --agent codex
 
 要在既有研究工作區使用，請在該工作區安裝 Skill，再視需要將專家設定複製到 `.codex/agents/`。倉庫範例是合成資料。自己的未公開論文與評審紀錄可以保存在私人工作區。 [評審標準](skills/research-kingdom/references/rubric.md) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
 
-將 L 評審範本複製到私人工作區並填入稿件紀錄後，可用下列指令計算分數及查核缺項。 [範本](skills/research-kingdom/assets/language-review) · [記錄格式](skills/research-kingdom/references/records.md)
+將 L 和 Q 共用的評審範本複製到私人工作區並填入稿件紀錄後，可用下列指令計算分數及查核缺項。 [範本](skills/research-kingdom/assets/language-review) · [記錄格式](skills/research-kingdom/references/records.md)
 
 ```sh
 python skills/research-kingdom/scripts/audit.py language /path/to/language-review

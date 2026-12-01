@@ -4,7 +4,7 @@ Choose a rubric and version before scoring. These defaults support review within
 
 ## Core proposition (V2.2)
 
-V2.3 carries forward these V2.2 core proposition rules. Put the core proposition before scoring in a full review. Use the heading `<work ID> | Core Proposition` and write one self-contained paragraph. Bold the opening claim and the closing implication. Use the same paragraph as the basis for the originality assessment and adapt its supporting detail to the discipline and claim. When asked only for the core proposition, return its heading and paragraph.
+These rules apply to V2.2 through V2.4. Put the core proposition before scoring in a full review. Use the heading `<work ID> | Core Proposition` and write one self-contained paragraph. Bold the opening claim and the closing implication. Use the same paragraph as the basis for the originality assessment and adapt its supporting detail to the discipline and claim. When asked only for the core proposition, return its heading and paragraph.
 
 | ID | Layer | What to check |
 |---|---|---|
@@ -17,7 +17,7 @@ V2.3 carries forward these V2.2 core proposition rules. Put the core proposition
 
 Record each check as sufficient, partial, missing, or NE. Cite an exact locator for supported or partial findings and explain gaps or unavailable evidence. Use these checks when judging A01 or E05, comparing novelty, and tracing G2, G3, and G5 to evidence. Record completeness separately from weighted scores.
 
-## Default article review · V2.1–V2.3
+## Default article review · V2.1–V2.4
 
 | ID | Dimension | Weight | Evidence to look for |
 |---|---|---:|---|
@@ -81,9 +81,9 @@ Each E item uses an integer from 0 to 5 or NE. Track the thesis, abstract, slide
 
 Use 5 for fully evidenced, 4 for substantially met, 3 for partially met, 2 for a consequential gap, 1 for largely undeveloped, and 0 for an examined and unmet requirement. Use NE for insufficient evidence. For a three-part thesis, localize strengths and gaps in foundations and methods, findings and evidence, and synthesis and implications. For other structures, follow the actual chapters. Additional chapter and visual assessments add no points to the thesis total.
 
-## Academic language and argumentation (L-V1.0)
+## Language, argumentation, and statement validity
 
-V2.3 adds a separate language score and an internal submission or defense readiness gate. Use findings from L to inform E15 and E16 where applicable, using the thesis's original 0–5 scale. Route substantive defects in claim or evidence fidelity to the appropriate academic gates, particularly G2 and G3. [Language review workflow and thresholds](language.md)
+V2.4 combines the L-V1.0 academic language assessment introduced in V2.3 with the Q-V1.0 statement validity gate. Internal submission or defense readiness requires both to pass alongside the applicable academic checks. Use findings from L to inform E15 and E16 where applicable, using the thesis's original 0–5 scale. Route substantive claim, reasoning, and evidence defects to the appropriate academic gates. [Language review workflow and thresholds](language.md) · [Statement validity tests and issue codes](statement-validity.md)
 
 ## Scores and verification
 

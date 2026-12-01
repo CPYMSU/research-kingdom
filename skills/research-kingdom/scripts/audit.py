@@ -202,17 +202,17 @@ def core_proposition_fields(record, *, required):
 
 
 def review(record):
-    version = option(record.get("rubric_version", "2.0"), ("2.0", "2.1", "2.2", "2.3"), "rubric_version")
-    uses_novelty = version in ("2.1", "2.2", "2.3")
+    version = option(record.get("rubric_version", "2.0"), ("2.0", "2.1", "2.2", "2.3", "2.4"), "rubric_version")
+    uses_novelty = version != "2.0"
     if "novelty" in record and not uses_novelty:
-        raise ValueError("novelty requires rubric_version 2.1, 2.2 or 2.3")
+        raise ValueError("novelty requires rubric_version 2.1 through 2.4")
     depth = option(record.get("review_depth"), ("R0", "R1", "R2", "R3"), "review_depth")
     scope = record.get("scope")
     if scope is not None:
         option(scope, ("full_document", "passage", "abstract", "visual", "mixed"), "scope")
     full_review = depth != "R0" and scope in (None, "full_document")
     proposition = {}
-    if version in ("2.2", "2.3"):
+    if version in ("2.2", "2.3", "2.4"):
         proposition = core_proposition_fields(record, required=full_review or (depth != "R0" and "defense" in record))
 
     visual_record = obj(record.get("visuals", {}), "visuals")
@@ -496,7 +496,10 @@ def main():
     except (OSError, ValueError) as error:
         parser.exit(2, f"{parser.prog}: {error}\n")
     print(output)
-    return 2 if args.mode == "language" and result["structural_errors"] else 0
+    if args.mode == "language" and (result["structural_errors"] or
+                                    result.get("statement_validity", {}).get("structural_errors")):
+        return 2
+    return 0
 
 
 def read_json(path):

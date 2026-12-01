@@ -30,7 +30,7 @@ What is one claim your field sees too often, and what evidence would settle it? 
 | Research task | What to provide | What you get |
 | --- | --- | --- |
 | Peer-review a manuscript or assess thesis defense readiness | Draft with figures and tables, plus the thesis abstract or slides when relevant | A core proposition, evidence locations, weighted scores, and unresolved checks |
-| Review academic language and argumentation | An exact manuscript version and its core proposition | Passage-level findings, a separate language score and readiness decision, and any outstanding reader checks |
+| Review academic language and statement validity | An exact manuscript version and its core proposition | Passage-level findings, language scores, blocking defects, and any outstanding reader checks |
 | Check the originality of a paper or compare draft revisions | The core claim and closest prior work, or two identified manuscript versions | A traceable comparison of prior results and new contributions, or a revision assessment on the same rubric |
 | Audit submissions and publication stages | Work IDs with versioned submission and publication records | Counts of unique works, verified stages and outstanding confirmations |
 
@@ -63,7 +63,8 @@ For an existing research workspace, install the Skill there and copy the relevan
 ## What it reviews
 
 - **Manuscripts and theses.** Open the review with one paragraph connecting the claim, method, evidence, mechanism, limits, and value. The audit records completeness for each part alongside the weighted rubric. [Core proposition rules](skills/research-kingdom/references/rubric.md#core-proposition-v22)
-- **Academic language and argumentation.** V2.3 checks sentences, transitions, paragraphs, claims and chapters against the source text. The L assessment gives a language score and a separate verdict for internal readiness. Full passage coverage and an independent human reader test are part of acceptance. [Language review rules](skills/research-kingdom/references/language.md)
+- **Academic language and argumentation.** The L assessment checks sentences, transitions, paragraphs, claims and chapters against the source text. Full coverage and an independent human reader test are part of acceptance. [Language review rules](skills/research-kingdom/references/language.md)
+- **Statement validity.** V2.4 applies six checks to every sentence in the same review records. A confirmed false, unsupported, meaningless, or unnecessary statement blocks finalization at any language score. [Q audit rules](skills/research-kingdom/references/statement-validity.md)
 - **Verification.** Track which materials were checked, which claims are supported, and which gates require more evidence. Compare revisions against the same rubric.
 - **Portfolios.** Deduplicate manuscripts by work ID and record submission stages. A strong overall score and relevant research can qualify a work for key-seat candidacy while the novelty threshold is still pending. Track submission-based rank and approved appointments independently. [Governance rules](skills/research-kingdom/references/governance.md)
 - **Disciplines.** Start with profiles for formal work, experimental science, quantitative social science, engineering and computing, interpretive and qualitative work, or evidence synthesis.
@@ -75,7 +76,7 @@ For an existing research workspace, install the Skill there and copy the relevan
 | `research_methods` | Design, assumptions, derivations and alternative explanations |
 | `research_evidence` | Sources, claim support, integrity gates and verification depth |
 | `research_visuals` | Direct inspection of figures, tables and other displays |
-| `research_language` | Sentence meaning, argument progression, claim–evidence links and source fidelity |
+| `research_language` | Sentence meaning, argument progression, claim–evidence links and the statement validity audit |
 | `research_publication` | Verified publication stages, versions and duplicates |
 | `research_council` | Research responsibilities, nominations and open seats |
 
@@ -89,7 +90,7 @@ python skills/research-kingdom/scripts/audit.py portfolio examples/rain-garden-p
 python skills/research-kingdom/scripts/audit.py language /path/to/language-review
 ```
 
-For an L review, copy the blank records to a private work folder, fill them for the exact manuscript version, then point `language` at that folder. [Language review templates](skills/research-kingdom/assets/language-review) · [Rubric](skills/research-kingdom/references/rubric.md) · [Discipline profiles](skills/research-kingdom/references/discipline-profiles.md) · [Record format](skills/research-kingdom/references/records.md) · [Governance](skills/research-kingdom/references/governance.md)
+For an L and Q review, copy the shared records to a private work folder, fill them for the exact manuscript version, then point `language` at that folder. [Review templates](skills/research-kingdom/assets/language-review) · [Rubric](skills/research-kingdom/references/rubric.md) · [Discipline profiles](skills/research-kingdom/references/discipline-profiles.md) · [Record format](skills/research-kingdom/references/records.md) · [Governance](skills/research-kingdom/references/governance.md)
 
 ## Bonfire BIU integration
 

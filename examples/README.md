@@ -19,9 +19,11 @@ This example uses an invented civil engineering study, two invented prior-work e
 - Both version receipts refer to the same active submission under `SYN-014`. The portfolio counts one work and one active submission. [Submission receipts](governance-record.md#submission-receipt-r1)
 - General of Stormwater Experiments is a suggestion awaiting eligibility verification and owner approval. Minister of Civil Infrastructure is a formal vacancy. The portfolio counts zero appointments. [Suggestion and vacancy](governance-record.md#advisory-suggestion)
 
-## Language and argumentation
+## Language and statement validity
 
-The L-V1.0 example reviews the three sentences below Table 1. It links their claims to the measurements and study limitations, and identifies one wording improvement. The excerpt scores 99.2 and the verified full-text score remains empty. Readiness is `UNKNOWN` because the scope is partial and the independent reader has yet to respond. The example records the source hash for the LF-encoded Git file. [Worked L records](rain-garden-language) · [Language review rules](../skills/research-kingdom/references/language.md)
+The V2.4 example reviews the three sentences below Table 1. It links their claims to the measurements and study limitations, and identifies one wording improvement. The excerpt scores 99.2 on L, and its sentences have evidence for all six Q checks. The full-text results remain `UNKNOWN` because the scope is partial and the independent reader has yet to respond. The example records the source hash for the LF-encoded Git file. [Worked records](rain-garden-language) · [Language review rules](../skills/research-kingdom/references/language.md)
+
+If a revision concluded that the gate reduces overflow in real storms, it would fail Q-T4. The four bench runs do not establish the result in the field. Record the unsupported inference as Q03 with the affected sentence or edge. The open issue blocks finalization regardless of the L score. [Statement validity rules](../skills/research-kingdom/references/statement-validity.md)
 
 ## Run the audits
 

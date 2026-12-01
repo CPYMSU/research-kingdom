@@ -1,4 +1,4 @@
 interface:
   display_name: "Research Kingdom"
   short_description: "Review manuscripts, arguments, and research portfolios"
-  default_prompt: "Use $research-kingdom to review my manuscript, assess its language and argument, and report what it needs for submission."
+  default_prompt: "Use $research-kingdom to review my manuscript, check statement validity and argumentation, and assess its readiness for submission."

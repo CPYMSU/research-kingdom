@@ -1,10 +1,12 @@
-"""Check V2.3/L-V1.0 review ledgers and calculate independent language scores."""
+"""Check L-V1.0 review ledgers and V2.4 language readiness."""
 
 from collections import Counter, defaultdict
 import csv
 from fractions import Fraction
 from pathlib import Path
 import re
+
+from statement_audit import Q_COLUMNS, is_q_issue, score_statement_validity
 
 
 TEMPLATES = Path(__file__).resolve().parents[1] / "assets" / "language-review"
@@ -50,6 +52,8 @@ def read_rows(folder, name, errors, pending):
         return {}
     with (TEMPLATES / path.name).open(encoding="utf-8-sig", newline="") as template:
         expected = set(next(csv.reader(template)))
+    if name == "sentences":
+        expected -= Q_COLUMNS
     rows = {}
     with path.open(encoding="utf-8-sig", newline="") as stream:
         try:
@@ -88,10 +92,9 @@ def score_language(folder, read_json):
     else:
         meta = {}
         pending.append("Missing review.json.")
-    if review_path.is_file() and (
-        meta.get("rubric_version"), meta.get("language_rubric_version")
-    ) != ("V2.3", "L-V1.0"):
-        errors.append("Expected rubric_version V2.3 and language_rubric_version L-V1.0.")
+    version = meta.get("rubric_version")
+    if review_path.is_file() and (version not in ("V2.3", "V2.4") or meta.get("language_rubric_version") != "L-V1.0"):
+        errors.append("Expected rubric_version V2.3 or V2.4 and language_rubric_version L-V1.0.")
 
     def require(row, fields, location):
         for field in fields:
@@ -336,7 +339,8 @@ def score_language(folder, read_json):
         issue_units.update(tables[name])
     issue_units.update(value for value in (meta.get("work_id"), meta.get("review_id")) if isinstance(value, str))
     for uid, row in tables["issues"].items():
-        check_refs(row["unit_id"], issue_units, uid, "unit_id", required=True)
+        if version != "V2.4" or not is_q_issue(row):
+            check_refs(row["unit_id"], issue_units, uid, "unit_id", required=True)
         if row["severity"] not in ("P0", "P1", "P2", "P3"):
             errors.append(f"{uid}: invalid defect severity.")
         if row["status"] not in ("OPEN", "IN_PROGRESS", "RECHECK", "CLOSED"):
@@ -403,8 +407,8 @@ def score_language(folder, read_json):
             if complete[key] is not None and complete[key] < minimum:
                 failures.append(f"{key}: dimension score is below {minimum}.")
         failures.extend(f"{uid}: major chapter score is below 85." for uid in low_chapters)
-    return {
-        "rule_version": "V2.3",
+    result = {
+        "rule_version": "V2.4" if version == "V2.4" else "V2.3",
         "language_version": "L-V1.0",
         "review_id": meta.get("review_id"),
         "language": {
@@ -422,3 +426,12 @@ def score_language(folder, read_json):
             "evidence fidelity and human-reader validation. Academic scores and appointments are independent."
         ),
     }
+    if version == "V2.4":
+        statement_validity = score_statement_validity(folder, meta)
+        language = result["language"]
+        language["base_gate"] = language["gate"]
+        gates = (language["base_gate"], statement_validity["gate"])
+        language["gate"] = "FAIL" if "FAIL" in gates else "UNKNOWN" if "UNKNOWN" in gates else "PASS"
+        result["statement_validity"] = statement_validity
+        result["language_readiness"] = language["gate"]
+    return result
