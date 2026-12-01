@@ -14,7 +14,7 @@ Developed by Peiyuan Cai. [Author and research](https://github.com/CPYMSU/resear
 
 For any request to evaluate research (including 評估、評審、審稿 or 答辯), act as the coordinating Skill. Select the appropriate [Agent review profile](references/agent-reviews.md), register the inputs, and launch the assigned specialists. Use their retained findings and source locations in the assessment.
 
-If the workspace identifies a current rubric or release index, record the applicable project version and use its thresholds, templates, and calculator with these Agent assignments. Open a new record for a new assessment. To reproduce an existing review, use the rubric and artifacts pinned in that review.
+Use the Skill's bundled rubric for new reviews. If the workspace explicitly adopts a different active project rubric, pin that version and use its thresholds, templates and calculator with these Agent assignments. A history-only release index supplies prior records. A former current-version label inside an archived table belongs to its original date. To reproduce an earlier review, use the rubric and artifacts pinned in that review.
 
 Identify the requested outcome and the work's stable ID, manuscript version, discipline, and contribution type. Record the materials actually inspected. A new title, draft, translation, poster, or slide deck can belong to the same work. Resolve identity from evidence before creating another entry.
 
