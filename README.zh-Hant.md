@@ -1,8 +1,31 @@
 # 科研王國 Research Kingdom
 
-[English](README.md) · [試用範例](examples/README.md) · [參與貢獻](CONTRIBUTING.md)
+[English](README.md) · [試審第一案](#科研議會第一案) · [開始試用](#開始試用) · [加入討論](https://github.com/CPYMSU/research-kingdom/discussions)
 
-**邀請全球研究者一起治理自己的科研王國。** 這是一套跨學科的 Codex Skill 和七個專家 Agents，用來審閱稿件、辨認研究的原創貢獻、追蹤投稿與分配研究責任。
+**這篇論文還能主張什麼？** 科研王國讓七個 Codex 專家 Agents 組成你的科研議會。每個判斷都能回到原文、圖表或前人研究，幫你決定下一步該修改、查證還是投稿。由 [@CPYMSU](https://github.com/CPYMSU) 發起與維護。
+
+[![Research Kingdom 科研王國。這篇論文還能主張什麼？](examples/council-challenge.png)](#科研議會第一案)
+
+## 科研議會第一案
+
+輪到你審稿了。一份虛構的雨水花園研究做了四組配對試驗，記錄到的總溢流量少了 14 公升。你發現前人用過同一套導流規則，作者也沒附流量計校準紀錄。哪個結論現在可以保留？
+
+- **A.** 我們發明了這套導流規則。
+- **B.** 在這套小型試驗裝置上，採用導流規則時記錄到的溢流量較少。
+- **C.** 這套導流規則能減少實際暴雨時的溢流量。
+
+<details>
+<summary>揭曉議會判斷</summary>
+
+**B。** 表中採用導流規則時記錄到 34 公升，固定分流時為 48 公升。前人的報告採用了相同規則與比較方式。實地效果仍待驗證，測量查核也要等補齊校準紀錄與不確定性估計才能繼續。
+
+[看原始證據與完整評審](examples/README.md) · [看這篇論文的席位決定](examples/governance-record.md#advisory-suggestion)
+
+</details>
+
+你的學科裡，哪個常見論點最值得挑戰？帶一個可公開或虛構的例子來，告訴我們什麼證據能讓你改變判斷。 [加入討論](https://github.com/CPYMSU/research-kingdom/discussions)
+
+## 怎麼評審
 
 核心問題與原創性各自評分。原創性要和最接近的文獻逐項對照，說清楚哪一步真正增加了知識。每個分數附理由與原文位置，缺少證據的項目標記 NE。資料、推導、圖表與引用的核驗進度也各自保留。
 

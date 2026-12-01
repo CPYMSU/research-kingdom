@@ -1,10 +1,29 @@
 # Research Kingdom
 
-[繁體中文](README.zh-Hant.md) · [Worked example](examples/README.md) · [Contributing](CONTRIBUTING.md)
+[繁體中文](README.zh-Hant.md) · [Try a case](#the-first-case) · [Try it in Codex](#try-it-in-codex) · [Discussions](https://github.com/CPYMSU/research-kingdom/discussions)
 
-**Build a research portfolio you can govern by evidence.** Research Kingdom is a Codex Skill and seven specialist agents for researchers, students, and labs. Review a manuscript, identify its original contribution, keep track of submissions, and assign responsibility for the next research decision.
+**Which claim survives peer review?** Research Kingdom gives your paper a council of seven specialist Codex agents. Follow each judgment back to the manuscript, figure, or prior work that supports it. Then use the findings to decide what to revise, verify, or submit. Created and maintained by [@CPYMSU](https://github.com/CPYMSU).
 
-The project invites researchers in every discipline to test the rubric against their actual methods and contribute better examples. The kingdom is a metaphor for responsibility and open seats. Institutions and teams can name roles in their own terms.
+[![Research Kingdom. Which claim survives peer review? An open-source research council by CPYMSU.](examples/council-challenge.png)](#the-first-case)
+
+## The first case
+
+You have a seat on the council. In this fictional study, a new rain-garden experiment recorded 14 litres less overflow over four paired runs. An earlier report describes the same routing rule. The new study's flowmeter calibration records are missing. Which claim can the authors keep today?
+
+- **A.** We invented the routing rule.
+- **B.** The routing rule yielded less recorded overflow on this bench apparatus.
+- **C.** The routing rule reduces overflow in real storms.
+
+<details>
+<summary>Reveal the council's verdict</summary>
+
+**B.** The table shows 34 L with the routing rule and 48 L with the fixed split. The earlier report describes the same rule and comparison. The bench tests leave field performance open, and the measurement check remains on hold until calibration and uncertainty are available.
+
+[Read the evidence and the full review](examples/README.md) · [See the council's appointment decision](examples/governance-record.md#advisory-suggestion)
+
+</details>
+
+What is one claim your field sees too often, and what evidence would settle it? Bring a public or fictional case and help shape the next council challenge. [Join the discussion](https://github.com/CPYMSU/research-kingdom/discussions)
 
 ## Try it in Codex
 
