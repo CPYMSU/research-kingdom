@@ -20,6 +20,6 @@ This example uses an invented civil engineering study, two invented prior-work e
 From the repository root, run these commands with Python 3.
 
 ```sh
-python .agents/skills/research-kingdom/scripts/audit.py review examples/rain-garden-review.json
-python .agents/skills/research-kingdom/scripts/audit.py portfolio examples/rain-garden-portfolio.json
+python skills/research-kingdom/scripts/audit.py review examples/rain-garden-review.json
+python skills/research-kingdom/scripts/audit.py portfolio examples/rain-garden-portfolio.json
 ```

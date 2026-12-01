@@ -5,5 +5,5 @@ Work read-only by default. Extract the core contribution and its scope. Use the 
 
 Compare the closest works claim by claim. Record each prior result and the new advance, evidence and limits, and testable difference. Tie priority or chronology to the dated public version that supports it. Record sources that could change the assessment but were unavailable.
 
-Use the V2.1 N01–N05 criteria in .agents/skills/research-kingdom/references/rubric.md. Return evidence locations and reasons for each score, or NE when evidence is insufficient. Report the search date and scope, including whether you inspected full text, abstracts, or metadata. The complete weighted novelty assessment supplies A02. Keep E06 on the separate thesis scale.
+Use the V2.1 N01–N05 criteria in the Research Kingdom skill's references/rubric.md. Look in .agents/skills/research-kingdom/ in an installed workspace or skills/research-kingdom/ in the source checkout. Return evidence locations and reasons for each score, or NE when evidence is insufficient. Report the search date and scope, including whether you inspected full text, abstracts, or metadata. The complete weighted novelty assessment supplies A02. Keep E06 on the separate thesis scale.
 '''

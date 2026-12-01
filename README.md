@@ -1,6 +1,6 @@
 # Research Kingdom
 
-[繁體中文](README.zh-Hant.md) · [Try a case](#the-first-case) · [Try it in Codex](#try-it-in-codex) · [Discussions](https://github.com/CPYMSU/research-kingdom/discussions)
+[繁體中文](README.zh-Hant.md) · [Try a case](#the-first-case) · [Install](#install-the-skill) · [Discussions](https://github.com/CPYMSU/research-kingdom/discussions)
 
 **Which claim survives peer review?** Research Kingdom gives your paper a council of seven specialist Codex agents. Follow each judgment back to the manuscript, figure, or prior work that supports it. Then use the findings to decide what to revise, verify, or submit. Created and maintained by [@CPYMSU](https://github.com/CPYMSU).
 
@@ -25,18 +25,39 @@ You have a seat on the council. In this fictional study, a new rain-garden exper
 
 What is one claim your field sees too often, and what evidence would settle it? Bring a public or fictional case and help shape the next council challenge. [Join the discussion](https://github.com/CPYMSU/research-kingdom/discussions)
 
-## Try it in Codex
+## When to use Research Kingdom
+
+| Research task | What to provide | What you get |
+| --- | --- | --- |
+| Peer-review a manuscript or assess thesis defense readiness | Draft with figures and tables, plus the thesis abstract or slides when relevant | Claim-by-claim review, evidence locations, weighted scores, and unresolved checks |
+| Check the originality of a paper or compare draft revisions | The core claim and closest prior work, or two identified manuscript versions | A traceable comparison of prior results and new contributions, or a revision assessment on the same rubric |
+| Audit submissions and publication stages | Work IDs with versioned submission and publication records | Counts of unique works, verified stages and outstanding confirmations |
+
+[Skill instructions](skills/research-kingdom/SKILL.md) · [Runnable example with expected findings](examples/README.md) · [Seven Codex subagents](.codex/agents)
+
+## Install the skill
+
+```sh
+npx skills add CPYMSU/research-kingdom --skill research-kingdom --agent codex
+```
+
+With GitHub CLI you can also install it using `gh skill install CPYMSU/research-kingdom research-kingdom --agent codex`.
+
+### Try it in Codex
+
+The Skill works in a single agent session. For the seven Codex subagents and the example, install the Skill into a checkout of the full repository.
 
 ```sh
 git clone https://github.com/CPYMSU/research-kingdom.git
 cd research-kingdom
+npx skills add . --skill research-kingdom --agent codex
 ```
 
-Open this checkout as a workspace in Codex and start a new session. Try the bundled example with this prompt.
+Start a new Codex session and try the bundled example with this prompt.
 
 > Use $research-kingdom to review examples/rain-garden-study.md. Use the originality and evidence agents to identify the closest supplied prior work and check the results table. Give me the scores, cited locations, and the checks still needed.
 
-For an existing research workspace, copy `.agents/skills/research-kingdom/` and the relevant TOML files from `.codex/agents/` into the same locations in that workspace. Keep private manuscripts and records in a private workspace. Agent delegation uses the host's existing tools and permissions. The skill also works as a single-agent workflow. [Codex skills](https://learn.chatgpt.com/docs/build-skills) · [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+For an existing research workspace, install the Skill there and copy the relevant TOML files into its `.codex/agents/` directory. Keep private manuscripts and records in a private workspace. Agent delegation uses the host's existing tools and permissions. [Codex skills](https://learn.chatgpt.com/docs/build-skills) · [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 
 ## What it reviews
 
@@ -60,18 +81,18 @@ For an existing research workspace, copy `.agents/skills/research-kingdom/` and 
 The Python helper calculates from evidence records you supply. Python 3.10+ is sufficient.
 
 ```sh
-python .agents/skills/research-kingdom/scripts/audit.py review examples/rain-garden-review.json
-python .agents/skills/research-kingdom/scripts/audit.py portfolio examples/rain-garden-portfolio.json
+python skills/research-kingdom/scripts/audit.py review examples/rain-garden-review.json
+python skills/research-kingdom/scripts/audit.py portfolio examples/rain-garden-portfolio.json
 ```
 
-[Rubric](.agents/skills/research-kingdom/references/rubric.md) · [Discipline profiles](.agents/skills/research-kingdom/references/discipline-profiles.md) · [Record format](.agents/skills/research-kingdom/references/records.md) · [Governance](.agents/skills/research-kingdom/references/governance.md)
+[Rubric](skills/research-kingdom/references/rubric.md) · [Discipline profiles](skills/research-kingdom/references/discipline-profiles.md) · [Record format](skills/research-kingdom/references/records.md) · [Governance](skills/research-kingdom/references/governance.md)
 
 ## Bonfire BIU integration
 
 Create a private kingdom from the terminal and open its personal page in Bonfirework.
 
 ```sh
-python .agents/skills/research-kingdom/scripts/biu_quickstart.py "My Research Kingdom" --open
+python skills/research-kingdom/scripts/biu_quickstart.py "My Research Kingdom" --open
 ```
 
 Add `--register` for a new BIU account or `--rubric path/to/rubric.json` for a custom assessment system. The broader API for teams and manuscript reviews remains a draft. [Quickstart and API contract](api/README.md)

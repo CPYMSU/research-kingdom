@@ -35,23 +35,36 @@
 
 ## 開始試用
 
+| 科研任務 | 提供的材料 | 評審結果 |
+| --- | --- | --- |
+| 同行評審、評估學位論文答辯準備度 | 論文、圖表，以及相關摘要或簡報 | 命題與證據位置、評分和待查事項 |
+| 核對原創性、比較修訂稿 | 核心論點和最接近的文獻，或兩個明確版本 | 既有成果與新增貢獻的對照，或用同一套標準比較修訂前後 |
+| 核對投稿與發表狀態 | 作品編號與各版本的投稿或出版憑證 | 去重後的作品數、已核實狀態和待確認事項 |
+
+```sh
+npx skills add CPYMSU/research-kingdom --skill research-kingdom --agent codex
+```
+
+可以由單一 Agent 使用 Skill。要試用七位 Codex 專家 Agents 和範例，請下載完整倉庫並安裝 Skill。
+
 ```sh
 git clone https://github.com/CPYMSU/research-kingdom.git
 cd research-kingdom
+npx skills add . --skill research-kingdom --agent codex
 ```
 
 在 Codex 開啟這個資料夾並開始新對話。可以直接輸入這段提示。
 
 > 使用 $research-kingdom 審閱 examples/rain-garden-study.md。請原創性與證據 Agents 各自檢查最接近的既有研究和結果表，列出分數、引用位置與待核驗事項。
 
-要在既有研究工作區使用，可將 `.agents/skills/research-kingdom/` 和需要的 `.codex/agents/` 設定放到對應目錄。倉庫範例是合成資料。自己的未公開論文與評審紀錄可以保存在私人工作區。 [評審標準](.agents/skills/research-kingdom/references/rubric.md) · [學科指南](.agents/skills/research-kingdom/references/discipline-profiles.md)
+要在既有研究工作區使用，請在該工作區安裝 Skill，再視需要將專家設定複製到 `.codex/agents/`。倉庫範例是合成資料。自己的未公開論文與評審紀錄可以保存在私人工作區。 [評審標準](skills/research-kingdom/references/rubric.md) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
 
 ## Bonfire BIU API
 
 在終端機建立自己的科研王國，並直接開啟 Bonfirework 專頁。
 
 ```sh
-python .agents/skills/research-kingdom/scripts/biu_quickstart.py "我的科研王國" --open
+python skills/research-kingdom/scripts/biu_quickstart.py "我的科研王國" --open
 ```
 
 已有 BIU 帳號可在終端機登入。新用戶加上 `--register` 即可在同一流程註冊。加上 `--rubric path/to/rubric.json` 可帶入自訂評估體系。專頁會檢查 BIU 登入狀態。 [快速通道與 API 規格](api/README.md)

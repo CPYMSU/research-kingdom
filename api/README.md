@@ -5,7 +5,7 @@
 Create your private Research Kingdom with Python 3.10 or later. The command prints a personal Bonfirework link. Add `--open` to open it in your browser.
 
 ```sh
-python .agents/skills/research-kingdom/scripts/biu_quickstart.py "My Research Kingdom" --open
+python skills/research-kingdom/scripts/biu_quickstart.py "My Research Kingdom" --open
 ```
 
 Use your BIU username and password at the terminal prompts. The password prompt hides input. To create a new BIU account in the same terminal flow, run the command with `--register`. You can include `--username my-name` to skip the username prompt. The first browser visit asks for normal BIU sign-in if the browser has no active BIU session.
@@ -25,7 +25,7 @@ Repeated creation with the same initial settings returns the existing page. If a
 To change the assessment system later, pass the identifier from your page's `kingdom` parameter and the updated rubric file. Bonfire creates a new rubric version for that kingdom.
 
 ```sh
-python .agents/skills/research-kingdom/scripts/biu_quickstart.py --kingdom YOUR_KINGDOM_UUID --rubric path/to/rubric.json --open
+python skills/research-kingdom/scripts/biu_quickstart.py --kingdom YOUR_KINGDOM_UUID --rubric path/to/rubric.json --open
 ```
 
 ## Draft full API

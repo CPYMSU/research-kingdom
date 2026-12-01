@@ -3,8 +3,8 @@
 Run from the repository root with Python 3.10 or newer. The script reads a UTF-8 JSON object and writes a JSON result. Invalid input reports a field or reason and exits with code 2.
 
 ```sh
-python .agents/skills/research-kingdom/scripts/audit.py review examples/rain-garden-review.json
-python .agents/skills/research-kingdom/scripts/audit.py portfolio examples/rain-garden-portfolio.json
+python skills/research-kingdom/scripts/audit.py review examples/rain-garden-review.json
+python skills/research-kingdom/scripts/audit.py portfolio examples/rain-garden-portfolio.json
 ```
 
 ## Review record

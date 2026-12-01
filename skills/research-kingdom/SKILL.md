@@ -1,6 +1,11 @@
 ---
 name: research-kingdom
-description: Review research manuscripts, compare draft revisions, assess originality and figures, or govern a research portfolio with evidence-linked scores, submission records, and research role nominations. Use for academic papers, theses, research artifacts, and portfolio reviews across disciplines.
+description: Review an academic paper, thesis, or dissertation and assess defense readiness. Use for peer-review feedback, comparing manuscript revisions, checking novelty against the closest prior work, tracing claims to data and figures, or auditing a research portfolio and its publication stages. Produces evidence-linked scores and specific checks still needed.
+license: MIT
+metadata:
+  author: CPYMSU
+  version: "0.2.2"
+  source: https://github.com/CPYMSU/research-kingdom
 ---
 
 # Research Kingdom
