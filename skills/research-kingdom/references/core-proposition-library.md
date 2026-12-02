@@ -1,4 +1,4 @@
-# Core proposition writing library
+# Core proposition writing library V1.1
 
 Read this library after forming an independent interpretation of the manuscript. Select a case by the reader's question, economic mechanism or kind of evidence. Read the complete passage and its source scope. Borrow a way of reasoning or explaining that serves the current paper. Use the current manuscript's own evidence, theory and literature to support its claims.
 
@@ -18,7 +18,7 @@ These moves can be combined, reordered or expanded. Use the ones that earn their
 
 ## Published research examples
 
-The Chinese and English passages in each entry are editorial syntheses from the supplied MK Core Proposition Library V1.0. Each links to its underlying research and records the source coverage. Coverage ranges from an abstract or excerpt to the portions of the article described in the case. Use the original research to verify a claim or cite it directly. The year identifies the prize context for the research. The collection samples papers from 2006–2025. [Official award list](https://www.nobelprize.org/prizes/lists/all-nobel-prizes/all/)
+The Chinese and English passages are the rewritten editorial syntheses from MK Core Proposition Library V1.1. Both languages develop the claim with its evidence, economic reasoning and limits in full. V1.1 uses the same 20 papers and recorded source coverage as V1.0. Each entry links to the underlying research and describes which parts were consulted. Use the original research to verify a claim or cite it directly. The year identifies the prize context for the research. The collection samples papers from 2006–2025. [Official award list](https://www.nobelprize.org/prizes/lists/all-nobel-prizes/all/)
 
 | Case | Economic question or explanatory move | Evidence |
 | --- | --- | --- |
