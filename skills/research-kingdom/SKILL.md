@@ -1,10 +1,10 @@
 ---
 name: research-kingdom
-description: Coordinate specialist Agents for peer review, research quality, manuscript comparisons, academic language, and submission or defense readiness. Use to calibrate a discipline-specific rubric or audit research and publication records.
+description: Coordinate specialist Agents for peer review, research output quality, manuscript comparisons, academic language, and submission or defense readiness. Use for an independent qualitative review of a research deliverable, discipline calibration, or publication and research record audits.
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.0.3"
+  version: "1.1.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -13,6 +13,8 @@ metadata:
 Developed by Peiyuan Cai. [Author and research](https://github.com/CPYMSU/research-kingdom#author-and-research)
 
 For 評估、評審、審稿、打分、答辯 or a request to explain the core proposition, use read-only evaluation. Select the [Agent review profile](references/agent-reviews.md), register the inputs, and launch the applicable specialists. A request for committee interpretation, a revision plan, or writing uses the separate [seven-expert committee](references/creative-committee.md). Follow the [active authority rules](references/review-rules.md).
+
+For an explicit request for 成果質量覆核 or `result-quality-review`, use the independent [Research Output Quality Review Team](references/result-quality-review.md). Its six roles review a locked deliverable against applicable research and the closest scholarship, then produce one qualitative report. Reserve this for author-requested review of a consequential finished result or candidate. Locate any applicable approved proposition and keep the reviewed artifact and its approval status distinct.
 
 Use the Skill's bundled rubric for new reviews. If the workspace explicitly adopts a different active project rubric, pin that version and use its thresholds, templates and calculator with these Agent assignments. A history-only release index supplies prior records. A former current-version label inside an archived table belongs to its original date. To reproduce an earlier review, use the rubric and artifacts pinned in that review.
 

@@ -5,7 +5,9 @@ import argparse
 import hashlib
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 PROTOCOL = "research-kingdom/agents/1"
 EVALUATION_POLICY = "MK-V2.5-2026-12-03-L3"
@@ -65,6 +67,9 @@ CLAIM_CHECKS = ("overclaiming", "underclaiming")
 MK_NARRATIVE = "mk-economics"
 NARRATIVE_CHECKS = ("abstract", "introduction", "discussion", "flow", "boundaries")
 FINAL_STATUSES = ("PASS", "FAIL", "UNKNOWN")
+QUALITY_PROTOCOL = "research-kingdom/result-quality-review/1"
+QUALITY_SLOTS = ("index", "findings", "literature", "concepts", "synthesis", "lead")
+QUALITY_MODES = ("INDEPENDENT", "SHARED", "PROVISIONAL")
 
 
 def digest(path):
@@ -417,6 +422,229 @@ def validate(record, folder, require_final=False, require_narrative=None):
     return result
 
 
+def quality_plan(deliverables, version, scope, sources=(), missing_sources=(), creator_run="", mode="PROVISIONAL"):
+    record = {
+        "protocol": QUALITY_PROTOCOL,
+        "deliverable": {"version": version, "files": [descriptor(path) for path in deliverables]},
+        "scope": scope,
+        "sources": [descriptor(path) for path in sources],
+        "missing_sources": list(missing_sources),
+        "creator_run": creator_run,
+        "mode": mode,
+        "runs": {slot: {"role": f"research_quality_{slot}", "run_id": "", "reply": {}} for slot in QUALITY_SLOTS},
+        "lead_first": {},
+        "lead_handoff": {},
+        "report": {},
+    }
+    quality_inputs(record, Path.cwd())
+    return record
+
+
+def quality_reported(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def quality_file(item, folder):
+    if not isinstance(item, dict) or not quality_reported(item.get("path")):
+        raise ValueError("record the retained file path and SHA-256")
+    path = (folder / item["path"]).resolve(strict=True)
+    if not path.is_file() or path.stat().st_size == 0:
+        raise ValueError(f"missing or empty file {item['path']}")
+    if digest(path) != item.get("sha256"):
+        raise ValueError(f"file differs from recorded SHA-256: {item['path']}")
+    return path, item["sha256"]
+
+
+def quality_inputs(record, folder):
+    if not isinstance(record, dict) or record.get("protocol") != QUALITY_PROTOCOL:
+        raise ValueError("Unknown result-quality review protocol.")
+    deliverable = record.get("deliverable")
+    sources = record.get("sources")
+    missing = record.get("missing_sources")
+    if (
+        not isinstance(deliverable, dict) or not quality_reported(deliverable.get("version"))
+        or not isinstance(deliverable.get("files"), list) or not deliverable["files"]
+        or not quality_reported(record.get("scope")) or record.get("mode") not in QUALITY_MODES
+        or not isinstance(record.get("creator_run"), str)
+        or not isinstance(sources, list) or not isinstance(missing, list) or not all(map(quality_reported, missing))
+    ):
+        raise ValueError("Record the deliverable version and files, scope, mode and supporting source inventory.")
+    files = [quality_file(item, folder) for item in deliverable["files"] + sources]
+    if len({path for path, _ in files}) != len(files):
+        raise ValueError("Register each deliverable or supporting file once.")
+    return files
+
+
+def quality_lead_binding(record):
+    deliverable = record["deliverable"]
+    return {"version": deliverable["version"], "sha256": [item["sha256"] for item in deliverable["files"]]}
+
+
+def quality_review_handoff(runs):
+    return {
+        slot: {"run_id": runs[slot]["run_id"], "sha256": runs[slot]["reply"]["sha256"]}
+        for slot in QUALITY_SLOTS[:-1]
+    }
+
+
+def quality_validate(record, folder):
+    inputs = quality_inputs(record, folder)
+    paths = {path for path, _ in inputs}
+    hashes = {sha for _, sha in inputs}
+    errors = []
+    pending = []
+    runs = record.get("runs")
+    if not isinstance(runs, dict) or set(runs) != set(QUALITY_SLOTS):
+        raise ValueError("Keep the six result-quality role assignments.")
+
+    def retain(item, label, *, verbatim_report=None):
+        try:
+            retained = quality_file(item, folder)
+            path, sha = retained
+            if retained == verbatim_report:
+                return retained
+            if path in paths or sha in hashes:
+                raise ValueError("separate original content required")
+            paths.add(path)
+            hashes.add(sha)
+            return retained
+        except (OSError, RuntimeError, ValueError) as exc:
+            errors.append(f"{label}: {exc}")
+            return None
+
+    replies = {}
+    creator = record["creator_run"].strip()
+    seen = set()
+    for slot in QUALITY_SLOTS:
+        row = runs[slot]
+        if not isinstance(row, dict) or row.get("role") != f"research_quality_{slot}":
+            raise ValueError(f"Incorrect result-quality assignment for {slot}.")
+        identity = row.get("run_id")
+        if not quality_reported(identity) or not row.get("reply"):
+            pending.append(f"{slot}: retain the actual run identity and original reply.")
+            continue
+        identity = identity.strip()
+        if record["mode"] == "INDEPENDENT" and identity in seen:
+            errors.append(f"{slot}: independent assignments require distinct actual runs.")
+        seen.add(identity)
+        replies[slot] = retain(row["reply"], slot)
+
+    lead = runs["lead"].get("run_id")
+    lead = lead.strip() if quality_reported(lead) else ""
+    first = record.get("lead_first")
+    isolated = False
+    first_run = ""
+    if first:
+        if not isinstance(first, dict) or not quality_reported(first.get("run_id")):
+            raise ValueError("Record the lead first-reading identity.")
+        first_run = first["run_id"].strip()
+        first_reply = retain(first.get("reply"), "lead first reading")
+        if first.get("deliverable") != quality_lead_binding(record) or not quality_reported(first.get("sealed_at")):
+            errors.append("Lead first reading differs from the sealed deliverable version.")
+        if lead and lead != first_run:
+            errors.append("Use the same lead run for the first reading and final reply.")
+        isolated = first_reply is not None and first.get("deliverable_only") is True
+    if creator and creator in (first_run, lead):
+        errors.append("The deliverable creator and review lead need distinct runs.")
+
+    handoff = record.get("lead_handoff")
+    if handoff and (
+        not all(replies.get(slot) for slot in QUALITY_SLOTS[:-1]) or handoff != quality_review_handoff(runs)
+    ):
+        errors.append("Lead handoff differs from the five retained specialist replies.")
+    if record.get("report"):
+        retain(record["report"], "report", verbatim_report=replies.get("lead"))
+    else:
+        pending.append("Retain the delivered report.")
+
+    mode = record["mode"]
+    if mode == "INDEPENDENT":
+        if not isolated:
+            pending.append("Lead isolation requires a sealed deliverable-only first reading.")
+        if not handoff:
+            pending.append("Confirm that the same lead received the five original specialist readings before the final reply.")
+    status = "FINAL" if mode == "INDEPENDENT" else mode
+    if errors:
+        status = "INVALID"
+    elif pending:
+        status = "PARTIAL"
+    return {
+        "status": status, "declared_mode": mode, "version": record["deliverable"]["version"],
+        "scope": record["scope"], "unavailable_sources": record["missing_sources"], "issues": errors + pending,
+    }
+
+
+def quality_seal(record, folder, lead_run, first_read, deliverable_only):
+    quality_inputs(record, folder)
+    if not quality_reported(lead_run) or record["creator_run"].strip() == lead_run.strip():
+        raise ValueError("Use the actual lead run, distinct from the recorded creator.")
+    seal = {"run_id": lead_run, "reply": descriptor(first_read), "deliverable_only": deliverable_only,
+            "deliverable": quality_lead_binding(record)}
+    existing = record.get("lead_first")
+    if existing:
+        if any(existing.get(key) != value for key, value in seal.items()):
+            raise ValueError("Keep the original sealed lead reading.")
+        return
+    if record["runs"]["lead"].get("reply"):
+        raise ValueError("Seal the first reading before recording the lead's final reply.")
+    record["lead_first"] = {**seal, "sealed_at": datetime.now(timezone.utc).isoformat()}
+
+
+def quality_finish(record, folder, replies, lead_saw_findings, report):
+    quality_inputs(record, folder)
+    runs = record["runs"]
+    previous_final = bool(runs["lead"].get("reply"))
+    for slot, identity, path in replies:
+        if slot not in QUALITY_SLOTS or not quality_reported(identity):
+            raise ValueError(f"Use a planned role slot and an actual run identity: {slot}")
+        row = runs[slot]
+        item = descriptor(Path(path))
+        if row.get("reply") and (row["reply"] != item or row.get("run_id") != identity):
+            raise ValueError(f"Keep the original retained {slot} reply and run identity.")
+        row.update(run_id=identity, reply=item)
+    if lead_saw_findings:
+        if not all(runs[slot].get("reply") for slot in QUALITY_SLOTS[:-1]):
+            raise ValueError("Retain the five original specialist replies before recording their handoff.")
+        handoff = quality_review_handoff(runs)
+        existing_handoff = record.get("lead_handoff")
+        if existing_handoff and existing_handoff != handoff:
+            raise ValueError("Keep the original five replies recorded in the lead handoff.")
+        if previous_final and not existing_handoff:
+            raise ValueError("Record the handoff before or with the lead's final reply.")
+        record["lead_handoff"] = handoff
+    if report:
+        item = descriptor(report)
+        if record.get("report") and record["report"] != item:
+            raise ValueError("Keep the original retained report.")
+        record["report"] = item
+
+
+def update_quality_record(args):
+    path = args.record.resolve(strict=True)
+    lock = path.with_name(f".{path.name}.lock")
+    lock.touch(exist_ok=False)
+    temporary = None
+    try:
+        record = json.loads(path.read_text(encoding="utf-8-sig"))
+        if args.action == "quality-seal":
+            quality_seal(record, path.parent, args.lead_run, args.first_read, args.deliverable_only)
+        else:
+            quality_finish(record, path.parent, args.reply, args.lead_saw_findings, args.report)
+        result = quality_validate(record, path.parent)
+        if result["status"] == "INVALID":
+            raise ValueError("\n".join(result["issues"]))
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+            temporary = Path(stream.name)
+            json.dump(record, stream, indent=2, ensure_ascii=False)
+            stream.write("\n")
+        temporary.replace(path)
+        return result
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+        lock.unlink()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
@@ -439,6 +667,27 @@ def main():
     check.add_argument("record", type=Path)
     check.add_argument("--require-final", action="store_true", help="verify FR-V1.0 for a pinned historical review")
     check.add_argument("--require-narrative", choices=(MK_NARRATIVE,), help="require the MK economics narrative checks")
+    quality = sub.add_parser("quality-plan", help="lock the result deliverable and plan the six quality roles")
+    quality.add_argument("--deliverable", action="append", type=Path, required=True)
+    quality.add_argument("--version", required=True)
+    quality.add_argument("--scope", required=True)
+    quality.add_argument("--source", type=Path, action="append", default=[])
+    quality.add_argument("--missing-source", action="append", default=[], metavar="LABEL")
+    quality.add_argument("--creator-run", default="", metavar="ID")
+    quality.add_argument("--mode", choices=QUALITY_MODES, default="PROVISIONAL")
+    quality.add_argument("--out", type=Path)
+    seal = sub.add_parser("quality-seal", help="retain the original lead reading before the findings handoff")
+    seal.add_argument("record", type=Path)
+    seal.add_argument("--lead-run", required=True, metavar="ID")
+    seal.add_argument("--first-read", type=Path, required=True)
+    seal.add_argument("--deliverable-only", action="store_true", help="attest to a fresh lead with only the locked deliverable")
+    finish = sub.add_parser("quality-finish", help="retain actual role replies, the host's handoff record and the report")
+    finish.add_argument("record", type=Path)
+    finish.add_argument("--reply", action="append", nargs=3, default=[], metavar=("SLOT", "RUN_ID", "FILE"))
+    finish.add_argument("--lead-saw-findings", action="store_true", help="attest that the lead received the five specialist replies")
+    finish.add_argument("--report", type=Path)
+    quality_check = sub.add_parser("quality-check", help="verify retained result-quality inputs and replies")
+    quality_check.add_argument("record", type=Path)
     args = parser.parse_args()
     try:
         if args.action == "plan":
@@ -450,16 +699,28 @@ def main():
                 path = getattr(args, name)
                 if path:
                     result[name] = descriptor(path)
-            if args.out:
-                with args.out.open("x", encoding="utf-8") as stream:
-                    json.dump(result, stream, indent=2, ensure_ascii=False)
-                    stream.write("\n")
+        elif args.action == "quality-plan":
+            result = quality_plan(args.deliverable, args.version, args.scope, args.source, args.missing_source,
+                                  args.creator_run, args.mode)
+        elif args.action in ("quality-seal", "quality-finish"):
+            result = update_quality_record(args)
+        elif args.action == "quality-check":
+            record = json.loads(args.record.read_text(encoding="utf-8-sig"))
+            result = quality_validate(record, args.record.resolve().parent)
         else:
             record = json.loads(args.record.read_text(encoding="utf-8-sig"))
             result = validate(record, args.record.resolve().parent, args.require_final, args.require_narrative)
+        if args.action in ("plan", "quality-plan") and args.out:
+            with args.out.open("x", encoding="utf-8") as stream:
+                json.dump(result, stream, indent=2, ensure_ascii=False)
+                stream.write("\n")
         print(json.dumps(result, indent=2, ensure_ascii=True))
-    except (OSError, ValueError) as exc:
+    except (OSError, RuntimeError, ValueError) as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")
+    if args.action == "quality-check":
+        return int(result["status"] in ("PARTIAL", "INVALID"))
+    if args.action.startswith("quality-"):
+        return 0
     return 0 if args.action == "plan" or result["workflow"] == "COMPLETE" else 1
 
 
