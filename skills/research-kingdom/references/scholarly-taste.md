@@ -1,4 +1,4 @@
-# Economic Judgment & Scholarly Taste Committee
+# Economic Judgment & Scholarly Taste Committee V1.1
 
 The committee gives the final qualitative recommendation on a full economics paper, thesis, or research proposal. Its central question is whether an economist learns something useful and well supported from reading the work. It draws on the technical final review and existing rubric. Use its seven questions to reach a judgment and reuse real findings rather than creating scores or additional acceptance thresholds.
 
@@ -7,6 +7,12 @@ The committee gives the final qualitative recommendation on a full economics pap
 1. Register the exact manuscript, figures, appendices, and review scope. Use the pinned rule version for a reproduced review. Give a fresh committee Agent the material and intended readership, then have it preserve its first reading of the question, claim, memorable result, and point of confusion. Withhold earlier reviews, grades and requested edits until that note is recorded. Disclose any earlier exposure. This step is separate from the six-question formal independent reader test.
 2. Give the committee the same-version methods and evidence, Claims & Boundaries Ledger, CP/G/R/L/Q/W decisions as applicable, final manuscript review, original reader results, and the history of requested revisions. Compare the first reading with the actual evidence. For a proposal or excerpt, identify the limits of the material and give the judgment the scope supports.
 3. Compare earlier demands with the core contribution and reader's needs. Keep requests that repair a real defect, narrow demands to the smallest useful change, and recommend withdrawing demands that erase supported meaning or add work without a decision it could change. Leave the historical review record intact. Point genuine technical or integrity problems to the existing audits.
+
+## Calibrate against relevant research
+
+After preserving the first reading and forming the manuscript's CP, use the [Nobel case library and research directions](nobel-calibration.md). Select one to three cases that share a question, mechanism, or evidence strategy, and read each case through its limits and sources. When no direct case fits, explain the gap and use closer primary literature. Keep the manuscript's novelty tied to its closest research and the strength of its own evidence.
+
+Immediately after explaining the work's new knowledge, give a short scholarly taste calibration subsection. Record the case IDs or closer publications, the precise point of comparison, the difference in setting or evidence, and the smallest useful change or reason to stop. Use T01–T08 to describe a contribution qualitatively. The manuscript's CP, evidence, and applicable formal checks determine its academic and readiness decisions.
 
 | Question | What to examine |
 | --- | --- |

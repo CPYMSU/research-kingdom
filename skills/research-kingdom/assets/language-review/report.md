@@ -25,4 +25,6 @@
 
 [State what the independent reader understood and missed. Record the six-question result. Explain where gaps in the manuscript changed understanding. Summarize the four final checks, their evidence, and priority repairs.]
 
+[For an economics committee review, report the manuscript's new understanding and the scholarly taste calibration. Name one to three applicable case IDs or explain the closer primary literature used. Give the transferable mechanism, boundary, manuscript's distinct gain, and minimal revision or reason to stop.]
+
 [Show L, Q and W, joint text acceptance, academic gates, and readiness separately. Give the next verification for any unknown outcome.]

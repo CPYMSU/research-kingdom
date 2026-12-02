@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research quality, man
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "0.6.0"
+  version: "0.7.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -46,7 +46,7 @@ Have a separate council reviewer use [W-V1.0](references/economic-narrative.md) 
 
 Complete the [final manuscript review](references/final-review.md) after specialist, L/Q/W and independent reader findings. Report whether the core claim is explicit, what it changes in practice, whether the entire argument is understandable, and which expressions compress or skip reasoning. Give evidence and a focused repair for each defect. Run the Agent checker with `--require-final` on the same source. Report formal READY only after the joint text, final review, and applicable academic and venue gates pass. Report scores, publication history, and appointments independently.
 
-For economics, hand those technical findings to the separate committee only after it records its initial reading of the locked manuscript. Report its judgment on the reader's new understanding and its reasons to keep the work, repair it, verify it or reframe it. Distinguish a qualitative recommendation to stop editing from formal readiness. Use the existing issue IDs and keep the applicable formal decisions intact.
+For economics, hand technical findings and the [V1.1 Nobel case library](references/nobel-calibration.md) to the separate committee after it records its initial reading of the locked manuscript. Form the manuscript's CP before using the library. Discuss one to three relevant research cases or explain why closer primary literature is a better comparison. Report the reader's new understanding and the reasons to keep, revise, verify, or reframe the work. Report the qualitative recommendation separately from formal readiness and use existing issue IDs.
 
 ## Delegate independent work
 
