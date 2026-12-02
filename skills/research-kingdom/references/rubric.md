@@ -4,7 +4,7 @@ Choose a rubric and version before scoring. These defaults support review within
 
 ## Core proposition (V2.2)
 
-These rules apply to V2.2 through V2.4. Put the core proposition before scoring in a full review. Use the heading `<work ID> | Core Proposition` and write one self-contained paragraph. Bold the opening claim and the closing implication. Use the same paragraph as the basis for the originality assessment and adapt its supporting detail to the discipline and claim. When asked only for the core proposition, return its heading and paragraph.
+These rules apply from V2.2 through V2.5. Put the core proposition before scoring in a full review. Use the heading `<work ID> | Core Proposition` and write one self-contained paragraph. Bold the opening claim and the closing implication. Use the same paragraph as the basis for the originality assessment and adapt its supporting detail to the discipline and claim. When asked only for the core proposition, return its heading and paragraph.
 
 | ID | Layer | What to check |
 |---|---|---|
@@ -17,7 +17,7 @@ These rules apply to V2.2 through V2.4. Put the core proposition before scoring 
 
 Record each check as sufficient, partial, missing, or NE. Cite an exact locator for supported or partial findings and explain gaps or unavailable evidence. Use these checks when judging A01 or E05, comparing novelty, and tracing G2, G3, and G5 to evidence. Record completeness separately from weighted scores.
 
-## Default article review · V2.1–V2.4
+## Default article review · V2.1–V2.5
 
 | ID | Dimension | Weight | Evidence to look for |
 |---|---|---:|---|
@@ -83,7 +83,7 @@ Use 5 for fully evidenced, 4 for substantially met, 3 for partially met, 2 for a
 
 ## Language, argumentation, and statement validity
 
-New V2.4 reviews combine the L-V1.1 academic language assessment, which includes the independent Agent reader test, with the Q-V1.0 statement validity gate. Internal submission or defense readiness requires both to pass alongside the applicable academic checks. Use findings from L to inform E15 and E16 where applicable, using the thesis's original 0–5 scale. Route substantive claim, reasoning, and evidence defects to the appropriate academic gates. [Language review workflow and thresholds](language.md) · [Statement validity tests and issue codes](statement-validity.md)
+V2.5 text acceptance requires L-V1.1, Q-V1.0 and W-V1.0. L includes the independent Agent reader test. W checks both directions of evidence fidelity and traces necessary content from the evidence to the source passages. Apply these alongside the applicable academic checks for internal submission or defense readiness. Use findings from L to inform E15 and E16 on the existing 0–5 scale. Route substantive claim, reasoning, and evidence defects to the appropriate academic gates. [Language review](language.md) · [Statement validity](statement-validity.md) · [Narrative and claim preservation](economic-narrative.md)
 
 ## Scores and verification
 

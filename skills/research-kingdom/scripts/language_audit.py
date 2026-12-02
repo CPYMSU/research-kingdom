@@ -1,4 +1,4 @@
-"""Check L-V1.0 and L-V1.1 review ledgers and V2.4 language readiness."""
+"""Check language ledgers and versioned text acceptance."""
 
 from collections import Counter, defaultdict
 import csv
@@ -54,6 +54,8 @@ def read_rows(folder, name, errors, pending):
         expected = set(next(csv.reader(template)))
     if name == "sentences":
         expected -= Q_COLUMNS
+    if name == "issues":
+        expected -= {"direction", "related_gates", "expected_location", "ledger_id"}
     rows = {}
     with path.open(encoding="utf-8-sig", newline="") as stream:
         try:
@@ -194,14 +196,15 @@ def score_language(folder, read_json):
         meta = {}
         pending.append("Missing review.json.")
     version = meta.get("rubric_version")
+    statement_required = version in ("V2.4", "V2.5")
     language_version = meta.get("language_rubric_version") if has_metadata else "L-V1.0"
     required_reader_kind = None
     if language_version == "L-V1.0" and (version in ("V2.3", "V2.4") or not has_metadata):
         required_reader_kind = "HUMAN"
-    elif language_version == "L-V1.1" and version == "V2.4":
+    elif language_version == "L-V1.1" and statement_required:
         required_reader_kind = "AGENT"
     else:
-        errors.append("Expected V2.3 with L-V1.0, or V2.4 with L-V1.0 or L-V1.1.")
+        errors.append("Expected V2.3 with L-V1.0, V2.4 with L-V1.0 or L-V1.1, or V2.5 with L-V1.1.")
 
     def require(row, fields, location):
         for field in fields:
@@ -442,7 +445,8 @@ def score_language(folder, read_json):
         issue_units.update(tables[name])
     issue_units.update(value for value in (meta.get("work_id"), meta.get("review_id")) if isinstance(value, str))
     for uid, row in tables["issues"].items():
-        if version != "V2.4" or not is_q_issue(row):
+        narrative_issue = version == "V2.5" and re.fullmatch(r"W0[1-6]", row["code"])
+        if not narrative_issue and (not statement_required or not is_q_issue(row)):
             check_refs(row["unit_id"], issue_units, uid, "unit_id", required=True)
         if row["severity"] not in ("P0", "P1", "P2", "P3"):
             errors.append(f"{uid}: invalid defect severity.")
@@ -452,7 +456,7 @@ def score_language(folder, read_json):
         closed = row["status"] == "CLOSED" and all(row[key] not in UNSCORED for key in fields)
         if row["status"] == "CLOSED":
             require(row, fields, uid)
-        if row["severity"] in ("P0", "P1") and not closed:
+        if not narrative_issue and row["severity"] in ("P0", "P1") and not closed:
             open_high.append(uid)
     if open_high:
         failures.append(f"Unclosed P0/P1 defects: {', '.join(open_high)}.")
@@ -473,7 +477,7 @@ def score_language(folder, read_json):
                 failures.append(f"{key}: dimension score is below {minimum}.")
         failures.extend(f"{uid}: major chapter score is below 85." for uid in low_chapters)
     result = {
-        "rule_version": "V2.4" if version == "V2.4" else "V2.3",
+        "rule_version": version if statement_required else "V2.3",
         "language_version": language_version,
         "review_id": meta.get("review_id"),
         "language": {
@@ -491,7 +495,7 @@ def score_language(folder, read_json):
             "evidence fidelity and human-reader validation. Academic scores and appointments are independent."
         ),
     }
-    if version == "V2.4":
+    if statement_required:
         statement_validity = score_statement_validity(folder, meta)
         language = result["language"]
         language["reader_test"] = reader_test
@@ -506,4 +510,11 @@ def score_language(folder, read_json):
                 "and independent Agent reader provenance. See language.reader_test.gate for the reader result. "
                 "Academic scores and appointments are independent."
             )
+    if version == "V2.5":
+        from narrative_audit import audit_narrative
+
+        narrative = audit_narrative(folder, meta)
+        gates = (result["language_readiness"], narrative["gate"])
+        acceptance = "FAIL" if "FAIL" in gates else "UNKNOWN" if "UNKNOWN" in gates else "PASS"
+        result.update(narrative=narrative, text_acceptance=acceptance, language_readiness=acceptance)
     return result

@@ -1,6 +1,7 @@
 """Synthetic regression checks for the independent language rubric."""
 
 import csv
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -84,10 +85,10 @@ class LanguageAuditTests(unittest.TestCase):
         self.assertEqual(result["language"]["gate"], "PASS")
 
     def test_current_template_and_worked_excerpt_leave_independent_reader_unverified(self):
-        for path in (TEMPLATES, EXAMPLES / "rain-garden-language"):
+        for path, version in ((TEMPLATES, "V2.5"), (EXAMPLES / "rain-garden-language", "V2.4")):
             with self.subTest(path=path):
                 result = score_language(path, read_json)
-                self.assertEqual(result["rule_version"], "V2.4")
+                self.assertEqual(result["rule_version"], version)
                 self.assertEqual(result["language_version"], "L-V1.1")
                 self.assertEqual(result["structural_errors"], [])
                 self.assertIsNone(result["language"]["reader_total"])
@@ -95,6 +96,70 @@ class LanguageAuditTests(unittest.TestCase):
                 self.assertEqual(result["language"]["reader_test"]["required_kind"], "AGENT")
                 self.assertEqual(result["statement_validity"]["gate"], "UNKNOWN")
                 self.assertEqual(result["language_readiness"], "UNKNOWN")
+
+    def test_v25_l_and_q_pass_cannot_cover_missing_w(self):
+        self.complete_synthetic_agent_fixture()
+        self.write_metadata(rubric_version="V2.5")
+        result = self.calculate()
+        self.assertEqual(result["language"]["base_gate"], "PASS")
+        self.assertEqual(result["statement_validity"]["gate"], "PASS")
+        self.assertEqual(result["narrative"]["gate"], "UNKNOWN")
+        self.assertEqual(result["text_acceptance"], "UNKNOWN")
+
+    def test_v25_confirmed_omission_blocks_passing_l_and_q(self):
+        self.complete_synthetic_agent_fixture()
+        draft = self.path / "draft.txt"
+        draft.write_text("Synthetic draft with a missing required finding.", encoding="utf-8")
+        digest = hashlib.sha256(draft.read_bytes()).hexdigest()
+
+        def rows(name, data):
+            with (TEMPLATES / f"{name}.csv").open(encoding="utf-8") as template:
+                fields = next(csv.reader(template))
+            path = self.path / f"{name}.csv"
+            with path.open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=fields)
+                writer.writeheader()
+                writer.writerows(data)
+            return hashlib.sha256(path.read_bytes()).hexdigest()
+
+        ledger_hash = rows("claims_boundaries_ledger", [{
+            "ledger_id": "CB1", "branch_ids": "B1", "cp_ids": "CP03", "role": "FACT",
+            "importance": "REQUIRED", "importance_basis": "Primary measured comparison",
+            "source_ids": "EV1", "source_location": "Results Table 1", "evidence_type": "D",
+            "verification": "VERIFIED", "depth": "R2", "exact_result": "Mean difference −3.5 L",
+            "conditions": "Four trials in the bench apparatus",
+            "upper_bound": "The recorded paired values in the apparatus",
+            "minimum_informative_claim": "State the measured comparison and the trial scope",
+            "required_locations": "Abstract result",
+        }])
+        rows("issues", [{
+            "issue_id": "I1", "dimension": "W", "code": "W06", "severity": "P0",
+            "direction": "UNDER", "status": "OPEN", "verification": "Read the entire abstract",
+            "reviewer": "Fixture reviewer", "date": "2026-12-02", "ledger_id": "CB1",
+            "expected_location": "Abstract result",
+        }])
+        rows("narrative_gates", [{
+            "gate_id": "W06", "unit_id": "W06-abstract", "ledger_ids": "CB1", "issue_id": "I1",
+            "required_location": "Abstract result", "status": "FAIL",
+            "basis": "The abstract omits the measured 3.5 L comparison.",
+            "reviewer": "Fixture reviewer", "date": "2026-12-02",
+            "lower_bound": "FAIL", "upper_bound": "PASS",
+        }])
+        self.write_metadata(
+            rubric_version="V2.5", manuscript_path=draft.name, sha256=digest,
+            reader_manuscript_sha256=digest, narrative={
+                "version": "W-V1.0", "mode": "REVIEW_ONLY", "ledger_version": "fixture",
+                "manuscript_sha256": digest, "ledger_manuscript_sha256": digest,
+                "ledger_sha256": ledger_hash, "ledger_rows": 1,
+                "auditor_run": "fixture-auditor", "auditor_date": "2026-12-02",
+                "gatekeeper_run": "fixture-council", "gatekeeper_independent": "PASS",
+            },
+        )
+        result = self.calculate()
+        self.assertEqual(result["language"]["base_gate"], "PASS")
+        self.assertEqual(result["statement_validity"]["gate"], "PASS")
+        self.assertEqual(result["narrative"]["checks"]["W06"], "FAIL")
+        self.assertEqual(result["text_acceptance"], "FAIL")
 
     def test_agent_reader_requires_eleven_points_and_full_credit_on_critical_questions(self):
         self.complete_synthetic_agent_fixture()

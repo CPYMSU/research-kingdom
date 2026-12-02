@@ -315,7 +315,7 @@ def score_statement_validity(folder, meta=None):
     meta = meta or {}
     inventory_confirmed = False
     tests, issues, open_issues, closed_issues = {}, {}, [], []
-    if meta.get("rubric_version") == "V2.4":
+    if meta.get("rubric_version") in ("V2.4", "V2.5"):
         if meta.get("language_rubric_version") not in ("L-V1.0", "L-V1.1"):
             errors.append("Expected language_rubric_version L-V1.0 or L-V1.1 for V2.4 statement validity.")
         tables = {name: read_rows(folder, name, fields, errors, pending) for name, fields in INVENTORIES.items()}
@@ -332,7 +332,7 @@ def score_statement_validity(folder, meta=None):
         units = {uid for uid, count in unit_counts.items() if count == 1}
         open_issues, closed_issues = check_issues(folder, issues, units, meta.get("sha256"), errors, pending, failures)
     else:
-        pending.append("Statement validity requires a V2.4 review record.")
+        pending.append("Statement validity requires a V2.4 or V2.5 review record.")
     open_codes = Counter(issues[uid]["code"] for uid in open_issues)
     return {
         "gate": "FAIL" if failures else "UNKNOWN" if errors or pending or not inventory_confirmed else "PASS",

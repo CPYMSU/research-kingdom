@@ -86,6 +86,12 @@ class AgentRecords(unittest.TestCase):
         skill = Path(__file__).resolve().parents[1]
         bundled = skill / "assets" / "examples"
         checkout_examples = skill.parents[1] / "examples"
+        rules = skill.parents[1] / "AGENTS.md"
+        if rules.is_file() and checkout_examples.is_dir():
+            self.assertEqual(
+                rules.read_text(encoding="utf8"),
+                (skill / "references" / "review-rules.md").read_text(encoding="utf8"),
+            )
         if (checkout_examples / "rain-garden-study.md").is_file():
             for source in bundled.rglob("*"):
                 if source.is_file():

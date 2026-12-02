@@ -33,7 +33,7 @@ L 語言與論證評審逐句、逐段檢查意思、銜接與論證推進，並
 
 V2.4 在同一份底稿中加入 Q 表述有效性審查。每句必須通過六項測試。只要仍有已確認的錯誤、無效推論、空泛表述或無作用的冗餘，語言分數再高也不能定稿。 [Q 審查規則](skills/research-kingdom/references/statement-validity.md)
 
-全文評審最後由科研議會確認原文是否明示核心論點、交代現實意義，以及獨立讀者能否理解全文。表述壓縮與推理跳躍須附原文位置和修正建議。過度宣稱與過度弱化已獲支持的發現，採用同一套嚴重度。MK 經濟學稿另查摘要、引言與討論的固定位置，由不同 Agent 分別核對證據、起草及終審。 [終審規則](skills/research-kingdom/references/final-review.md) · [MK 經濟敘事](skills/research-kingdom/references/economic-narrative.md)
+V2.5 新增 W-V1.0 主張保全，與 L、Q 共同決定能否定稿。審計 Agent 先鎖定每項必要主張的證據上界與最低充分表達。科研議會再從清單回查稿件，核對核心論點、現實意義與獨立讀者的理解，找出被刪漏的內容和表述跳躍。對過度宣稱與主張退縮適用相同的嚴重度。 [W 系列](skills/research-kingdom/references/economic-narrative.md) · [終審規則](skills/research-kingdom/references/final-review.md)
 
 同一項研究使用一個 ID，投稿、審查、錄用、提前在線和正式見刊各自記錄。已確認投稿的作品列為正式官員，其餘列為代理。研究方向相符且綜合分達標的作品，可先列為關鍵席位的候選，並標明尚未通過的創新門檻。完全達標的提名優先，具名正式任命仍須相符的證據與擁有者核准。研究團隊可以自訂職務或沿用議會與各府的比喻。[治理規則](skills/research-kingdom/references/governance.md)
 

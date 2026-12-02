@@ -1,5 +1,5 @@
 {
-  "rubric_version": "V2.4",
+  "rubric_version": "V2.5",
   "language_rubric_version": "L-V1.1",
   "review_id": "",
   "work_id": "",
@@ -35,6 +35,22 @@
   "reader_manuscript_sha256": "",
   "reader_date": "",
   "reader_evidence": "",
+  "narrative": {
+    "version": "W-V1.0",
+    "manuscript_sha256": "",
+    "mode": "REVIEW_ONLY",
+    "ledger_version": "",
+    "ledger_sha256": "",
+    "ledger_manuscript_sha256": "",
+    "ledger_rows": null,
+    "auditor_run": "",
+    "auditor_date": "",
+    "writer_run": "",
+    "ledger_approved_sha256": "",
+    "revisions_sha256": "",
+    "gatekeeper_run": "",
+    "gatekeeper_independent": "UNKNOWN"
+  },
   "inventory_counts": {
     "sentences": null,
     "paragraphs": null,
