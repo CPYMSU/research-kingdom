@@ -38,7 +38,7 @@ With a confirmed CP, settle the abstract's wording first. Develop the body and c
 
 ## Compose from the settled interpretation
 
-For requested prose, have the Chair hand the existing writer role or applicable specialist the [focused composing brief](manuscript-composition.md), useful original passages and decisive evidence. Use a fresh composing context where available. The Chair reads the result for evidence fidelity and the reader's line of reasoning before adopting it. For a dissertation and companion autoreferat or similar document, settle the abstracts and formal propositions first, then maintain the common claims while each section serves its own purpose.
+For requested prose, have the Chair hand the existing writer role or applicable specialist the [focused composing brief](manuscript-composition.md), useful original passages and decisive evidence. Use a fresh composing context where available. In an authorized revision, each assigned editor settles local expression in their assigned block and hands off the revised text. Use the [short shared card, finished preceding text and decision flags](paragraph-review.md#coordinate-local-edits) for issues that affect more than one block. The Chair verifies consequential claims and the reader's line of reasoning in the integrated result. For a dissertation and companion autoreferat or similar document, settle the abstracts and formal propositions first, then maintain the common claims while each section serves its own purpose.
 
 ## Write the claim at the strength of its evidence
 

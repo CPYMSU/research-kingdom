@@ -4,7 +4,27 @@ Use this pass for language diagnosis and requested manuscript revision. Judge a 
 
 ## Assign scope and integrate the result
 
-For authorized revision the Chair assigns each coherent block to a writer. The writer checks all paragraphs in that block as part of the existing source and reader passes. The read-only Language Agent covers the review scope needed for the task, such as unclear references, difficult transitions or consequential changes in emphasis. For a full language review, assign the full requested scope. Reuse the findings in the integrated revision. The Chair reconciles the coverage and reads the joins between blocks and passages that affect the main claims. Ask the existing Model specialist to verify notation and its dependencies when necessary. Use focused follow-up where an issue remains.
+For authorized revision, the Chair assigns each coherent block to one editor. Assign the Writer or a Language Agent acting as an editor. The assignment delegates decisions on expression in that block under the confirmed writing scope. The editor checks each paragraph in the existing source and reader passes and makes the needed fixes directly. Language diagnosis and formal assessment remain read-only. For a full language review, assign the full requested scope.
+
+An assigned editor may fix wording, attribution, referents, transitions and paragraph order within the block, including splits and merges that preserve scientific meaning and the agreed structure. If the original wording misstates a settled claim, restore its established meaning from the brief and locked sources. Record the revised prose in the assigned block and hand it off with its locator. Send the Chair only unresolved decisions under the coordination rules below.
+
+When editors work in parallel, give each editor a separate block based on the locked source and keep the neighboring argument visible. Bring the finished blocks into the authorized new version through one integration pass. Use direct editing of independent ranges when the editing host provides that safely. A shared DOCX save belongs to the integrator.
+
+## Coordinate local edits
+
+Before parallel editing, the Chair puts a read-only style and symbol card in the existing handoff. Use at most 500 words, or 500 characters for a Chinese card. Include the exact shared terms and allowed short forms, notation meanings and any subscripts, and the evidence boundaries the prose must carry. Give recurring sections a short statement of purpose so their material serves different reader needs. Refer to existing definitions and evidence records for detail. Editors use the card as written. The Chair coordinates any change to a shared convention with the affected editors.
+
+For neighboring blocks in a chapter, give the next editor the preceding finished text as read-only context before they finalize the join. They reconcile the opening with the argument, referents and time scope the preceding block now leaves the reader. Editors can work on the interiors while a join is pending. Independent blocks and chapters can proceed in parallel. Recheck an affected join if the preceding ending changes after handoff.
+
+Return the completed text in the assigned working block. Give the Chair a single short flag for each unresolved decision, with the affected location and what needs to be decided. Use these three categories:
+
+| Flag | Send when |
+| --- | --- |
+| `EVIDENCE` | A proposed change would remove a specific result, reported figure or material robustness condition, change the strength or meaning of the evidence, or leave companion claims inconsistent. Keep the established claim pending the decision. |
+| `OVERLAP` | A whole paragraph may be redundant across sections or documents. Give both locations and the possible different job each section has. |
+| `TERM` | A shared term, definition or symbol conflicts across blocks or documents. Give both locations. |
+
+The Chair resolves flagged decisions, coordinates the coverage and checks affected joins and consequential claims in the integrated draft. The Model specialist verifies notation dependencies when needed. Local wording remains the assigned editor's decision.
 
 ## Read the whole argument unit
 
@@ -24,7 +44,7 @@ Repair literal translations and cumbersome expressions when they obscure the act
 
 ## Repair the reader's difficulty
 
-In a review, record the document version and paragraph locator, the exact text or adjacent passages, the likely misunderstanding or point where the argument stalls, and the smallest justified repair. Give evidence or a locator for any qualification to the criticism. Record actionable findings and actual coverage in the existing report. In authorized revision, use the proposed repair and reread the affected paragraph with its neighbors. Preserve sound prose. Sentence length, a particular conjunction, a stranded preposition, or preference between two ordinary synonyms has little diagnostic value on its own.
+In a read-only review, record the document version and paragraph locator, the exact text or adjacent passages, the likely misunderstanding or point where the argument stalls, and the smallest justified repair. Give evidence or a locator for any qualification to the criticism. In authorized revision, apply the repair in the assigned block and reread it with its neighbors. Return the finished prose and use the three flags for decisions outside local expression. Preserve sound prose. Sentence length, a particular conjunction, a stranded preposition, or preference between two ordinary synonyms has little diagnostic value on its own.
 
 The Chair coordinates section functions, terminology and parallel heading levels across the deliverables. If readers struggle to navigate a long section, identify where the economic question or analytical task changes. Consider clearer opening sentences, descriptive run-in headings or subheadings where authorized. Keep mandated structure and numbering within the applicable format. Align the terminology of companion documents and use any required headings appropriate to each. Give repeated material a distinct function in each section. For recurring symbols, make each model's notation clear at the point of use. When changing a symbol, have the Model specialist verify each affected definition, equation, derivation and reference, including companion text. Verify suspected spacing and pagination defects in the rendered document before reporting them as errors.
 

@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research output quali
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.2.2"
+  version: "1.2.3"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -58,7 +58,7 @@ For a requested committee task, open a fresh Chair context with only the locked 
 
 Have each specialist form an independent reading from the work and evidence before considering other readings, evaluation or examples. Give the abstract, core proposition and introduction specialists room to apply their own academic taste and write distinct, natural prose. Read the [core proposition writing library](references/core-proposition-library.md) for full examples to consult after their first readings. Evaluation results are advisory in the creative workflow.
 
-For requested manuscript prose or authorized revision, have the Chair pass a focused brief and source excerpts to the composing Agent. Give the reader a connected economic argument and verify the result against the source claims. For paired documents, keep the formal propositions aligned and give each section its own purpose. [Compose and verify economic prose](references/manuscript-composition.md)
+For requested manuscript prose or authorized revision, have the Chair pass a focused brief and source excerpts to the composing Agent. In an authorized revision, each assigned editor revises the expression in their own block and hands off finished text. Coordinate shared terms and evidence limits with a short read-only card, use finished preceding text at dependent joins, and flag only evidence, whole-paragraph overlap and shared terminology decisions. For paired documents, keep the formal propositions aligned and give each section its own purpose. [Compose and verify economic prose](references/manuscript-composition.md)
 
 Report the decisive finding in words by default when drafting an abstract. Develop its logic, mechanism, assumptions and economic implication. Check the underlying quantities and preserve exact values, dates and statistical detail in the body, tables or appendix. Keep the evidence boundary clear in the abstract.
 
