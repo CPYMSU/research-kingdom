@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from agent_review import PROFILES, QIDS, ROLES, descriptor, plan, validate
+from agent_review import MK_NARRATIVE, PROFILES, QIDS, ROLES, descriptor, plan, validate
 
 
 class AgentRecords(unittest.TestCase):
@@ -19,8 +19,8 @@ class AgentRecords(unittest.TestCase):
         file.write_text(data if isinstance(data, str) else json.dumps(data), encoding="utf8")
         return descriptor(file)
 
-    def fixture(self, profile="article", readers=2):
-        result = plan(profile, readers)
+    def fixture(self, profile="article", readers=2, narrative_profile=None):
+        result = plan(profile, readers, narrative_profile)
         result["coordinator_run"] = "synthetic-coordinator"
         source = self.save("subject.txt", "Fictional test document, section 1.")
         result["sources"] = [source]
@@ -59,6 +59,27 @@ class AgentRecords(unittest.TestCase):
             else:
                 row["locator"] = "sec. 1"
                 row["reply"] = self.save(name + ".txt", name + " inspected sec. 1 of the fixture.")
+        if "final_review" in result:
+            final = result["final_review"]
+            final.update(source_sha256=source["sha256"], council_run_id=result["runs"]["council"]["run_id"])
+            for group in ("checks", "claim_balance", "narrative_checks"):
+                for row in final.get(group, {}).values():
+                    row.update(status="PASS", locator="sec. 1", reason="Fixture finding in sec. 1.")
+            if narrative_profile:
+                final["boundaries_ledger"] = self.save(
+                    "ledger.json",
+                    {
+                        "source_sha256": source["sha256"],
+                        "claims": [
+                            {
+                                "status": "CONDITIONAL",
+                                "claim": "The synthetic result applies to the trial.",
+                                "locator": "sec. 1",
+                                "boundary": "The trial covers the test fixture only.",
+                            }
+                        ],
+                    },
+                )
         return result
 
     def test_routes_and_bundled_roles(self):
@@ -141,6 +162,64 @@ class AgentRecords(unittest.TestCase):
             plan("passage", 1)
         r = self.fixture("passage", 0)
         self.assertIsNone(validate(r, self.p)["reader_gate"])
+
+    def test_final_review_requires_current_council_and_reader(self):
+        record = self.fixture()
+        self.assertEqual(validate(record, self.p, require_final=True)["final_gate"], "PASS")
+        record["runs"]["reader-1"]["grades"]["Q1"]["score"] = 1
+        result = validate(record, self.p)
+        self.assertEqual(result["final_gate"], "FAIL")
+        self.assertEqual(result["final_checks"]["comprehension"], "FAIL")
+        record["runs"]["reader-1"]["fresh_context"] = False
+        self.assertEqual(validate(record, self.p)["final_gate"], "UNKNOWN")
+        record = self.fixture()
+        record["final_review"]["council_run_id"] = "unrelated-run"
+        self.assertEqual(validate(record, self.p)["final_gate"], "UNKNOWN")
+        record = self.fixture()
+        record["final_review"]["source_sha256"] = "previous-draft"
+        self.assertEqual(validate(record, self.p)["final_gate"], "UNKNOWN")
+
+    def test_existing_records_keep_their_original_workflow(self):
+        record = self.fixture()
+        del record["final_review"]
+        original = validate(record, self.p)
+        self.assertNotIn("final_gate", original)
+        self.assertEqual(original["workflow"], "COMPLETE")
+        required = validate(record, self.p, require_final=True)
+        self.assertEqual(required["final_gate"], "UNKNOWN")
+        self.assertEqual(required["workflow"], "INCOMPLETE")
+
+    def test_equal_treatment_of_opposite_claim_defects(self):
+        for direction in ("overclaiming", "underclaiming"):
+            with self.subTest(direction=direction):
+                record = self.fixture()
+                record["final_review"]["claim_balance"][direction].update(
+                    status="FAIL", next_action="Match the central claim to the evidence."
+                )
+                result = validate(record, self.p)
+                self.assertEqual(result["reader_gate"], "PASS")
+                self.assertEqual(result["claim_balance"][direction], "FAIL")
+                self.assertEqual(result["final_gate"], "FAIL")
+
+    def test_mk_profile_requires_anchors_and_ledger_for_this_draft(self):
+        general = self.fixture()
+        self.assertEqual(
+            validate(general, self.p, require_narrative=MK_NARRATIVE)["final_gate"], "UNKNOWN"
+        )
+        strict = self.fixture(narrative_profile=MK_NARRATIVE)
+        self.assertEqual(
+            validate(strict, self.p, require_narrative=MK_NARRATIVE)["final_gate"], "PASS"
+        )
+        strict["final_review"]["narrative_checks"]["discussion"].update(
+            status="FAIL", next_action="Close the paragraph on a supported implication."
+        )
+        self.assertEqual(validate(strict, self.p)["final_gate"], "FAIL")
+        strict = self.fixture(narrative_profile=MK_NARRATIVE)
+        ledger_path = self.p / "ledger.json"
+        ledger = json.loads(ledger_path.read_text(encoding="utf8"))
+        ledger["source_sha256"] = "previous-draft"
+        strict["final_review"]["boundaries_ledger"] = self.save(ledger_path.name, ledger)
+        self.assertEqual(validate(strict, self.p)["final_gate"], "UNKNOWN")
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research quality, man
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "0.3.0"
+  version: "0.4.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -39,7 +39,11 @@ Lock the manuscript version and SHA-256, map claims and evidence to the core pro
 
 Report all seven L dimensions and coverage, main chapter diagnostics, located defects, semantic fidelity, and the independent reader test. Full L PASS requires verified coverage, traceability, fidelity, cross-document consistency, documented reader results, and the numerical and defect thresholds. For L-V1.1, prepare six fixed questions and an evidence-linked answer key before launching a fresh, isolated reader Agent. Give it only the locked manuscript and questions. A separate reviewer scores the answers. Require at least 11/12 and 2/2 for every critical question. Record the actual run ID, reviewer attestation, manuscript hash and evidence. Mark the reader test UNKNOWN when a qualifying run cannot be verified.
 
-Use the audit to check arithmetic and recorded structure. Report Q, L and their combined language readiness alongside the independent academic gates, scores, submission status, and appointment decisions. Give an internal READY or finalization recommendation only after Q, L, and all applicable academic checks pass. Escalate underlying research defects to the relevant academic gates.
+For every new full review, complete the [final manuscript review](references/final-review.md) after the specialist, L/Q and independent reader findings. Have the council judge four checks on the same locked text: whether the central claim is explicitly stated, what it changes in the real world, whether the entire argument is understandable, and where compressed phrasing or skipped reasoning obstructs understanding. Give a verdict, a source locator, and the priority repair for each issue. Run the Agent checker with `--require-final`.
+
+Assess overclaiming and underclaiming with the same evidence and severity standard. For MK-series economics work and other manuscripts that adopt the [MK economics narrative profile](references/economic-narrative.md), apply its additional P0 structure and flow checks. Use `--narrative-profile mk-economics` for the plan and `--require-narrative mk-economics` for the check. For an authorized revision, freeze the Claims & Boundaries Ledger with methods and evidence first, assign a separate `research_writer`, then start the independent review of the revised manuscript.
+
+Report the four final judgments and the reader result prominently alongside Q, L, the academic gates, scores, submission status and appointment decisions. Recommend internal READY or finalization only after the final manuscript gate and all applicable checks pass. Escalate underlying research defects to the relevant academic gates.
 
 ## Delegate independent work
 

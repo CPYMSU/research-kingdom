@@ -19,6 +19,7 @@ ROLES = (
     "publication",
     "council",
     "discipline",
+    "writer",
 )
 FULL = (
     "question",
@@ -51,6 +52,13 @@ PROFILES = {
 QIDS = [f"Q{i}" for i in range(1, 7)]
 CRITICAL = {"claim", "indicator", "limits"}
 TOPICS = CRITICAL | {"evidence", "mechanism", "significance"}
+FINAL_VERSION = "FR-V1.0"
+FINAL_PROFILES = {"article", "thesis", "comparison", "submission-readiness"}
+FINAL_CHECKS = ("claim", "significance", "comprehension", "expression")
+CLAIM_CHECKS = ("overclaiming", "underclaiming")
+MK_NARRATIVE = "mk-economics"
+NARRATIVE_CHECKS = ("abstract", "introduction", "discussion", "flow", "boundaries")
+FINAL_STATUSES = ("PASS", "FAIL", "UNKNOWN")
 
 
 def digest(path):
@@ -65,8 +73,19 @@ def descriptor(path):
     return {"path": str(path.resolve()), "sha256": digest(path)}
 
 
-def plan(profile, readers=None):
+def empty_checks(names):
+    return {
+        name: {"status": "UNKNOWN", "locator": "", "reason": "", "next_action": ""}
+        for name in names
+    }
+
+
+def plan(profile, readers=None, narrative_profile=None):
     roles = PROFILES[profile]
+    if narrative_profile is not None and (
+        narrative_profile != MK_NARRATIVE or profile not in FINAL_PROFILES
+    ):
+        raise ValueError("The MK economics narrative profile requires a full manuscript review.")
     if readers is None:
         readers = int("reader" in roles)
     if type(readers) is not int or readers < 0 or ("reader" in roles) != (readers > 0):
@@ -78,7 +97,7 @@ def plan(profile, readers=None):
         for number in range(1, (readers if role == "reader" else 1) + 1):
             slot = f"reader-{number}" if role == "reader" else role
             assignments[slot] = {"role": "research_" + role, "run_id": "", "reply": {}}
-    return {
+    record = {
         "protocol": PROTOCOL,
         "profile": profile,
         "reader_count": readers,
@@ -88,14 +107,29 @@ def plan(profile, readers=None):
         "key": {},
         "runs": assignments,
     }
+    if profile in FINAL_PROFILES:
+        record["final_review"] = {
+            "version": FINAL_VERSION,
+            "source_sha256": "",
+            "council_run_id": "",
+            "checks": empty_checks(FINAL_CHECKS),
+            "claim_balance": empty_checks(CLAIM_CHECKS),
+        }
+        if narrative_profile:
+            record["final_review"].update(
+                narrative_profile=narrative_profile,
+                narrative_checks=empty_checks(NARRATIVE_CHECKS),
+                boundaries_ledger={},
+            )
+    return record
 
 
-def validate(record, folder):
+def validate(record, folder, require_final=False, require_narrative=None):
     if not isinstance(record, dict) or record.get("protocol") != PROTOCOL:
         raise ValueError("Unknown Agent review protocol.")
     if not isinstance(record.get("profile"), str) or record["profile"] not in PROFILES:
         raise ValueError("Unknown review profile.")
-    base = plan(record["profile"], record.get("reader_count"))
+    base = plan(record["profile"], record.get("reader_count"), require_narrative)
     issues, failed, readers = [], [], {}
 
     def note(label, message):
@@ -185,6 +219,8 @@ def validate(record, folder):
         note("runs", "return every registered assignment and keep each reader")
     shared_inputs_valid = not issues
     ids = [r.get("run_id") for r in runs.values() if isinstance(r, dict) and text(r.get("run_id"))]
+    council_run = None
+    council_reply = ""
     for slot, assignment in base["runs"].items():
         initial = len(issues)
         row = runs.get(slot)
@@ -212,6 +248,9 @@ def validate(record, folder):
             location = row.get("locator")
             if not text(location) or location not in raw or not raw.strip():
                 note(slot, "cite a source locator that appears in the preserved specialist reply")
+            if slot == "council" and len(issues) == initial:
+                council_run = run_id
+                council_reply = raw
             continue
         if any(
             row.get(flag) is not True
@@ -253,20 +292,95 @@ def validate(record, folder):
             readers[slot] = {"total": total, "missed_critical": misses}
             if total < 11 or misses:
                 failed.append(slot)
-    state = "INCOMPLETE" if issues else "COMPLETE"
     reader_gate = None
     if base["reader_count"]:
         reader_gate = (
             "FAIL" if failed else "PASS" if len(readers) == base["reader_count"] else "UNKNOWN"
         )
-    return {
+    result = {
         "profile": record["profile"],
-        "workflow": state,
         "reader_gate": reader_gate,
         "readers": readers,
         "readers_below_threshold": failed,
         "pending": issues,
     }
+    if record["profile"] in FINAL_PROFILES and (
+        require_final or require_narrative or "final_review" in record
+    ):
+        final_review = record.get("final_review")
+        final_gate, final_checks = "UNKNOWN", {}
+        if (
+            not isinstance(final_review, dict)
+            or final_review.get("version") != FINAL_VERSION
+            or not input_paths
+            or input_paths[0] is None
+            or final_review.get("source_sha256") != primary
+            or not council_run
+            or final_review.get("council_run_id") != council_run
+        ):
+            note("final_review", "retain the final review with the locked manuscript and council run")
+        else:
+            def read_checks(group, expected):
+                rows = final_review.get(group)
+                if not isinstance(rows, dict):
+                    rows = {}
+                if set(rows) != set(expected):
+                    note(f"final_review.{group}", "record every expected check")
+                decisions = {}
+                for name in expected:
+                    row = rows.get(name)
+                    if (
+                        not isinstance(row, dict)
+                        or row.get("status") not in FINAL_STATUSES
+                        or not text(row.get("locator"))
+                        or row["locator"].strip().upper() in {"UNKNOWN", "N/A", "NE", "TBD"}
+                        or row["locator"] not in council_reply
+                        or not text(row.get("reason"))
+                        or (row["status"] != "PASS" and not text(row.get("next_action")))
+                    ):
+                        note(f"final_review.{group}.{name}", "record a verdict, locator, reason and any required action")
+                        decisions[name] = "UNKNOWN"
+                    else:
+                        decisions[name] = row["status"]
+                return decisions
+
+            final_checks = read_checks("checks", FINAL_CHECKS)
+            if reader_gate == "FAIL":
+                final_checks["comprehension"] = "FAIL"
+            elif reader_gate != "PASS" and final_checks["comprehension"] == "PASS":
+                final_checks["comprehension"] = "UNKNOWN"
+            balance = read_checks("claim_balance", CLAIM_CHECKS)
+            result["claim_balance"] = balance
+            statuses = [*final_checks.values(), *balance.values()]
+            profile = final_review.get("narrative_profile")
+            if profile not in (None, MK_NARRATIVE) or (require_narrative and profile != require_narrative):
+                note("final_review.narrative_profile", "record the required MK economics profile")
+            if profile == MK_NARRATIVE:
+                narrative = read_checks("narrative_checks", NARRATIVE_CHECKS)
+                result["narrative_checks"] = narrative
+                statuses.extend(narrative.values())
+                ledger = parse(inspect(final_review.get("boundaries_ledger"), "boundaries ledger"), "boundaries ledger")
+                claims = ledger.get("claims")
+                if (
+                    ledger.get("source_sha256") != primary
+                    or not isinstance(claims, list)
+                    or not claims
+                    or any(
+                        not isinstance(row, dict)
+                        or row.get("status") not in ("VERIFIED", "CONDITIONAL", "UNSUPPORTED")
+                        or not all(text(row.get(field)) for field in ("claim", "locator", "boundary"))
+                        for row in claims
+                    )
+                ):
+                    note("boundaries ledger", "record supported claims and limits for the locked manuscript")
+            final_gate = (
+                "FAIL" if "FAIL" in statuses
+                else "PASS" if not issues and all(status == "PASS" for status in statuses)
+                else "UNKNOWN"
+            )
+        result.update(final_gate=final_gate, final_checks=final_checks)
+    result["workflow"] = "INCOMPLETE" if issues else "COMPLETE"
+    return result
 
 
 def main():
@@ -285,13 +399,18 @@ def main():
     prepare.add_argument("--questions", type=Path)
     prepare.add_argument("--key", type=Path)
     prepare.add_argument("--out", type=Path)
+    prepare.add_argument("--narrative-profile", choices=(MK_NARRATIVE,))
     check = sub.add_parser("check", help="verify retained Agent replies and input hashes")
     check.add_argument("record", type=Path)
+    check.add_argument("--require-final", action="store_true", help="require FR-V1.0 for a new full review")
+    check.add_argument("--require-narrative", choices=(MK_NARRATIVE,), help="require the MK economics narrative checks")
     args = parser.parse_args()
     try:
         if args.action == "plan":
-            result = plan(args.profile, args.readers)
+            result = plan(args.profile, args.readers, args.narrative_profile)
             result["sources"] = [descriptor(p) for p in args.source]
+            if "final_review" in result and result["sources"]:
+                result["final_review"]["source_sha256"] = result["sources"][0]["sha256"]
             for name in ("questions", "key"):
                 path = getattr(args, name)
                 if path:
@@ -302,7 +421,7 @@ def main():
                     stream.write("\n")
         else:
             record = json.loads(args.record.read_text(encoding="utf-8-sig"))
-            result = validate(record, args.record.resolve().parent)
+            result = validate(record, args.record.resolve().parent, args.require_final, args.require_narrative)
         print(json.dumps(result, indent=2, ensure_ascii=True))
     except (OSError, ValueError) as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")

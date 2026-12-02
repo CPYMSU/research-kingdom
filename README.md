@@ -66,6 +66,7 @@ In an existing workspace, named roles can be registered in `.codex/agents/`. A S
 - **Manuscripts and theses.** Open the review with one paragraph connecting the claim, method, evidence, mechanism, limits, and value. The audit records completeness for each part alongside the weighted rubric. [Core proposition rules](skills/research-kingdom/references/rubric.md#core-proposition-v22)
 - **Academic language and argumentation.** The L assessment checks sentences, transitions, paragraphs, claims and chapters against the source text. L-V1.1 uses an independent Agent reader given only the locked manuscript and six fixed questions. A separate reviewer grades the answers. Passing requires at least 11/12 and full credit on every critical question. [Language review rules](skills/research-kingdom/references/language.md)
 - **Statement validity.** V2.4 applies six checks to every sentence in the same review records. A confirmed false, unsupported, meaningless, or unnecessary statement blocks finalization at any language score. [Q audit rules](skills/research-kingdom/references/statement-validity.md)
+- **Final manuscript review.** The council verifies what the manuscript actually claims, what the findings change in practice, how well an independent reader understands the argument, and where compressed language hides a step. Overclaiming and underclaiming are judged by the same evidence and severity. The MK economics profile adds fixed structural checks and separates methods auditing, authorized writing, and final review. [Final review](skills/research-kingdom/references/final-review.md) · [MK economics profile](skills/research-kingdom/references/economic-narrative.md)
 - **Verification.** Track which materials were checked, which claims are supported, and which gates require more evidence. Compare revisions against the same rubric.
 - **Portfolios.** Deduplicate manuscripts by work ID and record submission stages. A strong overall score and relevant research can qualify a work for key-seat candidacy while the novelty threshold is still pending. Track submission-based rank and approved appointments independently. [Governance rules](skills/research-kingdom/references/governance.md)
 - **Discipline-adaptive evaluation.** Use separate results for universal research quality, field contribution, and institution or venue readiness. Ask the discipline Agent to research a field and calibrate an optional 0–5 profile against external studies. The council and owner review the exact version before formal use. [Calibration workflow](skills/research-kingdom/references/discipline-calibration.md) · [World Economy 5.2.5 pilot](skills/research-kingdom/references/profiles/world-economy-5.2.5.md)
@@ -81,7 +82,8 @@ In an existing workspace, named roles can be registered in `.codex/agents/`. A S
 | `research_reader` | Independent comprehension test on the locked manuscript |
 | `research_publication` | Verified publication stages, versions and duplicates |
 | `research_discipline` | Official field scope, 0–5 anchors and external benchmark calibration |
-| `research_council` | Research responsibilities, nominations and open seats |
+| `research_writer` | Authorized narrative revisions from the audited claims and boundaries |
+| `research_council` | Final manuscript review, research responsibilities, nominations and open seats |
 
 ## Run the local audit
 
