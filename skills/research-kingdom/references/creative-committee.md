@@ -36,6 +36,10 @@ The core specialist and the abstract specialist can each produce a standalone, m
 
 With a confirmed CP, settle the abstract's wording first. Develop the body and conclusion from that same claim. Every sentence serves the confirmed proposition by advancing the argument, establishing context, presenting evidence or marking its scope. When the author is reviewing or has rejected the abstract, resolve its wording before revising the body around it. If the author approves a new CP after reviewing the evidence, update the abstract before propagating the change through the manuscript.
 
+## Compose from the settled interpretation
+
+For requested prose, have the Chair hand the existing writer role or applicable specialist the [focused composing brief](manuscript-composition.md), useful original passages and decisive evidence. Use a fresh composing context where available. The Chair reads the result for evidence fidelity and the reader's line of reasoning before adopting it. For a dissertation and companion autoreferat or similar document, settle the abstracts and formal propositions first, then maintain the common claims while each section serves its own purpose.
+
 ## Write the claim at the strength of its evidence
 
 Defensive prose is prohibited in manuscripts and evaluation reports. State established results and supported implications directly. A general statement about causal identification, limitations or further verification belongs in the text only when it names the concrete inference at issue and adds information the reader needs. Remove detached disclaimers and repeated caveats. Keep the abstract, core proposition, synthesis sections and conclusion at their intended level of argument.

@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research output quali
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.1.1"
+  version: "1.2.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -55,6 +55,8 @@ For each current run, assign `research_author_liaison` to explain the committee'
 For a requested committee task, open a fresh Chair context with only the locked manuscript and a neutral first-read assignment when a manuscript exists. The seven specialists diagnose the research in parallel. Seal the original Chair reading before sharing their positions, evidence ledger and confirmed proposition or candidate with the same Chair in Turn 2. Treat uncertain isolation as provisional. The Chair leads the joint economic interpretation and the author confirms the proposition before drafting. **The abstract is the confirmed core proposition in publishable form.** Follow the author's standing convention on numerical detail in abstracts. Resolve an abstract the author is reviewing or has rejected before revising the body around it. When the author confirms a new proposition, update the abstract first. See the [committee workflow](references/creative-committee.md) for the handoff, evidence locations and frozen research protocol, and the [Chair instructions](references/chair/AGENTS.md) for T01–T06.
 
 Have each specialist form an independent reading from the work and evidence before considering other readings, evaluation or examples. Give the abstract, core proposition and introduction specialists room to apply their own academic taste and write distinct, natural prose. Read the [core proposition writing library](references/core-proposition-library.md) for full examples to consult after their first readings. Evaluation results are advisory in the creative workflow.
+
+For requested manuscript prose or authorized revision, have the Chair pass a focused brief and source excerpts to the composing Agent. Give the reader a connected economic argument and verify the result against the source claims. For paired documents, keep the formal propositions aligned and give each section its own purpose. [Compose and verify economic prose](references/manuscript-composition.md)
 
 Report the decisive finding in words by default when drafting an abstract. Develop its logic, mechanism, assumptions and economic implication. Check the underlying quantities and preserve exact values, dates and statistical detail in the body, tables or appendix. Keep the evidence boundary clear in the abstract.
 

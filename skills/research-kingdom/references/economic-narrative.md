@@ -2,6 +2,8 @@
 
 Use W in current V2.5 as an optional qualitative check on evidence fidelity in both directions. Locate claims that exceed the evidence and supported ideas or conditions lost from the text. Report the practical consequence and the inspected scope. The structured gates below belong to draft-era V2.5. Use its historical output for a pinned review and select individual methods when they help current diagnosis. [Current authority](review-rules.md) · [Current diagnostic records](records.md#current-language-diagnostics)
 
+For current manuscript prose, use the [composition and verification workflow](manuscript-composition.md) to preserve the meaning of claims in the existing committee process.
+
 ## Audit, write, and verify
 
 1. **Auditor.** Read the manuscript and available evidence. Build the Claims & Boundaries Ledger before revisions. A defensible claim has an evidence upper bound and a minimum informative expression. For a descriptive result, the minimum includes its main comparison and meaning. For a theoretical result, it includes the assumptions and the explanatory consequence. Link each decision to the source, scope, method, and uncertainty.

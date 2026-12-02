@@ -26,6 +26,8 @@
 
 [The manuscript-ready treatment or decision to retain existing prose. Show how the abstract expresses the final CP in full, with the evidence and economic implication that support it. Give the Chair's qualitative READY, TARGETED REVISION, HOLD, or REFRAME with its rationale.]
 
+[For prose revisions, record the focused composing brief and the results of the Chair's evidence and reader checks here. Note the locations of any material conditions or results moved within the document.]
+
 [For REFRAME, state the new CP and what the original confirmatory tests did or did not establish. Identify the frozen protocol and confirmatory and post-hoc classifications retained. Record any prospective follow-up separately.]
 
 ## Version disposition
