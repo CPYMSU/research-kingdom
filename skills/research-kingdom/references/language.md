@@ -2,7 +2,11 @@
 
 ## Current V2.5 diagnostics
 
-Read passages in context. Identify how the reader follows the reasoning, how a paragraph advances the confirmed core proposition, and how accurately the prose represents the evidence. Use L02–L07 scores optionally, with the actual reading or sample and evidence for each score. The relative weights are 10, 25, 20, 10, 10 and 10. The calculator uses their sum, 85, as the denominator for the weighted score on a 0–100 scale. L01 applies to pinned historical assessments. Use Q-T2 when ambiguity persists in context and could cause a material misunderstanding. Identify what would be misunderstood and why it matters. W records material overstatement and loss of supported meaning. Route verified scientific errors to the applicable academic checks. [Current diagnostic records](records.md#current-language-diagnostics)
+Read passages in context. Identify how the reader follows the reasoning and how accurately the prose represents the evidence. Use L02–L06 scores optionally, with the actual reading or sample and evidence for each score. Their relative weights are 10, 25, 20, 10 and 10. The calculator divides the weighted sum of the five scores by 75. Use Q-T2 when ambiguity persists in context and could cause a material misunderstanding. Identify what would be misunderstood and why it matters. W records material overstatement and loss of supported meaning. Route verified scientific errors to the applicable academic checks. [Current diagnostic records](records.md#current-language-diagnostics)
+
+**L04 judges a paragraph or coherent argument unit.** Identify what it does in relation to the confirmed core proposition. It may advance a mechanism, present or test evidence, set a boundary or supply a necessary definition, transition or counterexample. Use a locator and explain how the unit helps the argument or where it stops doing so. L05 separately asks whether the explanation is sufficient for the intended reader.
+
+For style, report a located change in what the intended reader can understand, such as a shift in meaning or an interruption in the reasoning. L01 and L07 scores, and sentence-level L04 worksheets, follow the rules of the record's earlier edition.
 
 ## Historical protocol and optional detailed methods
 
@@ -64,7 +68,7 @@ Use multiple evidence types when needed. Match the wording to the evidence the c
 
 ## Score against located evidence
 
-This seven-dimension table records the historical scoring scale. For present-day optional diagnostics, use the six dimensions listed above.
+This seven-dimension table records the historical scoring scale. For current optional diagnostics use L02–L06 and assess L04 by paragraph or argument unit.
 
 | ID | Weight | Unit | Judgment |
 | --- | ---: | --- | --- |

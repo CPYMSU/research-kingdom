@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 from agent_review import (
     EVALUATION_POLICY, MK_NARRATIVE, PROFILES, QIDS, ROLES, SEVEN_DIMENSION_EVALUATION_POLICY,
-    descriptor, plan, validate,
+    SIX_DIMENSION_EVALUATION_POLICY, descriptor, plan, validate,
 )
 
 
@@ -126,10 +126,12 @@ class AgentRecords(unittest.TestCase):
     def test_plans_use_current_policy_and_pinned_previous_plans_still_validate(self):
         record = self.fixture("article", 0, legacy=False)
         self.assertEqual(record["evaluation_policy"], EVALUATION_POLICY)
-        record["evaluation_policy"] = SEVEN_DIMENSION_EVALUATION_POLICY
-        report = validate(record, self.p)
-        self.assertEqual(report["workflow"], "COMPLETE")
-        self.assertEqual(report["evaluation_policy"], SEVEN_DIMENSION_EVALUATION_POLICY)
+        for policy in (SIX_DIMENSION_EVALUATION_POLICY, SEVEN_DIMENSION_EVALUATION_POLICY):
+            with self.subTest(policy=policy):
+                record["evaluation_policy"] = policy
+                report = validate(record, self.p)
+                self.assertEqual(report["workflow"], "COMPLETE")
+                self.assertEqual(report["evaluation_policy"], policy)
 
     def test_all_readers_must_pass(self):
         r = self.fixture()

@@ -8,7 +8,7 @@ import shutil
 import tempfile
 import unittest
 
-from agent_review import EVALUATION_POLICY, SEVEN_DIMENSION_EVALUATION_POLICY
+from agent_review import EVALUATION_POLICY, SIX_DIMENSION_EVALUATION_POLICY, SEVEN_DIMENSION_EVALUATION_POLICY
 from audit import read_json, review
 from language_audit import score_language
 from statement_audit import Q_CODES, TEST_FIELDS, score_statement_validity
@@ -118,28 +118,28 @@ class LanguageAuditTests(unittest.TestCase):
             "scope": "Representative abstract and discussion passages",
             "criteria": {
                 key: {"score": 85 if key == "L03" else 70, "location": "Discussion, paragraph 2", "reason": "Fixture"}
-                for key in ("L02", "L03", "L04", "L05", "L06", "L07")
+                for key in ("L02", "L03", "L04", "L05", "L06")
             },
         }
         record["q_observations"] = [{"code": "Q03", "location": "Discussion", "finding": "Unclear inference."}]
         (review / "review.json").write_text(json.dumps(record), encoding="utf-8")
         result = score_language(review, read_json)
-        self.assertEqual(result["language"]["score"], 74.41)
+        self.assertEqual(result["language"]["score"], 75)
         self.assertEqual(result["language"]["assessed_weight"], 100)
-        self.assertNotIn("L01", result["language"]["criteria"])
+        self.assertEqual(set(result["language"]["criteria"]), {"L02", "L03", "L04", "L05", "L06"})
         self.assertEqual(result["statement_validity"]["observations"][0]["code"], "Q03")
         self.assertNotIn("gate", result["language"])
         self.assertNotIn("text_acceptance", result)
         self.assertNotIn("language_readiness", result)
-        del record["language_diagnostics"]["criteria"]["L07"]
+        del record["language_diagnostics"]["criteria"]["L06"]
         (review / "review.json").write_text(json.dumps(record), encoding="utf-8")
         partial = score_language(review, read_json)["language"]
         self.assertIsNone(partial["score"])
-        self.assertEqual(partial["partial_score"], 66.18)
-        self.assertEqual(partial["assessed_weight"], 88.24)
-        self.assertEqual(partial["unscored_weight"], 11.76)
+        self.assertEqual(partial["partial_score"], 65.67)
+        self.assertEqual(partial["assessed_weight"], 86.67)
+        self.assertEqual(partial["unscored_weight"], 13.33)
 
-    def test_retired_l01_only_scores_under_a_pinned_earlier_policy(self):
+    def test_retired_dimensions_only_score_under_pinned_earlier_policies(self):
         criteria = {
             key: {"score": 20 if key == "L01" else 70, "location": "Paragraph 2", "reason": "Fixture"}
             for key in ("L01", "L02", "L03", "L04", "L05", "L06", "L07")
@@ -149,10 +149,24 @@ class LanguageAuditTests(unittest.TestCase):
             rubric_version="V2.5", evaluation_policy=EVALUATION_POLICY,
             language_diagnostics={"scope": "Paragraph 2", "criteria": criteria},
         )
-        with self.assertRaisesRegex(ValueError, r"criteria\.L01 is retired"):
+        with self.assertRaisesRegex(ValueError, f"L01, L07 retired under {EVALUATION_POLICY}"):
             self.calculate()
 
-        self.write_metadata(evaluation_policy=SEVEN_DIMENSION_EVALUATION_POLICY)
+        self.write_metadata(evaluation_policy=SIX_DIMENSION_EVALUATION_POLICY)
+        with self.assertRaisesRegex(ValueError, f"L01 retired under {SIX_DIMENSION_EVALUATION_POLICY}"):
+            self.calculate()
+
+        six_criteria = {key: entry for key, entry in criteria.items() if key != "L01"}
+        self.write_metadata(language_diagnostics={"scope": "Paragraph 2", "criteria": six_criteria})
+        result = self.calculate()
+        self.assertEqual(result["evaluation_policy"], SIX_DIMENSION_EVALUATION_POLICY)
+        self.assertEqual(result["language"]["score"], 74.41)
+        self.assertEqual(result["language"]["criteria"]["L07"]["score"], 70)
+
+        self.write_metadata(
+            evaluation_policy=SEVEN_DIMENSION_EVALUATION_POLICY,
+            language_diagnostics={"scope": "Paragraph 2", "criteria": criteria},
+        )
         result = self.calculate()
         self.assertEqual(result["evaluation_policy"], SEVEN_DIMENSION_EVALUATION_POLICY)
         self.assertEqual(result["language"]["score"], 66.25)

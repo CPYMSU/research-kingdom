@@ -6,17 +6,12 @@ from fractions import Fraction
 from pathlib import Path
 import re
 
-from agent_review import EVALUATION_POLICIES, EVALUATION_POLICY
+from agent_review import EVALUATION_POLICIES, EVALUATION_POLICY, SIX_DIMENSION_EVALUATION_POLICY
 from statement_audit import Q_COLUMNS, is_q_issue, score_statement_validity
 
 
 TEMPLATES = Path(__file__).resolve().parents[1] / "assets" / "language-review"
 WEIGHTS = {"L01": 15, "L02": 10, "L03": 25, "L04": 20, "L05": 10, "L06": 10, "L07": 10}
-DIAGNOSTIC_WEIGHT_BASE = sum(WEIGHTS.values()) - WEIGHTS["L01"]
-DIAGNOSTIC_WEIGHTS = {
-    key: Fraction(weight * 100, DIAGNOSTIC_WEIGHT_BASE)
-    for key, weight in WEIGHTS.items() if key != "L01"
-}
 MINIMA = {key: 90 if key in ("L03", "L04") else 80 for key in WEIGHTS}
 QUESTIONS = {f"Q{i}" for i in range(1, 7)}
 REVIEW_STATUSES = ("PASS", "FAIL", "UNKNOWN")
@@ -190,22 +185,36 @@ def score_reader(rows, meta, required_kind, manuscript_digest, worksheet_errors,
     }
 
 
+def normalized_weights(*retired):
+    retained = {key: weight for key, weight in WEIGHTS.items() if key not in retired}
+    total = sum(retained.values())
+    return {key: Fraction(weight * 100, total) for key, weight in retained.items()}
+
+
+DIAGNOSTIC_WEIGHTS = {
+    EVALUATION_POLICY: normalized_weights("L01", "L07"),
+    SIX_DIMENSION_EVALUATION_POLICY: normalized_weights("L01"),
+}
+
+
 def score_diagnostics(meta):
     from audit import array, display, label, obj, read_criteria, score_section
 
     policy = meta["evaluation_policy"]
-    weights = DIAGNOSTIC_WEIGHTS if policy == EVALUATION_POLICY else WEIGHTS
+    weights = DIAGNOSTIC_WEIGHTS.get(policy, WEIGHTS)
     language = obj(meta.get("language_diagnostics", {}), "language_diagnostics")
     field = "language_diagnostics.criteria"
     values = obj(language.get("criteria", {}), field)
-    if policy == EVALUATION_POLICY and "L01" in values:
+    retired = (WEIGHTS.keys() - weights.keys()) & values.keys()
+    if retired:
         raise ValueError(
-            f"{field}.L01 is retired. Use L02 through L07, or reproduce the earlier review under its recorded policy."
+            f"{field}: {', '.join(sorted(retired))} retired under {policy}. "
+            f"Use {', '.join(weights)}, or reproduce the earlier review under its recorded policy."
         )
     criteria = read_criteria(values, weights, 100, field)
     summary, _ = score_section(criteria, weights, 100, complete_depth=True)
     summary.pop("grade")
-    if policy == EVALUATION_POLICY:
+    if policy in DIAGNOSTIC_WEIGHTS:
         for key in ("assessed_weight", "unscored_weight"):
             summary[key] = display(summary[key])
     summary["scope"] = label(language.get("scope"), "language_diagnostics.scope", optional=True)
