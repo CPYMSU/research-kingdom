@@ -9,10 +9,13 @@ from pathlib import Path
 
 from agent_review import descriptor, digest
 
-PROTOCOL = "research-kingdom/creative-committee/1"
+PROTOCOL = "research-kingdom/creative-committee/2"
+LEGACY_PROTOCOL = "research-kingdom/creative-committee/1"
 SLOTS = ("core", "abstract", "introduction", "theory", "model", "data", "conclusion")
 MODES = ("INDEPENDENT", "ROLE_PASSES")
 SCIENCE_STATES = ("CLEAR", "UNRESOLVED", "UNKNOWN")
+CHAIR_FINDINGS = tuple(f"T{i:02d}" for i in range(1, 7))
+CHAIR_DISPOSITIONS = ("READY", "TARGETED REVISION", "HOLD", "REFRAME")
 
 
 def plan(source, evidence=(), mode="INDEPENDENT"):
@@ -31,11 +34,26 @@ def plan(source, evidence=(), mode="INDEPENDENT"):
             }
             for slot in SLOTS
         },
+        "chair": {
+            "role": "research_creative_chair",
+            "run_id": "",
+            "source_sha256": primary["sha256"],
+            "first_read": {},
+            "prior_exposure": "UNKNOWN",
+        },
         "consensus": {
             "source_sha256": primary["sha256"],
             "reviews": {slot: {"run_id": "", "sha256": ""} for slot in SLOTS},
             "document": {},
             "science": "UNKNOWN",
+            "chair": {
+                "run_id": "",
+                "readership": "",
+                "actors": "",
+                "conclusion": "",
+                "disposition": "",
+                "findings": {key: {"answer": None, "basis": ""} for key in CHAIR_FINDINGS},
+            },
         },
     }
 
@@ -55,8 +73,36 @@ def inspect(item, folder):
     return path
 
 
+def check_chair(judgment, chair_run, pending):
+    if not isinstance(judgment, dict) or not chair_run or judgment.get("run_id") != chair_run:
+        pending.append("Bind the final conclusion to the independent chair's actual run.")
+        return {}, None
+    for field in ("readership", "actors", "conclusion"):
+        if not recorded(judgment.get(field)):
+            pending.append(f"Chair: record {field}.")
+    disposition = judgment.get("disposition")
+    if disposition not in CHAIR_DISPOSITIONS:
+        pending.append("Chair: record READY, TARGETED REVISION, HOLD or REFRAME.")
+        disposition = None
+    findings = judgment.get("findings")
+    if not isinstance(findings, dict) or set(findings) != set(CHAIR_FINDINGS):
+        pending.append("Chair: record the six grounded findings T01 through T06.")
+        return {}, disposition
+    answers = {}
+    for key, finding in findings.items():
+        if (
+            not isinstance(finding, dict) or "answer" not in finding
+            or (finding["answer"] is not None and type(finding["answer"]) is not bool)
+            or not recorded(finding.get("basis"))
+        ):
+            pending.append(f"Chair: give {key} a yes, no, or pending judgment with its basis.")
+        else:
+            answers[key] = finding["answer"]
+    return answers, disposition
+
+
 def validate(record, folder, output=None):
-    if not isinstance(record, dict) or record.get("protocol") != PROTOCOL:
+    if not isinstance(record, dict) or record.get("protocol") not in (PROTOCOL, LEGACY_PROTOCOL):
         raise ValueError("Unknown creative committee protocol.")
     mode = record.get("mode")
     if mode not in MODES:
@@ -114,6 +160,24 @@ def validate(record, folder, output=None):
 
     consensus = record.get("consensus")
     science = "UNKNOWN"
+    indicators = {}
+    disposition = None
+    chair_run = None
+    if record["protocol"] == PROTOCOL:
+        chair = record.get("chair")
+        if not isinstance(chair, dict) or chair.get("role") != "research_creative_chair":
+            pending.append("Assign a separate chair outside the seven expert roles.")
+        else:
+            candidate = chair.get("run_id")
+            if not recorded(candidate) or candidate.strip() in identities:
+                pending.append("Record a chair run distinct from all seven expert roles.")
+            else:
+                chair_run = candidate
+            if not source_sha256 or chair.get("source_sha256") != source_sha256:
+                pending.append("The chair must use the locked manuscript version.")
+            if chair.get("prior_exposure") not in ("WITHHELD", "VISIBLE", "UNKNOWN"):
+                pending.append("Record the chair's exposure to earlier judgments.")
+            retain(chair.get("first_read"), "chair's first reading")
     if not isinstance(consensus, dict):
         pending.append("Retain the integrated committee result.")
     else:
@@ -126,6 +190,8 @@ def validate(record, folder, output=None):
             science = consensus["science"]
         else:
             pending.append("Record the scientific state of the proposed content.")
+        if record["protocol"] == PROTOCOL:
+            indicators, disposition = check_chair(consensus.get("chair"), chair_run, pending)
 
     workflow = "INCOMPLETE" if pending else "COMPLETE"
     write_status = "NOT_REQUESTED"
@@ -146,10 +212,14 @@ def validate(record, folder, output=None):
             pending.append("Choose a vacant new draft destination.")
         write_status = "BLOCKED" if pending else "VALIDATED"
 
-    return {
+    result = {
         "workflow": workflow, "mode": mode, "science": science,
         "write": write_status, "pending": pending,
     }
+    if record["protocol"] == PROTOCOL:
+        result["chair_indicators"] = indicators
+        result["chair_disposition"] = disposition
+    return result
 
 
 def main():

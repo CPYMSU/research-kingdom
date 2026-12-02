@@ -1,18 +1,26 @@
-# Scholarly Taste Committee joint result
+# Scholarly Taste Committee joint result and Chair's conclusion
 
 [Work, locked manuscript version and SHA-256, evidence inspected, task authorization and actual dispatch mode]
 
-## Shared interpretation
+## Provisional interpretation and specialist positions
 
-[The core proposition, representative findings, contribution, mechanism and evidence limits]
+[The shared provisional CP, evidence and each of the seven specialist judgments. Record what was verified, the agreements and consequential disagreements.]
 
-## Seven expert positions and synthesis
+## Chair's whole-work judgment and final core proposition
 
-[Name each contribution. Record decisions relevant to the abstract, introduction, theory, model, data and conclusion. Show what was verified, the agreements, and any remaining consequential disagreement.]
+[Independent initial reading, the final CP paragraph, how the Chair reached its own conclusion, and what to keep or explain better.]
 
-## Integrated narrative and scientific status
+## Readers and real economic actors
 
-[Give the unified explanation or writing output appropriate to the requested scope. Show the dependent findings, any meaningful exclusions, and whether additional work is warranted.]
+[Primary and secondary readership, what each gains, and the reasoning from material actors' incentives, constraints, choices and interactions to outcomes and incidence. Clarify measured versus possible channels.]
+
+## T01–T06
+
+[Record YES, NO, or Unassessed for core visibility, mechanism, natural expression, new understanding, actors, and audience fit. Give a specific reason and a locator or the missing evidence. Identify both versions for comparative claims.]
+
+## Integrated expression and qualitative disposition
+
+[The manuscript-ready treatment or decision to retain existing prose, the evidence limits, and the Chair's qualitative READY, TARGETED REVISION, HOLD, or REFRAME with its rationale.]
 
 ## Version disposition
 

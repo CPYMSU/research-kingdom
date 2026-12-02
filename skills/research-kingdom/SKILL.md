@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research quality, man
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "0.8.0"
+  version: "0.9.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -22,7 +22,7 @@ Identify the requested outcome and the work's stable ID, manuscript version, dis
 - **Discipline calibration.** For a requested new field or specialized scale, run [the calibration workflow](references/discipline-calibration.md) with `research_discipline` before scoring and have a separate council Agent check the draft. Use authoritative classification and external benchmark studies. An approved, frozen profile yields a separate 0–5 discipline assessment. Record institution or venue requirements as a separate readiness profile. Continue a requested universal review if no approved discipline profile is available.
 - **Thesis or defense readiness.** Use the thesis rubric and assess the actual chapter structure. Check the abstract and slides against the main text. Record institutional requirements and their source separately.
 - **Language and argumentation.** Assess material reading or reasoning issues at the depth needed. [L/Q/W diagnostics](references/language.md) can use a whole-work reading, representative examples, or an optional detailed worksheet or reader test. Keep diagnostic findings separate from scientific judgments.
-- **Economics interpretation or revision.** Convene the [seven-expert Scholarly Taste Committee](references/creative-committee.md) on request. The core expert coordinates the whole interpretation. Give the other six the locked manuscript and evidence, gather their judgments, and reconcile a joint result. Only an explicitly authorized revision proceeds to a new manuscript file.
+- **Economics interpretation or revision.** Convene the [V2.6 Scholarly Taste Committee](references/creative-committee.md) on request. Launch a separate Chair for an independent reading. The seven experts jointly develop the interpretation and CP. The Chair makes the final academic judgment and decides the integrated expression. Only an explicitly authorized revision proceeds to a new manuscript file.
 - **Figures and tables.** Inspect the rendered artifact before judging it. Record unreadable or unavailable material as NE. Apply the visual criteria to meaningful figures, tables, maps, diagrams, or other scientific representations.
 - **Publication and portfolio governance.** Read [the governance rules](references/governance.md). Track evidence review, submission-based rank, key-seat candidacy, and confirmed appointments independently. A work that meets a seat's overall threshold and field fit can appear as a candidate while its separate novelty requirement remains open.
 - **Host a private kingdom on Bonfire BIU.** Use [the terminal quickstart](scripts/biu_quickstart.py) when the researcher wants a hosted page, with optional rubric JSON. Have them sign in or explicitly choose terminal registration. Return the personal page URL. Keep credentials in the terminal prompt or the local process environment.
@@ -44,12 +44,12 @@ Use the [current evaluation templates](assets/evaluation/) and optional `audit.p
 
 ## Committee synthesis and authorized writing
 
-For a requested committee task, have the core expert read first and establish an initial CP. The six specialists read the whole locked manuscript and applicable sources and develop their own positions. After the initial interpretation, the committee can consult relevant [Nobel cases](references/nobel-calibration.md), closest research, or a prior assessment. Experts exercise their own judgment about each suggestion. Reconcile the claims, theory, model, evidence, and manuscript language in a unified result, with material disagreements and limits recorded. [Committee roles and manifest](references/creative-committee.md)
+For a requested committee task, start the separate Chair's initial reading of the locked manuscript and let the core expert establish the provisional CP. The six other specialists read the whole locked work, use the relevant sources, and develop their own positions. The core expert coordinates the seven contributions. After its own reading, the Chair weighs their findings, any useful [Nobel cases](references/nobel-calibration.md) and the manuscript's evidence. The Chair issues its own final CP and whole-work decision, explains the intended readers and each material actor's actions and constraints, and records the six grounded T01–T06 findings. Keep meaningful disagreements and evidence limits visible. [Chair instructions](references/chair/AGENTS.md)
 
 Deliver the joint result in an interpretation-only task. With explicit revision authorization, use the integrated result to create a newly named manuscript. Protect the original evidence and qualify unresolved findings. Use authorial **we** consistently in English, including single-author abstracts, body and appendices. Check the newly rendered version. A separate request starts any later evaluation or submission.
 
 ## Delegate independent work
 
-Use the [evaluation dispatch record](references/agent-reviews.md) for assessment. Launch separate Agents for the applicable roles, including a fresh and isolated reader if that diagnostic is selected. For committee work, use the separate seven-expert record. When the host lacks independent dispatch, identify any shared-runtime work and preserve its separate role outputs. Inspect the retained replies before synthesis.
+Use the [evaluation dispatch record](references/agent-reviews.md) for assessment. Launch separate Agents for the applicable roles, including a fresh and isolated reader if that diagnostic is selected. For committee work, use the separate record for the seven experts and the Chair. When specialist work shares a runtime, disclose its delegation mode. Keep the Chair's independent reading and later conclusion separate from the specialists' records.
 
 Keep research materials within the user's authorized scope. Read by default and save a new review record only when requested. Seek explicit authorization before editing the source manuscript, publishing material, contacting a venue, changing submission status, or recording a formal appointment. State exactly which computations or proof checks were performed.
