@@ -6,9 +6,9 @@
 
 [The specialists' independent first readings, shared provisional CP, evidence verified and consequential disagreements. If a case informed a drafting choice after the first readings, record what the specialist learned from it. Record any assessment advice set aside when it affects the integrated interpretation.]
 
-## Chair's whole-work judgment and final core proposition
+## Chair's whole-work judgment and core proposition
 
-[The unmodified manuscript-only Turn 1 reply and its sealed handoff. State the joint economic interpretation reached in Turn 2 before drafting, including the working proposition, the judgment it changes, its mechanism, and decisive evidence with its limits. Record the final CP, the Chair's reasoning and what merits preservation or further explanation.]
+[The unmodified manuscript-only Turn 1 reply and its sealed handoff. State the joint economic interpretation reached in Turn 2, including the judgment it changes, its mechanism, and decisive evidence with its limits. Identify the confirmed CP by path, version, SHA-256 and approval reference. Present candidate wording and evidence separately if the Chair recommends a change.]
 
 ## Readers and real economic actors
 

@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research quality, man
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "0.9.6"
+  version: "0.9.7"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -18,6 +18,8 @@ Use the Skill's bundled rubric for new reviews. If the workspace explicitly adop
 
 Identify the requested outcome and the work's stable ID, manuscript version, discipline, and contribution type. Record the materials actually inspected. A new title, draft, translation, poster, or slide deck can belong to the same work. Resolve identity from evidence before creating another entry.
 
+For every current full-paper evaluation or writing task, start with the paper's [standalone core proposition record](references/core-proposition-record.md). Pin the exact author-confirmed version. If it is missing, use the manuscript and research evidence to develop a candidate and present its exact wording for author confirmation. Experiments and evidence checks can refine provisional propositions. Only the author approves the initial or replacement version. Every sentence in the manuscript serves the confirmed proposition.
+
 - **Manuscript review or draft comparison.** Read [the rubric](references/rubric.md) and the matching [discipline profile](references/discipline-profiles.md). Use the same rubric revision for comparisons. Map each main claim to evidence, boundary conditions, and a precise manuscript or source location.
 - **Discipline calibration.** For a requested new field or specialized scale, run [the calibration workflow](references/discipline-calibration.md) with `research_discipline` before scoring and have a separate council Agent check the draft. Use authoritative classification and external benchmark studies. An approved, frozen profile yields a separate 0–5 discipline assessment. Record institution or venue requirements as a separate readiness profile. Continue a requested universal review if no approved discipline profile is available.
 - **Thesis or defense readiness.** Use the thesis rubric and assess the actual chapter structure. Check the abstract and slides against the main text. Record institutional requirements and their source separately.
@@ -29,7 +31,7 @@ Identify the requested outcome and the work's stable ID, manuscript version, dis
 
 ## Review with evidence
 
-1. Begin a full article or thesis review with a [core proposition](references/rubric.md#core-proposition-v22). Write one self-contained paragraph with a bold opening claim and closing significance. Record the six completeness checks independently of the scores. Use the same proposition to guide the novelty assessment and the language trace.
+1. Compare the manuscript's stated argument with its confirmed [core proposition](references/core-proposition-record.md). Report any divergence or contradiction. Record the six [core proposition checks](references/rubric.md#core-proposition-v22) independently of the scores. Use the confirmed proposition to guide the novelty assessment and language trace.
 2. Compare the core contribution with the closest prior work. Record where you checked it and what changed in the claim, result, mechanism, or method. Apply the [novelty criteria](references/rubric.md#core-contribution-novelty) to derive A02. Use NE where comparison evidence is missing.
 3. Give each score a reason and source location. Use NE when a dimension lacks sufficient evidence. Report scope, review depth, missing items, and gate status. Keep a major contradiction open until a corrected artifact is checked. A failed hypothesis can be a sound research result when disclosed and interpreted accurately.
 4. Use [the record format](references/records.md) and run the bundled script for weighted arithmetic or portfolio counts. Report the strongest contribution, the most consequential limitation, and the smallest concrete check that would change the assessment.
@@ -44,7 +46,7 @@ Use the [current evaluation templates](assets/evaluation/) and optional `audit.p
 
 ## Committee synthesis and authorized writing
 
-For a requested committee task, open a fresh Chair context with only the locked manuscript and a neutral first-read assignment. The seven specialists diagnose the research in parallel. Seal the original Chair reading before sharing their positions and evidence ledger with the same Chair in Turn 2. Treat uncertain isolation as provisional. The Chair leads the joint economic interpretation before drafting. **The abstract is the core proposition in publishable form.** Settle its claim, strongest evidence and scope first. Follow the author's standing convention on numerical detail in abstracts. Resolve an abstract the author is reviewing or has rejected before revising the body around it. Update it first if new evidence changes the proposition. See the [committee workflow](references/creative-committee.md) for the handoff, evidence locations and frozen research protocol, and the [Chair instructions](references/chair/AGENTS.md) for T01–T06.
+For a requested committee task, open a fresh Chair context with only the locked manuscript and a neutral first-read assignment when a manuscript exists. The seven specialists diagnose the research in parallel. Seal the original Chair reading before sharing their positions, evidence ledger and confirmed proposition or candidate with the same Chair in Turn 2. Treat uncertain isolation as provisional. The Chair leads the joint economic interpretation and the author confirms the proposition before drafting. **The abstract is the confirmed core proposition in publishable form.** Follow the author's standing convention on numerical detail in abstracts. Resolve an abstract the author is reviewing or has rejected before revising the body around it. When the author confirms a new proposition, update the abstract first. See the [committee workflow](references/creative-committee.md) for the handoff, evidence locations and frozen research protocol, and the [Chair instructions](references/chair/AGENTS.md) for T01–T06.
 
 Have each specialist form an independent reading from the work and evidence before considering other readings, evaluation or examples. Give the abstract, core proposition and introduction specialists room to apply their own academic taste and write distinct, natural prose. Read the [core proposition writing library](references/core-proposition-library.md) for full examples to consult after their first readings. Evaluation results are advisory in the creative workflow.
 

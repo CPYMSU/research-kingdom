@@ -4,7 +4,7 @@
 
 ## Core proposition
 
-[State the evidence-supported result, mechanism, boundary, and value. Attribute the manuscript's claim and the reviewer's reconstruction accurately.]
+[For a full-paper review, identify the author-confirmed CP file, version, SHA-256 and approval reference. Identify the manuscript's actual claim and where it diverges from the CP. Report what the evidence supports and its limits. Label proposed changes as candidates for the author.]
 
 ## Academic assessment
 

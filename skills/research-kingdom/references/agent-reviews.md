@@ -2,6 +2,8 @@
 
 The Skill coordinates the review. At the start of each new assessment, record its scope, rubric revision, actual inputs, and the coordinator's host session identifier. Use the applicable specialist roles. A narrowly requested finding can be reported on its own. The numerical audits retain their existing rubrics and historical record formats.
 
+For a current full-paper review, find and pin the [exact author-confirmed core proposition](core-proposition-record.md) first. If it is absent, use the `core-proposition` profile to investigate and propose the candidate for confirmation. Record the actual manuscript claim separately when it diverges. In a plan with a confirmed proposition, pass the manuscript first and the CP file as an additional `--source`. Retain the author's approval reference in the report. Historical reviews use their original inputs.
+
 A Skill-only installation includes a fictional rain-garden manuscript and completed example records under `assets/examples/`. Use them to try the review, language and portfolio calculators or to run the regression suite locally.
 
 | Requested work | Plan profile | Evidence each Agent inspects |
@@ -23,7 +25,7 @@ From the Skill directory, create a private record for the relevant profile. The 
 
 ```sh
 python scripts/agent_review.py plan evidence --source draft.pdf --out agent_review.json
-python scripts/agent_review.py plan article --source draft.pdf --out article_agents.json
+python scripts/agent_review.py plan article --source draft.pdf --source CORE_PROPOSITION.v001.md --out article_agents.json
 python scripts/agent_review.py plan discipline-calibration --source field-brief.md --out calibration-agents.json
 ```
 
