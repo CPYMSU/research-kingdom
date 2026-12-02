@@ -14,7 +14,7 @@ When the author provides a project library or has the optional `mk-core-proposit
 6. State the conditions that determine the reach or strength of the inference.
 7. Show what the reader now understands or can judge differently.
 
-These moves can be combined, reordered or expanded. Use the ones that earn their place in the paper's argument. This is a contemporary writing aid derived from the author's examples. The historical CP01–CP06 assessment criteria serve their own purpose in a pinned review. The abstract is the current paper's proposition in publishable form. Express it through the evidence and the economics, with a structure and voice suited to the reader.
+These moves can be combined, reordered or expanded. Use the ones that earn their place in the paper's argument. This is a contemporary writing aid derived from the author's examples. The historical CP01–CP06 assessment criteria serve their own purpose in a pinned review. The abstract is the current paper's proposition in publishable form. Express it through the evidence and the economics, with a structure and voice suited to the reader. Follow the author's convention on numerical detail. In a number-free abstract, learn from how the examples connect premise, evidence and economic meaning, and express the comparison in words.
 
 ## Published research examples
 

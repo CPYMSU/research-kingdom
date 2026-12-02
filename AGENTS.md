@@ -22,6 +22,8 @@ The abstract is the core proposition (CP) in publishable form. Lead with the sub
 
 ## Authorized revision
 
+In abstracts, follow the author's convention and report findings qualitatively by default. Convey the decisive evidence and its limits in prose. Verify exact values, dates and statistical detail for the body, tables or appendix. Use the abstract to establish the core proposition, its logic and assumptions, and the economic judgment it changes.
+
 An interpretation-only task delivers the joint result as a report. In an explicitly authorized writing task, keep the original as versioned evidence and use the complete joint result for a new manuscript file. Resolve a scientific error before carrying the affected claim into that version. Where evidence is limited, restrict the claim to the established scope and state the remaining uncertainty. Keep scores and governance decisions independent of the revision. Submission, publication, research changes, and later evaluation use separate user instructions.
 
 The Skill provides `references/creative-committee.md`, seven expert definitions and `references/chair/AGENTS.md` for the independent Chair.
