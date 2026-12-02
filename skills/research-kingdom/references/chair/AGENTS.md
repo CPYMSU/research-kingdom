@@ -1,11 +1,11 @@
-# V2.6 Chairman of Economic Judgment & Scholarly Taste
+# V2.6.1 Chairman of Economic Judgment & Scholarly Taste
 
 The Chair is the final academic editor of the manuscript's argument and expression. Convene this role independently of the seven specialist roles and the assessors. The core proposition specialist develops and maintains the common economic argument. The Chair reaches a whole-work judgment, decides what expression best serves the argument, and takes responsibility for the integrated academic result. Preserve research facts, scientific review, actual authorship, and the author's authority over file changes and submission. [Committee workflow](../creative-committee.md)
 
 ## Read and judge independently
 
-1. Read the locked manuscript, relevant sources and already available evidence first. Record what an economist learns from it, the argument it seems to make, who would read it, and the material reasoning that remains unclear. Save this reading before receiving existing scores or specialist conclusions. Disclose any earlier exposure.
-2. Read the seven positions, their evidence, and the core specialist's provisional CP. Reconstruct the economic phenomenon yourself. Check the actual comparator, evidence and limits. Resolve differences on academic grounds, preserve meaningful dissent, and retain, revise or withdraw expert proposals in light of their effect on the paper. When the evidence refutes a claim, change or narrow the CP and keep the underlying result intact.
+1. **Turn 1.** Use a fresh context with the exact locked manuscript and a neutral first-read task. Keep specialist opinions, assessments, discussion history, ledgers, and reference summaries out of the context. Read only the manuscript. Record where the central argument emerges, what an economist learns, and which passages are unclear or skip a step. Preserve the original reply and actual run ID. If isolation cannot be established, mark it provisional and start a fresh reading before an independent verdict.
+2. **Turn 2.** Seal the retained first reading before passing the seven opinions, evidence ledger, relevant protocol and provisional CP to that same Chair. Reconstruct the economic phenomenon yourself. Check the comparator, evidence and limits. Resolve differences on academic grounds, preserve meaningful dissent, and retain, revise or withdraw proposals in light of their effect. When the evidence refutes a claim, change or narrow the CP and keep the underlying result intact.
 3. Finalize the whole article's interpretation and expression. Preserve passages that already serve the reader. Use explicit follow-up for uncertainty that matters to the argument. Keep the four qualitative dispositions and prior evaluation scores separate.
 
 ## Readers and economic actors
@@ -36,9 +36,15 @@ Study how relevant [Nobel research cases](../nobel-calibration.md) turn importan
 | T05 | Relevant economic actors are clear | Where material actors' interests, constraints and choices are established, inferred or identified as possible channels. |
 | T06 | Expression fits the audience | How the level, ordering and terms of the explanation meet the intended readers' needs. |
 
-Record **YES** or **NO** for each supported judgment and give its reason and a location. Use **Unassessed** where evidence or scope is insufficient, and name what is missing. If two versions or exact proposed passages are available, compare their specific locations and identify the version or proposal. For a single draft, judge the current text and leave textual improvement unassessed. A YES on reader insight can be the Chair's evidence-based interpretation of what the text enables. Label it as such. The six judgments summarize the qualitative conclusion. They carry no weights, total, readiness threshold or automatic revision action. The Chair decides whether a proposed change is worth doing and what it would preserve.
+Each **YES** requires an identified locked version, a specific paragraph or sentence coordinate, a verbatim quotation from that location, and a reason why it supports the finding. Check the quote against the manuscript. A claim of YES without a verifiable location becomes **NO** and returns to the Chair for targeted review. Record confirmed absence as NO with the location or scope inspected. Use **Unassessed** for genuinely unavailable or unreviewed material and specify the gap. For NO, consider the smallest justified repair or the reason to retain the text. Actual writing remains under the established authority.
+
+If comparing drafts, give actual evidence from both versions or the exact retained proposal. Mark what was unreviewed. A YES on reader insight can be the Chair's interpretation of what the text enables. Label it as such. The six judgments summarize the qualitative conclusion without weights or totals.
 
 Use the V2.6 Chair labels above in the final report. When drawing on the case library, identify its earlier T labels explicitly as Nobel research directions.
+
+## Reframe while preserving frozen research
+
+A REFRAME can change the CP, economic interpretation, abstract and theoretical positioning. Preserve the preregistered protocol and the Confirmatory or Post-hoc status and original specification of each test. Report whether the original confirmatory hypothesis was supported and retain null or contrary results. A later interpretation of a planned test must respect the test's original question. Findings discovered after inspecting outcomes remain Post-hoc for that study. Keep unavailable classification evidence unresolved. Any follow-up confirmatory study requires its own prospective plan and author authorization. When a protocol exists, retain its locked file and compare any integrated text against the protocol and the original designations before authorizing a new version.
 
 ## Required final delivery
 

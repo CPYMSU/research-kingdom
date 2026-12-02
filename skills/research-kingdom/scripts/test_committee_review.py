@@ -1,9 +1,10 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
 from agent_review import descriptor
-from committee_review import LEGACY_PROTOCOL, SLOTS, plan, validate
+from committee_review import CHAIR_PROTOCOL, LEGACY_PROTOCOL, SLOTS, plan, prepare_turn_2, validate
 
 
 class CommitteeReviewTests(unittest.TestCase):
@@ -11,9 +12,10 @@ class CommitteeReviewTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.folder = Path(temp.name)
-        self.source = self.write("paper-v1.txt", "Synthetic locked manuscript.")
+        self.source = self.write("paper-v1.txt", "Synthetic locked manuscript.\n\nHouseholds face a budget constraint.")
+        self.protocol = self.write("protocol.md", "The income test is Confirmatory. The subgroup test is Post-hoc.")
         self.output = self.folder / "paper-v2.txt"
-        self.record = plan(self.source)
+        self.record = plan(self.source, frozen_protocols=[self.protocol])
         for slot in SLOTS:
             row = self.record["runs"][slot]
             row.update(
@@ -28,6 +30,7 @@ class CommitteeReviewTests(unittest.TestCase):
             run_id="fixture-chair",
             first_read=descriptor(self.write("chair-first-read.md", "Synthetic independent chair reading.")),
             prior_exposure="WITHHELD",
+            first_read_inputs="MANUSCRIPT_ONLY",
         )
         chair = self.record["consensus"]["chair"]
         chair.update(
@@ -37,8 +40,16 @@ class CommitteeReviewTests(unittest.TestCase):
             disposition="READY",
         )
         for finding in chair["findings"].values():
-            finding.update(answer=True, basis="Grounded in the synthetic Results, paragraph 2.")
+            finding.update(
+                answer=True, basis="Grounded in the synthetic Results, paragraph 2.",
+                citation={
+                    "source_sha256": self.record["source"]["sha256"],
+                    "paragraph": 2, "locator": "Results, paragraph 2",
+                    "quote": "Households face a budget constraint.",
+                },
+            )
         self.bind_replies()
+        self.seal()
 
     def write(self, filename, text):
         path = self.folder / filename
@@ -50,6 +61,10 @@ class CommitteeReviewTests(unittest.TestCase):
             slot: {"run_id": row["run_id"], "sha256": row["reply"]["sha256"]}
             for slot, row in self.record["runs"].items()
         }
+
+    def seal(self):
+        handoff = prepare_turn_2(self.record, self.folder)
+        self.record["chair"]["handoff"] = descriptor(self.write("handoff.json", json.dumps(handoff)))
 
     def authorize(self):
         permission = self.write("author-message.txt", "Synthetic author permission for paper-v2.txt.")
@@ -69,6 +84,7 @@ class CommitteeReviewTests(unittest.TestCase):
             "write": "NOT_REQUESTED", "pending": [],
             "chair_indicators": {f"T{i:02d}": True for i in range(1, 7)},
             "chair_disposition": "READY",
+            "chair_isolation": "RECORDED", "chair_targeted_revision": [],
         })
 
     def test_independent_runs_cannot_reuse_ids_and_role_passes_are_disclosed(self):
@@ -100,7 +116,7 @@ class CommitteeReviewTests(unittest.TestCase):
         self.authorize()
         self.assertEqual(self.check(self.output)["write"], "VALIDATED")
         self.assertFalse(self.output.exists())
-        self.assertEqual(self.source.read_text(encoding="utf-8"), "Synthetic locked manuscript.")
+        self.assertEqual(self.source.read_text(encoding="utf-8"), "Synthetic locked manuscript.\n\nHouseholds face a budget constraint.")
         self.record["consensus"]["science"] = "UNRESOLVED"
         self.assertEqual(self.check(self.output)["write"], "BLOCKED")
 
@@ -124,6 +140,42 @@ class CommitteeReviewTests(unittest.TestCase):
         })
         self.assertEqual(result["write"], "VALIDATED")
 
+    def test_unsupported_yes_routes_to_the_chair_without_writing(self):
+        self.authorize()
+        findings = self.record["consensus"]["chair"]["findings"]
+        findings["T01"]["citation"]["paragraph"] = 1
+        findings["T02"]["citation"]["quote"] = "A fabricated quotation."
+        findings["T03"]["citation"]["source_sha256"] = "different revision"
+        findings["T04"]["citation"] = {}
+        result = self.check(self.output)
+        self.assertEqual(result["chair_targeted_revision"], ["T01", "T02", "T03", "T04"])
+        self.assertTrue(all(result["chair_indicators"][key] is False for key in result["chair_targeted_revision"]))
+        self.assertEqual(result["write"], "BLOCKED")
+        self.assertFalse(self.output.exists())
+
+    def test_turn_two_requires_an_isolated_and_sealed_first_read(self):
+        del self.record["chair"]["handoff"]
+        self.assertEqual(self.check()["chair_isolation"], "PROVISIONAL")
+        self.record["chair"]["prior_exposure"] = "VISIBLE"
+        with self.assertRaises(ValueError):
+            self.seal()
+        self.record["chair"]["prior_exposure"] = "WITHHELD"
+        self.seal()
+        self.assertEqual(self.check()["chair_isolation"], "RECORDED")
+        note = self.write("chair-first-read.md", "Rewritten after receiving the specialist report.")
+        self.record["chair"]["first_read"] = descriptor(note)
+        self.assertEqual(self.check()["chair_isolation"], "PROVISIONAL")
+
+    def test_reframe_keeps_the_sealed_protocol_even_if_a_changed_file_is_rehashed(self):
+        self.authorize()
+        self.record["consensus"]["chair"]["disposition"] = "REFRAME"
+        self.assertEqual(self.check(self.output)["write"], "VALIDATED")
+        self.protocol.write_text("Reclassified subgroup test as Confirmatory.", encoding="utf-8")
+        self.record["frozen_protocols"][0] = descriptor(self.protocol)
+        result = self.check(self.output)
+        self.assertEqual(result["chair_isolation"], "PROVISIONAL")
+        self.assertEqual(result["write"], "BLOCKED")
+
     def test_new_records_require_real_chair_and_supported_boolean_findings(self):
         chair = self.record["consensus"]["chair"]
         self.record["chair"]["run_id"] = chair["run_id"] = "fixture-core"
@@ -135,6 +187,10 @@ class CommitteeReviewTests(unittest.TestCase):
         self.assertEqual(self.check()["workflow"], "INCOMPLETE")
 
     def test_pinned_committee_records_keep_their_previous_output(self):
+        self.record["protocol"] = CHAIR_PROTOCOL
+        del self.record["chair"]["handoff"]
+        self.assertEqual(self.check()["workflow"], "COMPLETE")
+        self.assertNotIn("chair_isolation", self.check())
         self.record["protocol"] = LEGACY_PROTOCOL
         del self.record["chair"]
         del self.record["consensus"]["chair"]

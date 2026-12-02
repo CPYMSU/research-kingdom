@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research quality, man
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "0.9.0"
+  version: "0.9.1"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -44,7 +44,7 @@ Use the [current evaluation templates](assets/evaluation/) and optional `audit.p
 
 ## Committee synthesis and authorized writing
 
-For a requested committee task, start the separate Chair's initial reading of the locked manuscript and let the core expert establish the provisional CP. The six other specialists read the whole locked work, use the relevant sources, and develop their own positions. The core expert coordinates the seven contributions. After its own reading, the Chair weighs their findings, any useful [Nobel cases](references/nobel-calibration.md) and the manuscript's evidence. The Chair issues its own final CP and whole-work decision, explains the intended readers and each material actor's actions and constraints, and records the six grounded T01–T06 findings. Keep meaningful disagreements and evidence limits visible. [Chair instructions](references/chair/AGENTS.md)
+For a requested committee task, open a fresh, separate Chair context. Give Turn 1 only the locked manuscript and a neutral first-read assignment. In parallel, the core expert develops the provisional CP and coordinates the seven specialist contributions. Preserve the Chair's original first reading and seal it before Turn 2 gives the same Chair the seven opinions and evidence ledger. Treat uncertain isolation as provisional. The Chair issues its final CP and explains the intended readers and each material actor's choices. Each T01–T06 YES requires a verbatim passage, its specific paragraph location, and locked manuscript version. Refer an unsupported YES as NO for the Chair's targeted review. A reframe preserves the frozen research protocol and the original Confirmatory and Post-hoc designations and specifications. [Chair instructions](references/chair/AGENTS.md)
 
 Deliver the joint result in an interpretation-only task. With explicit revision authorization, use the integrated result to create a newly named manuscript. Protect the original evidence and qualify unresolved findings. Use authorial **we** consistently in English, including single-author abstracts, body and appendices. Check the newly rendered version. A separate request starts any later evaluation or submission.
 

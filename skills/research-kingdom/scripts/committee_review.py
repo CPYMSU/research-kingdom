@@ -5,12 +5,16 @@ import argparse
 import json
 import os
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 from agent_review import descriptor, digest
+from chair_quotes import manuscript_paragraphs, quote_matches
 
-PROTOCOL = "research-kingdom/creative-committee/2"
+PROTOCOL = "research-kingdom/creative-committee/3"
+CHAIR_PROTOCOL = "research-kingdom/creative-committee/2"
 LEGACY_PROTOCOL = "research-kingdom/creative-committee/1"
+HANDOFF_PROTOCOL = "research-kingdom/chair-turn-2/1"
 SLOTS = ("core", "abstract", "introduction", "theory", "model", "data", "conclusion")
 MODES = ("INDEPENDENT", "ROLE_PASSES")
 SCIENCE_STATES = ("CLEAR", "UNRESOLVED", "UNKNOWN")
@@ -18,13 +22,14 @@ CHAIR_FINDINGS = tuple(f"T{i:02d}" for i in range(1, 7))
 CHAIR_DISPOSITIONS = ("READY", "TARGETED REVISION", "HOLD", "REFRAME")
 
 
-def plan(source, evidence=(), mode="INDEPENDENT"):
+def plan(source, evidence=(), mode="INDEPENDENT", frozen_protocols=()):
     primary = descriptor(source)
     return {
         "protocol": PROTOCOL,
         "mode": mode,
         "source": primary,
         "evidence": [descriptor(item) for item in evidence],
+        "frozen_protocols": [descriptor(item) for item in frozen_protocols],
         "runs": {
             slot: {
                 "role": f"research_creative_{slot}",
@@ -40,6 +45,8 @@ def plan(source, evidence=(), mode="INDEPENDENT"):
             "source_sha256": primary["sha256"],
             "first_read": {},
             "prior_exposure": "UNKNOWN",
+            "first_read_inputs": "UNKNOWN",
+            "handoff": {},
         },
         "consensus": {
             "source_sha256": primary["sha256"],
@@ -52,7 +59,7 @@ def plan(source, evidence=(), mode="INDEPENDENT"):
                 "actors": "",
                 "conclusion": "",
                 "disposition": "",
-                "findings": {key: {"answer": None, "basis": ""} for key in CHAIR_FINDINGS},
+                "findings": {key: {"answer": None, "basis": "", "citation": {}} for key in CHAIR_FINDINGS},
             },
         },
     }
@@ -73,7 +80,64 @@ def inspect(item, folder):
     return path
 
 
-def check_chair(judgment, chair_run, pending):
+def first_read_binding(record, folder):
+    if not isinstance(record, dict) or record.get("protocol") != PROTOCOL:
+        raise ValueError("The two-turn handoff needs a current committee plan.")
+    chair = record.get("chair")
+    if (
+        not isinstance(chair, dict)
+        or chair.get("role") != "research_creative_chair"
+        or not recorded(chair.get("run_id"))
+        or chair.get("prior_exposure") != "WITHHELD"
+        or chair.get("first_read_inputs") != "MANUSCRIPT_ONLY"
+    ):
+        raise ValueError("Record the chair's distinct run and manuscript-only first-turn inputs.")
+    runs = record.get("runs")
+    if not isinstance(runs, dict) or set(runs) != set(SLOTS):
+        raise ValueError("Keep the seven expert assignments in the committee plan.")
+    if any(
+        isinstance(row, dict) and recorded(row.get("run_id"))
+        and row["run_id"].strip() == chair["run_id"].strip()
+        for row in runs.values()
+    ):
+        raise ValueError("The chair's first reading requires a run distinct from the seven expert roles.")
+    source = inspect(record.get("source"), folder)
+    first_read = inspect(chair.get("first_read"), folder)
+    source_hash = record["source"]["sha256"]
+    if chair.get("source_sha256") != source_hash or first_read == source:
+        raise ValueError("Retain a separate first reading of the locked manuscript.")
+    protocols = record.get("frozen_protocols")
+    if not isinstance(protocols, list):
+        raise ValueError("Record frozen research protocols as a list.")
+    for item in protocols:
+        inspect(item, folder)
+    return {
+        "protocol": HANDOFF_PROTOCOL,
+        "chair_run_id": chair["run_id"],
+        "source_sha256": source_hash,
+        "first_read_sha256": chair["first_read"]["sha256"],
+        "frozen_protocols": protocols,
+    }
+
+
+def prepare_turn_2(record, folder):
+    return {**first_read_binding(record, folder), "sealed_at": datetime.now(timezone.utc).isoformat()}
+
+
+def verify_turn_2(record, folder, handoff):
+    expected = first_read_binding(record, folder)
+    if handoff is None:
+        return False
+    sealed = json.loads(handoff.read_text(encoding="utf-8-sig"))
+    if not isinstance(sealed, dict):
+        raise ValueError("Use the retained Turn 2 handoff record.")
+    timestamp = sealed.pop("sealed_at", None)
+    if not isinstance(timestamp, str) or datetime.fromisoformat(timestamp).tzinfo is None or sealed != expected:
+        raise ValueError("Turn 2 handoff differs from the locked first reading or frozen research records.")
+    return True
+
+
+def check_chair(judgment, chair_run, pending, referred, *, quote_source=None):
     if not isinstance(judgment, dict) or not chair_run or judgment.get("run_id") != chair_run:
         pending.append("Bind the final conclusion to the independent chair's actual run.")
         return {}, None
@@ -97,13 +161,23 @@ def check_chair(judgment, chair_run, pending):
         ):
             pending.append(f"Chair: give {key} a yes, no, or pending judgment with its basis.")
         else:
-            answers[key] = finding["answer"]
+            answer = finding["answer"]
+            if answer is True and quote_source is not None:
+                paragraphs, sha256 = quote_source
+                if not quote_matches(paragraphs, finding.get("citation"), sha256):
+                    answer = False
+                    pending.append(f"Chair: {key} has no verified quotation at its source paragraph. Refer it for targeted revision.")
+            if quote_source is not None and answer is False:
+                referred.append(key)
+            answers[key] = answer
     return answers, disposition
 
 
 def validate(record, folder, output=None):
-    if not isinstance(record, dict) or record.get("protocol") not in (PROTOCOL, LEGACY_PROTOCOL):
+    if not isinstance(record, dict) or record.get("protocol") not in (PROTOCOL, CHAIR_PROTOCOL, LEGACY_PROTOCOL):
         raise ValueError("Unknown creative committee protocol.")
+    strict = record["protocol"] == PROTOCOL
+    has_chair = record["protocol"] != LEGACY_PROTOCOL
     mode = record.get("mode")
     if mode not in MODES:
         raise ValueError("Record the actual committee mode, INDEPENDENT or ROLE_PASSES.")
@@ -131,6 +205,13 @@ def validate(record, folder, output=None):
         evidence = []
     for item in evidence:
         retain(item, "evidence")
+    if strict:
+        protocols = record.get("frozen_protocols")
+        if not isinstance(protocols, list):
+            pending.append("Record frozen research protocol files as a list.")
+        else:
+            for item in protocols:
+                retain(item, "frozen research protocol")
 
     runs = record.get("runs")
     if not isinstance(runs, dict):
@@ -163,7 +244,9 @@ def validate(record, folder, output=None):
     indicators = {}
     disposition = None
     chair_run = None
-    if record["protocol"] == PROTOCOL:
+    referred = []
+    isolated = False
+    if has_chair:
         chair = record.get("chair")
         if not isinstance(chair, dict) or chair.get("role") != "research_creative_chair":
             pending.append("Assign a separate chair outside the seven expert roles.")
@@ -178,6 +261,12 @@ def validate(record, folder, output=None):
             if chair.get("prior_exposure") not in ("WITHHELD", "VISIBLE", "UNKNOWN"):
                 pending.append("Record the chair's exposure to earlier judgments.")
             retain(chair.get("first_read"), "chair's first reading")
+            if strict:
+                handoff = retain(chair.get("handoff"), "sealed Turn 2 handoff")
+                try:
+                    isolated = verify_turn_2(record, folder, handoff) and chair_run is not None
+                except (OSError, RuntimeError, ValueError) as error:
+                    pending.append(f"Chair: {error}")
     if not isinstance(consensus, dict):
         pending.append("Retain the integrated committee result.")
     else:
@@ -190,8 +279,19 @@ def validate(record, folder, output=None):
             science = consensus["science"]
         else:
             pending.append("Record the scientific state of the proposed content.")
-        if record["protocol"] == PROTOCOL:
-            indicators, disposition = check_chair(consensus.get("chair"), chair_run, pending)
+        if has_chair:
+            quote_source = None
+            if strict:
+                reviewed, reviewed_hash = source, source_sha256
+                if "reviewed_text" in consensus:
+                    proposal = consensus["reviewed_text"]
+                    reviewed = retain(proposal, "exact reviewed proposal")
+                    reviewed_hash = proposal["sha256"] if reviewed is not None else None
+                paragraphs = manuscript_paragraphs(reviewed) if reviewed is not None else None
+                quote_source = paragraphs, reviewed_hash
+            indicators, disposition = check_chair(
+                consensus.get("chair"), chair_run, pending, referred, quote_source=quote_source,
+            )
 
     workflow = "INCOMPLETE" if pending else "COMPLETE"
     write_status = "NOT_REQUESTED"
@@ -216,9 +316,12 @@ def validate(record, folder, output=None):
         "workflow": workflow, "mode": mode, "science": science,
         "write": write_status, "pending": pending,
     }
-    if record["protocol"] == PROTOCOL:
+    if has_chair:
         result["chair_indicators"] = indicators
         result["chair_disposition"] = disposition
+    if strict:
+        result["chair_isolation"] = "RECORDED" if isolated else "PROVISIONAL"
+        result["chair_targeted_revision"] = referred
     return result
 
 
@@ -228,25 +331,35 @@ def main():
     prepare = sub.add_parser("plan", help="record the locked source and seven assignments")
     prepare.add_argument("--source", type=Path, required=True)
     prepare.add_argument("--evidence", type=Path, action="append", default=[])
+    prepare.add_argument("--frozen-protocol", type=Path, action="append", default=[])
     prepare.add_argument("--mode", choices=MODES, default=MODES[0])
     prepare.add_argument("--out", type=Path)
+    handoff = sub.add_parser("prepare-turn-2", help="seal and retain the isolated first read before handoff")
+    handoff.add_argument("record", type=Path)
+    handoff.add_argument("--out", type=Path, required=True)
     check = sub.add_parser("check", help="verify consultation or separately recorded writing permission")
     check.add_argument("record", type=Path)
     check.add_argument("--for-write", type=Path, metavar="NEW_DRAFT", help="verify records for a vacant new draft")
     args = parser.parse_args()
     try:
         if args.action == "plan":
-            result = plan(args.source, args.evidence, args.mode)
+            result = plan(args.source, args.evidence, args.mode, args.frozen_protocol)
             if args.out:
                 with args.out.open("x", encoding="utf-8") as stream:
                     stream.write(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
         else:
             record = json.loads(args.record.read_text(encoding="utf-8-sig"))
-            result = validate(record, args.record.resolve().parent, args.for_write)
+            folder = args.record.resolve().parent
+            if args.action == "prepare-turn-2":
+                result = prepare_turn_2(record, folder)
+                with args.out.open("x", encoding="utf-8") as stream:
+                    stream.write(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+            else:
+                result = validate(record, folder, args.for_write)
     except (OSError, ValueError, RuntimeError) as error:
         parser.exit(2, f"{parser.prog}: {error}\n")
     print(json.dumps(result, indent=2, ensure_ascii=True))
-    return 0 if args.action == "plan" or not result["pending"] else 1
+    return 0 if args.action != "check" or not result["pending"] else 1
 
 
 if __name__ == "__main__":
