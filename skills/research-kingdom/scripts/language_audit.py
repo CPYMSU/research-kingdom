@@ -6,6 +6,7 @@ from fractions import Fraction
 from pathlib import Path
 import re
 
+from agent_review import EVALUATION_POLICY
 from statement_audit import Q_COLUMNS, is_q_issue, score_statement_validity
 
 
@@ -184,6 +185,37 @@ def score_reader(rows, meta, required_kind, manuscript_digest, worksheet_errors,
     }
 
 
+def score_diagnostics(meta):
+    from audit import array, label, obj, read_criteria, score_section
+
+    language = obj(meta.get("language_diagnostics", {}), "language_diagnostics")
+    criteria = read_criteria(language.get("criteria", {}), WEIGHTS, 100, "language_diagnostics.criteria")
+    summary, _ = score_section(criteria, WEIGHTS, 100, complete_depth=True)
+    summary.pop("grade")
+    summary["scope"] = label(language.get("scope"), "language_diagnostics.scope", optional=True)
+    if summary["assessed_weight"] and summary["scope"] is None:
+        raise ValueError("Record the scope of the language observations before scoring them.")
+    result = {
+        "rule_version": "V2.5",
+        "evaluation_policy": EVALUATION_POLICY,
+        "review_id": meta.get("review_id"),
+        "language": summary,
+        "structural_errors": [],
+    }
+    for field, output in (("q_observations", "statement_validity"), ("w_observations", "narrative")):
+        findings = []
+        for i, value in enumerate(array(meta.get(field, []), field), start=1):
+            path = f"{field}[{i}]"
+            row = obj(value, path)
+            findings.append({
+                "code": label(row.get("code"), f"{path}.code", optional=True),
+                "location": label(row.get("location"), f"{path}.location"),
+                "finding": label(row.get("finding"), f"{path}.finding"),
+            })
+        result[output] = {"observations": findings}
+    return result
+
+
 def score_language(folder, read_json):
     if not folder.is_dir():
         raise ValueError("language requires a review directory")
@@ -195,6 +227,11 @@ def score_language(folder, read_json):
     else:
         meta = {}
         pending.append("Missing review.json.")
+    policy = meta.get("evaluation_policy")
+    if policy is not None:
+        if policy != EVALUATION_POLICY or meta.get("rubric_version") != "V2.5":
+            raise ValueError("Expected V2.5 with the current evaluation policy.")
+        return score_diagnostics(meta)
     version = meta.get("rubric_version")
     statement_required = version in ("V2.4", "V2.5")
     language_version = meta.get("language_rubric_version") if has_metadata else "L-V1.0"

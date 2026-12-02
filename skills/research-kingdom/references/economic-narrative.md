@@ -1,6 +1,6 @@
 # W-V1.0 narrative and claim preservation
 
-Use W for new full V2.5 text assessments. The governing rules define each gate. Apply this workflow with the final manuscript, language, and statement-validity reviews. [Governing rules](https://github.com/CPYMSU/research-kingdom/blob/main/AGENTS.md) · [Final manuscript review](final-review.md) · [Language review](language.md) · [Statement validity audit](statement-validity.md)
+Use W in current V2.5 as an optional qualitative check on evidence fidelity in both directions. Locate claims that exceed the evidence and supported ideas or conditions lost from the text. Report the practical consequence and the inspected scope. The structured gates below belong to draft-era V2.5. Use its historical output for a pinned review and select individual methods when they help current diagnosis. [Current authority](review-rules.md) · [Current diagnostic records](records.md#current-language-diagnostics)
 
 ## Audit, write, and verify
 

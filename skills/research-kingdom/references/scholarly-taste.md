@@ -1,5 +1,7 @@
 # Economic Judgment & Scholarly Taste Committee V1.1
 
+This is the historical single-role review protocol. The [current V2.5 committee](creative-committee.md) uses seven experts and is invoked independently of evaluation. Preserve V1.1 when reproducing a record pinned to it.
+
 The committee gives the final qualitative recommendation on a full economics paper, thesis, or research proposal. Its central question is whether an economist learns something useful and well supported from reading the work. It draws on the technical final review and existing rubric. Use its seven questions to reach a judgment and reuse real findings rather than creating scores or additional acceptance thresholds.
 
 ## Read before seeing earlier judgments
@@ -38,7 +40,7 @@ One committee Agent may use all seven questions. When actual independent reviewe
 Report the manuscript version and hash, inspected scope, evidence depth, initial reading, committee recommendation and its basis. Put the evidence-supported core proposition, new knowledge, and concrete significance first. Then describe the argument chain, important passages to preserve or restore, any prior requests to withdraw, and unresolved evidence. Give each required revision an existing issue ID, a locator or expected location, a responsible role, and an acceptance test. State whether substantive editing can stop. Keep CP/G/R/L/Q/W, formal readiness, published facts, and appointments separate. A committee recommendation does not settle a pending formal check.
 
 ```sh
-python scripts/agent_review.py plan scholarly-taste --source draft.pdf --out committee-agents.json
+python scripts/agent_review.py plan scholarly-taste --legacy --source draft.pdf --out committee-agents.json
 python scripts/agent_review.py check committee-agents.json
 ```
 

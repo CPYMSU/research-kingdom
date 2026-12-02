@@ -1,4 +1,4 @@
-# Manuscript review · V2.5
+# Historical text-acceptance report · draft-era V2.5
 
 **Work and locked version** · [work ID, version, SHA-256]
 

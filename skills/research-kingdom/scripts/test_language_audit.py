@@ -106,6 +106,31 @@ class LanguageAuditTests(unittest.TestCase):
         self.assertEqual(result["narrative"]["gate"], "UNKNOWN")
         self.assertEqual(result["text_acceptance"], "UNKNOWN")
 
+    def test_current_language_observations_work_without_legacy_worksheets(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        review = Path(directory.name)
+        template = TEMPLATES.parent / "evaluation" / "review.json"
+        record = read_json(template)
+        record["language_diagnostics"] = {
+            "scope": "Representative abstract and discussion passages",
+            "criteria": {
+                key: {"score": 70, "location": "Discussion, paragraph 2", "reason": "Fixture"}
+                for key in ("L01", "L02", "L03", "L04", "L05", "L06", "L07")
+            },
+        }
+        record["q_observations"] = [{"code": "Q03", "location": "Discussion", "finding": "Unclear inference."}]
+        (review / "review.json").write_text(json.dumps(record), encoding="utf-8")
+        result = score_language(review, read_json)
+        self.assertEqual(result["language"]["score"], 70)
+        self.assertEqual(result["statement_validity"]["observations"][0]["code"], "Q03")
+        self.assertNotIn("gate", result["language"])
+        self.assertNotIn("text_acceptance", result)
+        self.assertNotIn("language_readiness", result)
+        del record["language_diagnostics"]["criteria"]["L07"]
+        (review / "review.json").write_text(json.dumps(record), encoding="utf-8")
+        self.assertIsNone(score_language(review, read_json)["language"]["score"])
+
     def test_v25_confirmed_omission_blocks_passing_l_and_q(self):
         self.complete_synthetic_agent_fixture()
         draft = self.path / "draft.txt"

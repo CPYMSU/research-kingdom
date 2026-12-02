@@ -4,6 +4,8 @@ Committee V1.1 includes the 20 prize years from 2007 through 2026 and 43 laureat
 
 ## Use in a review
 
+The following comparative method describes the original V1.1 qualitative review. In the active [seven-expert committee](creative-committee.md), experts can use any relevant cases after their initial interpretation and CP, with the extent chosen for the work.
+
 1. First record the independent reading of the locked manuscript and its CP. Keep this library, earlier reviews, and scores out of that initial reading.
 2. Read the directions and research-type index through the end of this guide. Select one to three applicable cases by economic question, mechanism, or evidence strategy. Read each selected case in full, including its limitations, even if that requires a separate read. When no prize case offers a direct comparison, record why and use closer primary literature.
 3. In the report's scholarly taste calibration subsection, record each case ID or closer publication, which element transfers, where the comparison ends, what distinct understanding the manuscript adds, and the smallest warranted revision or reason to stop. Give an exact manuscript or ledger locator. Explain how any suggested additional analysis could change a material conclusion.

@@ -1,5 +1,6 @@
 {
   "rubric_version": "V2.5",
+  "active_evaluation_policy": "MK-V2.5-2026-12-03",
   "language_rubric_version": "L-V1.1",
   "statement_validity_version": "Q-V1.0",
   "narrative_version": "W-V1.0",
@@ -8,7 +9,7 @@
     "statuses": ["PASS", "FAIL", "UNKNOWN"],
     "required_coverage": 1
   },
-  "text_gate": {
+  "historical_text_gate": {
     "required_gates": ["L", "Q", "W"]
   }
 }

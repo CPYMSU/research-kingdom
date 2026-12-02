@@ -33,9 +33,9 @@ L 語言與論證評審逐句、逐段檢查意思、銜接與論證推進，並
 
 V2.4 在同一份底稿中加入 Q 表述有效性審查。每句必須通過六項測試。只要仍有已確認的錯誤、無效推論、空泛表述或無作用的冗餘，語言分數再高也不能定稿。 [Q 審查規則](skills/research-kingdom/references/statement-validity.md)
 
-V2.5 新增 W-V1.0 主張保全，與 L、Q 共同決定能否定稿。審計 Agent 先鎖定每項必要主張的證據上界與最低充分表達。科研議會再從清單回查稿件，核對核心論點、現實意義與獨立讀者的理解，找出被刪漏的內容和表述跳躍。對過度宣稱與主張退縮適用相同的嚴重度。 [W 系列](skills/research-kingdom/references/economic-narrative.md) · [終審規則](skills/research-kingdom/references/final-review.md)
+V2.5 正式版把評估與創作分開。評估員唯讀核查、評分並交付證據和診斷。L 分數、Q／W、逐句檢查與讀者測試按需要使用。科學真實性與原學術評分規則繼續適用。 [評估權限](AGENTS.md) · [診斷記錄](skills/research-kingdom/references/records.md#current-language-diagnostics)
 
-經濟學學術品味終審委員會先獨立讀稿，再以相關研究校準核心論點與認知增量。V1.1 收錄 2007–2026 年二十屆諾獎案例及八個學術品味方向。委員會會說明應保留的內容、最小必要修改與何時可以停筆。 [委員會流程](skills/research-kingdom/references/scholarly-taste.md) · [諾獎參照庫](skills/research-kingdom/references/nobel-calibration.md)
+在另行請求下啟用品味委員會。核心論點、摘要、介紹、理論、模型、數據與結論七位專家先讀同一版本，再按證據合議。獲得改稿授權時，將聯合成果寫入新版本。 [委員會流程](skills/research-kingdom/references/creative-committee.md) · [諾獎參照庫](skills/research-kingdom/references/nobel-calibration.md)
 
 同一項研究使用一個 ID，投稿、審查、錄用、提前在線和正式見刊各自記錄。已確認投稿的作品列為正式官員，其餘列為代理。研究方向相符且綜合分達標的作品，可先列為關鍵席位的候選，並標明尚未通過的創新門檻。完全達標的提名優先，具名正式任命仍須相符的證據與擁有者核准。研究團隊可以自訂職務或沿用議會與各府的比喻。[治理規則](skills/research-kingdom/references/governance.md)
 

@@ -1,6 +1,6 @@
-# Final manuscript review
+# Historical final manuscript review
 
-FR-V1.0 is the council's closing synthesis for a new full article, thesis, full draft comparison, or submission-readiness review. The council uses the core proposition, specialist findings, L/Q audit, and original independent reader answers and grades. In V2.5 include the W-V1.0 audit of the required content and both directions of claim fidelity. Use the same final locked manuscript throughout the acceptance checks. Reuse documented findings and read the passages that support or contradict them. [W-V1.0 workflow](economic-narrative.md)
+FR-V1.0 reproduces the earlier council synthesis recorded for full articles, theses, comparisons, and readiness reviews. Draft-era V2.5 included W-V1.0. In current work, the substantive questions can inform an assessment at the depth needed, and the [seven-expert committee](creative-committee.md) handles requested writing or joint interpretation.
 
 | Check | What the council must establish |
 | --- | --- |

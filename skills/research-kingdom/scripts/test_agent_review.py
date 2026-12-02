@@ -19,8 +19,8 @@ class AgentRecords(unittest.TestCase):
         file.write_text(data if isinstance(data, str) else json.dumps(data), encoding="utf8")
         return descriptor(file)
 
-    def fixture(self, profile="article", readers=2, narrative_profile=None):
-        result = plan(profile, readers, narrative_profile)
+    def fixture(self, profile="article", readers=2, narrative_profile=None, *, legacy=True):
+        result = plan(profile, readers, narrative_profile, legacy=legacy)
         result["coordinator_run"] = "synthetic-coordinator"
         source = self.save("subject.txt", "Fictional test document, section 1.")
         result["sources"] = [source]
@@ -116,7 +116,7 @@ class AgentRecords(unittest.TestCase):
             self.assertEqual(validate(record, self.p)["workflow"], "COMPLETE", profile)
 
     def test_pending_without_work(self):
-        r = plan("article")
+        r = plan("article", legacy=True)
         self.assertEqual(validate(r, self.p)["workflow"], "INCOMPLETE")
         self.assertEqual(validate(r, self.p)["reader_gate"], "UNKNOWN")
 
@@ -166,11 +166,27 @@ class AgentRecords(unittest.TestCase):
 
     def test_no_reader_in_partial_review(self):
         with self.assertRaises(ValueError):
-            plan("article", 0)
+            plan("article", 0, legacy=True)
         with self.assertRaises(ValueError):
             plan("passage", 1)
         r = self.fixture("passage", 0)
         self.assertIsNone(validate(r, self.p)["reader_gate"])
+
+    def test_current_evaluation_uses_optional_reader_evidence(self):
+        self.assertNotIn("reader-1", plan("article")["runs"])
+        record = self.fixture("article", 0, legacy=False)
+        result = validate(record, self.p)
+        self.assertEqual(result["workflow"], "COMPLETE")
+        self.assertNotIn("reader_gate", result)
+        self.assertNotIn("final_gate", result)
+        self.assertNotIn("final_review", record)
+        with self.assertRaises(ValueError):
+            validate(record, self.p, require_final=True)
+        record = self.fixture("article", 1, legacy=False)
+        record["runs"]["reader-1"]["grades"]["Q1"]["score"] = 0
+        result = validate(record, self.p)
+        self.assertEqual(result["readers"]["reader-1"]["total"], 10)
+        self.assertNotIn("reader_gate", result)
 
     def test_committee_keeps_the_initial_note_separate_from_its_final_judgment(self):
         record = self.fixture("scholarly-taste", 0)

@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 PROTOCOL = "research-kingdom/agents/1"
+EVALUATION_POLICY = "MK-V2.5-2026-12-03"
 ROLES = (
     "question",
     "originality",
@@ -82,15 +83,21 @@ def empty_checks(names):
     }
 
 
-def plan(profile, readers=None, narrative_profile=None):
+def plan(profile, readers=None, narrative_profile=None, *, legacy=False):
     roles = PROFILES[profile]
+    if profile == "scholarly-taste" and not legacy:
+        raise ValueError("Use committee_review.py for the current seven-expert committee, or --legacy for a pinned V1.1 review.")
     if narrative_profile is not None and (
-        narrative_profile != MK_NARRATIVE or profile not in FINAL_PROFILES
+        not legacy or narrative_profile != MK_NARRATIVE or profile not in FINAL_PROFILES
     ):
-        raise ValueError("The MK economics narrative profile requires a full manuscript review.")
+        raise ValueError("Use --legacy for the historical full MK economics narrative profile.")
     if readers is None:
-        readers = int("reader" in roles)
-    if type(readers) is not int or readers < 0 or ("reader" in roles) != (readers > 0):
+        readers = int(legacy and "reader" in roles)
+    if (
+        type(readers) is not int or readers < 0
+        or (readers > 0 and "reader" not in roles)
+        or (legacy and "reader" in roles and readers == 0)
+    ):
         raise ValueError(
             "Use at least one reader for a full comprehension test; use zero for other profiles."
         )
@@ -111,7 +118,9 @@ def plan(profile, readers=None, narrative_profile=None):
         "key": {},
         "runs": assignments,
     }
-    if profile in FINAL_PROFILES:
+    if not legacy:
+        record["evaluation_policy"] = EVALUATION_POLICY
+    elif profile in FINAL_PROFILES:
         record["final_review"] = {
             "version": FINAL_VERSION,
             "source_sha256": "",
@@ -133,7 +142,13 @@ def validate(record, folder, require_final=False, require_narrative=None):
         raise ValueError("Unknown Agent review protocol.")
     if not isinstance(record.get("profile"), str) or record["profile"] not in PROFILES:
         raise ValueError("Unknown review profile.")
-    base = plan(record["profile"], record.get("reader_count"), require_narrative)
+    policy = record.get("evaluation_policy")
+    if policy not in (None, EVALUATION_POLICY):
+        raise ValueError("Unknown evaluation policy.")
+    legacy = policy is None
+    if not legacy and (require_final or require_narrative or "final_review" in record):
+        raise ValueError("Historical text acceptance applies only to a legacy review record.")
+    base = plan(record["profile"], record.get("reader_count"), require_narrative, legacy=legacy)
     issues, failed, readers = [], [], {}
 
     def note(label, message):
@@ -314,6 +329,12 @@ def validate(record, folder, require_final=False, require_narrative=None):
         "readers_below_threshold": failed,
         "pending": issues,
     }
+    if not legacy:
+        result["evaluation_policy"] = EVALUATION_POLICY
+        del result["reader_gate"]
+        del result["readers_below_threshold"]
+        for reader in readers.values():
+            del reader["missed_critical"]
     if record["profile"] in FINAL_PROFILES and (
         require_final or require_narrative or "final_review" in record
     ):
@@ -409,15 +430,16 @@ def main():
     prepare.add_argument("--questions", type=Path)
     prepare.add_argument("--key", type=Path)
     prepare.add_argument("--out", type=Path)
+    prepare.add_argument("--legacy", action="store_true", help="use the historical text-acceptance protocol")
     prepare.add_argument("--narrative-profile", choices=(MK_NARRATIVE,))
     check = sub.add_parser("check", help="verify retained Agent replies and input hashes")
     check.add_argument("record", type=Path)
-    check.add_argument("--require-final", action="store_true", help="require FR-V1.0 for a new full review")
+    check.add_argument("--require-final", action="store_true", help="verify FR-V1.0 for a pinned historical review")
     check.add_argument("--require-narrative", choices=(MK_NARRATIVE,), help="require the MK economics narrative checks")
     args = parser.parse_args()
     try:
         if args.action == "plan":
-            result = plan(args.profile, args.readers, args.narrative_profile)
+            result = plan(args.profile, args.readers, args.narrative_profile, legacy=args.legacy)
             result["sources"] = [descriptor(p) for p in args.source]
             if "final_review" in result and result["sources"]:
                 result["final_review"]["source_sha256"] = result["sources"][0]["sha256"]

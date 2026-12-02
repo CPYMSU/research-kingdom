@@ -1,6 +1,14 @@
 # Academic language and argumentation
 
-New V2.4 reviews apply L-V1.1 for academic language and argumentation and Q-V1.0 for statement validity, using the same manuscript version and inventory. Use this workflow for articles, conference papers, theses, dissertations, and their relevant abstracts, captions, defense materials, and appendices. Apply it to the manuscript's intended language and disciplinary audience. Assess what a reader can understand, how the argument works, and how faithfully the wording represents evidence. Handle publication disclosures through G1, G4, and the venue's applicable rules. The thresholds are internal and pending calibration across manuscripts. [Statement validity rules](statement-validity.md)
+## Current V2.5 diagnostics
+
+Read the work and choose the depth that answers the assessment question. Locate what a reader can understand, how the argument works, and how accurately the prose represents the evidence. Use L01–L07 scores optionally, with the actual reading or sample and evidence for each score. Q records substantive wording or reasoning problems. W records material overstatement and loss of supported meaning. Identify the consequence in the evaluation report and route verified scientific errors to the applicable academic checks. The appropriate level of detail can range from a representative passage to a full inventory or reader test. [Current diagnostic records](records.md#current-language-diagnostics)
+
+## Historical protocol and optional detailed methods
+
+The following sections describe versioned worksheets and historical text decisions. Reuse their diagnostic methods selectively under the current authority. Their thresholds and closure requirements apply to pinned historical assessments.
+
+V2.4 records combined L-V1.1 and Q-V1.0 using the same manuscript version and inventory. The detailed methods cover articles, conference papers, theses, dissertations, abstracts, captions, defense materials, and appendices. Assess meaning for the intended audience. Handle disclosure through G1, G4, and the venue's applicable rules. [Statement validity rules](statement-validity.md)
 
 ## Lock the version and inventory
 
@@ -112,4 +120,4 @@ Combined V2.4 language readiness is **PASS** when L and Q both pass, **FAIL** wh
 
 For a full V2.4 report, lead with the core proposition and its six checks followed by academic, novelty and visual findings and G/R. Then give each L dimension with coverage, chapter results and task status, consequential issues with original text and evidence, supported revision actions, the reader test result, both L and Q decisions, and combined language readiness. For L-V1.1, report the reader gate, total and critical scores, Agent identity, run ID and date, manuscript hash, independence and isolation checks, and run evidence locator. Cite specific sentences or edges for weak L03/L04 findings and specific units and bases for Q findings. Retain the full unit ledger for audit. For a standalone or partial review, report the inspected scope and the findings that scope supports.
 
-For V2.5, add [W-V1.0](economic-narrative.md) and require combined L/Q/W text acceptance. A necessary claim with no corresponding sentence belongs to the W ledger and the applicable chapter task. The L denominator still counts the actual assessed units. For all versions, require every applicable academic readiness check for internal READY. When a gate is unknown, identify the evidence needed before finalization. Report academic scores, submission history, and formal appointments independently. [Academic rubric](rubric.md) · [Portfolio governance](governance.md)
+Draft-era V2.5 added [W-V1.0](economic-narrative.md) to its text-acceptance calculation. Missing necessary information could be traced in its W ledger and chapter task. The L denominator counted the actual assessed units. Follow the recorded rules when reproducing that calculation. [Academic rubric](rubric.md) · [Portfolio governance](governance.md)

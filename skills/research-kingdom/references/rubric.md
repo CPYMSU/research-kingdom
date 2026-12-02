@@ -83,7 +83,7 @@ Use 5 for fully evidenced, 4 for substantially met, 3 for partially met, 2 for a
 
 ## Language, argumentation, and statement validity
 
-V2.5 text acceptance requires L-V1.1, Q-V1.0 and W-V1.0. L includes the independent Agent reader test. W checks both directions of evidence fidelity and traces necessary content from the evidence to the source passages. Apply these alongside the applicable academic checks for internal submission or defense readiness. Use findings from L to inform E15 and E16 on the existing 0–5 scale. Route substantive claim, reasoning, and evidence defects to the appropriate academic gates. [Language review](language.md) · [Statement validity](statement-validity.md) · [Narrative and claim preservation](economic-narrative.md)
+Final V2.5 uses L, Q and W as optional diagnostics. Observed reading or evidence problems can inform the relevant criteria, including E15 and E16 on the existing 0–5 scale. Route substantive claim, mathematics, evidence and integrity defects to the applicable scientific checks. Assess submission or defense requirements against documented venue or institutional rules. For historical text acceptance, preserve the pinned review and its versioned calculations. [Language review](language.md) · [Current authority](review-rules.md)
 
 ## Scores and verification
 

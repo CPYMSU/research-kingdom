@@ -1,5 +1,7 @@
 # Statement validity (Q-V1.0)
 
+In current V2.5 evaluation, use the questions and Q codes below as optional diagnostics for located problems. Record a research error under the appropriate scientific check. The worksheet and clearance rules below belong to the historical text-acceptance protocol. [Current diagnostic records](records.md#current-language-diagnostics)
+
 Apply Q to every in-scope sentence or proposition-bearing unit in the V2.4 [language inventory](language.md#lock-the-version-and-inventory). Use the original wording, its surrounding text, the intended disciplinary audience, and the sources or reasoning the statement relies on. Check individual verifiable claims within a compound sentence. Necessary definitions, navigation, limitations, counterevidence, and justified summaries can pass when their wording accurately serves a concrete function. Check their function and accuracy in context.
 
 ## Six tests

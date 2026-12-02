@@ -57,9 +57,13 @@ Each output section gives `assessed_weight`, `unscored_weight`, and `weighted_po
 | 8 | 50 |
 | 9 | 0 |
 
-## Language review directory
+## Current language diagnostics
 
-Copy the [blank text review records](../assets/language-review) into a private review directory for a single manuscript version. Use `rubric_version: "V2.5"` and `language_rubric_version: "L-V1.1"` for a new full review. Supply the `review_id`, `work_id`, manuscript `version`, `reviewer`, and ISO `date`. Record the reviewed artifact and SHA-256. Use `review_scope: "full_document"` only for a whole-document review. Independently verify the inventory, counts, and scope before recording `inventory_verified` and `full_scope_verified` as `PASS`. Link sentence, paragraph, chapter, claim, and evidence IDs. Complete the locked ledger and [W records](economic-narrative.md) for the same version.
+Copy [review.json](../assets/evaluation/review.json) into the assessment directory. The active `evaluation_policy` marks the 2026-12-03 final rules. Set `language_diagnostics.scope` to the actual reading or sampling scope and optionally use `language_diagnostics.criteria` with L01–L07. Score entries use `score` (0–100 or null), `location`, and `reason`. The independent weighted total appears when all dimensions are scored. Add `q_observations` and `w_observations` as lists with `location`, `finding`, and an optional `code`. Located scientific defects also belong in the academic report under the appropriate G criterion. Run `audit.py language REVIEW_DIR` for the optional diagnostic calculation. The record describes the evidence observed and has no manuscript permission fields.
+
+## Historical language review directory
+
+The [historical text worksheets](../assets/language-review) support locked draft-era V2.5 records with `rubric_version: "V2.5"`, `language_rubric_version: "L-V1.1"` and no active `evaluation_policy`. Preserve those records on their original terms. Their calculations can also be consulted for an optional detailed diagnosis. Keep the review identity, manuscript version and SHA-256, inventory and [W records](economic-narrative.md) together.
 
 - In `reader_test.csv`, freeze `Q1` through `Q6` with their questions, expected answers, and manuscript locations before the Agent run. Mark the core proposition, key measure or concept, and evidence boundary questions with `critical` set to `YES`. Save the reader's actual answers and cited passages. Record the scoring reviewer's reasons and scores of 0, 1, or 2.
 - In `review.json`, record `reader_kind` as `AGENT`, `reader_agent` as the reader's role or name, `reader_run_id` as the actual run or session identifier, `reader_date` as the run date, and `reader_evidence` as a locator for the retained run evidence. Set `reader_manuscript_sha256` to the SHA-256 of the manuscript provided to the reader and verify that it matches `sha256`. Mark `reader_independent` and `reader_isolated` as `PASS` after verifying from the run evidence that the fresh reader was independent of the work and received only the locked manuscript and fixed questions. The reader gate stays `UNKNOWN` in the absence of a qualifying run on the current manuscript. [Reader procedure](language.md#conduct-the-independent-reader-test)
@@ -72,7 +76,7 @@ The language audit reports each dimension and chapter, records partial diagnosti
 
 Keep historical V2.3 and V2.4 L-V1.0 records under their original versions. They use `reader_kind` of `HUMAN`, verified independence, a reader date, and actual human reader evidence. V2.3 retains its L-only output.
 
-V2.5 keeps the individual L and Q decisions, adds `narrative.gate`, and calculates joint `text_acceptance` (also `language_readiness`) from L, Q, and W. See the [W templates and verdicts](economic-narrative.md) for missing claim locators and separate assessments of each expression bound.
+Draft-era V2.5 keeps the individual L and Q decisions, adds `narrative.gate`, and calculates joint `text_acceptance` (also `language_readiness`) from L, Q, and W. These fields reproduce that historical protocol.
 
 `statement_validity` reports `sentence_tests` and `sentence_coverage` (`registered`, `fully_assessed`, and `fully_passed`). It lists `open_issues`, `verified_closed_issues`, `structural_errors`, `pending`, and `known_failures`, and gives `inventory_and_scope_confirmed`. `open_issue_counts_by_code` gives the observed counts for Q01 through Q08. With incomplete scope, a zero count applies only to the reviewed records.
 
