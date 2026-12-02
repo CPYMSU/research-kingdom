@@ -20,6 +20,7 @@ ROLES = (
     "council",
     "discipline",
     "writer",
+    "taste_committee",
 )
 FULL = (
     "question",
@@ -48,6 +49,7 @@ PROFILES = {
     "publication": ("publication",),
     "portfolio": ("evidence", "publication", "council"),
     "discipline-calibration": ("discipline", "council"),
+    "scholarly-taste": ("taste_committee",),
 }
 QIDS = [f"Q{i}" for i in range(1, 7)]
 CRITICAL = {"claim", "indicator", "limits"}
@@ -97,6 +99,8 @@ def plan(profile, readers=None, narrative_profile=None):
         for number in range(1, (readers if role == "reader" else 1) + 1):
             slot = f"reader-{number}" if role == "reader" else role
             assignments[slot] = {"role": "research_" + role, "run_id": "", "reply": {}}
+            if role == "taste_committee":
+                assignments[slot].update(initial_reply={}, prior_exposure="UNKNOWN")
     record = {
         "protocol": PROTOCOL,
         "profile": profile,
@@ -240,6 +244,12 @@ def validate(record, folder, require_final=False, require_narrative=None):
         seen_paths.add(path)
         if row.get("source_sha256") != primary or not primary:
             note(slot, "wrong reviewed version")
+        if slot == "taste_committee":
+            initial_reply = inspect(row.get("initial_reply"), "committee initial reading")
+            if initial_reply is not None and (initial_reply in seen_paths or initial_reply in input_paths):
+                note(slot, "retain the initial reading in its own file")
+            if row.get("prior_exposure") not in ("WITHHELD", "VISIBLE", "UNKNOWN"):
+                note(slot, "record whether earlier reviews or grades were visible during the initial reading")
         if assignment["role"] != "research_reader":
             try:
                 raw = path.read_text(encoding="utf-8-sig")

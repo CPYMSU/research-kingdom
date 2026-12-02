@@ -15,6 +15,7 @@ A Skill-only installation includes a fictional rain-garden manuscript and comple
 | Whole-manuscript L, targeted passage, or Q | `language`, `passage`, `statement-validity` | Whole L includes a separate blind reader. The passage specialist reports only the inspected units. For Q the language and evidence Agents examine meaning, inference, sources and function in the locked text. |
 | Publication or portfolio | `publication`, `portfolio` | Publication verifies primary receipts and matching versions. For a portfolio, evidence and council also check the individual assessments, work IDs, duplicates, relationships, and authorization for decisions. |
 | Generate or recalibrate a discipline profile | `discipline-calibration` | Discipline researches external sources and drafts anchors first. A separate council Agent checks the proposal and benchmark evidence before the owner can approve the exact version. Use a scope brief as the first source. [Calibration workflow](discipline-calibration.md) |
+| Final qualitative judgment on economics research | `scholarly-taste` | A separate committee first reads the locked work without old scores or demands. It then checks verified findings, decides what is worth preserving or changing, and advises whether substantive editing should stop. [Committee workflow](scholarly-taste.md) |
 
 ## Issue and collect real assignments
 

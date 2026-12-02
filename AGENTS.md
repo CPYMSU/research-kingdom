@@ -16,6 +16,8 @@ Use W as an independent text gate covering necessary content, its visibility, an
 
 Keep separate tasks and retained outputs. Use a Gatekeeper independent of the writing when the host supports it. Where one agent must perform multiple stages, lock the outputs between stages and disclose the lack of independent review. Apply the qualifying independent reader requirement for formal acceptance. Treat a proposed new analysis as a separate authorized research task and retain any frozen protocol.
 
+Use first-person plural for the author in every English manuscript draft or revision, including single-author abstracts, main text, and appendices. Revise authorial “I” to “we” or “We” and match pronouns and verbs. Preserve quoted and non-authorial speech.
+
 ## 3. Trace required information into the manuscript
 
 Keep the source trace from sentence to paragraph, chapter task, local claim, and core proposition. Add the reverse trace from each required claim through its evidence and explanation to the expected manuscript function and the actual sentence or passage. Test both directions even when every existing sentence has been reviewed.
@@ -67,3 +69,7 @@ Formal text acceptance requires **L PASS + Q PASS + W PASS** and the qualifying 
 Retain the six-question independent reader test with the minimum 11/12 and 2/2 on each of its three critical questions. Check whether the reader, without guidance from the author, can recover the core claim, main result, and concrete significance from the title, abstract, and introduction. In the whole-manuscript trace, inspect whether they distinguish observed facts, supported interpretations, and untested mechanisms. Use documented responses and source positions. Describe the reader as an Agent when an Agent performed the test.
 
 Lead the final report with the core proposition, evidence status, and the confirmed real-world implication. Then show the W decisions and coverage, both directions of findings, the actual independent reader result, L/Q/G decisions, and what each unresolved finding requires. Stop revision when the applicable gates pass. Reopen a closed finding only when revised manuscript or evidence changes the basis of its decision.
+
+## 7. Economic Judgment & Scholarly Taste Committee
+
+For a new full economics review, arrange an independent final qualitative judgment after the technical findings. The committee records a first reading before seeing earlier scores or demands, then uses the verified record to judge the contribution and earlier requests. Examine importance, new knowledge, mechanism, proportionate methods and evidence, narrative, practical meaning, and grounds to stop. Use existing issue IDs and formal gates. The committee can recommend retaining effective passages or withdrawing a request that adds no substantive value. Report READY, TARGETED REVISION, HOLD, or REFRAME as a recommendation separate from formal acceptance and existing scores. See the Skill's `references/scholarly-taste.md`.

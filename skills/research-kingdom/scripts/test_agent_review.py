@@ -59,6 +59,9 @@ class AgentRecords(unittest.TestCase):
             else:
                 row["locator"] = "sec. 1"
                 row["reply"] = self.save(name + ".txt", name + " inspected sec. 1 of the fixture.")
+                if name == "taste_committee":
+                    row["initial_reply"] = self.save("initial.txt", "Initial fixture reading of sec. 1.")
+                    row["prior_exposure"] = "WITHHELD"
         if "final_review" in result:
             final = result["final_review"]
             final.update(source_sha256=source["sha256"], council_run_id=result["runs"]["council"]["run_id"])
@@ -168,6 +171,13 @@ class AgentRecords(unittest.TestCase):
             plan("passage", 1)
         r = self.fixture("passage", 0)
         self.assertIsNone(validate(r, self.p)["reader_gate"])
+
+    def test_committee_keeps_the_initial_note_separate_from_its_final_judgment(self):
+        record = self.fixture("scholarly-taste", 0)
+        self.assertEqual(validate(record, self.p)["workflow"], "COMPLETE")
+        committee = record["runs"]["taste_committee"]
+        committee["initial_reply"] = committee["reply"]
+        self.assertEqual(validate(record, self.p)["workflow"], "INCOMPLETE")
 
     def test_final_review_requires_current_council_and_reader(self):
         record = self.fixture()
