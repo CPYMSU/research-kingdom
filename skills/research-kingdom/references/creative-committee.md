@@ -1,4 +1,4 @@
-# Economics Scholarly Taste Committee · MK V2.6.1
+# Economics Scholarly Taste Committee · MK V2.6.2
 
 Use the committee for explicitly requested collective interpretation, writing plans, or authorized rewriting. Read-only academic assessment is a separate task. The complete committee result is the source of academic content for a revised manuscript. [Role authority](review-rules.md) · [V1.1 Nobel research library](nobel-calibration.md)
 
@@ -8,7 +8,7 @@ Use the committee for explicitly requested collective interpretation, writing pl
 | --- | --- | --- |
 | 主席（獨立於七位專家） | `research_creative_chair` | Read independently, issue the final whole-work judgment, and decide the integrated academic expression. |
 | 核心論點 | `research_creative_core` | Establish the provisional CP, coordinate expert evidence and send the shared proposition to the Chair. |
-| 摘要 | `research_creative_abstract` | Shape the title and abstract around the actual finding, evidence, and meaning. |
+| 摘要 | `research_creative_abstract` | Express the shared core proposition as a self-contained abstract that a reader can use. |
 | 介紹 | `research_creative_introduction` | Explain the problem, closest scholarship, gap, and actual contribution. |
 | 理論 | `research_creative_theory` | Explain the actors, constraints, economic mechanism, and its boundary. |
 | 模型 | `research_creative_model` | Verify applicable mathematics, assumptions and identification. Explain what the model establishes. |
@@ -16,9 +16,13 @@ Use the committee for explicitly requested collective interpretation, writing pl
 | 結論 | `research_creative_conclusion` | Explain the transferable insight and keep the conclusion consistent with the abstract and CP. |
 
 1. Register the exact manuscript, its evidence, and any frozen protocol. Start the Chair's Turn 1 in a fresh session. Pass only the locked manuscript and a neutral first-read assignment. When the host supports context options, disable conversation inheritance. Meanwhile the core specialist develops the initial CP. Give the other six specialists the same manuscript, initial CP and relevant materials. Use separate roles or disclose shared-runtime specialist passes. An unverified chair reading remains provisional.
-2. Experts may consult the evaluation or choose relevant Nobel cases and closer research after their initial interpretation. Apply personal academic judgment to any suggestion. Evaluate how the condition, mechanism or evidence would transfer. Treat the work's own research evidence as the basis of its claims. Report the material limits, without a prescribed number of analogies, citations, paragraphs, or comments.
-3. The core expert reconciles the seven positions and records dissent. Save the Chair's exact first reply and actual run. Seal it before returning to the same run for Turn 2. Give the Chair the seven positions, provisional CP, evidence ledger and frozen protocol at that point. The Chair may keep the existing expression, set aside a proposal, or revise the CP if evidence refutes it. Preserve every original Confirmatory and Post-hoc designation, specification and result when reframing.
-4. The independent Chair delivers its own whole-work judgment, final CP, audience, actors and mechanisms, integrated narrative, qualitative disposition and T01–T06 findings. Each YES needs the manuscript version, a paragraph or sentence locator and a verbatim quote that supports the reason. Refer an unlocated YES or a confirmed absence as NO for targeted review. Keep genuinely unreviewed material Unassessed and preserve consequential reservations. [Chair instructions](chair/AGENTS.md) · [Optional joint report](../assets/evaluation/committee-consensus.md)
+2. The specialists' first contributions are interpretations and evidence checks. Experts may consult the evaluation, relevant Nobel cases and closer research after forming their initial views. The core expert reconciles the positions and records dissent. Save the Chair's exact first reply and actual run. Seal it before returning to the same run for Turn 2 with the seven positions, provisional CP, evidence ledger and frozen protocol.
+3. The Chair leads the joint reading before the specialists draft replacement prose. Agree on what the reader should understand differently, which actors' choices and constraints explain the distinction, which evidence changes the judgment, and where the inference stops. Carry this shared interpretation into every section and record any consequential dissent. When the original claim fails, adopt the strongest claim the evidence can actually support. Preserve the original Confirmatory and Post-hoc designations, specifications and results.
+4. The Chair decides the final CP and integrates the proposed expression in one voice. Deliver the whole-work judgment, audience, actors and mechanisms, qualitative disposition and T01–T06 findings. Each YES needs the manuscript version, a paragraph or sentence locator and a verbatim quote that supports the reason. Refer an unlocated YES or a confirmed absence as NO for targeted review. Keep genuinely unreviewed material Unassessed. [Chair instructions](chair/AGENTS.md) · [Optional joint report](../assets/evaluation/committee-consensus.md)
+
+## The abstract is the core proposition
+
+Write the abstract as the reader-facing expression of the whole CP. Put the substantive claim and the economic distinction it reveals in the foreground. Bring in the decisive result or argument, the economic mechanism at the strength the evidence permits, and what readers can judge differently as a result. A reader should be able to recover the same proposition from the abstract, introduction and conclusion. Give methods, formulas or data preparation abstract space when they carry the contribution or are needed to interpret its evidence. Detailed operations usually belong in the relevant methods section or appendix. Keep decisive qualifications alongside the claim they qualify, including when a result is exploratory or a channel remains hypothetical. The Chair judges the economic meaning and emphasis in context, with flexibility over the abstract's structure.
 
 ## Keep the source and new version separate
 

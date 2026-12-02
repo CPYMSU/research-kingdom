@@ -8,7 +8,7 @@
 
 ## Chair's whole-work judgment and final core proposition
 
-[The unmodified manuscript-only Turn 1 reply and its sealed handoff, the final CP paragraph, how the Chair reached its result after receiving the seven positions in Turn 2, and what to keep or explain better.]
+[The unmodified manuscript-only Turn 1 reply and its sealed handoff. State the joint economic interpretation reached in Turn 2 before drafting, including the working proposition, the judgment it changes, its mechanism, and decisive evidence with its limits. Record the final CP, the Chair's reasoning and what merits preservation or further explanation.]
 
 ## Readers and real economic actors
 
@@ -20,7 +20,7 @@
 
 ## Integrated expression and qualitative disposition
 
-[The manuscript-ready treatment or decision to retain existing prose, the evidence limits, and the Chair's qualitative READY, TARGETED REVISION, HOLD, or REFRAME with its rationale.]
+[The manuscript-ready treatment or decision to retain existing prose. Show how the abstract expresses the final CP in full, with the evidence and economic implication that support it. Give the Chair's qualitative READY, TARGETED REVISION, HOLD, or REFRAME with its rationale.]
 
 [For REFRAME, state the new CP and what the original confirmatory tests did or did not establish. Identify the frozen protocol and confirmatory and post-hoc classifications retained. Record any prospective follow-up separately.]
 
