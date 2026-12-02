@@ -3,6 +3,7 @@
 | Review record | Entry |
 | --- | --- |
 | Output and exact version | |
+| Initiator and authorized recipients | |
 | Scope and intended audience | |
 | Applicable approved proposition or candidate status | |
 | Sources examined and depth of verification | |

@@ -18,7 +18,7 @@ A Skill-only installation includes a fictional rain-garden manuscript and comple
 | Publication or portfolio | `publication`, `portfolio` | Publication verifies primary receipts and matching versions. For a portfolio, evidence and council also check the individual assessments, work IDs, duplicates, relationships, and authorization for decisions. |
 | Generate or recalibrate a discipline profile | `discipline-calibration` | Discipline researches external sources and drafts anchors first. A separate council Agent checks the proposal and benchmark evidence before the owner can approve the exact version. Use a scope brief as the first source. [Calibration workflow](discipline-calibration.md) |
 | Requested collective interpretation or revision | `committee_review.py` | Use the separate seven-expert workflow and its authorized new-file handoff. [Committee workflow](creative-committee.md) |
-| Author-requested deep quality review of a completed output or candidate | `result-quality-review` | Six independent roles inspect relevant research, sources, concepts and how the output combines them. Retain one qualitative report and use the optional quality record commands for provenance. [Output quality workflow](result-quality-review.md) |
+| Deep quality review of a completed output or candidate, initiated by the author, committee, or reviewing institution | `result-quality-review` | Six independent roles inspect relevant research, sources, concepts and how the output combines them. Retain one qualitative report and use the optional quality record commands for provenance. [Output quality workflow](result-quality-review.md) |
 
 ## Issue and collect real assignments
 

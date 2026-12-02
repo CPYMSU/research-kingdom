@@ -37,7 +37,7 @@ V2.5 正式版把評估與創作分開。評估員唯讀核查、評分並交付
 
 V2.6 品味委員會由七位專家提供合議成果，再由獨立主席作全文學術定論。主席判斷讀者獲得了甚麼新認知、經濟主體如何互動，以及哪些表達值得保留或補強。六項二元指標摘要主席的判斷。取得改稿授權後，可將主席統合的表達另存新版本。 [委員會流程](skills/research-kingdom/references/creative-committee.md) · [主席 AGENTS.md](skills/research-kingdom/references/chair/AGENTS.md)
 
-成果質量覆核由作者按需要啟動。六個角色分工核對相關研究、文獻、概念與思想整合。總審查官先獨立閱讀交付成果，再提交一份可追溯到證據位置的定性報告。適用於已形成的核心論點、章節、論文或跨研究綜合。 [成果質量覆核流程](skills/research-kingdom/references/result-quality-review.md)
+作者、學術品味委員會或評審機構都可以按需要發起成果質量覆核。六個角色分工核對相關研究、文獻、概念與思想整合。總審查官先獨立閱讀交付成果，再提交一份可追溯到證據位置的定性報告。適用於已形成的核心論點、章節、論文或跨研究綜合。 [成果質量覆核流程](skills/research-kingdom/references/result-quality-review.md)
 
 同一項研究使用一個 ID，投稿、審查、錄用、提前在線和正式見刊各自記錄。已確認投稿的作品列為正式官員，其餘列為代理。研究方向相符且綜合分達標的作品，可先列為關鍵席位的候選，並標明尚未通過的創新門檻。完全達標的提名優先，具名正式任命仍須相符的證據與擁有者核准。研究團隊可以自訂職務或沿用議會與各府的比喻。[治理規則](skills/research-kingdom/references/governance.md)
 

@@ -14,7 +14,7 @@ Use the established academic, novelty, visual, defense, and governance rules. Sc
 
 ## Research output quality review
 
-Use `result-quality-review` when the author requests an independent qualitative review of a completed research output or candidate. Lock the output and record any applicable approved core proposition. Assign the six roles described in the Skill's `references/result-quality-review.md` and retain the lead's independent first reading before the specialist handoff. The lead must be independent of the output's principal authors. The team delivers an evidence-linked report. Any change to the manuscript or approved proposition requires the existing separate author decisions.
+The author, Scholarly Taste Committee, or reviewing institution may initiate `result-quality-review` for a completed research output or candidate. Apply existing access and disclosure permissions. Lock the output and record any applicable approved core proposition. Assign the six roles described in the Skill's `references/result-quality-review.md` and retain the lead's independent first reading before the specialist handoff. The lead must be independent of the output's principal authors. The team delivers an evidence-linked report. Any change to the manuscript or approved proposition requires the existing separate author decisions.
 
 ## Scholarly Taste Committee
 
