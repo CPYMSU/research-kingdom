@@ -4,7 +4,7 @@
 
 ## Provisional interpretation and specialist positions
 
-[The shared provisional CP, evidence and each of the seven specialist judgments. Record what was verified, the agreements and consequential disagreements.]
+[The specialists' independent first readings, shared provisional CP, evidence verified and consequential disagreements. If a case informed a drafting choice after the first readings, record what the specialist learned from it. Record any assessment advice set aside when it affects the integrated interpretation.]
 
 ## Chair's whole-work judgment and final core proposition
 

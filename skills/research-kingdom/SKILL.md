@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research quality, man
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "0.9.2"
+  version: "0.9.3"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -45,6 +45,8 @@ Use the [current evaluation templates](assets/evaluation/) and optional `audit.p
 ## Committee synthesis and authorized writing
 
 For a requested committee task, open a fresh Chair context with only the locked manuscript and a neutral first-read assignment. The seven specialists diagnose the research in parallel. Seal the original Chair reading before sharing their positions and evidence ledger with the same Chair in Turn 2. Treat uncertain isolation as provisional. The Chair leads the joint economic interpretation before drafting. **The abstract is the core proposition in publishable form.** Settle its claim, strongest evidence and scope first. Resolve an abstract the author is reviewing or has rejected before revising the body around it. Update it first if new evidence changes the proposition. See the [committee workflow](references/creative-committee.md) for the handoff, evidence locations and frozen research protocol, and the [Chair instructions](references/chair/AGENTS.md) for T01–T06.
+
+Have each specialist form an independent reading from the work and evidence before considering other readings, evaluation or examples. Give the abstract, core proposition and introduction specialists room to apply their own academic taste and write distinct, natural prose. Read the [core proposition writing library](references/core-proposition-library.md) for full examples to consult after their first readings. Evaluation results are advisory in the creative workflow.
 
 Deliver the joint result in an interpretation-only task. With explicit revision authorization, use the integrated result to create a newly named manuscript. Protect the original evidence and qualify unresolved findings. Use authorial **we** consistently in English, including single-author abstracts, body and appendices. Check the newly rendered version. A separate request starts any later evaluation or submission.
 
