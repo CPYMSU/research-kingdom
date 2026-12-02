@@ -18,6 +18,8 @@ These moves can be combined, reordered or expanded. Use the ones that earn their
 
 ## Published research examples
 
+Use the examples for the way they make a substantive argument. In new prose, state supported findings directly and use the necessary conditions to explain their reach. [Committee writing guidance](creative-committee.md#write-the-claim-at-the-strength-of-its-evidence)
+
 The Chinese and English passages are the rewritten editorial syntheses from MK Core Proposition Library V1.1. Both languages develop the claim with its evidence, economic reasoning and limits in full. V1.1 uses the same 20 papers and recorded source coverage as V1.0. Each entry links to the underlying research and describes which parts were consulted. Use the original research to verify a claim or cite it directly. The year identifies the prize context for the research. The collection samples papers from 2006–2025. [Official award list](https://www.nobelprize.org/prizes/lists/all-nobel-prizes/all/)
 
 | Case | Economic question or explanatory move | Evidence |

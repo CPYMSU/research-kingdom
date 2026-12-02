@@ -30,6 +30,14 @@ The core specialist and the abstract specialist can each produce a standalone, m
 
 Settle the abstract's claim, strongest evidence and scope before developing the body and conclusion. When the author is reviewing or has rejected the abstract, resolve its wording with the author before revising the body around it. If later evidence changes the CP, update the abstract before propagating that change through the manuscript.
 
+## Write the claim at the strength of its evidence
+
+Defensive prose is prohibited throughout manuscript drafts. State established results and supported implications directly. Delete boilerplate disclaimers, repeated caveats and chains of hedges that do not change the claim. Do not hide an established finding or omit its economic implication to pre-empt criticism.
+
+Explain a conditional mechanism by naming the condition, the actors' choices and what follows. Use a short qualifier such as *in the exploratory comparison* where omitting it would alter the reading. Keep material scope and identification limits with the claims they govern. Place other relevant limitations in the methods or discussion. The abstract and conclusion end with the change in economic understanding that the evidence supports.
+
+For example, a descriptive result can be direct: *We find that supplier use is more concentrated after award.* The mechanism can remain conditional: *When bidders rely on the same installer, an interruption at that installer can reach contracts awarded to different firms.* Each sentence tells the reader exactly what is established or what condition drives the implication.
+
 ## Keep the source and new version separate
 
 Use the report for a consultation. For an explicitly authorized revision, verify the joint conclusion, permission scope, source version and new destination before the integration step. Material errors or unresolved evidence that the proposed text relies on require correction, verification, or a narrower claim. Use the complete committee result to write a new version. Open the destination exclusively and preserve the original and research evidence. Verify equations, figures, tables, quotations and cross-references after rendering, and link to the version in the handoff.

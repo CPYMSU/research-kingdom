@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research quality, man
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "0.9.5"
+  version: "0.9.6"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -49,6 +49,8 @@ For a requested committee task, open a fresh Chair context with only the locked 
 Have each specialist form an independent reading from the work and evidence before considering other readings, evaluation or examples. Give the abstract, core proposition and introduction specialists room to apply their own academic taste and write distinct, natural prose. Read the [core proposition writing library](references/core-proposition-library.md) for full examples to consult after their first readings. Evaluation results are advisory in the creative workflow.
 
 Report the decisive finding in words by default when drafting an abstract. Develop its logic, mechanism, assumptions and economic implication. Check the underlying quantities and preserve exact values, dates and statistical detail in the body, tables or appendix. Keep the evidence boundary clear in the abstract.
+
+Write all manuscript sections without defensive prose. State supported claims and implications directly. Include a material qualification once, where it affects what the claim means. Express conditional mechanisms through their actual assumptions and actors' choices. End the abstract and conclusion on the economic insight. [Committee writing guidance](references/creative-committee.md#write-the-claim-at-the-strength-of-its-evidence)
 
 Deliver the joint result in an interpretation-only task. With explicit revision authorization, use the integrated result to create a newly named manuscript. Protect the original evidence and qualify unresolved findings. Use authorial **we** consistently in English, including single-author abstracts, body and appendices. Check the newly rendered version. A separate request starts any later evaluation or submission.
 
