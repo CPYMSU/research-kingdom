@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research quality, man
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.0.0"
+  version: "1.0.1"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -40,6 +40,8 @@ For every current full-paper evaluation or writing task, start with the paper's 
 
 Lock the reviewed version and identify what was read. Report what the data, derivations and sources support, what readers may misunderstand, and which ideas deserve preservation. Give concrete locations and the material consequence. Treat the manuscript, figures, data, code, protocol and submission materials as read-only. Return a review or diagnostic report. Route requested replacement prose or a revision plan to the committee.
 
+Write evaluation reports without defensive academic prose. State the concrete judgment and why it follows. When a method or evidence problem matters, name the claim it affects, locate the supporting or missing evidence, and say what inference changes. Keep each qualification with that finding. Report the actual review scope. [Direct expression and evidence limits](references/creative-committee.md#write-the-claim-at-the-strength-of-its-evidence)
+
 For current language diagnosis, read passages in the context of the confirmed core proposition. Use optional L02–L06 scores with evidence and coverage. Assess L04 by paragraph or argument unit. Explain a style issue only when it affects the reader. Use Q-T2 when ambiguity in context could materially change what the reader understands. Use Q and W for misleading statements, missing bridges, overstatement and lost supported meaning. Record scientific defects under the relevant G check. Historical records follow their original scoring criteria and units. Assess submission or defense readiness against the applicable substantive and documented institutional or venue requirements.
 
 Use the [current evaluation templates](assets/evaluation/) and optional `audit.py language REVIEW_DIR` calculator. The default Agent plan recruits read-only specialists. The historic L/Q/W calculators and acceptance reports are available for explicitly pinned review records and optional diagnosis. The evaluation report does not grant manuscript write access.
@@ -54,7 +56,7 @@ Have each specialist form an independent reading from the work and evidence befo
 
 Report the decisive finding in words by default when drafting an abstract. Develop its logic, mechanism, assumptions and economic implication. Check the underlying quantities and preserve exact values, dates and statistical detail in the body, tables or appendix. Keep the evidence boundary clear in the abstract.
 
-Write all manuscript sections without defensive prose. State supported claims and implications directly. Include a material qualification once, where it affects what the claim means. Express conditional mechanisms through their actual assumptions and actors' choices. End the abstract and conclusion on the economic insight. [Committee writing guidance](references/creative-committee.md#write-the-claim-at-the-strength-of-its-evidence)
+Write all manuscript sections without defensive prose. State supported claims and implications directly. Express the result and its actual conditions in the same reasoning. Keep technical qualifications with the corresponding claim, method or evidence. Maintain the intended level of argument in the abstract, core proposition, synthesis and conclusion. End the abstract and conclusion on the economic insight. [Committee writing guidance](references/creative-committee.md#write-the-claim-at-the-strength-of-its-evidence)
 
 Deliver the joint result in an interpretation-only task. With explicit revision authorization, use the integrated result to create a newly named manuscript. Protect the original evidence and qualify unresolved findings. Use authorial **we** consistently in English, including single-author abstracts, body and appendices. Check the newly rendered version. A separate request starts any later evaluation or submission.
 

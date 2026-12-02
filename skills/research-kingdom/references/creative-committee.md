@@ -34,11 +34,13 @@ With a confirmed CP, settle the abstract's wording first. Develop the body and c
 
 ## Write the claim at the strength of its evidence
 
-Defensive prose is prohibited throughout manuscript drafts. State established results and supported implications directly. Delete boilerplate disclaimers, repeated caveats and chains of hedges that do not change the claim. Do not hide an established finding or omit its economic implication to pre-empt criticism.
+Defensive prose is prohibited in manuscripts and evaluation reports. State established results and supported implications directly. A general statement about causal identification, limitations or further verification belongs in the text only when it names the concrete inference at issue and adds information the reader needs. Remove detached disclaimers and repeated caveats. Keep the abstract, core proposition, synthesis sections and conclusion at their intended level of argument.
 
-Explain a conditional mechanism by naming the condition, the actors' choices and what follows. Use a short qualifier such as *in the exploratory comparison* where omitting it would alter the reading. Keep material scope and identification limits with the claims they govern. Place other relevant limitations in the methods or discussion. The abstract and conclusion end with the change in economic understanding that the evidence supports.
+Explain a conditional mechanism by naming the condition, the actors' choices and what follows. Attribute a theoretical deduction to the model when its assumptions and result support that attribution. Use an empirical verb that matches the comparison and identify exploratory analysis where it affects interpretation. Include a material qualification once with the claim it changes. Explain the technical reason in the passage that presents the identification strategy, evidence or method. In an evaluation report, name the specific concern, its location and which judgment changes. The abstract and conclusion end with the change in economic understanding that the evidence supports.
 
 For example, a descriptive result can be direct: *We find that supplier use is more concentrated after award.* The mechanism can remain conditional: *When bidders rely on the same installer, an interruption at that installer can reach contracts awarded to different firms.* Each sentence tells the reader exactly what is established or what condition drives the implication.
+
+Before delivering, read each synthesis passage as a continuous argument. Keep a qualification when it changes a named claim and put its technical explanation with the evidence. For a locked core proposition, report the problem and use the existing author confirmation workflow for any substantive change.
 
 ## Keep the source and new version separate
 

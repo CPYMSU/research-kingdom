@@ -4,7 +4,7 @@
 
 ## Core proposition
 
-[For a full-paper review, identify the author-confirmed CP file, version, SHA-256 and approval reference. Identify the manuscript's actual claim and where it diverges from the CP. Report what the evidence supports and its limits. Label proposed changes as candidates for the author.]
+[For a full-paper review, identify the author-confirmed CP file, version, SHA-256 and approval reference. Identify the manuscript's actual claim and where it diverges from the CP. State what the evidence supports in direct language. Attach a material limit to the specific claim, method or result it affects. Label proposed changes as candidates for the author.]
 
 ## Academic assessment
 
@@ -12,4 +12,4 @@
 
 ## Optional diagnostic findings
 
-[Locate the material reading or reasoning difficulty, what a reader can recover, and what remains uncertain. Include L scores with the scope and basis if used. Record Q and W observations and ideas worth preserving. Write an assessment rather than drafting manuscript language.]
+[Locate the material reading or reasoning difficulty and explain the concrete effect on the argument. For a detached caveat, identify what it interrupts and whether there is a specific inference the qualification belongs with. Include L scores with the scope and basis if used. Record Q and W observations and ideas worth preserving.]
