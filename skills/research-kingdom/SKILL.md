@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research output quali
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.2.1"
+  version: "1.2.2"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
