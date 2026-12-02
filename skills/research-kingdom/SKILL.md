@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research quality, man
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "0.9.9"
+  version: "0.10.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -45,6 +45,8 @@ For current language diagnosis, read passages in the context of the confirmed co
 Use the [current evaluation templates](assets/evaluation/) and optional `audit.py language REVIEW_DIR` calculator. The default Agent plan recruits read-only specialists. The historic L/Q/W calculators and acceptance reports are available for explicitly pinned review records and optional diagnosis. The evaluation report does not grant manuscript write access.
 
 ## Committee synthesis and authorized writing
+
+For each current run, assign `research_author_liaison` to explain the committee's whole-paper direction to the author in plain language and to turn the author's feedback into a checked, versioned [author brief](references/author-brief.md). Preserve original wording and verify the expanded actions against it. Let the committee give feedback on a new or materially changed brief after independent readings. Give it to the Chair in the sealed Turn 2 handoff. Discuss the draft and material choices with the author, then pin the confirmed version alongside the separate core proposition. Reuse an unchanged confirmed brief after checking its scope. Record how the committee handled the `REQUIRED`, `PREFERRED` and `CONTEXT` items. Writing requires the author's brief confirmation and resolution of applicable binding requirements.
 
 For a requested committee task, open a fresh Chair context with only the locked manuscript and a neutral first-read assignment when a manuscript exists. The seven specialists diagnose the research in parallel. Seal the original Chair reading before sharing their positions, evidence ledger and confirmed proposition or candidate with the same Chair in Turn 2. Treat uncertain isolation as provisional. The Chair leads the joint economic interpretation and the author confirms the proposition before drafting. **The abstract is the confirmed core proposition in publishable form.** Follow the author's standing convention on numerical detail in abstracts. Resolve an abstract the author is reviewing or has rejected before revising the body around it. When the author confirms a new proposition, update the abstract first. See the [committee workflow](references/creative-committee.md) for the handoff, evidence locations and frozen research protocol, and the [Chair instructions](references/chair/AGENTS.md) for T01–T06.
 

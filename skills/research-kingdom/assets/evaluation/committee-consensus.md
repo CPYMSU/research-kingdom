@@ -14,6 +14,10 @@
 
 [Primary and secondary readership, what each gains, and the reasoning from material actors' incentives, constraints, choices and interactions to outcomes and incidence. Clarify measured versus possible channels.]
 
+## Author brief disposition
+
+[Record the exact author brief path, version and SHA-256. For a new or materially changed brief, retain the committee feedback, material choices discussed with the author, and the source of the author's confirmation of this exact brief. For each applicable ID, give its level, disposition and supporting location or reason. Explain material departures from preferences and any unresolved requirement and the work it affects. Record CLEAR when all applicable required items for the proposed work are satisfied and OPEN when any remain unresolved.]
+
 ## T01–T06
 
 [Record YES, NO, or Unassessed for core visibility, mechanism, natural expression, new understanding, actors, and audience fit. For YES, include the reviewed version, exact paragraph or sentence position, its verbatim quotation, and why it supports the finding. Refer missing or mismatched anchors as NO for targeted Chair review. Explain unavailable or unreviewed material. Identify both versions for comparisons.]

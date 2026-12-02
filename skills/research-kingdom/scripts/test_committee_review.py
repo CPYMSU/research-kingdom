@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from agent_review import descriptor
-from committee_review import CHAIR_PROTOCOL, LEGACY_PROTOCOL, SLOTS, plan, prepare_turn_2, validate
+from committee_review import CHAIR_PROTOCOL, LEGACY_PROTOCOL, SEALED_PROTOCOL, SLOTS, plan, prepare_turn_2, validate
 
 
 class CommitteeReviewTests(unittest.TestCase):
@@ -14,8 +14,9 @@ class CommitteeReviewTests(unittest.TestCase):
         self.folder = Path(temp.name)
         self.source = self.write("paper-v1.txt", "Synthetic locked manuscript.\n\nHouseholds face a budget constraint.")
         self.protocol = self.write("protocol.md", "The income test is Confirmatory. The subgroup test is Post-hoc.")
+        self.brief = self.write("author-guidance.md", "The author requests sources for quantitative claims.")
         self.output = self.folder / "paper-v2.txt"
-        self.record = plan(self.source, frozen_protocols=[self.protocol])
+        self.record = plan(self.source, frozen_protocols=[self.protocol], author_brief=self.brief)
         for slot in SLOTS:
             row = self.record["runs"][slot]
             row.update(
@@ -25,6 +26,9 @@ class CommitteeReviewTests(unittest.TestCase):
         self.record["consensus"].update(
             document=descriptor(self.write("consensus.md", "Synthetic integrated consultation.")),
             science="CLEAR",
+            author_brief_sha256=self.record["author_brief"]["sha256"],
+            author_brief_confirmation="Synthetic author decision 1 on this version of the guidance.",
+            author_requirements_state="CLEAR",
         )
         self.record["chair"].update(
             run_id="fixture-chair",
@@ -85,7 +89,67 @@ class CommitteeReviewTests(unittest.TestCase):
             "chair_indicators": {f"T{i:02d}": True for i in range(1, 7)},
             "chair_disposition": "READY",
             "chair_isolation": "RECORDED", "chair_targeted_revision": [],
+            "author_requirements_state": "CLEAR",
         })
+
+    def test_current_handoff_requires_separate_author_guidance(self):
+        self.assertEqual(plan(self.source)["author_brief"], {})
+        del self.record["author_brief"]
+        with self.assertRaisesRegex(ValueError, "author guidance before Turn 2"):
+            self.seal()
+        self.assertEqual(self.check()["workflow"], "INCOMPLETE")
+        self.record["author_brief"] = self.record["source"]
+        with self.assertRaisesRegex(ValueError, "a separate file"):
+            self.seal()
+
+    def test_result_acknowledges_the_exact_author_guidance(self):
+        consensus = self.record["consensus"]
+        for receipt in (None, "unrelated guide"):
+            with self.subTest(receipt=receipt):
+                if receipt is None:
+                    consensus.pop("author_brief_sha256", None)
+                else:
+                    consensus["author_brief_sha256"] = receipt
+                result = self.check()
+                self.assertEqual(result["workflow"], "INCOMPLETE")
+                self.assertIsNone(result["author_requirements_state"])
+        consensus["author_brief_sha256"] = self.record["author_brief"]["sha256"]
+        consensus["author_requirements_state"] = ""
+        self.assertEqual(self.check()["workflow"], "INCOMPLETE")
+
+    def test_changed_author_guidance_requires_resealing_the_handoff(self):
+        self.authorize()
+        self.brief.write_text("The author amended the citation request.", encoding="utf-8")
+        self.assertEqual(self.check(self.output)["write"], "BLOCKED")
+        self.record["author_brief"] = descriptor(self.brief)
+        self.record["consensus"]["author_brief_sha256"] = self.record["author_brief"]["sha256"]
+        result = self.check(self.output)
+        self.assertEqual(result["chair_isolation"], "PROVISIONAL")
+        self.assertEqual(result["write"], "BLOCKED")
+        self.seal()
+        self.record["consensus"]["author_brief_confirmation"] = "Synthetic author decision 2 on amended guidance."
+        self.assertEqual(self.check(self.output)["write"], "VALIDATED")
+
+    def test_open_author_requirements_allow_consultation_but_block_writing(self):
+        self.record["consensus"]["author_requirements_state"] = "OPEN"
+        self.assertEqual(self.check()["workflow"], "COMPLETE")
+        self.assertEqual(self.check()["author_requirements_state"], "OPEN")
+        self.authorize()
+        result = self.check(self.output)
+        self.assertEqual(result["write"], "BLOCKED")
+        self.assertIn("Resolve open author requirements before writing a new draft.", result["pending"])
+
+    def test_unconfirmed_author_guidance_allows_consultation_but_blocks_writing(self):
+        consensus = self.record["consensus"]
+        del consensus["author_brief_confirmation"]
+        self.assertEqual(self.check()["workflow"], "COMPLETE")
+        self.assertEqual(self.check()["author_requirements_state"], "CLEAR")
+        self.authorize()
+        self.assertEqual(self.check(self.output)["write"], "BLOCKED")
+        consensus["author_brief_confirmation"] = "Synthetic decision confirming this exact guidance."
+        self.assertEqual(self.check(self.output)["write"], "VALIDATED")
+        consensus["author_brief_sha256"] = "unrelated guide"
+        self.assertEqual(self.check(self.output)["write"], "BLOCKED")
 
     def test_independent_runs_cannot_reuse_ids_and_role_passes_are_disclosed(self):
         self.record["runs"]["abstract"]["run_id"] = self.record["runs"]["core"]["run_id"]
@@ -187,6 +251,26 @@ class CommitteeReviewTests(unittest.TestCase):
         self.assertEqual(self.check()["workflow"], "INCOMPLETE")
 
     def test_pinned_committee_records_keep_their_previous_output(self):
+        self.record["protocol"] = SEALED_PROTOCOL
+        del self.record["author_brief"]
+        del self.record["consensus"]["author_brief_sha256"]
+        del self.record["consensus"]["author_brief_confirmation"]
+        del self.record["consensus"]["author_requirements_state"]
+        old_handoff = prepare_turn_2(self.record, self.folder)
+        old_handoff.pop("sealed_at")
+        self.assertEqual(old_handoff, {
+            "protocol": "research-kingdom/chair-turn-2/1",
+            "chair_run_id": "fixture-chair",
+            "source_sha256": self.record["source"]["sha256"],
+            "first_read_sha256": self.record["chair"]["first_read"]["sha256"],
+            "frozen_protocols": self.record["frozen_protocols"],
+        })
+        self.seal()
+        self.assertEqual(self.check()["workflow"], "COMPLETE")
+        self.assertEqual(self.check()["chair_isolation"], "RECORDED")
+        self.assertNotIn("author_requirements_state", self.check())
+        self.authorize()
+        self.assertEqual(self.check(self.output)["write"], "VALIDATED")
         self.record["protocol"] = CHAIR_PROTOCOL
         del self.record["chair"]["handoff"]
         self.assertEqual(self.check()["workflow"], "COMPLETE")
