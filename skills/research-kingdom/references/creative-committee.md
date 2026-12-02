@@ -24,6 +24,8 @@ Assign `research_author_liaison` in addition to the Chair and the seven speciali
 
 During the Turn 2 joint reading, have the Chair explain what sustains the finding and what would change under a relevant alternative condition. Separate competing or coexisting mechanisms using the model and evidence. Use the resulting economic proposition to determine what the synthesis should lead with and which observations it needs. [Develop a proposition from the finding](chair/AGENTS.md#develop-a-proposition-from-the-finding)
 
+For a synthesis across studies, have the Chair connect the findings before drafting and check what a fresh reader can reconstruct from the resulting candidate. Use any missing link that matters to reconsider the economic argument and its scope. [Check a synthesis across studies](chair/AGENTS.md#check-a-synthesis-across-studies)
+
 ## The abstract is the core proposition
 
 Use qualitative evidence by default. State what changed or which comparison matters. For theory, state the result and its assumptions in words. Verify supporting quantities and keep exact estimates, dates, counts and statistical detail in the body, tables or appendix. Use the abstract's space to explain how actors' choices or constraints produce the outcome and what economic judgment readers should reconsider. Monitoring and follow-up can illustrate that implication once it is clear.
