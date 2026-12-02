@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research output quali
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.2.0"
+  version: "1.2.1"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -45,6 +45,8 @@ Lock the reviewed version and identify what was read. Report what the data, deri
 Write evaluation reports without defensive academic prose. State the concrete judgment and why it follows. When a method or evidence problem matters, name the claim it affects, locate the supporting or missing evidence, and say what inference changes. Keep each qualification with that finding. Report the actual review scope. [Direct expression and evidence limits](references/creative-committee.md#write-the-claim-at-the-strength-of-its-evidence)
 
 For current language diagnosis, read passages in the context of the confirmed core proposition. Use optional L02–L06 scores with evidence and coverage. Assess L04 by paragraph or argument unit. Explain a style issue only when it affects the reader. Use Q-T2 when ambiguity in context could materially change what the reader understands. Use Q and W for misleading statements, missing bridges, overstatement and lost supported meaning. Record scientific defects under the relevant G check. Historical records follow their original scoring criteria and units. Assess submission or defense readiness against the applicable substantive and documented institutional or venue requirements.
+
+For paragraph-level diagnosis and revisions, use the [paragraph review pass](references/paragraph-review.md) to check the argument across sentences and paragraphs, first introductions, evidence comparisons and meaning after cuts. Match coverage to the requested scope.
 
 Use the [current evaluation templates](assets/evaluation/) and optional `audit.py language REVIEW_DIR` calculator. The default Agent plan recruits read-only specialists. The historic L/Q/W calculators and acceptance reports are available for explicitly pinned review records and optional diagnosis. The evaluation report does not grant manuscript write access.
 

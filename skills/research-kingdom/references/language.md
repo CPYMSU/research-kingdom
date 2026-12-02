@@ -8,6 +8,8 @@ Read passages in context. Identify how the reader follows the reasoning and how 
 
 For style, report a located change in what the intended reader can understand, such as a shift in meaning or an interruption in the reasoning. L01 and L07 scores, and sentence-level L04 worksheets, follow the rules of the record's earlier edition.
 
+Use the [paragraph review pass](paragraph-review.md) for current paragraph-level work. Read around each unit, including the joins between assigned sections. Locate the reference, premise, interpretation or relationship that affects the reader's understanding.
+
 ## Historical protocol and optional detailed methods
 
 The following sections describe versioned worksheets and historical text decisions. Reuse their diagnostic methods selectively under the current authority. Their thresholds and closure requirements apply to pinned historical assessments.
