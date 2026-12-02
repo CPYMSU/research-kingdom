@@ -18,6 +18,7 @@ ROLES = (
     "reader",
     "publication",
     "council",
+    "discipline",
 )
 FULL = (
     "question",
@@ -45,6 +46,7 @@ PROFILES = {
     "statement-validity": ("language", "evidence"),
     "publication": ("publication",),
     "portfolio": ("evidence", "publication", "council"),
+    "discipline-calibration": ("discipline", "council"),
 }
 QIDS = [f"Q{i}" for i in range(1, 7)]
 CRITICAL = {"claim", "indicator", "limits"}

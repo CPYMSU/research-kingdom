@@ -2,7 +2,7 @@
 
 [English](README.md) · [試審第一案](#科研議會第一案) · [開始試用](#開始試用) · [加入討論](https://github.com/CPYMSU/research-kingdom/discussions)
 
-**這篇論文還能主張什麼？** 科研王國讓九位 Codex 專家 Agents 組成你的科研議會。每個判斷都能回到原文、圖表或前人研究，幫你決定下一步該修改、查證還是投稿。由 Peiyuan Cai 發起與維護。 [作者與研究方向](README.md#author-and-research)
+**這篇論文還能主張什麼？** 科研王國由 Codex 專家 Agents 組成科研議會。每個判斷都能回到原文、圖表或前人研究，幫你決定下一步該修改、查證還是投稿。由 Peiyuan Cai 發起與維護。 [作者與研究方向](README.md#author-and-research)
 
 [![Research Kingdom 科研王國。這篇論文還能主張什麼？](examples/council-challenge.png)](#科研議會第一案)
 
@@ -50,7 +50,11 @@ V2.4 在同一份底稿中加入 Q 表述有效性審查。每句必須通過六
 npx skills add CPYMSU/research-kingdom --skill research-kingdom --agent codex
 ```
 
-安裝 Skill 即包含九個專家 Agent 角色。直接要求評估論文、學位論文、段落或作品組合，Skill 會按範圍分派 Agent，保留其實際答覆及來源位置。每位正式盲讀者另開全新工作階段。下載完整倉庫也可試用範例。[任務對照與記錄](skills/research-kingdom/references/agent-reviews.md)
+安裝 Skill 即包含專家 Agent 的角色指引。直接要求評估論文、學位論文、段落或作品組合，Skill 會按範圍分派 Agent，保留其實際答覆及來源位置。每位正式盲讀者另開全新工作階段。下載完整倉庫也可試用範例。[任務對照與記錄](skills/research-kingdom/references/agent-reviews.md)
+
+### 學科自適應評估
+
+同一份評審可分別報告通用科研質量、學科貢獻與機構或期刊準備度。`research_discipline` 先研究官方分類、專業規範及代表性成果，再提出 0–5 分的學科標準。科研議會核對外部基準案例，由使用者批准並凍結確切版本。 [校準流程](skills/research-kingdom/references/discipline-calibration.md) · [世界經濟學 5.2.5 草案](skills/research-kingdom/references/profiles/world-economy-5.2.5.md)
 
 ```sh
 git clone https://github.com/CPYMSU/research-kingdom.git

@@ -1,6 +1,20 @@
 # Discipline profiles
 
-Select the profile by the contribution being tested. An interdisciplinary project may need several. Apply comparable expectations to the same type of claim and record any field-specific calibration before ranking.
+## Select the review layers
+
+1. **Universal Research Rubric.** Use the pinned research-quality rubric for the question, originality, methods, evidence, reasoning and integrity. Equivalent claims within a comparison use the same standards. [Universal rubric](rubric.md)
+2. **Discipline-Specific Rubric.** Use an approved profile for how the work contributes to the discipline. Judge the field contribution on its own 0–5 anchors. Links to universal criteria show shared evidence. Keep the discipline result separate from the universal score.
+3. **Institution and Venue Profile.** Use current, applicable rules and documented practices for an institution, defense committee, degree or venue. Record formal requirements and demonstrated scholarly preferences separately, with readiness decisions supported by the applicable rules.
+
+Select the primary field using the contribution being tested. For interdisciplinary work, record a justified primary scope and report other field profiles independently. Record the jurisdiction, subfield, degree level and contribution type. Apply universal method, evidence and integrity requirements throughout.
+
+When a formal discipline-specific profile is unavailable, use the evidence guide below for a universal review. To generate or revise a profile, dispatch `research_discipline` and a separate council Agent. For a formal comparison, pin the same profile ID, version and SHA-256 for every manuscript version. [Calibration workflow](discipline-calibration.md)
+
+| Bundled profile | Scope | Status |
+|---|---|---|
+| [World Economy 5.2.5](profiles/world-economy-5.2.5.md) | Russian World Economy specialty, with an international-trade-focused pilot for MK73 | Draft for council review and owner approval |
+
+## Evidence guide for universal reviews
 
 | Contribution | Evidence and originality checks |
 |---|---|

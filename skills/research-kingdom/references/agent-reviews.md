@@ -14,6 +14,7 @@ A Skill-only installation includes a fictional rain-garden manuscript and comple
 | Methods, evidence or gates | `methods`, `evidence`, `academic-gates` | Trace the derivation, observation or citation. Gates use methods, evidence, originality and council findings on G1–G5, with unresolved sources identified. |
 | Whole-manuscript L, targeted passage, or Q | `language`, `passage`, `statement-validity` | Whole L includes a separate blind reader. The passage specialist reports only the inspected units. For Q the language and evidence Agents examine meaning, inference, sources and function in the locked text. |
 | Publication or portfolio | `publication`, `portfolio` | Publication verifies primary receipts and matching versions. For a portfolio, evidence and council also check the individual assessments, work IDs, duplicates, relationships, and authorization for decisions. |
+| Generate or recalibrate a discipline profile | `discipline-calibration` | Discipline researches external sources and drafts anchors first. A separate council Agent checks the proposal and benchmark evidence before the owner can approve the exact version. Use a scope brief as the first source. [Calibration workflow](discipline-calibration.md) |
 
 ## Issue and collect real assignments
 
@@ -22,6 +23,7 @@ From the Skill directory, create a private record for the relevant profile. The 
 ```sh
 python scripts/agent_review.py plan evidence --source draft.pdf --out agent_review.json
 python scripts/agent_review.py plan article --source draft.pdf --questions questions.json --key key.json --readers 2 --out article_agents.json
+python scripts/agent_review.py plan discipline-calibration --source field-brief.md --out calibration-agents.json
 ```
 
 1. Before dispatch, freeze the inputs, scope and roster. For a blind test, also freeze six prompts and a separate answer key. Preserve this initial plan with the assessment.

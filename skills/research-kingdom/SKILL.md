@@ -1,10 +1,10 @@
 ---
 name: research-kingdom
-description: Coordinate specialist Agents for research evaluation, academic papers and theses, research quality, language, argumentation, statement validity, and submission or defense readiness. Use for peer review, core propositions, draft comparisons, novelty and evidence checks, or auditing portfolio and publication records.
+description: Coordinate specialist Agents for peer review, research quality, manuscript comparisons, academic language, and submission or defense readiness. Use to calibrate a discipline-specific rubric or audit research and publication records.
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "0.2.8"
+  version: "0.3.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -19,6 +19,7 @@ Use the Skill's bundled rubric for new reviews. If the workspace explicitly adop
 Identify the requested outcome and the work's stable ID, manuscript version, discipline, and contribution type. Record the materials actually inspected. A new title, draft, translation, poster, or slide deck can belong to the same work. Resolve identity from evidence before creating another entry.
 
 - **Manuscript review or draft comparison.** Read [the rubric](references/rubric.md) and the matching [discipline profile](references/discipline-profiles.md). Use the same rubric revision for comparisons. Map each main claim to evidence, boundary conditions, and a precise manuscript or source location.
+- **Discipline calibration.** For a requested new field or specialized scale, run [the calibration workflow](references/discipline-calibration.md) with `research_discipline` before scoring and have a separate council Agent check the draft. Use authoritative classification and external benchmark studies. An approved, frozen profile yields a separate 0–5 discipline assessment. Record institution or venue requirements as a separate readiness profile. Continue a requested universal review if no approved discipline profile is available.
 - **Thesis or defense readiness.** Use the thesis rubric and assess the actual chapter structure. Check the abstract and slides against the main text. Record institutional requirements and their source separately.
 - **Academic language, argumentation, statement validity, or readiness.** Read [the L-V1.1 workflow](references/language.md) and [the Q-V1.0 statement validity rules](references/statement-validity.md). Apply both alongside the academic rubric for a full V2.4 review. For an excerpt or a targeted review, report the inspected scope and the findings it supports.
 - **Figures and tables.** Inspect the rendered artifact before judging it. Record unreadable or unavailable material as NE. Apply the visual criteria to meaningful figures, tables, maps, diagrams, or other scientific representations.
@@ -42,6 +43,6 @@ Use the audit to check arithmetic and recorded structure. Report Q, L and their 
 
 ## Delegate independent work
 
-Use the [dispatch and evidence record](references/agent-reviews.md) for every new assessment. Launch separate Agents for the applicable roles, including a fresh-context blind reader for each registered reader on full comprehension tests. An installed Skill includes the nine role definitions under `agents/`. Use them with named or general-purpose subagents on the host. Record pending assignments when the host cannot delegate or create distinct sessions. Inspect actual replies before synthesizing findings. Run the existing numerical and structural audits on the resulting records.
+Use the [dispatch and evidence record](references/agent-reviews.md) for every new assessment. Launch separate Agents for the applicable roles, including a fresh-context blind reader for each registered reader on full comprehension tests. Use the bundled role definitions under `agents/` with named or general-purpose subagents on the host. Record pending assignments when the host cannot delegate or create distinct sessions. Inspect actual replies before synthesizing findings. Run the existing numerical and structural audits on the resulting records.
 
 Keep research materials within the user's authorized scope. Read by default and save a new review record only when requested. Seek explicit authorization before editing the source manuscript, publishing material, contacting a venue, changing submission status, or recording a formal appointment. State exactly which computations or proof checks were performed.

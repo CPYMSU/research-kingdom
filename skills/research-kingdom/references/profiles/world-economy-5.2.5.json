@@ -1,0 +1,227 @@
+{
+  "profile_id": "world-economy-5.2.5",
+  "version": "0.1.0",
+  "status": "draft",
+  "scope": {
+    "discipline": "World Economy (5.2.5)",
+    "jurisdiction": "Russian Federation",
+    "degree_level": "Candidate of Sciences (Economics)",
+    "subfield": "International trade and cross-border adjustment",
+    "research_types": [
+      "Dissertation",
+      "Related research manuscript"
+    ],
+    "exclusions": [
+      "Migration, international monetary architecture and other directions outside the covered trade domain need additional calibration before use."
+    ]
+  },
+  "sources": [
+    {
+      "id": "VAK-WE-525",
+      "role": "classification",
+      "authority": "Russian scientific specialty passport, hosted by IMEMO RAS",
+      "title": "Passport of scientific specialty 5.2.5 World Economy",
+      "url": "https://www.imemo.ru/files/File/ru/dis/soiskateli/5_2_5_MirovayaEconomica.pdf",
+      "checked_on": "2026-12-02",
+      "locator": "Research directions 1–26 and adjacent specialties, pages 1–2"
+    },
+    {
+      "id": "UNECON-PASSPORT-INDEX",
+      "role": "classification",
+      "authority": "St. Petersburg State University of Economics",
+      "title": "VAK scientific specialty passports",
+      "url": "https://unecon.ru/nauka/dis-sovety/upravlenie-po-rabote-s-dis-sov/pasporta-nauchnyh-specialnostey/",
+      "checked_on": "2026-12-02",
+      "locator": "Economic sciences entry for the 5.2.5 passport and the cited nomenclature order"
+    },
+    {
+      "id": "ANDERSON-WINCOOP",
+      "role": "representative_research",
+      "authority": "Anderson and van Wincoop, NBER Working Paper 8079, January 2001",
+      "title": "Gravity with Gravitas",
+      "url": "https://www.nber.org/system/files/working_papers/w8079/w8079.pdf",
+      "checked_on": "2026-12-02",
+      "locator": "Introduction, equations (12)–(14) and (18)"
+    },
+    {
+      "id": "KILIAN-RAPSON-SCHIPPER",
+      "role": "representative_research",
+      "authority": "Kilian, Rapson and Schipper, authors' manuscript dated 20 January 2025",
+      "title": "The Impact of the 2022 Oil Embargo and Price Cap on Russian Oil Prices",
+      "url": "https://dsrapson.github.io/files/krs_main.pdf",
+      "checked_on": "2026-12-02",
+      "locator": "Introduction, Section 4 and Table 2, opening of Section 5 and Table 6, Section 6.2"
+    },
+    {
+      "id": "SOROKINA",
+      "role": "representative_research",
+      "authority": "Sorokina, 2022 dissertation hosted by RUDN",
+      "title": "The Netherlands in Global Value Chains: Features and Prospects of Integration",
+      "url": "https://www.rudn.ru/storage/media/science_dissertation/52ad918c-2f3b-416c-81de-6adb0c007d74/sorokinadissertaciya-7-noyabrya2022_itog.pdf",
+      "checked_on": "2026-12-02",
+      "locator": "Introduction and Section 2.2, including the discussion of domestic and foreign value added"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "WE01",
+      "label": "International economic question and contribution",
+      "universal": [
+        "A01",
+        "A02",
+        "E01",
+        "E02",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "anchors": {
+        "0": "The inspected claim has no cross-border economic object or channel.",
+        "1": "Foreign markets or events appear in the background. The international economic question remains unspecified.",
+        "2": "The question identifies a cross-border outcome, but its scope or comparison remains unclear.",
+        "3": "A bounded international question states the proposition and links it to a research direction and an inspected benchmark.",
+        "4": "The contribution identifies what the closest inspected work leaves unexplained and states the change in economic understanding.",
+        "5": "The contribution changes a prior interpretation or prediction under specified conditions, with evidence or a derivation capable of distinguishing it from the closest account."
+      },
+      "source_ids": [
+        "VAK-WE-525",
+        "ANDERSON-WINCOOP"
+      ]
+    },
+    {
+      "id": "WE02",
+      "label": "Cross-border mechanism",
+      "universal": [
+        "A04",
+        "A05",
+        "E07",
+        "E08",
+        "E11",
+        "E12"
+      ],
+      "anchors": {
+        "0": "The inspected analysis contradicts the mechanism required by the claim or supplies no supporting causal chain.",
+        "1": "The proposed channel is asserted and its actors or decisions remain unspecified.",
+        "2": "Part of the transmission chain is explained. A material link or competing channel remains unresolved.",
+        "3": "Identifiable actors, decisions and cross-border constraints lead to a stated observable or formally derived implication.",
+        "4": "The analysis supports the main transmission channel, checks a leading alternative and states a meaningful boundary.",
+        "5": "The analysis distinguishes material channels, evaluates multilateral or third-market feedback where consequential, and identifies conditions that would overturn the result."
+      },
+      "source_ids": [
+        "VAK-WE-525",
+        "ANDERSON-WINCOOP",
+        "KILIAN-RAPSON-SCHIPPER"
+      ]
+    },
+    {
+      "id": "WE03",
+      "label": "Specialization, substitution and production links",
+      "universal": [
+        "A01",
+        "A04",
+        "E05",
+        "E07",
+        "E10"
+      ],
+      "anchors": {
+        "0": "Inspection shows that the measures or model objects cannot represent the claimed specialization or substitution margin.",
+        "1": "Participation is depicted with counts or totals whose link to the claimed production or trade margin remains unexplained.",
+        "2": "Relevant markets, partners or activities are named. Much of the claimed adjustment remains untraceable.",
+        "3": "An observable or formally defined measure identifies the relevant extensive, intensive, composition or value-added margin.",
+        "4": "The analysis separates economically different margins or origins at a suitable unit and interprets each within the scope of the evidence.",
+        "5": "The analysis explains how the relevant margins interact and tests the resulting distinction through a robust comparison, an appropriate counterfactual or a formal result."
+      },
+      "source_ids": [
+        "VAK-WE-525",
+        "SOROKINA"
+      ]
+    },
+    {
+      "id": "WE04",
+      "label": "Economic incidence and use",
+      "universal": [
+        "A03",
+        "A04",
+        "E03",
+        "E13",
+        "E14"
+      ],
+      "anchors": {
+        "0": "Inspection shows that the stated real-world implication does not follow from the result.",
+        "1": "A broad claim of harm, benefit or policy relevance is asserted.",
+        "2": "The work names an affected party or decision. The comparison needed to interpret the implication remains unclear.",
+        "3": "The relevant counterparties, outcomes, time horizon and conditions are sufficiently clear to understand the implication.",
+        "4": "Evidence or a model separates leading sources of the gains, losses, adjustment costs or risks and bounds the interpretation to the supported case.",
+        "5": "Distinct plausible scenarios, distributional margins and justified uncertainty bounds make clear when the implication transfers and when a different judgment is warranted."
+      },
+      "source_ids": [
+        "VAK-WE-525",
+        "KILIAN-RAPSON-SCHIPPER"
+      ]
+    },
+    {
+      "id": "WE05",
+      "label": "Cross-border comparability and evidence",
+      "universal": [
+        "A04",
+        "A05",
+        "A06",
+        "E08",
+        "E09",
+        "E10",
+        "E11"
+      ],
+      "anchors": {
+        "0": "Inspection establishes that a coding, measurement or modeling incompatibility invalidates the main comparison.",
+        "1": "Essential definitions, provenance or assumptions for the cross-border comparison are missing from the inspected work.",
+        "2": "Core comparison inputs are defined. At least one material difference in definition, coverage or assumptions remains unaddressed.",
+        "3": "Sources or assumptions, units, population, timing and major gaps are documented for the relevant comparison.",
+        "4": "Material comparability issues are reconciled, bounded or analyzed for sensitivity, and residual uncertainty is reported.",
+        "5": "The comparison withstands meaningful checks using independent evidence, an alternative harmonization or formal boundary analysis, with enough detail for independent verification."
+      },
+      "source_ids": [
+        "KILIAN-RAPSON-SCHIPPER",
+        "SOROKINA"
+      ]
+    }
+  ],
+  "calibration": [
+    {
+      "case_id": "WE-BENCHMARK-01",
+      "source_id": "ANDERSON-WINCOOP",
+      "locator": "Introduction, equations (12)–(14) and (18)",
+      "relation": "external",
+      "results": {
+        "WE01": 4,
+        "WE02": 5
+      },
+      "finding": "The introduction pinpoints how omitting relative trade resistance changes earlier estimates. The model makes bilateral barriers depend on other market opportunities and country size. Equation (18) locates a limit of identifying the substitution elasticity."
+    },
+    {
+      "case_id": "WE-BENCHMARK-02",
+      "source_id": "KILIAN-RAPSON-SCHIPPER",
+      "locator": "Introduction, Section 4 and Table 2, opening of Section 5 and Table 6, Section 6.2",
+      "relation": "external",
+      "results": {
+        "WE04": 4,
+        "WE05": 4
+      },
+      "finding": "The analysis separates rerouting and shipping costs from bargaining discounts implied by the calibrated model. The price comparison distinguishes free-on-board, landed and benchmark prices, with explicit limits from missing partner prices and differences in time coverage and crude grade."
+    },
+    {
+      "case_id": "WE-BENCHMARK-03",
+      "source_id": "SOROKINA",
+      "locator": "Section 2.2, discussion of domestic and foreign value added",
+      "relation": "external",
+      "results": {
+        "WE03": 4
+      },
+      "finding": "Separating domestic and foreign value added distinguishes the origins of production value that are obscured in gross exports."
+    }
+  ],
+  "outstanding": [
+    "Independent council calibration of the anchor applications and an external holdout",
+    "Owner approval on the exact version",
+    "Formal selection and version pinning for the MK73 pilot"
+  ]
+}

@@ -2,7 +2,7 @@
 
 [Traditional Chinese](README.zh-Hant.md) · [Try a case](#the-first-case) · [Install](#install-the-skill) · [Author and research](#author-and-research) · [Discussions](https://github.com/CPYMSU/research-kingdom/discussions)
 
-**Which claim survives peer review?** Research Kingdom gives your paper a council of nine specialist Codex agents. Follow each judgment back to the manuscript, figure, or prior work that supports it. Then use the findings to decide what to revise, verify, or submit. Created and maintained by Peiyuan Cai. [Author and research](#author-and-research)
+**Which claim survives peer review?** Research Kingdom gives your paper a council of specialist Codex agents. Follow each judgment back to the manuscript, figure, or prior work that supports it. Then use the findings to decide what to revise, verify, or submit. Created and maintained by Peiyuan Cai. [Author and research](#author-and-research)
 
 [![Research Kingdom. Which claim survives peer review? An open-source research council by CPYMSU.](examples/council-challenge.png)](#the-first-case)
 
@@ -32,9 +32,10 @@ What is one claim your field sees too often, and what evidence would settle it? 
 | Peer-review a manuscript or assess thesis defense readiness | Draft with figures and tables, plus the thesis abstract or slides when relevant | A core proposition, evidence locations, weighted scores, and unresolved checks |
 | Review academic language and statement validity | An exact manuscript version and its core proposition | Passage-level findings, language scores, blocking defects, and any outstanding reader checks |
 | Check the originality of a paper or compare draft revisions | The core claim and closest prior work, or two identified manuscript versions | A traceable comparison of prior results and new contributions, or a revision assessment on the same rubric |
+| Calibrate a discipline-specific rubric | Discipline, jurisdiction, degree level and research type | Source-backed 0–5 anchors, external calibration and a proposal for council review and owner approval |
 | Audit submissions and publication stages | Work IDs with versioned submission and publication records | Counts of unique works, verified stages and outstanding confirmations |
 
-[Skill instructions](skills/research-kingdom/SKILL.md) · [Runnable example with expected findings](examples/README.md) · [Nine Codex subagents](.codex/agents)
+[Skill instructions](skills/research-kingdom/SKILL.md) · [Runnable example with expected findings](examples/README.md) · [Codex subagents](.codex/agents)
 
 ## Install the skill
 
@@ -46,7 +47,7 @@ With GitHub CLI you can also install it using `gh skill install CPYMSU/research-
 
 ### Try it in Codex
 
-The installed Skill includes all nine specialist instructions. Ask it to evaluate a manuscript, thesis, passage, or portfolio. It assigns the relevant Agents, preserves their actual responses, and invokes the matching calculator. A full comprehension assessment uses a fresh, isolated Agent for each reader. A repository checkout also includes the worked example. [Agent review profiles and records](skills/research-kingdom/references/agent-reviews.md)
+The installed Skill includes all specialist instructions. Ask it to evaluate a manuscript, thesis, passage, or portfolio. It assigns the relevant Agents, preserves their actual responses, and invokes the matching calculator. A full comprehension assessment uses a fresh, isolated Agent for each reader. A repository checkout also includes the worked example. [Agent review profiles and records](skills/research-kingdom/references/agent-reviews.md)
 
 ```sh
 git clone https://github.com/CPYMSU/research-kingdom.git
@@ -67,7 +68,7 @@ In an existing workspace, named roles can be registered in `.codex/agents/`. A S
 - **Statement validity.** V2.4 applies six checks to every sentence in the same review records. A confirmed false, unsupported, meaningless, or unnecessary statement blocks finalization at any language score. [Q audit rules](skills/research-kingdom/references/statement-validity.md)
 - **Verification.** Track which materials were checked, which claims are supported, and which gates require more evidence. Compare revisions against the same rubric.
 - **Portfolios.** Deduplicate manuscripts by work ID and record submission stages. A strong overall score and relevant research can qualify a work for key-seat candidacy while the novelty threshold is still pending. Track submission-based rank and approved appointments independently. [Governance rules](skills/research-kingdom/references/governance.md)
-- **Disciplines.** Start with profiles for formal work, experimental science, quantitative social science, engineering and computing, interpretive and qualitative work, or evidence synthesis.
+- **Discipline-adaptive evaluation.** Use separate results for universal research quality, field contribution, and institution or venue readiness. Ask the discipline Agent to research a field and calibrate an optional 0–5 profile against external studies. The council and owner review the exact version before formal use. [Calibration workflow](skills/research-kingdom/references/discipline-calibration.md) · [World Economy 5.2.5 pilot](skills/research-kingdom/references/profiles/world-economy-5.2.5.md)
 
 | Agent | Focus |
 |---|---|
@@ -79,6 +80,7 @@ In an existing workspace, named roles can be registered in `.codex/agents/`. A S
 | `research_language` | Sentence meaning, argument progression, claim–evidence links and the statement validity audit |
 | `research_reader` | Independent comprehension test on the locked manuscript |
 | `research_publication` | Verified publication stages, versions and duplicates |
+| `research_discipline` | Official field scope, 0–5 anchors and external benchmark calibration |
 | `research_council` | Research responsibilities, nominations and open seats |
 
 ## Run the local audit
