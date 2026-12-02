@@ -8,7 +8,9 @@ import sys
 from pathlib import Path
 
 PROTOCOL = "research-kingdom/agents/1"
-EVALUATION_POLICY = "MK-V2.5-2026-12-03"
+EVALUATION_POLICY = "MK-V2.5-2026-12-03-L2"
+SEVEN_DIMENSION_EVALUATION_POLICY = "MK-V2.5-2026-12-03"
+EVALUATION_POLICIES = (EVALUATION_POLICY, SEVEN_DIMENSION_EVALUATION_POLICY)
 ROLES = (
     "question",
     "originality",
@@ -143,7 +145,7 @@ def validate(record, folder, require_final=False, require_narrative=None):
     if not isinstance(record.get("profile"), str) or record["profile"] not in PROFILES:
         raise ValueError("Unknown review profile.")
     policy = record.get("evaluation_policy")
-    if policy not in (None, EVALUATION_POLICY):
+    if policy is not None and policy not in EVALUATION_POLICIES:
         raise ValueError("Unknown evaluation policy.")
     legacy = policy is None
     if not legacy and (require_final or require_narrative or "final_review" in record):
@@ -330,7 +332,7 @@ def validate(record, folder, require_final=False, require_narrative=None):
         "pending": issues,
     }
     if not legacy:
-        result["evaluation_policy"] = EVALUATION_POLICY
+        result["evaluation_policy"] = policy
         del result["reader_gate"]
         del result["readers_below_threshold"]
         for reader in readers.values():

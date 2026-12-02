@@ -2,7 +2,7 @@
 
 ## Current V2.5 diagnostics
 
-Read the work and choose the depth that answers the assessment question. Locate what a reader can understand, how the argument works, and how accurately the prose represents the evidence. Use L01–L07 scores optionally, with the actual reading or sample and evidence for each score. Q records substantive wording or reasoning problems. W records material overstatement and loss of supported meaning. Identify the consequence in the evaluation report and route verified scientific errors to the applicable academic checks. The appropriate level of detail can range from a representative passage to a full inventory or reader test. [Current diagnostic records](records.md#current-language-diagnostics)
+Read passages in context. Identify how the reader follows the reasoning, how a paragraph advances the confirmed core proposition, and how accurately the prose represents the evidence. Use L02–L07 scores optionally, with the actual reading or sample and evidence for each score. The relative weights are 10, 25, 20, 10, 10 and 10. The calculator uses their sum, 85, as the denominator for the weighted score on a 0–100 scale. L01 applies to pinned historical assessments. Use Q-T2 when ambiguity persists in context and could cause a material misunderstanding. Identify what would be misunderstood and why it matters. W records material overstatement and loss of supported meaning. Route verified scientific errors to the applicable academic checks. [Current diagnostic records](records.md#current-language-diagnostics)
 
 ## Historical protocol and optional detailed methods
 
@@ -63,6 +63,8 @@ These codes describe argument relationships. R0–R3 in the academic rubric desc
 Use multiple evidence types when needed. Match the wording to the evidence the claim actually requires. Escalate underlying source, inference, integrity, or claim-support defects to the applicable academic gate. Preserve the research protocol and the outcome of the original test.
 
 ## Score against located evidence
+
+This seven-dimension table records the historical scoring scale. For present-day optional diagnostics, use the six dimensions listed above.
 
 | ID | Weight | Unit | Judgment |
 | --- | ---: | --- | --- |

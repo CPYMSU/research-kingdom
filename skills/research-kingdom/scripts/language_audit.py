@@ -6,12 +6,17 @@ from fractions import Fraction
 from pathlib import Path
 import re
 
-from agent_review import EVALUATION_POLICY
+from agent_review import EVALUATION_POLICIES, EVALUATION_POLICY
 from statement_audit import Q_COLUMNS, is_q_issue, score_statement_validity
 
 
 TEMPLATES = Path(__file__).resolve().parents[1] / "assets" / "language-review"
 WEIGHTS = {"L01": 15, "L02": 10, "L03": 25, "L04": 20, "L05": 10, "L06": 10, "L07": 10}
+DIAGNOSTIC_WEIGHT_BASE = sum(WEIGHTS.values()) - WEIGHTS["L01"]
+DIAGNOSTIC_WEIGHTS = {
+    key: Fraction(weight * 100, DIAGNOSTIC_WEIGHT_BASE)
+    for key, weight in WEIGHTS.items() if key != "L01"
+}
 MINIMA = {key: 90 if key in ("L03", "L04") else 80 for key in WEIGHTS}
 QUESTIONS = {f"Q{i}" for i in range(1, 7)}
 REVIEW_STATUSES = ("PASS", "FAIL", "UNKNOWN")
@@ -186,18 +191,29 @@ def score_reader(rows, meta, required_kind, manuscript_digest, worksheet_errors,
 
 
 def score_diagnostics(meta):
-    from audit import array, label, obj, read_criteria, score_section
+    from audit import array, display, label, obj, read_criteria, score_section
 
+    policy = meta["evaluation_policy"]
+    weights = DIAGNOSTIC_WEIGHTS if policy == EVALUATION_POLICY else WEIGHTS
     language = obj(meta.get("language_diagnostics", {}), "language_diagnostics")
-    criteria = read_criteria(language.get("criteria", {}), WEIGHTS, 100, "language_diagnostics.criteria")
-    summary, _ = score_section(criteria, WEIGHTS, 100, complete_depth=True)
+    field = "language_diagnostics.criteria"
+    values = obj(language.get("criteria", {}), field)
+    if policy == EVALUATION_POLICY and "L01" in values:
+        raise ValueError(
+            f"{field}.L01 is retired. Use L02 through L07, or reproduce the earlier review under its recorded policy."
+        )
+    criteria = read_criteria(values, weights, 100, field)
+    summary, _ = score_section(criteria, weights, 100, complete_depth=True)
     summary.pop("grade")
+    if policy == EVALUATION_POLICY:
+        for key in ("assessed_weight", "unscored_weight"):
+            summary[key] = display(summary[key])
     summary["scope"] = label(language.get("scope"), "language_diagnostics.scope", optional=True)
     if summary["assessed_weight"] and summary["scope"] is None:
         raise ValueError("Record the scope of the language observations before scoring them.")
     result = {
         "rule_version": "V2.5",
-        "evaluation_policy": EVALUATION_POLICY,
+        "evaluation_policy": policy,
         "review_id": meta.get("review_id"),
         "language": summary,
         "structural_errors": [],
@@ -229,8 +245,8 @@ def score_language(folder, read_json):
         pending.append("Missing review.json.")
     policy = meta.get("evaluation_policy")
     if policy is not None:
-        if policy != EVALUATION_POLICY or meta.get("rubric_version") != "V2.5":
-            raise ValueError("Expected V2.5 with the current evaluation policy.")
+        if policy not in EVALUATION_POLICIES or meta.get("rubric_version") != "V2.5":
+            raise ValueError("Expected V2.5 with a supported evaluation policy.")
         return score_diagnostics(meta)
     version = meta.get("rubric_version")
     statement_required = version in ("V2.4", "V2.5")

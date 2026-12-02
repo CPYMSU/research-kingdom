@@ -8,6 +8,7 @@ import shutil
 import tempfile
 import unittest
 
+from agent_review import EVALUATION_POLICY, SEVEN_DIMENSION_EVALUATION_POLICY
 from audit import read_json, review
 from language_audit import score_language
 from statement_audit import Q_CODES, TEST_FIELDS, score_statement_validity
@@ -112,24 +113,50 @@ class LanguageAuditTests(unittest.TestCase):
         review = Path(directory.name)
         template = TEMPLATES.parent / "evaluation" / "review.json"
         record = read_json(template)
+        self.assertEqual(record["evaluation_policy"], EVALUATION_POLICY)
         record["language_diagnostics"] = {
             "scope": "Representative abstract and discussion passages",
             "criteria": {
-                key: {"score": 70, "location": "Discussion, paragraph 2", "reason": "Fixture"}
-                for key in ("L01", "L02", "L03", "L04", "L05", "L06", "L07")
+                key: {"score": 85 if key == "L03" else 70, "location": "Discussion, paragraph 2", "reason": "Fixture"}
+                for key in ("L02", "L03", "L04", "L05", "L06", "L07")
             },
         }
         record["q_observations"] = [{"code": "Q03", "location": "Discussion", "finding": "Unclear inference."}]
         (review / "review.json").write_text(json.dumps(record), encoding="utf-8")
         result = score_language(review, read_json)
-        self.assertEqual(result["language"]["score"], 70)
+        self.assertEqual(result["language"]["score"], 74.41)
+        self.assertEqual(result["language"]["assessed_weight"], 100)
+        self.assertNotIn("L01", result["language"]["criteria"])
         self.assertEqual(result["statement_validity"]["observations"][0]["code"], "Q03")
         self.assertNotIn("gate", result["language"])
         self.assertNotIn("text_acceptance", result)
         self.assertNotIn("language_readiness", result)
         del record["language_diagnostics"]["criteria"]["L07"]
         (review / "review.json").write_text(json.dumps(record), encoding="utf-8")
-        self.assertIsNone(score_language(review, read_json)["language"]["score"])
+        partial = score_language(review, read_json)["language"]
+        self.assertIsNone(partial["score"])
+        self.assertEqual(partial["partial_score"], 66.18)
+        self.assertEqual(partial["assessed_weight"], 88.24)
+        self.assertEqual(partial["unscored_weight"], 11.76)
+
+    def test_retired_l01_only_scores_under_a_pinned_earlier_policy(self):
+        criteria = {
+            key: {"score": 20 if key == "L01" else 70, "location": "Paragraph 2", "reason": "Fixture"}
+            for key in ("L01", "L02", "L03", "L04", "L05", "L06", "L07")
+        }
+        criteria["L03"]["score"] = 85
+        self.write_metadata(
+            rubric_version="V2.5", evaluation_policy=EVALUATION_POLICY,
+            language_diagnostics={"scope": "Paragraph 2", "criteria": criteria},
+        )
+        with self.assertRaisesRegex(ValueError, r"criteria\.L01 is retired"):
+            self.calculate()
+
+        self.write_metadata(evaluation_policy=SEVEN_DIMENSION_EVALUATION_POLICY)
+        result = self.calculate()
+        self.assertEqual(result["evaluation_policy"], SEVEN_DIMENSION_EVALUATION_POLICY)
+        self.assertEqual(result["language"]["score"], 66.25)
+        self.assertEqual(result["language"]["criteria"]["L01"]["score"], 20)
 
     def test_v25_confirmed_omission_blocks_passing_l_and_q(self):
         self.complete_synthetic_agent_fixture()

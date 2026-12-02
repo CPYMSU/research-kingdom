@@ -96,8 +96,8 @@ def read_criteria(values, weights, maximum, field):
 
 def decimal_value(value):
     with localcontext() as context:
-        # A complete score is a terminating decimal. Allow enough digits even
-        # when the reduced denominator is a large power of two.
+        # Allow enough precision for both terminating scores and ratios with
+        # repeating decimals.
         context.prec = len(str(value.numerator)) + 4 * len(str(value.denominator)) + 6
         return Decimal(value.numerator) / Decimal(value.denominator)
 

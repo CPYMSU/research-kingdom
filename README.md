@@ -64,7 +64,7 @@ In an existing workspace, named roles can be registered in `.codex/agents/`. A S
 ## What it reviews
 
 - **Manuscripts and theses.** Open the review with one paragraph connecting the claim, method, evidence, mechanism, limits, and value. The audit records completeness for each part alongside the weighted rubric. [Core proposition rules](skills/research-kingdom/references/rubric.md#core-proposition-v22)
-- **Academic language and argumentation.** Review the material reading problems at the depth the question calls for. Record the evidence and scope for optional L scores, sentence-level Q observations, or claim-preservation W observations. Use the historical worksheet rules for pinned earlier reviews. [Language diagnostics](skills/research-kingdom/references/language.md)
+- **Academic language and argumentation.** Diagnose material reading problems in the context of the paragraph and the confirmed core proposition. Record evidence and scope for optional L02–L07 scores, contextual Q observations, or claim-preservation W observations. Pinned earlier reviews use their original language scores and worksheets. [Language diagnostics](skills/research-kingdom/references/language.md)
 - **Read-only assessment.** Final V2.5 gives evaluators authority to assess and report. L scores, Q/W observations, and reader tests are optional diagnostics. Scientific judgments and the original academic weights retain their role. [Evaluation authority](AGENTS.md) · [Diagnostic records](skills/research-kingdom/references/records.md#current-language-diagnostics)
 - **V2.6 Scholarly Taste Committee.** An independent Chair and seven specialists form their own readings before settling the paper's economic argument. The abstract expresses that proposition in publishable form. Twenty bilingual examples show how economists explain findings, mechanisms and conditions with different kinds of evidence. The Chair integrates the specialists' work in an authorized revision. [Committee workflow](skills/research-kingdom/references/creative-committee.md) · [Writing library](skills/research-kingdom/references/core-proposition-library.md)
 - **Verification.** Track which materials were checked, which claims are supported, and which gates require more evidence. Compare revisions against the same rubric.
@@ -98,7 +98,7 @@ python skills/research-kingdom/scripts/audit.py portfolio examples/rain-garden-p
 python skills/research-kingdom/scripts/audit.py language /path/to/language-review
 ```
 
-For an L and Q review, copy the shared records to a private work folder, fill them for the exact manuscript version, then point `language` at that folder. [Review templates](skills/research-kingdom/assets/language-review) · [Rubric](skills/research-kingdom/references/rubric.md) · [Discipline profiles](skills/research-kingdom/references/discipline-profiles.md) · [Record format](skills/research-kingdom/references/records.md) · [Governance](skills/research-kingdom/references/governance.md)
+For a current language diagnosis, copy the evaluation record to a private work folder, fill it for the exact manuscript version, and point `language` at that folder. Use the versioned worksheets when reproducing older reviews. [Current evaluation record](skills/research-kingdom/assets/evaluation/review.json) · [Historical worksheets](skills/research-kingdom/assets/language-review) · [Record format](skills/research-kingdom/references/records.md)
 
 ## Bonfire BIU integration
 

@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research quality, man
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "0.9.7"
+  version: "0.9.8"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -40,7 +40,7 @@ For every current full-paper evaluation or writing task, start with the paper's 
 
 Lock the reviewed version and identify what was read. Report what the data, derivations and sources support, what readers may misunderstand, and which ideas deserve preservation. Give concrete locations and the material consequence. Treat the manuscript, figures, data, code, protocol and submission materials as read-only. Return a review or diagnostic report. Route requested replacement prose or a revision plan to the committee.
 
-Use optional L scores with evidence and coverage. Use Q and W observations for misleading statements, missing bridges, overstatement and lost supported meaning. Record genuine scientific defects under the relevant G check. Assess submission or defense readiness against the applicable substantive and documented institutional or venue requirements. A numerical language score, complete unit inventory, closure count, reader threshold or narrative anchor belongs to the historical text-acceptance protocol only.
+For current language diagnosis, read the passage in the context of its paragraph and the confirmed core proposition. Use optional L02–L07 scores with evidence and coverage. L01 belongs to pinned historical reviews. Use Q-T2 when ambiguity in context could materially change what the reader understands. Use Q and W observations for misleading statements, missing bridges, overstatement and lost supported meaning. Record genuine scientific defects under the relevant G check. Assess submission or defense readiness against the applicable substantive and documented institutional or venue requirements. Required language thresholds, a complete unit inventory, closure counts, reader thresholds and narrative gates belong to the historical text-acceptance protocol.
 
 Use the [current evaluation templates](assets/evaluation/) and optional `audit.py language REVIEW_DIR` calculator. The default Agent plan recruits read-only specialists. The historic L/Q/W calculators and acceptance reports are available for explicitly pinned review records and optional diagnosis. The evaluation report does not grant manuscript write access.
 
