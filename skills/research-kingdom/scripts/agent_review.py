@@ -96,7 +96,7 @@ def empty_checks(names):
 
 
 def plan(profile, readers=None, narrative_profile=None, *, legacy=False, confirmed_cp=None, cp_approval=None,
-         interpretation_only=False):
+         interpretation_only=None, candidate_cp=None):
     roles = PROFILES[profile]
     if legacy and interpretation_only:
         raise ValueError("An interpretation-only assignment requires a current review plan.")
@@ -136,12 +136,17 @@ def plan(profile, readers=None, narrative_profile=None, *, legacy=False, confirm
     if not legacy:
         record["framework_version"] = FRAMEWORK_VERSION
         record["evaluation_policy"] = EVALUATION_POLICY
-        if interpretation_only:
+        if interpretation_only is not False:
             record["review_mode"] = INTERPRETATION_ONLY
-        assign_identities(record, assignments.values())
-        if profile in FINAL_PROFILES or confirmed_cp is not None or cp_approval is not None:
+            status, proposition = review_proposition(confirmed_cp, cp_approval, candidate_cp)
+            record.update(core_proposition_status=status, core_proposition=proposition)
+        elif candidate_cp is not None:
+            raise ValueError("Candidate core propositions apply to read-only interpretation.")
+        elif profile in FINAL_PROFILES or confirmed_cp is not None or cp_approval is not None:
+            # Reproduce the contract of an earlier weighted Agent plan for pinned callers.
             record["core_proposition"] = proposition_descriptor(confirmed_cp, cp_approval)
-    elif confirmed_cp is not None or cp_approval is not None:
+        assign_identities(record, assignments.values())
+    elif confirmed_cp is not None or cp_approval is not None or candidate_cp is not None:
         raise ValueError("Use the inputs recorded under the pinned historical rules.")
     elif profile in FINAL_PROFILES:
         record["final_review"] = {
@@ -177,6 +182,28 @@ def verify_proposition(proposition, folder, excluded=()):
     return path
 
 
+def review_proposition(confirmed, approval, candidate=None):
+    """Describe an available proposition without making it a prerequisite to reading."""
+    if candidate is not None:
+        if confirmed is not None or approval is not None:
+            raise ValueError("Register a candidate or an author-approved proposition for this review.")
+        return "CANDIDATE", {"source": descriptor(candidate)}
+    approved = proposition_descriptor(confirmed, approval)
+    return ("APPROVED", approved) if approved else ("ABSENT", {})
+
+
+def verify_review_proposition(proposition, status, folder, excluded=()):
+    if status == "APPROVED":
+        return verify_proposition(proposition, folder, excluded)
+    if status == "ABSENT" and proposition == {}:
+        return None
+    if status == "CANDIDATE" and isinstance(proposition, dict) and set(proposition) == {"source"}:
+        path, _ = quality_file(proposition["source"], folder)
+        if path not in excluded:
+            return path
+    raise ValueError("Record an approved, unapproved candidate, or absent standalone core proposition.")
+
+
 def validate(record, folder, require_final=False, require_narrative=None, *, inputs_only=False):
     if not isinstance(record, dict) or record.get("protocol") != PROTOCOL:
         raise ValueError("Unknown Agent review protocol.")
@@ -193,6 +220,9 @@ def validate(record, folder, require_final=False, require_narrative=None, *, inp
         or record["review_mode"] != INTERPRETATION_ONLY
     ):
         raise ValueError("Use a current plan for interpretation-only assignments.")
+    status = record.get("core_proposition_status")
+    if "core_proposition_status" in record and record.get("review_mode") != INTERPRETATION_ONLY:
+        raise ValueError("Use a read-only interpretation plan for current proposition status.")
     if not legacy and (require_final or require_narrative or "final_review" in record):
         raise ValueError("Historical text acceptance applies only to a legacy review record.")
     base = plan(record["profile"], record.get("reader_count"), require_narrative, legacy=legacy)
@@ -243,11 +273,15 @@ def validate(record, folder, require_final=False, require_narrative=None, *, inp
         note("sources", "duplicate source files")
     primary = sources[0].get("sha256") if sources and isinstance(sources[0], dict) else None
     if not legacy and record.get("framework_version") == FRAMEWORK_VERSION and (
-        record["profile"] in FINAL_PROFILES or record.get("core_proposition")
+        "core_proposition_status" in record or record["profile"] in FINAL_PROFILES or record.get("core_proposition")
     ):
         try:
-            proposition = verify_proposition(record.get("core_proposition"), folder, input_paths[:1])
-            if proposition not in input_paths:
+            proposition = (
+                verify_review_proposition(record.get("core_proposition"), status, folder, input_paths[:1])
+                if "core_proposition_status" in record else
+                verify_proposition(record.get("core_proposition"), folder, input_paths[:1])
+            )
+            if proposition is not None and proposition not in input_paths:
                 input_paths.append(proposition)
         except (OSError, RuntimeError, ValueError) as error:
             note("core_proposition", str(error))
@@ -717,14 +751,16 @@ def main():
         help="locked local input; primary manuscript first",
     )
     prepare.add_argument("--questions", type=Path)
-    prepare.add_argument("--confirmed-cp", type=Path, metavar="FILE", help="standalone author-approved core proposition")
+    propositions = prepare.add_mutually_exclusive_group()
+    propositions.add_argument("--confirmed-cp", type=Path, metavar="FILE", help="standalone author-approved core proposition")
+    propositions.add_argument("--candidate-cp", type=Path, metavar="FILE", help="unapproved proposition for context after first reading")
     prepare.add_argument("--cp-approval", metavar="REF", help="where the author confirmed the exact proposition")
     prepare.add_argument("--coordinator-run", default="", metavar="ID", help="actual host coordinator run")
     prepare.add_argument("--key", type=Path)
     prepare.add_argument("--out", type=Path)
     prepare.add_argument("--legacy", action="store_true", help="use the historical text-acceptance protocol")
-    prepare.add_argument("--interpretation-only", action="store_true",
-                         help="retain qualitative specialist findings for current review or institute judgment")
+    prepare.add_argument("--interpretation-only", action="store_true", default=None,
+                         help="retain qualitative specialist findings (the default for current plans)")
     prepare.add_argument("--narrative-profile", choices=(MK_NARRATIVE,))
     check = sub.add_parser("check", help="verify retained Agent replies and input hashes")
     check.add_argument("record", type=Path)
@@ -757,7 +793,7 @@ def main():
         if args.action == "plan":
             result = plan(args.profile, args.readers, args.narrative_profile, legacy=args.legacy,
                           confirmed_cp=args.confirmed_cp, cp_approval=args.cp_approval,
-                          interpretation_only=args.interpretation_only)
+                          interpretation_only=args.interpretation_only, candidate_cp=args.candidate_cp)
             result["sources"] = [descriptor(p) for p in args.source]
             result["coordinator_run"] = args.coordinator_run
             if "final_review" in result and result["sources"]:

@@ -1,8 +1,10 @@
 # Core proposition writing library V1.1
 
-Read this library after forming an independent interpretation of the manuscript. Select a case by the reader's question, economic mechanism or kind of evidence. Read the complete passage and its source scope. Borrow a way of reasoning or explaining that serves the current paper. Use the current manuscript's own evidence, theory and literature to support its claims.
+First preserve an independent interpretation of the manuscript, trace the decisive result and derive the strongest general relationship the actual evidence supports. Enter the example phase only after that reasoning is recorded.
 
-When the author provides a project library or has the optional `mk-core-proposition-library` Skill installed, use its authorized MK examples as direct references for the author's writing preferences. Start with the author-approved example when relevant. Use the published research cases below to learn how other fields handle a claim, a mechanism and the limits of evidence. Keep private examples within the author's authorized workspace.
+For formal drafting of a core proposition or candidate replacement, pass the **complete text** of one relevant, authorized author-approved MK argument to the core specialist and Chair. Include the authorship and version. Select it by the problem, mechanism or kind of support, and use it as the direct model for how to develop an argument. When no suitable authorized MK example is available, give the complete [fictional worked proposition](core-proposition-writing-example.md). Share the selected full paragraph in the post-read writing assignment. A link alone serves as a locator. Add one complete relevant Nobel-context example for economics when it clarifies an inferential move. In other disciplines, select a full relevant example appropriate to the field. Keep private examples in the authorized workspace.
+
+Ask the writer to state the particular move they learned, then express this paper's distinct idea in their own language. The study's actual evidence and relevant primary research determine the claim. Example use belongs to writing preparation. An evidence-led review can finish on its own material.
 
 ## Use the seven-sentence structure
 

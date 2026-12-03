@@ -42,6 +42,8 @@ class AgentRecords(unittest.TestCase):
                 ),
                 "approval": "Synthetic author approval of the locked proposition.",
             }
+            if "core_proposition_status" in result:
+                result["core_proposition_status"] = "APPROVED"
         if readers:
             result["questions"] = self.save(
                 "questions.json", {q: f"Synthetic prompt {q}?" for q in QIDS}
@@ -155,7 +157,7 @@ class AgentRecords(unittest.TestCase):
                 self.assertEqual(report["workflow"], "COMPLETE")
                 self.assertEqual(report["evaluation_policy"], policy)
 
-    def test_full_review_verifies_confirmed_proposition_before_dispatch_and_afterward(self):
+    def test_pinned_full_review_preserves_its_proposition_requirement(self):
         record = self.fixture("article", 0, legacy=False)
         self.assertEqual(validate(record, self.p, inputs_only=True)["dispatch"], "READY")
         proposition = record.pop("core_proposition")
@@ -165,6 +167,31 @@ class AgentRecords(unittest.TestCase):
         self.assertEqual(validate(record, self.p)["workflow"], "INCOMPLETE")
         record["core_proposition"] = proposition
         Path(proposition["source"]["path"]).write_text("Different claim.", encoding="utf8")
+        self.assertEqual(validate(record, self.p, inputs_only=True)["dispatch"], "PENDING")
+
+    def test_new_full_paper_plans_allow_candidate_or_absent_propositions(self):
+        source = self.save("current.txt", "Synthetic evidence and conclusion.")
+        candidate = self.save("candidate.md", "Unapproved proposition about this evidence.")
+        for candidate_path, status in ((None, "ABSENT"), (Path(candidate["path"]), "CANDIDATE")):
+            with self.subTest(status=status):
+                record = plan("article", candidate_cp=candidate_path)
+                record.update(sources=[source], coordinator_run="actual-fixture-coordinator")
+                self.assertEqual(record["review_mode"], INTERPRETATION_ONLY)
+                self.assertEqual(record["core_proposition_status"], status)
+                self.assertNotIn("approval", record["core_proposition"])
+                self.assertEqual(validate(record, self.p, inputs_only=True)["dispatch"], "READY")
+                if candidate_path:
+                    record["core_proposition"]["approval"] = "Invented approval"
+                    self.assertEqual(validate(record, self.p, inputs_only=True)["dispatch"], "PENDING")
+
+    def test_approved_references_in_new_plans_remain_separate_and_locked(self):
+        source = self.save("current.txt", "Synthetic evidence and conclusion.")
+        approved = self.save("approved.md", "An approved proposition.")
+        record = plan("article", confirmed_cp=Path(approved["path"]), cp_approval="fixture-author-ref")
+        record.update(sources=[source], coordinator_run="actual-fixture-coordinator")
+        self.assertEqual(record["core_proposition_status"], "APPROVED")
+        self.assertEqual(validate(record, self.p, inputs_only=True)["dispatch"], "READY")
+        Path(approved["path"]).write_text("A replacement.", encoding="utf-8")
         self.assertEqual(validate(record, self.p, inputs_only=True)["dispatch"], "PENDING")
 
     def test_scoped_review_can_dispatch_without_a_full_paper_proposition(self):
@@ -183,7 +210,7 @@ class AgentRecords(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "current review plan"):
             plan("article", legacy=True, interpretation_only=True)
 
-    def test_current_full_grade_requires_verified_dispatch_of_the_same_paper_and_proposition(self):
+    def test_pinned_weighted_grade_requires_dispatch_of_the_same_paper_and_proposition(self):
         plan_record = self.fixture("article", 0, legacy=False)
         agent_record = self.p / "article.json"
         agent_record.write_text(json.dumps(plan_record), encoding="utf8")

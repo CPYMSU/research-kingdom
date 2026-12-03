@@ -39,12 +39,12 @@ This separation has a practical benefit. A clearer explanation of a hypothesis m
 
 | Stage | Who acts | Inputs and work | Retained output or condition for proceeding |
 | --- | --- | --- | --- |
-| Scope and lock | Coordinator with the author | Identify the contribution, field and output. Pin the manuscript, exact approved CP and authorized evidence | A shared plan with file identities, scope and CP approval. If approval is missing, develop a candidate and obtain a decision before the full review |
+| Scope and lock | Coordinator with the author | Identify the contribution, field and output. Pin the manuscript and authorized evidence | Shared work identity, scope and comparison basis, with the CP designated approved, candidate or absent |
 | Independent first reading | Each institute lead | Read the locked manuscript in a fresh context with the other judgments, confirmed CP and supporting packet withheld | A manuscript-only first reading bound to the actual run |
 | Specialist analysis | The assigned experts in each institute | Follow claims to data, calculations, definitions, figures, alternative explanations and closest research. Use the appropriate depth for each question | Separate source-linked interpretations. Specialists explain findings without assigning a current full-work score |
-| Comparison and judgment | The same three leads | Use the approved CP, independent interpretations and authorized evidence. Compare the closest primary work and a relevant high-quality original study | Each lead records a complete qualitative conclusion, a holistic integer from 0 to 100 or NE, and the reason for the judgment |
+| Comparison and judgment | The same three leads | Use any applicable approved CP alongside independent interpretations and authorized evidence. Compare the closest primary work and a relevant high-quality original study | Each lead records a complete qualitative conclusion, a holistic integer from 0 to 100 or NE, and the reason for the judgment |
 | Seal and exchange | Coordinator and verifier | Check that the three reports and first readings refer to the same registered work and retain distinct runs | Preserve the original scores, scientific decisions, coverage and disagreement before sharing the reports |
-| Synthesis | Coordinator | Compare the judgments after all applicable reports are sealed | Display the three scores and the equal-weight mean when all are final on the shared scope. Show absent, NE or provisional judgments explicitly |
+| Synthesis | Coordinator | Compare the judgments after all applicable reports are sealed | Display supported same-scope means as final, provisional or diagnostic. Show execution and scientific status separately. Keep the mean open when a number is missing or scopes differ |
 
 | Institute | Judgment it owns | An example of a consequential gap |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ This separation has a practical benefit. A clearer explanation of a hypothesis m
 | Institute of Economic Thought & Scholarly Taste | How well the manuscript develops and communicates a consequential idea | A mechanism can be reconstructed from the results but the intended reader has to supply its crucial next step |
 | Institute of Research Advancement | What the work adds relative to existing knowledge and which judgment that addition changes | The main result is already known, while a useful extension is left undeveloped |
 
-Each lead judges the whole work within the institute's remit. The mean summarizes three judgments with equal weights. When a material scientific check fails or remains unresolved, the available mean is diagnostic and the formal grade is withheld. A scoped provisional score can communicate partial work while the shared composite stays unavailable. Pinned historical evaluations use their recorded criteria and sources. [Three Institutes Charter, with score anchors and commands](skills/research-kingdom/references/three-institutes.md)
+Each lead judges the whole work within the institute's remit. The mean summarizes three judgments with equal weights. When a material scientific check fails or remains unresolved, the available mean is diagnostic and the formal grade is withheld. A shared provisional average requires three supported numbers for the same assessed scope. Execution status stays visible. Pinned historical evaluations use their recorded criteria and sources. [Three Institutes Charter, with score anchors and commands](skills/research-kingdom/references/three-institutes.md)
 
 Independent readings give the team a basis for distinguishing a judgment recovered from the draft from one supplied later by reviewers. Sealing before exchange reduces anchoring on the first score and retains meaningful dissent. Separate sessions and repeated reading cost time. That cost is warranted for a full comparison. A request about a single claim can stay with the applicable expert.
 
@@ -114,7 +114,7 @@ flowchart TB
 | T09 | Dr. Vivian Bai · Author Liaison and Research Secretary | [`research_author_liaison`](skills/research-kingdom/agents/research_author_liaison.toml) | [Example](skills/research-kingdom/references/role-examples.md#research_author_liaison) |
 | T10 | Dr. Arthur Liu · Managing Editor of Scholarly Expression | [`research_writer`](skills/research-kingdom/agents/research_writer.toml) | [Example](skills/research-kingdom/references/role-examples.md#research_writer) |
 
-For a full committee run, all seven experts deliver independent readings and the liaison handles the author brief. The Chair leads the integrated scholarly judgment. For a scored three-institute review, this path ends at the Chair's report. An authorized revision activates the writing path and can delegate local expression to assigned editors. Additional approval is required to activate a changed scholarly proposition. `T01` through `T10` in this chart identify staff roles. The six `taste:T01`–`taste:T06` findings summarize the Chair's judgment. [Committee authority and role guides](skills/research-kingdom/references/creative-committee.md)
+In a scored review, the seven experts and Chair complete Scholarly Interpretation. The liaison handles actual author requirements when applicable. In composition, the author brief and separate approval govern writing. An authorized revision activates the writing path and can delegate local expression to assigned editors. Additional approval is required to activate a changed scholarly proposition. `T01` through `T10` in this chart identify staff roles. The six `taste:T01`–`taste:T06` findings summarize the Chair's judgment. [Committee authority and role guides](skills/research-kingdom/references/creative-committee.md)
 
 #### Research Advancement
 

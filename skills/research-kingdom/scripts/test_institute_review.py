@@ -6,9 +6,11 @@ import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from datetime import timedelta, datetime, timezone
 
 import agent_review as academic
 import committee_review as taste
+import institute_dispatch as dispatch
 import institute_review as joint
 
 
@@ -171,10 +173,10 @@ class InstituteReviewTests(unittest.TestCase):
             ],
         }
 
-    def current_plan(self, protocol=joint.PROTOCOL):
+    def current_plan(self, protocol=joint.SCOPED_PROTOCOL):
         self.joint = self.file("current.json", joint.plan(
             self.source, self.version, self.scope, self.cp, self.approval, [self.evidence],
-            protocol=protocol, comparison=self.comparison_record() if protocol == joint.PROTOCOL else None,
+            protocol=protocol, comparison=self.comparison_record() if protocol == joint.SCOPED_PROTOCOL else None,
         ))
         self.assertEqual(joint.read(self.joint)["protocol"], protocol)
 
@@ -213,7 +215,7 @@ class InstituteReviewTests(unittest.TestCase):
             judgment["scientific_check"] = {
                 "status": science, "location": "Paragraph 1", "reason": "Scientific judgment for the fixture.",
             }
-        if joint.read(self.joint)["protocol"] == joint.PROTOCOL:
+        if joint.read(self.joint)["protocol"] == joint.SCOPED_PROTOCOL:
             for comparison in judgment["comparators"]:
                 comparison["fit"] = "MATCHED" if comparison["kind"] == "closest" else "PARTIAL"
                 comparison["fit_reason"] = "The closest study uses the same design on borrower records."
@@ -241,7 +243,7 @@ class InstituteReviewTests(unittest.TestCase):
         args = (self.joint, *(arg for seal in seals for arg in ("--seal", seal)))
         exchange = self.folder / "current-exchange.json"
         result = self.cli("prepare-exchange", *args, "--out", exchange)
-        self.assertEqual(result["protocol"], joint.EXCHANGE_PROTOCOL)
+        self.assertEqual(result["protocol"], joint.EXCHANGE_PROTOCOLS[joint.SCOPED_PROTOCOL])
         self.assertEqual(result["comparison_basis"], self.comparison_record())
         self.assertEqual(result["comparison_limit"], "MATCHED_RESEARCH_DESIGN_ONLY")
         checks = result["scores"]["academic_score"]["evidence_checks"]
@@ -257,7 +259,8 @@ class InstituteReviewTests(unittest.TestCase):
         record = self.comparison_record()
         basis = self.file("basis.json", record)
         path = self.folder / "cli-plan.json"
-        args = ("plan", "--source", self.source, "--version", self.version, "--scope", self.scope,
+        args = ("plan", "--work-id", "Fixture-credit", "--source", self.source,
+                "--version", self.version, "--scope", self.scope,
                 "--confirmed-cp", self.cp, "--cp-approval", self.approval, "--out", path)
         self.assertIn("--comparison-basis", self.cli(*args, exit_code=2))
         for changes, error in (
@@ -424,6 +427,188 @@ class InstituteReviewTests(unittest.TestCase):
         self.make_academic()  # Restore the ordinary assessment plan at the same path.
         with self.assertRaisesRegex(ValueError, "interpretation-only"):
             self.seal("academic", workflow, report, value=88, judgment=judgment)
+
+    def native_plan(self, **proposition):
+        self.joint = self.file("native.json", joint.plan(
+            self.source, self.version, self.scope, evidence=[self.evidence], comparison=self.comparison_record(),
+            work_id="fixture-credit", discipline="Household finance", **proposition,
+        ))
+        return joint.read(self.joint)
+
+    def receipt(self, label, run_id, inputs, *, exposure="WITHHELD", when=None):
+        now = when or datetime.now(timezone.utc)
+        instruction = self.file(f"{label}-instruction.txt", f"Synthetic host assignment {label}.")
+        return self.file(f"{label}-receipt.json", {
+            "host": "Test synthetic host", "run_id": run_id, "exposure": exposure,
+            "dispatched_at": (now - timedelta(microseconds=1)).isoformat(), "returned_at": now.isoformat(),
+            "inputs": [academic.descriptor(path) for path in inputs],
+            "input_record": academic.descriptor(instruction),
+        })
+
+    def native_first(self, institute, *, exposure="WITHHELD"):
+        record = joint.read(self.joint)
+        card = self.file(f"{institute}-card.json", dispatch.first_card(record, institute))
+        raw = self.file(f"{institute}-independent.md", f"Independent first reading from {institute}.")
+        event = self.receipt(f"{institute}-first", f"{institute}-native", [self.source], exposure=exposure)
+        seal = self.file(f"{institute}-first.json", dispatch.seal_first(
+            record, institute, academic.digest(self.joint), card, event, raw, self.folder,
+        ))
+        return seal, raw
+
+    def native_inputs(self, institute, value, *, scope=None, science="PASS", complete=True, exposure="WITHHELD"):
+        record = joint.read(self.joint)
+        first, initial = self.native_first(institute, exposure=exposure)
+        roles = dispatch.REQUIRED[institute]
+        if not complete:
+            roles = roles[:-1]
+        rows = []
+        for role in roles:
+            event = self.receipt(role, role, [self.source, self.evidence])
+            raw = self.file(f"{role}-independent.md", f"Original interpretation from {role}, paragraph 1.")
+            rows.append((role, event, raw))
+        handoff = self.file(f"{institute}-turn-2.json", dispatch.prepare_handoff(
+            record, institute, academic.digest(self.joint), first, rows, self.folder,
+        ))
+        received = datetime.fromisoformat(joint.read(handoff)["prepared_at"]) + timedelta(microseconds=2)
+        second = self.receipt(f"{institute}-turn-2", f"{institute}-native", [handoff], when=received)
+        report = self.file(f"{institute}-final.md", f"{institute}'s synthesis and source comparisons.")
+        judgments = {
+            "protocol": joint.LEAD_JUDGMENT_PROTOCOL,
+            "lead_run_id": f"{institute}-native",
+            "source_sha256": academic.digest(self.source),
+            "report_sha256": academic.digest(report),
+            "first_read_scope": "MANUSCRIPT_ONLY",
+            "first_read": academic.descriptor(initial),
+            "assessed_scope": scope or self.scope,
+            "score": value,
+            "comparators": [{
+                "kind": "both", "reference": "Source paper on household finance", "locator": "Sections 2–3",
+                "finding": "The original design studies exogenous repayment terms.",
+                "comparison": "This fixture evaluates a different term adjustment with the same evidence design.",
+                "justification": "The study is closest in design and exemplary in how it checks the comparison.",
+                "fit": "MATCHED", "fit_reason": "Same repayment response and borrower design.",
+                "reading_scope": "Full original argument and identification tables in Sections 2–3.",
+            }] if value is not None else [],
+        }
+        if institute == "academic" or science != "PASS":
+            judgments["scientific_check"] = {"status": science, "location": "Paragraph 1",
+                                             "reason": "Scientific judgment for this fixture."}
+        if institute == "academic":
+            judgments["evidence_checks"] = [
+                {"id": row["id"], "status": "SUPPORTED", "location": "Paragraph 1",
+                 "reason": "The fixture records the design and the relevant borrowing sample."}
+                for row in record["comparison_basis"]["required_evidence"]
+            ]
+        return handoff, second, report, self.file(f"{institute}-judgment.json", judgments)
+
+    def native_seal(self, institute, value, *, scope=None, provisional=False, inputs=None, **kwargs):
+        handoff, receipt, report, judgment = inputs or self.native_inputs(institute, value, scope=scope, **kwargs)
+        return self.file(f"{institute}-native-seal.json", joint.seal(
+            self.joint, institute, handoff, report, "Judgment and original evidence at paragraph 1.",
+            "Entire paper and the registered companion material.", None, value, provisional, value is None,
+            judgment=judgment, turn_2_receipt=receipt, assessed_scope=scope or self.scope,
+        ))
+
+    def test_native_no_proposition_or_author_brief_can_complete(self):
+        plan = self.native_plan()
+        self.assertEqual(plan["core_proposition_status"], "ABSENT")
+        self.assertEqual(plan["core_proposition"], {})
+        for institute in joint.INSTITUTES:
+            card = self.cli("first-read-card", self.joint, institute)
+            self.assertEqual(card["inputs"], {"sources": [plan["source"]]})
+            self.assertEqual(card["discipline"], "Household finance")
+            self.assertNotIn("comparison_basis", card)
+        seals = [self.native_seal(institute, score) for institute, score in zip(joint.INSTITUTES, (88, 94, 83))]
+        args = (self.joint, *(arg for seal in seals for arg in ("--seal", seal)))
+        exchange = self.folder / "native-exchange.json"
+        result = self.cli("prepare-exchange", *args, "--out", exchange)
+        self.assertEqual(result["review_execution"]["status"], "INDEPENDENT_RECORDED")
+        self.assertEqual(result["composite"]["value"], 88.33)
+        self.assertEqual(result["composite"]["grade"], 3)
+        self.assertEqual(self.cli("check", *args, "--exchange", exchange)["status"], "EXCHANGE_VERIFIED")
+        self.assertEqual(self.native_plan(candidate_cp=self.cp)["core_proposition_status"], "CANDIDATE")
+        self.assertEqual(self.native_plan(cp=self.cp, approval=self.approval)["core_proposition_status"], "APPROVED")
+
+    def test_native_first_dispatch_card_and_actual_inputs_exclude_author_and_peer_material(self):
+        plan = self.native_plan(cp=self.cp, approval=self.approval)
+        card = self.file("first-card.json", dispatch.first_card(plan, "academic"))
+        raw = self.file("first-response.md", "Original reading of the manuscript alone.")
+        event = self.receipt("first", "native-first", [self.source, self.cp])
+        out = self.folder / "sealed-first.json"
+        args = ("seal-first-read", self.joint, "academic", "--card", card,
+                "--receipt", event, "--reply", raw, "--out", out)
+        self.assertIn("only the locked manuscript", self.cli(*args, exit_code=2))
+        self.receipt("first", "native-first", [self.source])
+        original = joint.read(card)
+        self.file(card.name, {**original, "peer_score": 95})
+        self.assertIn("neutral task", self.cli(*args, exit_code=2))
+        self.file(card.name, original)
+        self.assertEqual(self.cli(*args)["run_id"], "native-first")
+        second = self.cli("prepare-turn-2", self.joint, "academic", "--first-read", out,
+                          "--out", self.folder / "handoff.json")
+        self.assertEqual(second["core_proposition"], plan["core_proposition"])
+
+    def test_native_turn2_needs_same_run_and_exact_raw_specialist_material(self):
+        self.native_plan()
+        inputs = self.native_inputs("taste", 90)
+        handoff, event, *_ = inputs
+        second_receipt = joint.read(event)
+        for change, expected in (
+                ({"run_id": "different-native"}, "same native lead"),
+                ({"dispatched_at": "2025-12-04T00:00:00+00:00"}, "before reading"),
+                ({"inputs": [academic.descriptor(self.source)]}, "exact retained handoff")):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, expected):
+                self.file(event.name, {**second_receipt, **change})
+                self.native_seal("taste", 90, inputs=inputs)
+        self.file(event.name, second_receipt)
+        raw = Path(joint.read(handoff)["specialists"][0]["reply"]["path"])
+        raw.write_text("Changed interpretation.", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "differs from recorded SHA-256"):
+            self.native_seal("taste", 90, inputs=inputs)
+
+    def test_native_missing_scope_ne_and_diagnostic_are_distinct_from_execution(self):
+        self.native_plan()
+        academic_seal = self.native_seal("academic", 86)
+        taste_seal = self.native_seal("taste", 90)
+        partial = joint.check(self.joint, [academic_seal, taste_seal])
+        self.assertEqual(partial["review_execution"]["status"], "PARTIAL")
+        self.assertIsNone(partial["composite"]["value"])
+        for scope, value, state in ((self.scope, None, "INCOMPLETE"),
+                                    ("Methods appendix", 83, "SCOPE_MISMATCH"),
+                                    (self.scope, 83, "PROVISIONAL")):
+            with self.subTest(scope=scope, value=value):
+                output = self.native_seal("output", value, scope=scope, provisional=value is not None, complete=False)
+                result = joint.check(self.joint, [academic_seal, taste_seal, output])
+                self.assertEqual(result["composite"]["status"], state)
+                self.assertIsNone(result["composite"]["grade"])
+                self.assertEqual(result["composite"]["value"], 86.33 if state == "PROVISIONAL" else None)
+        output = self.native_seal("output", 83, science="FAIL")
+        diagnosis = joint.check(self.joint, [academic_seal, taste_seal, output])
+        self.assertEqual(diagnosis["review_execution"]["status"], "INDEPENDENT_RECORDED")
+        self.assertEqual(diagnosis["composite"]["status"], "DIAGNOSTIC")
+        self.assertEqual(diagnosis["composite"]["value"], 86.33)
+        self.assertIsNone(diagnosis["composite"]["grade"])
+
+    def test_native_role_perspectives_have_a_temporary_mean_and_no_formal_grade(self):
+        self.native_plan()
+        perspectives = [
+            {"institute": institute, "score": value, "assessed_scope": self.scope,
+             "basis": "Evidence-based synthetic judgment.", "coverage": "Complete rule fixture."}
+            for institute, value in zip(joint.INSTITUTES, (86, 90, 83))
+        ]
+        perspectives[0]["scientific_check"] = {"status": "PASS", "location": "Paragraph 1",
+                                               "reason": "The stated repayment claim is supported."}
+        checks = [{"id": row["id"], "status": "SUPPORTED", "location": "Paragraph 1",
+                   "reason": "The comparison and sample are documented."}
+                  for row in self.comparison_record()["required_evidence"]]
+        perspectives[0]["evidence_checks"] = checks
+        path = self.file("role-perspectives.json", {"plan_sha256": academic.digest(self.joint),
+                                                    "perspectives": perspectives})
+        result = joint.role_perspectives(self.joint, path)
+        self.assertEqual(result["review_execution"]["status"], "ROLE_PERSPECTIVES")
+        self.assertEqual(result["composite"]["status"], "PROVISIONAL")
+        self.assertEqual(result["composite"]["value"], 86.33)
+        self.assertIsNone(result["composite"]["grade"])
 
 
 if __name__ == "__main__":

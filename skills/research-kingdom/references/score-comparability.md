@@ -4,7 +4,7 @@ Report an overall score with its applicable comparison basis. A 0–100 score ex
 
 ## Lock what the work is trying to establish
 
-Record the field and substantive research question, the design or contribution type, and the level of the central claim. Identify the evidence indispensable to each material claim before judging the paper. Use the confirmed core proposition and the claims actually made in the submitted manuscript. If the two differ, record the divergence and keep each claim's evidence requirement visible. Narrower work can receive a scoped assessment while a broader central claim remains unresolved.
+Record the field and substantive research question, the design or contribution type, and the level of the central claim. Identify the evidence indispensable to each material claim before judging the paper. Use the claims actually made in the submitted manuscript and any applicable confirmed core proposition. If the two differ, record the divergence and keep each claim's evidence requirement visible. Narrower work can receive a scoped assessment while a broader central claim remains unresolved.
 
 | Contribution and claim | Evidence required for that claim | When a different method is out of scope |
 | --- | --- | --- |
@@ -23,11 +23,11 @@ The Scientific Assessment lead records a status, source location and reason for 
 | Status | Meaning | Consequence |
 | --- | --- | --- |
 | `SUPPORTED` | The evidence in scope meets the stated requirement | The lead can consider it in the overall judgment |
-| `MISSING` | The paper lacks evidence it needs to support the claim | Academic score is scoped provisional or NE. The overall mean is unavailable |
+| `MISSING` | The paper lacks evidence it needs to support the claim | Academic score is scoped provisional or NE. A mean can describe only three supported numbers on the same narrower scope |
 | `UNVERIFIED` | The evidence may exist or be described, but the assessment could not establish that it meets the requirement | Academic score is scoped provisional or NE. State where verification stopped |
 | `CONTRADICTED` | A verified result or counterexample defeats the central claim under the stated conditions | Scientific FAIL. An otherwise complete mean is diagnostic and the formal grade is withheld |
 
-A missing or unverified required check must carry a scientific HOLD or FAIL. Reserve a scoped provisional number for an aspect that can actually be evaluated. When the available material is too thin to judge even that aspect, use NE. Evidence that a paper genuinely did not need belongs outside the set of indispensable checks. Entering it as a substitute for a failed or missing required check would change what the assessment measures.
+A missing or unverified required check must carry a scientific HOLD or FAIL. Reserve a scoped provisional number for an aspect that can actually be evaluated. When the available material is too thin to judge even that aspect, use NE. A mean of three comparable narrower judgments remains diagnostic when the scientific status is HOLD or FAIL. Evidence that a paper genuinely did not need belongs outside the set of indispensable checks.
 
 ## Choose what counts as a fair peer
 
@@ -39,4 +39,4 @@ Show the comparison basis beside the score and include the coverage and actual v
 
 The normal workflow cites primary comparators and evaluates their relevance without giving them separate scores. If the user asks for a scored peer comparison, first determine whether a supplied paper or an accessible same-design primary study is a material match. The user can also provide a previous reviewed result.
 
-Reuse a compatible retained review when available. Otherwise, a comparable full score requires a full review on the peer's exact version and an applicable author-confirmed core proposition, under the same protocol, evidence obligations and coverage. Publication gives reviewers a source for the paper's argument. Record approval only from its actual author decision. When full review records are unavailable, use a focused evidence comparison. If the user specifically requests a scoped numerical judgment and evidence supports it, label its exact scope and provisional status. Preserve both original records and state whether a full-score comparison is available. [Three-institute procedure and record format](three-institutes.md#record-and-verify-a-run)
+Reuse a compatible retained review when available. Otherwise, a comparable full score requires a full review on the peer's exact version under the same protocol, evidence obligations and coverage. Record the peer proposition as approved, candidate or absent using the available provenance. Publication gives reviewers a source for the paper's argument. Record approval only from its actual author decision. When full review records are unavailable, use a focused evidence comparison. If the user specifically requests a scoped numerical judgment and evidence supports it, label its exact scope and provisional status. Preserve both original records and state whether a full-score comparison is available. [Three-institute procedure and record format](three-institutes.md#record-and-verify-a-run)

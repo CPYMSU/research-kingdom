@@ -4,7 +4,7 @@ The core proposition (CP) is the primary research statement. It sets out the ide
 
 ## Seven-sentence core proposition
 
-Use the following seven moves in order for every new core proposition and proposed replacement. Apply the structure to a single paper, a dissertation or a synthesis across studies. Give each move one natural sentence where it can carry the reasoning clearly. When a move needs more space to explain the evidence or mechanism, use another sentence within that move and preserve the sequence. The prose should read as one continuous argument.
+Use the following seven moves in order for a new core proposition, proposed replacement or full explanation requested by the author. Give each move one complete sentence. The seven sentences read as a connected argument. Use the structure for a paper, dissertation or research synthesis. If the author asks for the exact approved wording, quote that version. When an earlier approved text has a different form, preserve it and label a new seven-sentence formulation as a candidate.
 
 1. **Central idea.** Open with the substantive proposition the work develops. State the relationship, interpretation or distinction the reader will be able to understand.
 2. **Problem and contrast.** Show the observation, tension in prior work, counterexample or unresolved problem that makes the proposition matter.
@@ -20,9 +20,15 @@ When reviewing a core proposition, go sentence by sentence. Explain the intellec
 
 ## Establish and confirm the version
 
-1. At the start of a new paper or a full-paper evaluation or revision, locate the author's confirmed CP. Reuse it when it matches the work and requested scope. Record its path, version, and SHA-256 in the task record and preserve the reference to the author's approval. Check the actual claim the existing manuscript makes and record any divergence from the confirmed proposition.
-2. If the work has no confirmed proposition, read the manuscript and evidence to recover a candidate. For a new study, a hypothesis and several candidate propositions may precede the results. Research, verification, and focused evidence checks can inform those candidates. Show the author the exact proposed wording, its status and support, and ask for confirmation before starting full-paper evaluation or drafting the manuscript around it.
-3. Record an actual author confirmation of the exact version or wording, including who approved it and a source locator for the decision. Retain that version. A general instruction to review or write does not confirm a proposed proposition. Approval establishes the proposition to be evaluated or expressed. Scientific support is established from the evidence, and authorizing changes to the manuscript is a separate decision.
+1. At intake, record the proposition status as approved, candidate or absent. When a confirmed CP applies, preserve its exact path, version, SHA-256 and approval reference. Give it to the leads after their independent readings.
+2. In read-only review, reconstruct the actual manuscript claim and the strongest proposition the evidence can support. Compare the two with any available confirmed CP and locate the differences. A manuscript-only claim, an unapproved candidate and a finding the reviewers discover each retain their own status. The assessment proceeds with the available evidence.
+3. For a new manuscript or authorized revision, ask the author to confirm the exact proposed version before drafting the manuscript around it. Keep that decision and permission to change the manuscript as separate records. The proposition's scientific support comes from the evidence.
+
+## From independent understanding to formal composition
+
+Reconstruct the concrete phenomenon, decisive finding and plausible alternatives before seeking a more general relationship. Identify the mechanism and derive a further implication that changes under a meaningful condition. In economics, make the actors' information, motives, feasible choices and responses explicit where they explain the result. Check that the ending changes a judgment the reader can make.
+
+After that independent work, give the core specialist and Chair a [complete writing example](core-proposition-library.md) matched to the contribution. In a committee task, the coordinator can use `personnel.py card PLAN core --writing-example FILE --example-section HEADING` after retaining the specialist's first interpretation. Pass the complete example content as reference, with its provenance. The core specialist writes a continuous candidate from the study's own reasoning. The Chair tests whether the opening states the deepest supported idea, the mechanism accounts for the result, the sixth sentence derives something further and the seventh changes the reader's judgment. Present the exact candidate to the author for confirmation before activation.
 
 ## Develop the paper from the confirmed proposition
 

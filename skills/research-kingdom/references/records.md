@@ -10,7 +10,7 @@ python scripts/audit.py language assets/examples/rain-garden-language
 
 ## Review record
 
-Current research assessments record the locked manuscript, approved proposition, scope, actual qualitative specialist findings and the lead’s synthesis in the dispatch record. Use the [Three-Institute workflow](three-institutes.md) for current overall scoring. The JSON and arithmetic below support historical V2.5 and earlier replays.
+Current research assessments record the locked manuscript, proposition status, requested and assessed scopes, actual qualitative specialist findings and the lead’s synthesis in the dispatch record. Use the [Three-Institute workflow](three-institutes.md) for current overall scoring. The JSON and arithmetic below support historical V2.5 and earlier replays.
 
 ```json
 {

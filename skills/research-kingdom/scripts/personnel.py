@@ -2,7 +2,9 @@
 """Prepare role identity and task inputs for a host's Agent dispatch."""
 
 import argparse
+import hashlib
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -61,6 +63,38 @@ def assign_identities(record, rows):
         row["identity_card"] = identity_card(row["role"])
 
 
+def first_read_card(institute, source, *, discipline=None):
+    """Construct the same source-only dispatch for any of the three institute leads."""
+    data = registry()
+    office = next((row for row in data["institutions"] if row["id"] == institute), None)
+    if office is None:
+        raise ValueError(f"Unknown scoring institute {institute!r}.")
+    person = next(row for row in data["roles"] if row["id"] == office["chair_id"])
+    identity = identity_card(person["agent_id"])
+    if (not isinstance(source, dict) or not isinstance(source.get("path"), str)
+            or not source["path"].strip() or not isinstance(source.get("sha256"), str)
+            or not re.fullmatch(r"[a-f0-9]{64}", source["sha256"])):
+        raise ValueError("Supply the descriptor of the locked manuscript.")
+    card = {
+        "slot": institute,
+        "phase": "manuscript-only first reading",
+        "identity_card": {key: identity[key] for key in (
+            "staff_id", "technical_role", "display_name", "office", "institution", "attribution",
+        )},
+        "task": {
+            "authority": "READ_ONLY",
+            "responsibility": "Read the manuscript independently and reconstruct what its argument establishes.",
+            "deliverable": "Return your original reading with passages that determine your interpretation.",
+        },
+        "inputs": {"sources": [{"path": source["path"], "sha256": source["sha256"]}]},
+    }
+    if discipline is not None:
+        if not isinstance(discipline, str) or not discipline.strip():
+            raise ValueError("Record the discipline as a brief field label.")
+        card["discipline"] = discipline.strip()
+    return card
+
+
 def dispatch_card(record, slot, *, first_read=False, example_after_first_read=False):
     """Project an assignment without passing unrelated replies, scores or blind-reading keys."""
     if record.get("personnel_version") != PERSONNEL_VERSION:
@@ -84,6 +118,8 @@ def dispatch_card(record, slot, *, first_read=False, example_after_first_read=Fa
                 phase = "academic synthesis"
             if record.get("core_proposition"):
                 inputs["core_proposition"] = record["core_proposition"]["source"]
+            if "core_proposition_status" in record:
+                inputs["core_proposition_status"] = record["core_proposition_status"]
     elif protocol.startswith("research-kingdom/creative-committee/"):
         mode = f"read-only committee interpretation ({record['mode']})"
         inputs = {"sources": [record["source"]]}
@@ -140,6 +176,66 @@ def dispatch_card(record, slot, *, first_read=False, example_after_first_read=Fa
     return card
 
 
+def worked_argument(path, section=None):
+    """Retain the full selected argument, with a digest of its originating file."""
+    path = path.resolve(strict=True)
+    raw = path.read_bytes()
+    content = raw.decode("utf-8-sig")
+    if section is not None:
+        headings = list(re.finditer(r"^(#{1,6})[ \t]+(.+?)[ \t]*\r?$", content, re.MULTILINE))
+        matches = [position for position, heading in enumerate(headings) if heading[2].strip() == section]
+        if len(matches) != 1:
+            raise ValueError(f"Locate the unique worked-argument heading {section!r} in {path.name}.")
+        position = matches[0]
+        start = headings[position]
+        end = next((heading.start() for heading in headings[position + 1:] if len(heading[1]) <= len(start[1])),
+                   len(content))
+        content = content[start.end():end]
+    if not content.strip():
+        raise ValueError(f"Provide the complete worked argument in {path.name}.")
+    return {
+        "source": {"path": str(path), "sha256": hashlib.sha256(raw).hexdigest()},
+        "section": section,
+        "complete_worked_text": content.strip(),
+    }
+
+
+def writing_example_card(record, slot, folder, example, *, section=None, nobel=None, nobel_section=None):
+    """Attach author-permitted written examples only after retaining the role's original reading."""
+    if not record.get("protocol", "").startswith("research-kingdom/creative-committee/") or slot not in (
+        "chair", "core", "abstract", "introduction",
+    ):
+        raise ValueError("Use a committee Chair, core-proposition, abstract, or introduction writing assignment.")
+    row = record.get("chair", {}) if slot == "chair" else record.get("runs", {}).get(slot, {})
+    first = row.get("first_read" if slot == "chair" else "reply", {})
+    if (not isinstance(row.get("run_id"), str) or not row["run_id"].strip()
+            or not isinstance(first, dict) or not isinstance(first.get("path"), str) or not first["path"].strip()):
+        raise ValueError("Retain the assigned Agent's actual run and original independent reading first.")
+    original = (folder / first["path"]).resolve(strict=True)
+    raw = original.read_bytes()
+    if not raw.strip() or hashlib.sha256(raw).hexdigest() != first.get("sha256"):
+        raise ValueError("The retained independent reading must match its recorded digest.")
+    if original == (folder / record["source"]["path"]).resolve():
+        raise ValueError("Retain the original reading separately from the manuscript.")
+    if nobel_section is not None and nobel is None:
+        raise ValueError("Provide the Nobel-related example file for the selected section.")
+    card = dispatch_card(record, slot)
+    examples = {"writing": worked_argument(example, section)}
+    if nobel is not None:
+        examples["nobel"] = worked_argument(nobel, nobel_section)
+    card.update(
+        phase="post-read worked argument for writing", inputs={},
+        retained_reading={"run_id": row["run_id"], "source": {"path": str(original), "sha256": first["sha256"]}},
+        worked_arguments=examples,
+        task={
+            "authority": "READ_ONLY",
+            "responsibility": "Study how the selected argument develops its finding into an insight.",
+            "deliverable": "Use the current work's evidence for your own connected argument.",
+        },
+    )
+    return card
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -153,14 +249,25 @@ def main():
     phase = card.add_mutually_exclusive_group()
     phase.add_argument("--first-read", action="store_true", help="restrict the academic council to the manuscript")
     phase.add_argument("--example-after-first-read", action="store_true", help="return a role example locator only")
+    phase.add_argument("--writing-example", type=Path, metavar="FILE", help="provide complete worked argument after first reading")
+    card.add_argument("--example-section", metavar="HEADING")
+    card.add_argument("--nobel-example", type=Path, metavar="FILE")
+    card.add_argument("--nobel-section", metavar="HEADING")
     args = parser.parse_args()
     try:
         if args.command == "identity":
             result = identity_card(args.role, args.repo, historical=args.historical)
         else:
             record = json.loads(args.plan.read_text(encoding="utf-8-sig"))
-            result = dispatch_card(record, args.slot, first_read=args.first_read,
-                                   example_after_first_read=args.example_after_first_read)
+            if args.writing_example is not None:
+                result = writing_example_card(record, args.slot, args.plan.resolve().parent, args.writing_example,
+                                              section=args.example_section, nobel=args.nobel_example,
+                                              nobel_section=args.nobel_section)
+            else:
+                if any(option is not None for option in (args.example_section, args.nobel_example, args.nobel_section)):
+                    raise ValueError("Use worked-argument selection options with --writing-example.")
+                result = dispatch_card(record, args.slot, first_read=args.first_read,
+                                       example_after_first_read=args.example_after_first_read)
     except (KeyError, OSError, ValueError) as error:
         parser.exit(2, f"{parser.prog}: {error}\n")
     print(json.dumps(result, indent=2))

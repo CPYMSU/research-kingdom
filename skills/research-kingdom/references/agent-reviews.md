@@ -4,7 +4,7 @@ Use the V2.6 evaluation workflow for current evidence-led interpretations. Recor
 
 For current reviews of formal academic fields, pin the relevant [academic records](academic-records.md), versions and source locations with the artifact inputs. Assign each Agent the [standards](academic-fields/INDEX.md) that cover its remit. For example, the question specialist checks the relationship among problem, aim, object and subject. The methods and evidence specialists distinguish a proposed hypothesis and task from what the study actually established. The originality specialist connects a specific novelty claim to its closest literature and supporting result. Use available primary sources if a field record is absent and preserve its unverified status.
 
-For a current full-paper review, find and pin the [exact author-confirmed core proposition](core-proposition-record.md) first. If it is absent, use the `core-proposition` profile to gather evidence. Have the [Chair and applicable specialists](creative-committee.md) develop the candidate and get the author's confirmation of its exact wording before starting the full review. Record the actual manuscript claim separately when it diverges. Pass the manuscript as the first `--source`, the confirmed CP file with `--confirmed-cp` and the approval locator with `--cp-approval`. Retain the author's approval reference in the report. Historical reviews use their original inputs.
+For a complete-paper assessment, use the [Three-Institute Review](three-institutes.md) unless the requester specifies a narrower or unscored task. Use the Agent review profiles for explicit scopes. Record any confirmed [core proposition](core-proposition-record.md) and approval source, or mark it candidate or absent. The specialists and leads reconstruct the manuscript's actual claim and the strongest supported interpretation. Current plans default to qualitative interpretation. Pinned historical formats retain their recorded scoring rules.
 
 A Skill-only installation includes fictional rain-garden materials under `assets/examples/` for training and replaying historical rubric calculations.
 
@@ -37,11 +37,11 @@ Use [Research Identity Records](academic-records.md) to trace tasks, findings, n
 
 ## Issue and collect real assignments
 
-Work in order from scope and confirmed authority to locked evidence, independent specialist readings, the lead's synthesis and verification. Mark new records with `--interpretation-only`. Register the manuscript as the first source and any comparison draft or supporting materials after it. Record the actual coordinator's host session ID.
+Work in order from scope and confirmed authority to locked evidence, independent specialist readings, the lead's synthesis and verification. Current Agent review plans use interpretation-only by default. Register the manuscript as the first source and any comparison draft or supporting materials after it. Record the actual coordinator's host session ID.
 
 ```sh
 python scripts/agent_review.py plan evidence --interpretation-only --source draft.pdf --coordinator-run ACTUAL_ID --out agent_review.json
-python scripts/agent_review.py plan article --interpretation-only --source draft.pdf --confirmed-cp CORE_PROPOSITION.v001.md --cp-approval "Author decision, review thread message 42" --coordinator-run ACTUAL_ID --out article_agents.json
+python scripts/agent_review.py plan article --source draft.pdf --confirmed-cp CORE_PROPOSITION.v001.md --cp-approval "Author decision, review thread message 42" --coordinator-run ACTUAL_ID --out article_agents.json
 python scripts/agent_review.py check article_agents.json --inputs-only
 python scripts/agent_review.py plan discipline-calibration --interpretation-only --source field-brief.md --coordinator-run ACTUAL_ID --out calibration-agents.json
 ```

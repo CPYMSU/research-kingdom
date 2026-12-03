@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 from agent_review import descriptor, plan, quality_plan
 from committee_review import plan as committee_plan
-from personnel import COMPANION, dispatch_card, identity_card, registry
+from personnel import COMPANION, dispatch_card, first_read_card, identity_card, registry, writing_example_card
 
 
 class PersonnelTests(unittest.TestCase):
@@ -56,6 +56,48 @@ class PersonnelTests(unittest.TestCase):
         self.assertNotIn("example_reference", lead)
         self.assertEqual(dispatch_card(quality, "concepts")["inputs"]["related_sources"],
                          [descriptor(self.evidence)])
+
+    def test_the_three_leads_receive_the_same_source_only_intake(self):
+        source = {**descriptor(self.source), "unsolicited": "a peer conclusion"}
+        for institute, expected in (("academic", "research_council"), ("taste", "research_creative_chair"),
+                                    ("output", "research_quality_lead")):
+            with self.subTest(institute=institute):
+                card = first_read_card(institute, source, discipline="Applied economics")
+                self.assertEqual(card["identity_card"]["technical_role"], expected)
+                self.assertEqual(card["inputs"], {"sources": [descriptor(self.source)]})
+                self.assertEqual(card["discipline"], "Applied economics")
+                self.assertEqual(set(card), {"slot", "phase", "identity_card", "task", "inputs", "discipline"})
+
+    def test_worked_argument_card_retains_the_complete_selected_prose(self):
+        folder = self.source.parent
+        committee = committee_plan(self.source)
+        reading = folder / "independent-reading.md"
+        reading.write_text("My own interpretation of the manuscript.", encoding="utf-8")
+        committee["runs"]["core"].update(run_id="actual-fixture-core", reply=descriptor(reading))
+        example = folder / "worked.md"
+        text = "A central idea. A problem. A method. A result. Its mechanism. A condition. An implication."
+        example.write_text(f"# Examples\n\n## Complete English proposition\n\n{text}\n\n## Commentary\n\nExtra.",
+                           encoding="utf-8")
+        card = writing_example_card(committee, "core", folder, example, section="Complete English proposition",
+                                    nobel=example, nobel_section="Complete English proposition")
+        self.assertEqual(card["inputs"], {})
+        self.assertEqual(card["task"]["authority"], "READ_ONLY")
+        self.assertEqual(card["retained_reading"]["run_id"], "actual-fixture-core")
+        self.assertEqual(card["worked_arguments"]["writing"]["complete_worked_text"], text)
+        self.assertEqual(card["worked_arguments"]["nobel"]["source"], descriptor(example))
+        self.assertNotIn("worked_arguments", dispatch_card(committee, "core"))
+        with self.assertRaisesRegex(ValueError, "unique"):
+            writing_example_card(committee, "core", folder, example, section="Missing section")
+
+    def test_worked_argument_card_checks_actual_prior_reading(self):
+        folder = self.source.parent
+        committee = committee_plan(self.source)
+        with self.assertRaisesRegex(ValueError, "independent reading first"):
+            writing_example_card(committee, "chair", folder, self.evidence)
+        committee["chair"].update(run_id="actual-fixture-chair", first_read=descriptor(self.evidence))
+        self.evidence.write_text("This does not match the original first reading.", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "recorded digest"):
+            writing_example_card(committee, "chair", folder, self.evidence)
 
     def test_blind_reader_never_receives_answer_key(self):
         academic = plan("article", readers=1, confirmed_cp=self.evidence, cp_approval="Fixture only")
