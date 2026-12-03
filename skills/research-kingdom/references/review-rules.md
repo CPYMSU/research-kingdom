@@ -52,6 +52,8 @@ The abstract expresses the confirmed core proposition in publishable form. Lead 
 
 ## Authorized revision
 
+Before editing a manuscript, create and bind a standalone, versioned [revision-opinions file](revision-opinions.md). The Chair records each material review finding and its location, decision, reason, and the concrete change and check for items taken forward. Give editors only their assigned items within the author's authorized scope. After editing, match the item IDs to locations and checks in the new draft. Preserve the version used for the handoff and explain any unresolved item or material departure.
+
 In abstracts, follow the author's convention and report findings qualitatively by default. Convey the decisive evidence and its limits in prose. Verify exact values, dates and statistical detail for the body, tables or appendix. Use the abstract to establish the core proposition, its logic and assumptions, and the judgment it changes.
 
 Defensive academic prose is prohibited in new manuscript text and evaluation reports. State the specific result and its implication at the strength of the evidence. Express the actual assumptions of a model or proof and the scope and type of an empirical or interpretive finding. Keep each material qualification once with the claim it changes. Put technical details with the corresponding method or evidence. Keep the abstract, core proposition, synthesis and conclusion at their intended level of argument. Evaluation findings identify the affected claim, evidence and consequence. Close the abstract and conclusion on the substantive judgment the research changes.

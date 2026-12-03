@@ -4,7 +4,10 @@ import unittest
 from pathlib import Path
 
 from agent_review import descriptor
-from committee_review import BRIEF_PROTOCOL, CHAIR_PROTOCOL, LEGACY_PROTOCOL, SEALED_PROTOCOL, SLOTS, plan, prepare_turn_2, validate
+from committee_review import (
+    BRIEF_PROTOCOL, CHAIR_PROTOCOL, LEGACY_PROTOCOL, PROTOCOL, SEALED_PROTOCOL, SLOTS,
+    plan, prepare_turn_2, record_revision_opinions, validate,
+)
 
 
 class CommitteeReviewTests(unittest.TestCase):
@@ -80,13 +83,18 @@ class CommitteeReviewTests(unittest.TestCase):
         handoff = prepare_turn_2(self.record, self.folder)
         self.record["chair"]["handoff"] = descriptor(self.write("handoff.json", json.dumps(handoff)))
 
-    def authorize(self):
+    def authorize(self, *, with_opinions=True):
         permission = self.write("author-message.txt", "Synthetic author permission for paper-v2.txt.")
         self.record["authorization"] = {
             "source_sha256": self.record["source"]["sha256"],
             "output_path": self.output.name,
             "evidence": descriptor(permission),
         }
+        if with_opinions and self.record["protocol"] == PROTOCOL:
+            self.revision_opinions = self.write(
+                "revision-opinions-v1.md", "R01: Clarify the budget constraint in Results, paragraph 2.",
+            )
+            self.record = record_revision_opinions(self.record, self.folder, self.revision_opinions, "v1")
 
     def check(self, output=None):
         return validate(self.record, self.folder, output)
@@ -238,6 +246,46 @@ class CommitteeReviewTests(unittest.TestCase):
         self.assertEqual(self.source.read_text(encoding="utf-8"), "Synthetic locked manuscript.\n\nHouseholds face a budget constraint.")
         self.record["consensus"]["science"] = "UNRESOLVED"
         self.assertEqual(self.check(self.output)["write"], "BLOCKED")
+
+    def test_authorized_current_write_requires_versioned_opinions(self):
+        self.authorize(with_opinions=False)
+        result = self.check(self.output)
+        self.assertEqual(result["write"], "BLOCKED")
+        self.assertTrue(any("versioned reviewer revision-opinions" in item for item in result["pending"]))
+        self.assertEqual(self.check()["workflow"], "COMPLETE")
+        self.authorize()
+        self.assertEqual(self.check(self.output)["write"], "VALIDATED")
+        self.record["revision_opinions"]["source_sha256"] = "different input"
+        result = self.check(self.output)
+        self.assertEqual(result["write"], "BLOCKED")
+        self.assertTrue(any("opinions to the locked manuscript" in item for item in result["pending"]))
+
+    def test_opinions_file_changed_or_moved_blocks_writing(self):
+        self.authorize()
+        self.revision_opinions.write_text("R01 changed after it was pinned.", encoding="utf-8")
+        result = self.check(self.output)
+        self.assertEqual(result["write"], "BLOCKED")
+        self.assertTrue(any("reviewer revision opinions: file differs" in item for item in result["pending"]))
+        self.revision_opinions.rename(self.folder / "moved.md")
+        self.assertEqual(self.check(self.output)["write"], "BLOCKED")
+
+    def test_opinions_file_cannot_reuse_the_manuscript_or_other_locked_records(self):
+        self.authorize()
+        manuscript_copy = self.write("manuscript-copy.txt", self.source.read_text(encoding="utf-8"))
+        for document in (self.source, manuscript_copy):
+            with self.subTest(document=document):
+                with self.assertRaisesRegex(ValueError, "separate file from the manuscript"):
+                    record_revision_opinions(self.record, self.folder, document, "v2")
+        for document in (self.brief, self.proposition):
+            with self.subTest(document=document):
+                self.record["revision_opinions"]["document"] = descriptor(document)
+                self.assertEqual(self.check(self.output)["write"], "BLOCKED")
+        self.assertFalse(self.output.exists())
+
+    def test_pinned_version_five_without_opinions_keeps_its_write_check(self):
+        self.authorize(with_opinions=False)
+        del self.record["revision_opinions_required"]
+        self.assertEqual(self.check(self.output)["write"], "VALIDATED")
 
     def test_write_check_rejects_a_different_or_existing_destination(self):
         self.authorize()

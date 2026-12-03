@@ -67,6 +67,8 @@ Settle the abstract's claim, strongest evidence and scope before developing the 
 
 ## Standard of expression
 
+Before editors begin an authorized revision, prepare the standalone, versioned [reviewer revision opinions](../revision-opinions.md) for the locked manuscript and authorized new-version destination. Give each material comment a stable ID, evidence and location, and record the scholarly disposition. For adopted or adapted items, state the action, scope, owner and how to check it. Record the specific reason for declining or deferring an item. Hand the pinned file and assigned IDs to the editors. The confirmed CP, author brief and permission to write continue to govern the work.
+
 For requested prose, use the [composition handoff and verification](../manuscript-composition.md). Give the composing Agent the part of the settled interpretation needed to write, including material evidence conditions and the passage's contribution to the whole argument. Compare the result to the original research and read it in context before accepting it as the integrated expression.
 
 When the author requests a [BonfireAi cross-check](../paragraph-comparison.md), have the assigned terminal editors record a separate first pass and decide on each paragraph. Inspect the located disagreements that affect evidence or the overall argument, unresolved shared flags and affected joins. Confirm the paragraph decisions cover the requested scope before calling the comparison complete. Close the revision when the intended reader can understand the reasoning naturally, accurately and in full. Keep passages that already meet this standard.
@@ -104,7 +106,7 @@ A REFRAME recommends a change to the CP, interpretation, abstract or theoretical
 4. The material actors, entities or concepts, their roles in the reasoning, and evidence boundaries. In economics, cover material choices, interactions and incidence.
 5. A considered judgment of which ideas or passages to preserve, explain further or restore.
 6. The six binary judgments with their grounds.
-7. For an authorized writing assignment, one integrated manuscript-ready exposition for the requested scope or the decision to retain the existing text.
+7. For an authorized writing assignment, one integrated manuscript-ready exposition for the requested scope or the decision to retain the existing text. For a revision, identify the versioned opinions file and match the assigned item IDs to the final locations and check results. Explain any unresolved item or material departure.
 8. A qualitative decision of **READY**, **TARGETED REVISION**, **HOLD**, or **REFRAME**, with reasons and the smallest justified next action, if any. Keep it separate from recorded formal readiness.
 9. The author brief version, SHA-256, confirmation reference and disposition of the relevant instructions by ID, including material departures and unresolved requirements.
 

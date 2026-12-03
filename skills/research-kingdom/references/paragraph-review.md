@@ -4,7 +4,7 @@ Use this pass for language diagnosis and requested manuscript revision. Judge a 
 
 ## Assign scope and integrate the result
 
-For authorized revision, the Chair assigns each coherent block to one editor. Assign the Writer or a Language Agent acting as an editor. The assignment delegates decisions on expression in that block under the confirmed writing scope. The editor checks each paragraph in the existing source and reader passes and makes the needed fixes directly. Language diagnosis and formal assessment remain read-only. For a full language review, assign the full requested scope.
+For authorized revision, the Chair records the [reviewer revision opinions](revision-opinions.md) before assigning each coherent block to one editor. Give the Writer or Language editor the exact opinions version, the adopted or adapted item IDs for the block, and the current writing authority. The assignment delegates decisions on expression in that block. The editor checks each paragraph in the source and reader passes and makes the needed fixes directly within the assigned items. Language diagnosis and formal assessment remain read-only. For a full language review, assign the full requested scope.
 
 An assigned editor may fix wording, attribution, referents, transitions and paragraph order within the block, including splits and merges that preserve scientific meaning and the agreed structure. If the original wording misstates a settled claim, restore its established meaning from the brief and locked sources. Record the revised prose in the assigned block and hand it off with its locator. Send the Chair only unresolved decisions under the coordination rules below.
 
@@ -16,7 +16,7 @@ Before parallel editing, the Chair puts a read-only style and symbol card in the
 
 For neighboring blocks in a chapter, give the next editor the preceding finished text as read-only context before they finalize the join. They reconcile the opening with the argument, referents and time scope the preceding block now leaves the reader. Editors can work on the interiors while a join is pending. Independent blocks and chapters can proceed in parallel. Recheck an affected join if the preceding ending changes after handoff.
 
-Return the completed text in the assigned working block. Give the Chair a single short flag for each unresolved decision, with the affected location and what needs to be decided. Use these three categories:
+Return the completed text in the assigned working block and record the revision item IDs, new locations and check results. Give the Chair a short flag for a material departure, with its item ID, affected location and decision needed. Resolve the departure before doing the changed work. Use the existing scope and evidence flags below for unresolved decisions.
 
 | Flag | Send when |
 | --- | --- |

@@ -39,6 +39,7 @@ def plan(source, evidence=(), mode="INDEPENDENT", frozen_protocols=(), author_br
         "framework_version": FRAMEWORK_VERSION,
         "mode": mode,
         "source": primary,
+        "revision_opinions_required": True,
         "core_proposition": proposition_descriptor(confirmed_cp, cp_approval),
         "evidence": [descriptor(item) for item in evidence],
         "frozen_protocols": [descriptor(item) for item in frozen_protocols],
@@ -103,6 +104,28 @@ def inspect(item, folder):
     if digest(path) != item.get("sha256"):
         raise ValueError("file differs from its recorded SHA-256")
     return path
+
+
+def record_revision_opinions(record, folder, document, version):
+    if not isinstance(record, dict) or record.get("protocol") != PROTOCOL:
+        raise ValueError("Use a current committee plan to record revision opinions.")
+    if not recorded(version):
+        raise ValueError("Record the version of the reviewer revision-opinions document.")
+    inspect(record.get("source"), folder)
+    source_sha256 = record["source"]["sha256"]
+    opinions = descriptor(document)
+    inspect(opinions, folder)
+    if opinions["sha256"] == source_sha256:
+        raise ValueError("Record reviewer revision opinions in a separate file from the manuscript.")
+    return {
+        **record,
+        "revision_opinions_required": True,
+        "revision_opinions": {
+            "version": version.strip(),
+            "source_sha256": source_sha256,
+            "document": opinions,
+        },
+    }
 
 
 def first_read_binding(record, folder):
@@ -401,6 +424,23 @@ def validate(record, folder, output=None):
             approved_path = authorization.get("output_path")
             if not recorded(approved_path) or (folder / approved_path).resolve() != output.resolve():
                 pending.append("Name the same new draft destination in the permission record and check.")
+        if current and record.get("revision_opinions_required") is True:
+            opinions = record.get("revision_opinions")
+            if not isinstance(opinions, dict) or not recorded(opinions.get("version")):
+                pending.append("Retain the versioned reviewer revision-opinions document before writing.")
+            else:
+                document = retain(opinions.get("document"), "reviewer revision opinions")
+                if not source_sha256 or opinions.get("source_sha256") != source_sha256:
+                    pending.append("Bind the reviewer revision opinions to the locked manuscript.")
+                if document is not None:
+                    if opinions["document"]["sha256"] == source_sha256:
+                        pending.append("Record reviewer revision opinions in a separate file from the manuscript.")
+                    proposition = record.get("core_proposition")
+                    if proposition:
+                        try:
+                            verify_proposition(proposition, folder, (document,))
+                        except (OSError, RuntimeError, ValueError) as error:
+                            pending.append(f"Core proposition: {error}")
         if os.path.lexists(output) or output.resolve() in retained:
             pending.append("Choose a vacant new draft destination.")
         write_status = "BLOCKED" if pending else "VALIDATED"
@@ -437,6 +477,11 @@ def main():
     handoff = sub.add_parser("prepare-turn-2", help="seal and retain the isolated first read before handoff")
     handoff.add_argument("record", type=Path)
     handoff.add_argument("--out", type=Path, required=True)
+    opinions = sub.add_parser("record-revision-opinions", help="pin the reviewer revision-opinions document")
+    opinions.add_argument("record", type=Path)
+    opinions.add_argument("--document", type=Path, required=True)
+    opinions.add_argument("--version", required=True)
+    opinions.add_argument("--out", type=Path, required=True, help="new plan file beside the original record")
     check = sub.add_parser("check", help="verify consultation or separately recorded writing permission")
     check.add_argument("record", type=Path)
     check.add_argument("--for-write", type=Path, metavar="NEW_DRAFT", help="verify records for a vacant new draft")
@@ -453,10 +498,17 @@ def main():
             folder = args.record.resolve().parent
             if args.action == "prepare-turn-2":
                 result = prepare_turn_2(record, folder)
-                with args.out.open("x", encoding="utf-8") as stream:
-                    stream.write(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+            elif args.action == "record-revision-opinions":
+                if args.out.resolve().parent != folder:
+                    raise ValueError("Place the new plan beside the original record so its retained paths still resolve.")
+                if args.document.resolve() == args.record.resolve():
+                    raise ValueError("Record the reviewer revision opinions separately from the committee plan.")
+                result = record_revision_opinions(record, folder, args.document, args.version)
             else:
                 result = validate(record, folder, args.for_write)
+            if args.action in ("prepare-turn-2", "record-revision-opinions"):
+                with args.out.open("x", encoding="utf-8") as stream:
+                    stream.write(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     except (OSError, ValueError, RuntimeError) as error:
         parser.exit(2, f"{parser.prog}: {error}\n")
     print(json.dumps(result, indent=2, ensure_ascii=True))

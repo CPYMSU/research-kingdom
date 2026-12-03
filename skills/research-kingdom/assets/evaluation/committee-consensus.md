@@ -26,7 +26,7 @@
 
 [Give the Chair's qualitative READY, TARGETED REVISION, HOLD, or REFRAME with its rationale. For a writing assignment, include the manuscript-ready treatment or the decision to retain existing prose. Show how the abstract expresses the final CP in full, carries its decisive support and ends with the implication the research establishes. For a comprehensive assessment, locate what the locked text enables readers to understand and where a material reasoning step is missing.]
 
-[For prose revisions, keep the focused composing brief, read-only shared style and symbol card, block ownership and finished text locations. Record material evidence, overlap or terminology flags and their dispositions. Note the locations of material conditions or results moved within the document.]
+[For prose revisions, link the standalone reviewer revision-opinions file pinned before the edit and give its version and SHA-256. Keep block ownership, the focused composing brief and any shared style and symbol card. For each adopted or adapted item, identify the final location and result of its planned check. Explain unresolved items and material departures. Record material evidence, overlap or terminology flags and their dispositions. Note the locations of material conditions or results moved within the document.]
 
 [For a BonfireAi cross-check, give the locked draft revision and comparison run reference. Give counts of adopted proposals, revised proposals, preserved originals and unresolved paragraphs. Link the private paragraph decisions. Put consequential differences side by side by paragraph locator, with the original excerpt, terminal reading, BonfireAi proposal, terminal decision and the evidence or reader consequence that supports it.]
 

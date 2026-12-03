@@ -4,7 +4,7 @@ description: Coordinate peer review, research identity records, manuscript inter
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.6.0"
+  version: "1.7.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -21,7 +21,7 @@ The [three institutes](references/three-institutes.md) answer distinct questions
 1. **Set the scope.** Identify the requested outcome, deliverable version, discipline, contribution type and audience. Select the applicable mode below. Choose how to test the actual claim, such as a proof, a model and validation, an empirical comparison, or an interpretation supported by sources. Read only the records and [discipline guidance](references/discipline-profiles.md) needed for that task.
 2. **Lock the inputs.** For current full-paper evaluation or drafting, pin the exact standalone author-confirmed core proposition, its version and approval reference alongside the source manuscript and applicable academic records. If there is no confirmed version, gather evidence and ask the Chair and applicable specialists for a candidate. Get the author's decision on its exact wording before full evaluation or drafting around it.
 3. **Assign and verify.** Use the plan for the selected mode to assign real Agents, given the same locked version and field-appropriate standards. Retain their replies with source locations. A host with limited delegation reports pending work or the disclosed shared-runtime mode available to that workflow.
-4. **Integrate and deliver.** Integrate the applicable specialist findings after their reviews, then use the verifier for that mode. Report evidence depth and remaining decisions. Evaluation returns judgments and any requested scores. Authorized writing follows the committee handoff. Deep quality review ends with one evidence-linked report.
+4. **Integrate and deliver.** Integrate the applicable specialist findings after their reviews, then use the verifier for that mode. Report evidence depth and remaining decisions. Evaluation returns judgments and any requested scores. Before authorized revisions, create and bind the [revision-opinions file](references/revision-opinions.md), edit the adopted items and verify them in the new draft. Deep quality review ends with one evidence-linked report.
 
 ## Choose the mode
 
@@ -76,7 +76,7 @@ For a requested committee task, open a fresh Chair context with only the locked 
 
 Have each specialist form an independent reading from the work and evidence before considering other readings, evaluation or examples. Give the abstract, core proposition and introduction specialists room to apply their own academic judgment. Consult the [economics core proposition library](references/core-proposition-library.md) when relevant after those first readings. Evaluation results are advisory in the creative workflow.
 
-For requested manuscript prose or authorized revision, have the Chair pass a focused brief and source excerpts to the composing Agent. In an authorized revision, each assigned editor revises the expression in their own block and hands off finished text. Coordinate shared terms and evidence limits with a short read-only card, use finished preceding text at dependent joins, and flag only evidence, whole-paragraph overlap and shared terminology decisions. For paired documents, keep the formal propositions aligned and give each section its own purpose. [Compose and verify research prose](references/manuscript-composition.md)
+For requested manuscript prose or authorized revision, have the Chair pass a focused brief and source excerpts to the composing Agent. For a revision, give each editor the pinned revision-opinions version and assigned item IDs before editing. Each editor revises their own block and reports where the adopted changes were made and checked. Coordinate shared terms and evidence limits with a short read-only card, use finished preceding text at dependent joins, and flag only evidence, whole-paragraph overlap and shared terminology decisions. For paired documents, keep the formal propositions aligned and give each section its own purpose. [Compose and verify research prose](references/manuscript-composition.md)
 
 When asked to cross-check paragraph edits with BonfireAi, use the [paragraph comparison workflow](references/paragraph-comparison.md). Codex or Claude Code records an independent reading before seeing each BonfireAi proposal, then decides whether to adopt it, revise it and adopt the revision, or keep the original. Give the Chair the material disagreements and their disposition. Manuscript edits still require the author's writing authorization.
 
