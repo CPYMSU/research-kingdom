@@ -4,7 +4,7 @@ description: Coordinate peer review, research identity records, manuscript inter
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.7.0"
+  version: "1.7.1"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -73,6 +73,8 @@ Use the [current evaluation templates](assets/evaluation/) and optional `audit.p
 For each current run, assign `research_author_liaison` to explain the committee's whole-paper direction to the author in plain language and to turn the author's feedback into a checked, versioned [author brief](references/author-brief.md). Preserve original wording and verify the expanded actions against it. Let the committee give feedback on a new or materially changed brief after independent readings. Give it to the Chair in the sealed Turn 2 handoff. Discuss the draft and material choices with the author, then pin the confirmed version alongside the separate core proposition. Reuse an unchanged confirmed brief after checking its scope. Record how the committee handled the `REQUIRED`, `PREFERRED` and `CONTEXT` items. Writing requires the author's brief confirmation and resolution of applicable binding requirements.
 
 For a requested committee task, open a fresh Chair context with only the locked manuscript and a neutral first-read assignment when a manuscript exists. The seven specialists diagnose the research in parallel. Seal the original Chair reading before sharing their positions, evidence ledger and confirmed proposition or candidate with the same Chair in Turn 2. Treat uncertain isolation as provisional. The Chair leads the joint interpretation using the discipline's concepts, evidence and reasoning. **The abstract is the confirmed core proposition in publishable form.** Follow the author's abstract convention. Resolve an abstract the author is reviewing or has rejected before revising the body around it. When the author confirms a new proposition, update the abstract first. See the [committee workflow](references/creative-committee.md) for the handoff and the [Chair instructions](references/chair/AGENTS.md) for T01–T06.
+
+Ask the core specialist and Chair to build their own interpretation before revising prose. After the sealed handoff, capture in the existing joint report the strongest further inference or competing account they tested, the evidence that bears on it, and the judgment it changes. A comparison that confirms the original framing can show why that framing holds. Where evidence leaves a consequential distinction open, identify the smallest relevant check. Any proposal to change the approved proposition's scientific meaning follows its separate author-confirmation process.
 
 Have each specialist form an independent reading from the work and evidence before considering other readings, evaluation or examples. Give the abstract, core proposition and introduction specialists room to apply their own academic judgment. Consult the [economics core proposition library](references/core-proposition-library.md) when relevant after those first readings. Evaluation results are advisory in the creative workflow.
 

@@ -10,6 +10,8 @@
 
 [The unmodified manuscript-only Turn 1 reply and its sealed handoff. State the joint interpretation reached in Turn 2, including the judgment it changes, the reasoning or mechanism that explains the finding, and decisive evidence with its limits. Identify the confirmed CP by path, version, SHA-256 and approval reference. Present candidate wording and evidence separately if the Chair recommends a change. For the current core proposition, record the sentence-level judgments and any missing transition under the seven-sentence sequence. Locate the support connecting the result and its explanation to the implication and closing judgment.]
 
+Record the strongest further inference or competing account tested, the evidence that bears on it, and which reader judgment changes or remains open.
+
 ## Readers and the subjects of the argument
 
 [Primary and secondary readership and what each gains. Identify the material actors, entities or concepts and how they support the claim. For economics, explain the real problem, how actors' information and perceptions differ from the objective conditions, what shapes their choices, and how interactions generate differences in outcomes and incidence. Include indirect effects or new constraints when they matter. Specify the comparison the work supports, the model implications and the unresolved explanations.]
