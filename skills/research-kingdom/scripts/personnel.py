@@ -97,9 +97,11 @@ def first_read_card(institute, source, *, discipline=None):
 
 def dispatch_card(record, slot, *, first_read=False, example_after_first_read=False):
     """Project an assignment without passing unrelated replies, scores or blind-reading keys."""
+    protocol = record.get("protocol", "")
+    if protocol.startswith("research-kingdom/three-institute-review/"):
+        raise ValueError("Use institute_review.py for a Three-Institute plan. For current plans, start with first-read-card.")
     if record.get("personnel_version") != PERSONNEL_VERSION:
         raise ValueError("Use the personnel edition recorded in the plan.")
-    protocol = record.get("protocol", "")
     if first_read and (protocol != "research-kingdom/agents/1" or slot != "council" or example_after_first_read):
         raise ValueError("Use --first-read for the academic council's manuscript-only assignment.")
     row = record.get("runs", {}).get(slot)
@@ -247,8 +249,8 @@ def main():
     card.add_argument("plan", type=Path)
     card.add_argument("slot")
     phase = card.add_mutually_exclusive_group()
-    phase.add_argument("--first-read", action="store_true", help="restrict the academic council to the manuscript")
-    phase.add_argument("--example-after-first-read", action="store_true", help="return a role example locator only")
+    phase.add_argument("--first-read", action="store_true", help="manuscript-only intake for a scoped or pinned academic council")
+    phase.add_argument("--example-after-first-read", action="store_true", help="return a post-read role example locator")
     phase.add_argument("--writing-example", type=Path, metavar="FILE", help="provide complete worked argument after first reading")
     card.add_argument("--example-section", metavar="HEADING")
     card.add_argument("--nobel-example", type=Path, metavar="FILE")

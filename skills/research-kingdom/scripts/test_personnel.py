@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 
 from agent_review import descriptor, plan, quality_plan
 from committee_review import plan as committee_plan
+from institute_review import PROTOCOL as INSTITUTE_PROTOCOL
 from personnel import COMPANION, dispatch_card, first_read_card, identity_card, registry, writing_example_card
 
 
@@ -67,6 +68,11 @@ class PersonnelTests(unittest.TestCase):
                 self.assertEqual(card["inputs"], {"sources": [descriptor(self.source)]})
                 self.assertEqual(card["discipline"], "Applied economics")
                 self.assertEqual(set(card), {"slot", "phase", "identity_card", "task", "inputs", "discipline"})
+
+    def test_three_institute_plan_routes_to_its_own_dispatch(self):
+        joint_plan = {"protocol": INSTITUTE_PROTOCOL}
+        with self.assertRaisesRegex(ValueError, r"institute_review\.py.*first-read-card"):
+            dispatch_card(joint_plan, "council", first_read=True)
 
     def test_worked_argument_card_retains_the_complete_selected_prose(self):
         folder = self.source.parent
