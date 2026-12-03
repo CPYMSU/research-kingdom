@@ -10,6 +10,8 @@ Record what the work actually established and the evidence that supports each fi
 
 State exactly what was established and which conditions delimit it. Give the population, time, comparator, direction and magnitude where relevant to an empirical result. For formal work, give the proposition, assumptions and supporting proof or counterexample. For an engineered artifact, label each result by what was derived, simulated or measured and under which conditions. For interpretive work, identify the claim and the source evidence that supports the reading. Relate results to original hypotheses where applicable, with their actual classifications. Keep negative, inconclusive and sensitivity results that affect interpretation.
 
+Write the result as knowledge, not just the procedure or verdict that produced it. Explain what the decisive numbers, proof or source comparison mean for the research question and give a supported implication where the argument warrants one. Keep an unsuccessful or inconclusive test visible, but avoid repeating its classification as the ending of every paragraph. Distinguish a formal result from a measured association; an explanatory model does not turn a descriptive benchmark into a causal decomposition. See [reader-centred results](../manuscript-composition.md#organize-the-argument-for-the-reader).
+
 ## Review questions
 
 - What did the study establish, and where is the supporting evidence?

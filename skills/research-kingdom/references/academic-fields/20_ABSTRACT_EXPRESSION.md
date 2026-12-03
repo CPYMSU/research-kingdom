@@ -10,6 +10,8 @@ Carry the same research claims across the dissertation, formal dissertation summ
 
 Write the short abstract as the publishable expression of the approved core proposition. Establish the central claim, the decisive support and its scope, and what the result lets the reader understand or judge. For an author who uses number-free abstracts, convey the relevant findings in words and anchor exact values in the main text, tables or appendix. Use the applicable institutional headings for an autoreferat and express the distinct academic purpose of each formal field. On slides, use the time, format and visual evidence to make the central reasoning legible. Carry the relevant conditions, comparison and strength of evidence through every condensed or translated form. Give each approved record a precise section, page or slide locator in each version where it appears.
 
+Let the intended reader understand the central contrast before encountering an unfamiliar statistic or procedural verdict. Explain the decisive benchmark in natural language if it is needed in the abstract. Put the theoretical or empirical status with the finding it governs. Keep the seven ordered moves of the approved CP and the applicable exact sentence-count convention; where allowed, split an overloaded move without cutting an essential comparison. Avoid a list of test failures before the question is intelligible, and avoid hiding those results when they materially affect the conclusion. End with the judgment the research changes.
+
 ## Review questions
 
 - Which active record and evidence support each academic claim on each output?

@@ -10,6 +10,8 @@ Identify the knowledge the work adds relative to the closest substantiated accou
 
 Compare each proposed contribution with the closest verified theorem, result, method, design or interpretation. State precisely what the work adds, which finding or reasoning supports that addition, and what judgment it changes. A new setting can contribute when it reveals a condition, result or boundary that matters to the comparison. For multiple contributions, give each a distinct claim and link shared support. Record the scope of any literature search and leave unverified novelty open.
 
+Protect the specific addition during language revision. A supported comparison condition, theorem, identified mechanism or distinctive empirical contrast should not disappear into a general sentence about integrating methods or improving understanding. Retain the precise comparison with prior knowledge and its intellectual payoff. A concise presentation can omit derivation detail while carrying the same substantive addition and linking its support in the full work.
+
 ## Review questions
 
 - What is known already, and what exactly could the reader learn from this work?
