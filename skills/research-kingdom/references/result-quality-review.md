@@ -38,6 +38,8 @@ Ground every material judgment in a location in the artifact, evidence or litera
 
 When the locked output is a core proposition, use the [seven-sentence review](core-proposition-record.md#seven-sentence-core-proposition). Give a judgment on each sentence and identify the transitions that carry the evidence through the mechanism to a theoretical inference and a practical judgment.
 
+For a formal academic statement or a cross-artifact synthesis, locate the relevant [academic record versions](academic-records.md) and [field standards](academic-fields/INDEX.md). Keep them outside the lead's independent first reading. During synthesis, compare the statement's academic function, its support and the meaning conveyed at the affected manuscript, autoreferat or slide locations. Record an unresolved source or field status in the existing qualitative report.
+
 ## Optional run record
 
 Use the quality commands in `scripts/agent_review.py` to retain the output hash, exact first read, actual Agent replies and report in a private work area. The coordinator executes the assignments with the host's tools. The verifier checks file identity and recorded workflow facts. The lead and the specialists evaluate the research.

@@ -8,6 +8,8 @@
 
 這套流程用清楚的分工來管理研究。Codex 專家檢查證據，作者決定核心論點，獨立主席統籌論證與修訂。各段編輯可以在共用的術語與證據約定下並行工作。新稿完成後，研究團隊可以回到原來的評審紀錄，查清哪些問題已解決、哪些仍影響結論。
 
+**學術寫作標準**逐項說明 22 個欄位的用途、寫法和查核方式。**研究身份檔案**為每篇研究保存各欄位的有效版本、證據和作者決定。論文正文、Autoreferat 和簡報都可以引用這些記錄，並標出各自的表達位置。實質研究內容變更時，可追查需要重審的欄位與位置。 [學術檔案流程](skills/research-kingdom/references/academic-records.md)
+
 由 Peiyuan Cai 發起與維護。 [作者與研究方向](README.md#author-and-research) · [評審與修訂流程](skills/research-kingdom/SKILL.md)
 
 [![Research Kingdom 科研王國。這篇論文還能主張什麼？](examples/council-challenge.png)](#科研議會第一案)

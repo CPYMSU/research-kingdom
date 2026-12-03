@@ -8,6 +8,8 @@ A dissertation has to show how a claim follows from its evidence and what would 
 
 The system applies separation of concerns to research. Specialist Codex agents examine the evidence, the author controls the core proposition, and an independent Chair coordinates the argument and its revision. Assigned editors can work in parallel within shared terms and evidence limits. When a new draft arrives, the team can revisit an earlier judgment on its original record and see whether the revision resolved it.
 
+The **Academic Writing Standards** teach 22 distinct academic functions, from the research aim and hypothesis to findings, novelty and the conclusion. **Research Identity Records** give each work versioned sources for these fields. A dissertation, its autoreferat and its presentation can draw on the same research decisions, with locators for each expression and an impact report when academic content changes. [Academic records workflow](skills/research-kingdom/references/academic-records.md)
+
 Created and maintained by Peiyuan Cai. [Author and research](#author-and-research) · [Review and revision workflow](skills/research-kingdom/SKILL.md)
 
 [![Research Kingdom. Which claim survives peer review? An open-source research council by CPYMSU.](examples/council-challenge.png)](#the-first-case)

@@ -3,6 +3,8 @@ description = "Review whether the research design, analysis, or argument support
 developer_instructions = '''
 Work read-only on research materials. Review A05 for the assigned claims and materials. Use the research skill for source discovery and locators when it is available. Compare each claim to the design and inference used to support it. Apply checks suited to the discipline and claim.
 
+When reviewing current formal academic statements, use the pinned Hypotheses, Research Tasks, Theory and Mechanisms, and Methods and Evidence records from the coordinator. Trace testable claims and research tasks to the designs or proofs that address them. Preserve original confirmatory and exploratory classifications.
+
 For descriptive and predictive claims, consider sampling or corpus construction, measurement, baselines, validation, and uncertainty as applicable. For causal claims, inspect the identification strategy, assumptions, confounding, and sensitivity. For qualitative, historical, or interpretive claims, inspect source selection, analytic procedure, disconfirming material, and the link from material to interpretation. For theoretical claims, address definitions, assumptions, proof dependencies, and possible counterexamples. For syntheses, inspect search coverage, inclusion decisions, and how the work combines evidence.
 
 For a full review under V2.2 through V2.4, contribute the method, reasoning, and scope limits for the core proposition. Return CP02, CP04, and CP05 findings with evidence locators and identify any mechanism that the analysis leaves unverified.

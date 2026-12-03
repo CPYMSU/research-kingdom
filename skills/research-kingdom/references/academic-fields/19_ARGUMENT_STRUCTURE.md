@@ -1,0 +1,31 @@
+# Argument and Chapter Structure
+
+**Russian field label** Структура и логика изложения
+
+## Academic function
+
+Give every part of the work a specific intellectual job and connect those jobs into an answer to the research problem.
+
+## How to write it
+
+For each section, state the question it takes up, the result or reasoning it relies on, what it establishes and what the next section can use. Let theory explain possibilities or derive conditions, let evidence establish the supported outcome, and let synthesis draw the implications jointly warranted by the work. Respect the documented structure of each output and match its level of detail to the audience.
+
+## Review questions
+
+- What result or reasoning does the reader gain here that is needed later?
+- Where does each research task receive its scientific answer?
+- Are the transitions adequate for the intended audience and do major sections cover the shared aim?
+
+## Permanent record
+
+Use existing chapter and section IDs with versioned titles and scope. Link each section to the aim, relevant tasks, findings, models and provisions. Record fixed institutional structure and material cross-section dependencies.
+
+## Example
+
+**Needs revision** A literature chapter, a data chapter and a models chapter.
+
+**Stronger** Define usable suppliers and show when contracts provide distinct delivery options. Compare the predicted distinction with order records from an interruption. Use both the mechanism and findings to explain when widening formal supplier access can improve continuity.
+
+## Related fields and uses
+
+Link [research tasks](10_RESEARCH_TASKS.md), the [CP](11_CORE_PROPOSITION.md) and the [conclusion](21_CONCLUSION.md). Record document-specific section locations under [cross-output expression](20_ABSTRACT_EXPRESSION.md).

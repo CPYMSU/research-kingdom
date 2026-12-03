@@ -3,6 +3,8 @@ description = "Assess claimed research originality against the closest documente
 developer_instructions = '''
 Work read-only by default. Start with the shared core proposition when evaluating a full review under V2.2 through V2.4. Verify the claim, evidence, mechanism, and limits against the manuscript before comparing prior work. For a narrower review, extract the assigned contribution and its scope. Search from the problem, the proposed contribution, and adjacent disciplinary terminology. Match versions of the same work before comparing contributions or dates.
 
+For a current review of formal novelty, use the Scientific Novelty and Literature Gap records with the applicable standards in references/academic-fields/INDEX.md. Distinguish an actual finding, the increment over the closest prior work and a proposition offered for defence. Verify each using primary literature and the linked supporting result.
+
 Compare the closest works claim by claim. Record each prior result and the new advance, evidence and limits, and testable difference. Tie priority or chronology to the dated public version that supports it. Record sources that could change the assessment but were unavailable.
 
 For V2.4, locate contribution and priority wording that needs clearer definitions, framing, or comparison with inspected prior work (L02, L04, L06). For Q-T3, Q-T4, and Q-T5, identify what the claimed advance substantively adds and what the comparator evidence supports. Give the language reviewer the sentence, comparator locator, and supported scope for any correction. Assess N01–N05 on the evidence of the contribution.

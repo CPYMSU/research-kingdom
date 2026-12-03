@@ -1,0 +1,242 @@
+{
+  "schema": "research-academic-records-v1",
+  "work_id": "",
+  "profile": "",
+  "fields": [
+    {
+      "id": "TITLE",
+      "standard": "01_TITLE.md",
+      "record": "01_TITLE.md",
+      "status": "unverified",
+      "depends_on": [
+        "DISCIPLINE_SCOPE",
+        "RESEARCH_AIM",
+        "RESEARCH_OBJECT",
+        "RESEARCH_SUBJECT"
+      ]
+    },
+    {
+      "id": "DISCIPLINE_SCOPE",
+      "standard": "02_DISCIPLINE_SCOPE.md",
+      "record": "02_DISCIPLINE_SCOPE.md",
+      "status": "unverified",
+      "depends_on": []
+    },
+    {
+      "id": "RELEVANCE",
+      "standard": "03_RELEVANCE.md",
+      "record": "03_RELEVANCE.md",
+      "status": "unverified",
+      "depends_on": [
+        "DISCIPLINE_SCOPE",
+        "RESEARCH_OBJECT",
+        "RESEARCH_PROBLEM"
+      ]
+    },
+    {
+      "id": "RESEARCH_PROBLEM",
+      "standard": "04_RESEARCH_PROBLEM.md",
+      "record": "04_RESEARCH_PROBLEM.md",
+      "status": "unverified",
+      "depends_on": [
+        "DISCIPLINE_SCOPE",
+        "RESEARCH_OBJECT",
+        "LITERATURE_GAP"
+      ]
+    },
+    {
+      "id": "LITERATURE_GAP",
+      "standard": "05_LITERATURE_GAP.md",
+      "record": "05_LITERATURE_GAP.md",
+      "status": "unverified",
+      "depends_on": [
+        "DISCIPLINE_SCOPE",
+        "RESEARCH_OBJECT"
+      ]
+    },
+    {
+      "id": "RESEARCH_AIM",
+      "standard": "06_RESEARCH_AIM.md",
+      "record": "06_RESEARCH_AIM.md",
+      "status": "unverified",
+      "depends_on": [
+        "RESEARCH_PROBLEM",
+        "RESEARCH_OBJECT"
+      ]
+    },
+    {
+      "id": "RESEARCH_OBJECT",
+      "standard": "07_RESEARCH_OBJECT.md",
+      "record": "07_RESEARCH_OBJECT.md",
+      "status": "unverified",
+      "depends_on": [
+        "DISCIPLINE_SCOPE"
+      ]
+    },
+    {
+      "id": "RESEARCH_SUBJECT",
+      "standard": "08_RESEARCH_SUBJECT.md",
+      "record": "08_RESEARCH_SUBJECT.md",
+      "status": "unverified",
+      "depends_on": [
+        "RESEARCH_AIM",
+        "RESEARCH_OBJECT"
+      ]
+    },
+    {
+      "id": "HYPOTHESES",
+      "standard": "09_HYPOTHESES.md",
+      "record": "09_HYPOTHESES.md",
+      "status": "unverified",
+      "depends_on": [
+        "RESEARCH_SUBJECT"
+      ]
+    },
+    {
+      "id": "RESEARCH_TASKS",
+      "standard": "10_RESEARCH_TASKS.md",
+      "record": "10_RESEARCH_TASKS.md",
+      "status": "unverified",
+      "depends_on": [
+        "RESEARCH_AIM",
+        "RESEARCH_SUBJECT",
+        "HYPOTHESES"
+      ]
+    },
+    {
+      "id": "CORE_PROPOSITION",
+      "standard": "11_CORE_PROPOSITION.md",
+      "record": "11_CORE_PROPOSITION.md",
+      "status": "unverified",
+      "depends_on": [
+        "RESEARCH_AIM",
+        "THEORY_MECHANISMS",
+        "SCIENTIFIC_RESULTS",
+        "SCIENTIFIC_NOVELTY"
+      ]
+    },
+    {
+      "id": "THEORY_MECHANISMS",
+      "standard": "12_THEORY_MECHANISMS.md",
+      "record": "12_THEORY_MECHANISMS.md",
+      "status": "unverified",
+      "depends_on": [
+        "RESEARCH_SUBJECT",
+        "HYPOTHESES"
+      ]
+    },
+    {
+      "id": "METHODS_EVIDENCE",
+      "standard": "13_METHODS_EVIDENCE.md",
+      "record": "13_METHODS_EVIDENCE.md",
+      "status": "unverified",
+      "depends_on": [
+        "HYPOTHESES",
+        "RESEARCH_TASKS",
+        "THEORY_MECHANISMS"
+      ]
+    },
+    {
+      "id": "SCIENTIFIC_RESULTS",
+      "standard": "14_SCIENTIFIC_RESULTS.md",
+      "record": "14_SCIENTIFIC_RESULTS.md",
+      "status": "unverified",
+      "depends_on": [
+        "HYPOTHESES",
+        "RESEARCH_TASKS",
+        "METHODS_EVIDENCE"
+      ]
+    },
+    {
+      "id": "SCIENTIFIC_NOVELTY",
+      "standard": "15_SCIENTIFIC_NOVELTY.md",
+      "record": "15_SCIENTIFIC_NOVELTY.md",
+      "status": "unverified",
+      "depends_on": [
+        "LITERATURE_GAP",
+        "THEORY_MECHANISMS",
+        "SCIENTIFIC_RESULTS"
+      ]
+    },
+    {
+      "id": "DEFENCE_PROVISIONS",
+      "standard": "16_DEFENCE_PROVISIONS.md",
+      "record": "16_DEFENCE_PROVISIONS.md",
+      "status": "unverified",
+      "depends_on": [
+        "CORE_PROPOSITION",
+        "SCIENTIFIC_RESULTS",
+        "SCIENTIFIC_NOVELTY"
+      ]
+    },
+    {
+      "id": "THEORETICAL_SIGNIFICANCE",
+      "standard": "17_THEORETICAL_SIGNIFICANCE.md",
+      "record": "17_THEORETICAL_SIGNIFICANCE.md",
+      "status": "unverified",
+      "depends_on": [
+        "CORE_PROPOSITION",
+        "THEORY_MECHANISMS",
+        "SCIENTIFIC_NOVELTY"
+      ]
+    },
+    {
+      "id": "PRACTICAL_SIGNIFICANCE",
+      "standard": "18_PRACTICAL_SIGNIFICANCE.md",
+      "record": "18_PRACTICAL_SIGNIFICANCE.md",
+      "status": "unverified",
+      "depends_on": [
+        "CORE_PROPOSITION",
+        "THEORY_MECHANISMS",
+        "SCIENTIFIC_RESULTS"
+      ]
+    },
+    {
+      "id": "ARGUMENT_STRUCTURE",
+      "standard": "19_ARGUMENT_STRUCTURE.md",
+      "record": "19_ARGUMENT_STRUCTURE.md",
+      "status": "unverified",
+      "depends_on": [
+        "CORE_PROPOSITION",
+        "RESEARCH_TASKS",
+        "DEFENCE_PROVISIONS"
+      ]
+    },
+    {
+      "id": "ABSTRACT_EXPRESSION",
+      "standard": "20_ABSTRACT_EXPRESSION.md",
+      "record": "20_ABSTRACT_EXPRESSION.md",
+      "status": "unverified",
+      "depends_on": [
+        "CORE_PROPOSITION",
+        "SCIENTIFIC_RESULTS",
+        "DEFENCE_PROVISIONS",
+        "PRACTICAL_SIGNIFICANCE"
+      ]
+    },
+    {
+      "id": "CONCLUSION",
+      "standard": "21_CONCLUSION.md",
+      "record": "21_CONCLUSION.md",
+      "status": "unverified",
+      "depends_on": [
+        "CORE_PROPOSITION",
+        "RESEARCH_AIM",
+        "SCIENTIFIC_RESULTS",
+        "THEORETICAL_SIGNIFICANCE",
+        "PRACTICAL_SIGNIFICANCE"
+      ]
+    },
+    {
+      "id": "FORMAL_SUPPORT",
+      "standard": "22_FORMAL_SUPPORT.md",
+      "record": "22_FORMAL_SUPPORT.md",
+      "status": "unverified",
+      "depends_on": [
+        "DISCIPLINE_SCOPE",
+        "DEFENCE_PROVISIONS"
+      ]
+    }
+  ],
+  "deliverables": []
+}

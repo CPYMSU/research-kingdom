@@ -1,0 +1,57 @@
+# Research Identity Records
+
+Use the [Academic Writing Standards](academic-fields/INDEX.md) to learn how to write and review an academic field. Use the work's own Research Identity Records for its content, evidence and decisions. This distinction applies to a journal paper, a dissertation or a cross-study synthesis. Even a coherent manuscript can contain formally stated aims, hypotheses or novelty claims that need reconciliation with the actual research.
+
+| Field | Question it answers |
+| --- | --- |
+| Research Aim | What scientific question do we ultimately want to answer, and what understanding should the work deliver? |
+| Research Object | What phenomenon, activity or system do we study? |
+| Research Subject | Which relationships, regularities or mechanisms within that object do we investigate? |
+| Scientific Hypothesis | What proposition will the reasoning or evidence test? |
+| Research Tasks | Which specific research questions must we resolve to fulfil the aim? |
+| Scientific Results | What did the research establish, including null and contrary results? |
+| Scientific Novelty | What knowledge do those results add relative to the closest existing research? |
+| Core Proposition | What important idea do the findings and mechanisms establish together? |
+| Conclusion | How far does the completed argument deepen that idea, and what can readers now judge? |
+
+## Establish the work's records
+
+Locate the existing work directory and stable work ID. Use its applicable discipline, institutional and venue profiles. Start from the current source versions and the author's actual decisions. Read the standards for the fields in scope. [All 22 fields and templates](academic-fields/INDEX.md)
+
+- In an authorized setup, use the [blank template set](../assets/academic-records/) to create `ACADEMIC_RECORDS/` inside the private work directory. Keep each field's stable file and use the index to locate the active version. Records can cite canonical material elsewhere in the authorized workspace.
+- Reuse the existing versioned CP, confirmed author brief, frozen protocols, evidence ledgers, formal registration and publication records. `11_CORE_PROPOSITION.md` is a pointer to the [existing approved CP](core-proposition-record.md). The seven-sentence form governs how the proposition is developed. When reusing a canonical record, add its path, version and exact locator. A copy of prose in a manuscript is evidence of what that manuscript says. An author confirmation needs its own source.
+- Separate a sourced finding from how the author chooses to express it. Record the source version, actual evidence or derivation, applicability, current status, material dependencies, candidate versions and the records of decisions. For a finding or model, use the original result, specification or proof. For novelty, identify the closest comparison and the specific new knowledge.
+- Use stable IDs for substantial items within a field, such as `H01` for a hypothesis, `F01` for a finding, `M01` for a mechanism, `N01` for a novelty claim and `P01` for a formal defence provision. A complex item may have its own versioned file, such as `NOVELTY/N01.v001.md`. Link shared evidence and model results from all fields that use them.
+- Unknown material stays unverified. Mark inapplicable formal requirements with a reason, such as the absence of formal defence provisions in a journal article. A read-only task can locate the relevant sources and report gaps with manuscript locators. Apply the recorded criteria when reproducing a historical review.
+
+## Develop and revise the scientific meaning
+
+At the start, connect the discipline, relevance, object and literature to the problem, aim and subject. Make the tasks resolve the aim and state what evidence can test each hypothesis. As research proceeds, maintain the original hypotheses and test classifications alongside actual results. A rejected hypothesis can support a different interpretation or motivate a new candidate. Record when the new interpretation was developed and preserve the original test, specification and results.
+
+Develop the core proposition and novelty using the findings, mechanisms and closest literature. Explain how a novelty entry differs from a result entry. The result identifies the evidence or derivation and what follows. The novelty identifies the prior understanding and what the finding adds. A defence provision states the precise claim the author will defend and links to its evidence, mechanism and novelty. The conclusion answers the aim and draws the strongest supported inference from the work as a whole. Give theoretical and practical significance in terms of what the research changes in theory or in an identifiable decision.
+
+When scientific meaning changes, record the evidence and the exact old and proposed wording in a separate candidate. Locate potentially affected fields and deliverable passages, then check which would actually change. A changed aim can affect the tasks, the support needed for the conclusions and how the dissertation and slides present the work. A verified contrary finding may make an existing claim unsafe to rely on and change the support for novelty, a defence provision or the CP. Report that consequence and use the existing scientific verification and author-decision process. Retain the prior active record, the rejected results and dated history. Merely improving phrasing leaves the active academic decision in use.
+
+Use the existing authority process to activate substantive changes. Keep author confirmation, scientific support and authorization to rewrite a manuscript in their respective records. Where the author approves a changed CP, update its expression in the abstract before propagating the same argument through authorized downstream revisions.
+
+## Express the same research in different deliverables
+
+Register each current deliverable and its version with the applicable field IDs and actual locators. In a dissertation the introduction establishes the formal fields, the chapters prove or test the claims and the conclusion draws them together. An autoreferat gives the formally required statements and short supporting arguments. A slide deck gives the audience the corresponding claims and evidence at presentation scale. Preserve the applicable institutional format and give each field the level of explanation it needs. Locate slide numbers, headings and paragraphs in the **actual** version.
+
+Compare scientific meaning at those locations. Check the object and subject, research aim, status and direction of each hypothesis, decisive findings, scope of novelty, and strength of each proposition. Verify that apparent contradictions come from actual wording or evidence. Judge expression in the context of the artifact and the intended audience. Record meaningful divergences and their source, with the minimum repair appropriate to the authorized task.
+
+## Work with the index
+
+```sh
+python scripts/academic_records.py init WORK_DIR --work-id ID --profile "Discipline and venue"
+python scripts/academic_records.py check WORK_DIR
+python scripts/academic_records.py impact WORK_DIR RESEARCH_AIM
+```
+
+Use the Skill's script path and the existing work directory. Initialization fills missing template files and keeps existing content. The JSON index stores identifiers, version metadata, source locators and deliverable locations. Put academic wording in the associated record or its canonical source. Use work-relative paths for files within the work. For a file elsewhere in the authorized local workspace, record its exact path and pass that source folder with `--allow-root` to `check` or `impact`.
+
+Each field has its stable record path and dependency IDs. An `active` source records its path, version, SHA-256 and source locator. A `confirmed` record includes its approval reference. Use `verified` for established scientific or formal source records where a separate approval of wording does not apply. Track `candidate` and `unverified` entries without making them active. Give `not_applicable` a reason. Record candidate and historical versions in the field's record. For `CORE_PROPOSITION`, point to the separate confirmed version and approval.
+
+Each deliverable entry identifies its `kind` (`manuscript`, `dissertation`, `autoreferat` or `presentation`), `path`, `version`, and `fields` mapping stable field IDs to location lists. Add its SHA-256 when the exact artifact has been pinned. For example, an aim can occur in the dissertation's Introduction under Research Aim, a named autoreferat section and one or more actual slides. [Index template](../assets/academic-records/INDEX.json)
+
+`check` reports record integrity and source drift. `impact` follows dependencies to potentially affected fields and registered passages. Run `impact` without field IDs to start from missing or changed active-source files. Its `impact_basis` distinguishes selected fields from file drift. A person or Agent judges whether changed bytes alter scientific meaning and whether the evidence supports the claims. The tools leave these judgments and existing approvals in their source records.

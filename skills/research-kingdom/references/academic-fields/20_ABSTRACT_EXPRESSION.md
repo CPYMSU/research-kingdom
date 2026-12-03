@@ -1,0 +1,31 @@
+# Abstract and Cross-output Expression
+
+**Russian field label** Аннотация, автореферат и презентация
+
+## Academic function
+
+Carry the same research claims across the dissertation, formal dissertation summary and presentation at the level that serves each audience.
+
+## How to write it
+
+Write the short abstract as the publishable expression of the approved core proposition. For an author who uses number-free abstracts, express the decisive finding, mechanism and scope in words and anchor exact values in the main text, tables or appendix. Use the applicable institutional headings for an autoreferat and express the distinct academic purpose of each formal field. On slides, use the time, format and visual evidence to make the central reasoning legible. Carry the relevant conditions, comparison and strength of evidence through every condensed or translated form. Give each approved record a precise section, page or slide locator in each version where it appears.
+
+## Review questions
+
+- Which active record and evidence support each academic claim on each output?
+- Did a shortened or translated passage change the object, comparator, status of a test, or strength of an inference?
+- Does each carrier do its own communicative work under the applicable template?
+
+## Permanent record
+
+Store a mapping from field or claim ID and record version to document type, version, language and exact locator. Add a table row or bullet locator where the claim needs that precision. Note verified semantic agreement and specific discrepancies. Link source figures, translation decisions and format requirements.
+
+## Example
+
+**Needs revision** A slide calls a descriptive delivery comparison the causal effect of contractor diversity.
+
+**Stronger** The dissertation supplies order counts and comparators. The formal summary reports the same observed difference and scope under the relevant defence provision. A slide shows those groups and states that the observed orders with independent fulfilment completed more often.
+
+## Related fields and uses
+
+Use the [CP](11_CORE_PROPOSITION.md), [findings](14_SCIENTIFIC_RESULTS.md), [provisions](16_DEFENCE_PROVISIONS.md), [argument](19_ARGUMENT_STRUCTURE.md) and [formal support](22_FORMAL_SUPPORT.md) for each carrier.

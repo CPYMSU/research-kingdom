@@ -1,10 +1,10 @@
 ---
 name: research-kingdom
-description: Coordinate specialist Agents for peer review, research output quality, manuscript comparisons, academic language, and submission or defense readiness. Use for an independent qualitative review of a research deliverable, discipline calibration, or publication and research record audits.
+description: Coordinate research identity records, specialist peer review, manuscript comparisons, academic language, and submission or defense readiness. Use to develop or audit academic fields across a paper, dissertation and presentation, or to run qualitative evaluation, discipline calibration or research governance.
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.3.1"
+  version: "1.4.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -23,6 +23,8 @@ Identify the requested outcome and the work's stable ID, manuscript version, dis
 For every current full-paper evaluation or writing task, start with the paper's [standalone core proposition record](references/core-proposition-record.md). Pin the exact author-confirmed version. If it is missing, use the manuscript and research evidence to develop a candidate and present its exact wording for author confirmation. Experiments and evidence checks can refine provisional propositions. Only the author approves the initial or replacement version. Every sentence in the manuscript serves the confirmed proposition.
 
 Use the [seven-sentence structure](references/core-proposition-record.md#seven-sentence-core-proposition) for new core propositions in papers, theses and cross-study syntheses. Develop one continuous argument from the economic idea and observed contrast through the approach, evidence, mechanism, theoretical inference and practical insight. When reviewing the proposition, assess each sentence's substance, explanation, evidence and connection to the developing argument.
+
+For a new research plan, full-work review or substantive revision, use the [Research Identity Records](references/academic-records.md) and read the applicable [Academic Writing Standards](references/academic-fields/INDEX.md). An aim states the understanding sought, an object identifies the studied phenomenon, a subject names its relevant relationships, and a hypothesis states what will be tested. Tasks resolve the aim, results state what was established, novelty compares that knowledge with the closest scholarship, the core proposition integrates the findings, and the conclusion deepens their joint implication. Use the work's versions and source records for each field. Compare the dissertation, autoreferat and slides at their actual locations. For a routine language edit, load only the fields that govern the passage. Keep the existing review, approval and revision authority.
 
 - **Manuscript review or draft comparison.** Read [the rubric](references/rubric.md) and the matching [discipline profile](references/discipline-profiles.md). Use the same rubric revision for comparisons. Map each main claim to evidence, boundary conditions, and a precise manuscript or source location.
 - **Discipline calibration.** For a requested new field or specialized scale, run [the calibration workflow](references/discipline-calibration.md) with `research_discipline` before scoring and have a separate council Agent check the draft. Use authoritative classification and external benchmark studies. An approved, frozen profile yields a separate 0–5 discipline assessment. Record institution or venue requirements as a separate readiness profile. Continue a requested universal review if no approved discipline profile is available.
