@@ -4,7 +4,7 @@ description: Coordinate peer review, research identity records, manuscript inter
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.10.1"
+  version: "2.0.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
