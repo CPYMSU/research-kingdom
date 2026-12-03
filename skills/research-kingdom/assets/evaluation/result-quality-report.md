@@ -34,6 +34,8 @@ Compare the closest sources actually inspected and explain the scope of any orig
 
 Give the disposition and the most consequential reason. Say what to preserve, which issue deserves focused development, and what evidence or conceptual comparison would resolve it. Record consequential disagreements, unverified sources and any scientific referral.
 
+For comprehensive Three-Institute Review, append the Advancement Institute's whole-judgment output quality score as a 0–100 integer or NE after stating the judgment. Cite the decisive finding, its verified comparison and the assessed scope that justify the rating. State any provisional coverage. Seal this report before the joint exchange.
+
 ## Source index
 
 | Work or source ID | Applicable version and location | Inspected material | Relevance or open verification |

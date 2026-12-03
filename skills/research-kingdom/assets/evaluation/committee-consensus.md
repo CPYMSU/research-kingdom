@@ -1,4 +1,4 @@
-# Scholarly Taste Committee joint result and Chair's conclusion
+# Institute of Economic Thought & Scholarly Taste · Chair's conclusion
 
 [Work, locked manuscript version and SHA-256, evidence inspected, task authorization and actual dispatch mode]
 
@@ -12,7 +12,7 @@
 
 ## Readers and the subjects of the argument
 
-[Primary and secondary readership and what each gains. Identify the material actors, entities or concepts and how they support the claim. For economics, show how incentives, constraints, choices and interactions shape outcomes and incidence. Specify which links the evidence establishes and which remain conditional or possible.]
+[Primary and secondary readership and what each gains. Identify the material actors, entities or concepts and how they support the claim. For economics, explain the real problem, how actors' information and perceptions differ from the objective conditions, what shapes their choices, and how interactions generate differences in outcomes and incidence. Include indirect effects or new constraints when they matter. Specify the comparison the work supports, the model implications and the unresolved explanations.]
 
 ## Author brief disposition
 
@@ -24,7 +24,7 @@
 
 ## Integrated expression and qualitative disposition
 
-[The manuscript-ready treatment or decision to retain existing prose. Show how the abstract expresses the final CP in full, carries its decisive support and ends with the implication the research establishes. Give the Chair's qualitative READY, TARGETED REVISION, HOLD, or REFRAME with its rationale.]
+[Give the Chair's qualitative READY, TARGETED REVISION, HOLD, or REFRAME with its rationale. For a writing assignment, include the manuscript-ready treatment or the decision to retain existing prose. Show how the abstract expresses the final CP in full, carries its decisive support and ends with the implication the research establishes. For a comprehensive assessment, locate what the locked text enables readers to understand and where a material reasoning step is missing.]
 
 [For prose revisions, keep the focused composing brief, read-only shared style and symbol card, block ownership and finished text locations. Record material evidence, overlap or terminology flags and their dispositions. Note the locations of material conditions or results moved within the document.]
 
@@ -34,4 +34,4 @@
 
 ## Version disposition
 
-[For consultation, deliver the joint report. For authorized writing, identify the newly named output and scope of permission.]
+[For consultation, deliver the joint report. For comprehensive assessment, give the independent whole-judgment taste score as an integer from 0 to 100, or NE when coverage is insufficient. Explain the reason with applicable sources and the assessed scope. Keep the six findings separate and seal this report and score before reading other institutes' judgments. For authorized writing, identify the newly named output and scope of permission.]

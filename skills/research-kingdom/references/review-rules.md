@@ -2,6 +2,12 @@
 
 V2.6 governs evaluation, the Scholarly Taste Committee and output quality review across disciplines. The V2.5 rubric supplies the bundled numerical weights, and the 2026-12-03 evaluation policy supplies the current diagnostics. Record the framework, rubric and applicable discipline profile separately. Reproduce a pinned historical review under its original rules.
 
+## Three institutes
+
+The author retains final research and manuscript authority. The Institute of Scientific Assessment judges reliability and academic contribution. The Institute of Economic Thought & Scholarly Taste judges reasoning and expression and carries out separately authorized creative work. The Institute of Research Advancement judges established findings and knowledge gain. Use the [Three-Institute Review](three-institutes.md) for an explicitly requested comprehensive assessment. All three work read-only on the same locked source and confirmed proposition. Seal each final report and independent score before exchange, then retain the original judgments and consequential disagreements. Keep the academic score, taste score and output quality score separate. Use NE or a scoped provisional judgment where warranted. Scores confer no authority to revise or submit a manuscript, alter a proposition or make a governance decision.
+
+Use [the personnel registry](personnel-registry.json) to match each fictional AI identity to its existing technical role and authority. Confirm real independence from recorded sessions and their inputs.
+
 ## Work order
 
 Set the task scope, discipline, contribution type, deliverable and evidence requirements. Lock the version and the applicable research records. For a current full-paper review or manuscript drafting, establish the exact author-approved core proposition before proceeding. Assign the applicable roles to inspect the locked materials. Integrate their source-linked findings after they respond and verify the retained work before scoring, delivering the report or preparing an authorized manuscript. Use the [Skill entrypoint](../SKILL.md#order-of-work) to choose the matching workflow.

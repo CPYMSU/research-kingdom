@@ -1,4 +1,6 @@
-# Research Output Quality Review Team
+# Institute of Research Advancement
+
+The Institute of Research Advancement runs the Research Output Quality Review Team. Its independent lead judges the knowledge added by established findings. Excellence of expression matters here where it changes the interpretation of a finding or obscures evidence. Attribute the work to the actual AI roles and describe the materials and checks on which the judgments depend.
 
 The author, Scholarly Taste Committee, or reviewing institution may initiate an independent `result-quality-review` of a substantive deliverable. Eligible outputs include a proposition, theory, research conclusion, chapter, paper, portfolio synthesis or committee judgment. Record who initiated the review, its scope, and the intended recipients. Apply existing access and disclosure permissions. Suitable occasions include a new core proposition, a synthesis of several studies, an important thesis chapter, preparation for submission, and a concern about the quality of a deliverable. Ordinary editing, formula corrections and routine version updates stay in their own workflows.
 
@@ -35,6 +37,8 @@ Use registered roles or start distinct Agent sessions with the bundled role inst
 | `HOLD_FOR_VERIFICATION` | The judgment depends on a material version, source or research finding still to verify. |
 
 Ground every material judgment in a location in the artifact, evidence or literature and say what inference or decision it affects. Discuss completeness, concept accuracy, theoretical depth, integration, disciplinary value, originality, application and expression as they matter to the output. Use the depth needed for the issue. Record coverage gaps and the effect on the disposition. A case run on a short excerpt can establish problems in the excerpt and show the direction of a deeper review. This advisory disposition accompanies the existing V2.6 workflows. Use the [evaluation workflow](agent-reviews.md) for requested academic scoring and the [committee workflow](creative-committee.md) for collective interpretation or writing.
+
+In [comprehensive Three-Institute Review](three-institutes.md), complete this same substantive report before the lead gives an independent whole-judgment output quality score of 0–100 or NE. Give the exact basis and scope and seal it with the report before hearing from the other institutes. Use the score anchors in the charter. A standalone output quality review ends with the qualitative disposition.
 
 When the locked output is a core proposition, use the [seven-sentence review](core-proposition-record.md#seven-sentence-core-proposition). Give a judgment on each sentence and identify the transitions that carry the evidence through the reasoning to the research implication and the judgment it changes.
 

@@ -9,6 +9,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from personnel import assign_identities
+
 PROTOCOL = "research-kingdom/agents/1"
 FRAMEWORK_VERSION = "2.6"
 EVALUATION_POLICY = "MK-V2.5-2026-12-03-L3"
@@ -130,6 +132,7 @@ def plan(profile, readers=None, narrative_profile=None, *, legacy=False, confirm
     if not legacy:
         record["framework_version"] = FRAMEWORK_VERSION
         record["evaluation_policy"] = EVALUATION_POLICY
+        assign_identities(record, assignments.values())
         if profile in FINAL_PROFILES or confirmed_cp is not None or cp_approval is not None:
             record["core_proposition"] = proposition_descriptor(confirmed_cp, cp_approval)
     elif confirmed_cp is not None or cp_approval is not None:
@@ -476,6 +479,7 @@ def quality_plan(deliverables, version, scope, sources=(), missing_sources=(), c
         "lead_handoff": {},
         "report": {},
     }
+    assign_identities(record, record["runs"].values())
     quality_inputs(record, Path.cwd())
     return record
 

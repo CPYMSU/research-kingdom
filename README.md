@@ -12,6 +12,12 @@ The **Academic Writing Standards** teach 22 distinct academic functions, from th
 
 The **V2.6 workflow** starts with scope and evidence, locks the applicable records, assigns specialists, and verifies their handoffs before reporting or authorized writing. The same sequence works for economics, engineering, proof-based and interpretive research. The discipline determines what establishes a claim. Numerical reviews cite the rubric edition alongside the workflow version. [Order of work](skills/research-kingdom/SKILL.md#order-of-work) · [Discipline guidance](skills/research-kingdom/references/discipline-profiles.md)
 
+## Three institutes, one locked manuscript
+
+The **Institute of Scientific Assessment** asks what the evidence establishes. The **Institute of Economic Thought & Scholarly Taste** studies the reasoning and how the paper conveys it. Its economists examine how people form expectations, choose under constraints, and change one another's options. The **Institute of Research Advancement** asks what the findings contribute to existing knowledge.
+
+Ask for a **comprehensive Three-Institute Review** to see all three perspectives. The institutes work on the same draft and confirmed core proposition and seal their judgments independently. The joint report retains three separate assessments and shows where their reasoning diverges. The author decides whether to authorize a new version. The 29 named AI personas include two companion plugin roles. Their fictional academic titles identify research responsibilities. [Three Institutes Charter](skills/research-kingdom/references/three-institutes.md) · [Personnel registry](skills/research-kingdom/references/personnel-registry.json)
+
 Created and maintained by Peiyuan Cai. [Author and research](#author-and-research) · [Review and revision workflow](skills/research-kingdom/SKILL.md)
 
 [![Research Kingdom. Which claim survives peer review? An open-source research council by CPYMSU.](examples/council-challenge.png)](#the-first-case)
@@ -40,6 +46,7 @@ What is one claim your field sees too often, and what evidence would settle it? 
 | Research task | What to provide | What you get |
 | --- | --- | --- |
 | Peer-review a manuscript or assess thesis defense readiness | Draft with figures and tables, plus the thesis abstract or slides when relevant | A core proposition, evidence locations, weighted scores, and unresolved checks |
+| Compare all three institutes' judgments | One locked draft, its author-confirmed core proposition, and applicable evidence | Three read-only judgments and scores, with an evidence-linked account of disagreements |
 | Review academic language and statement validity | An exact manuscript version and its core proposition | Located issues with their effect on the reader, plus language scores or reader checks when requested |
 | Check the originality of a paper or compare draft revisions | The core claim and closest prior work, or two identified manuscript versions | A traceable comparison of prior results and new contributions, or a revision assessment on the same rubric |
 | Calibrate a discipline-specific rubric | Discipline, jurisdiction, degree level and research type | Source-backed 0–5 anchors, external calibration and a proposal for council review and owner approval |

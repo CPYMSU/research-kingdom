@@ -10,6 +10,7 @@ from pathlib import Path
 
 from agent_review import FRAMEWORK_VERSION, descriptor, digest, proposition_descriptor, verify_proposition
 from chair_quotes import manuscript_paragraphs, quote_matches
+from personnel import assign_identities
 
 PROTOCOL = "research-kingdom/creative-committee/5"
 BRIEF_PROTOCOL = "research-kingdom/creative-committee/4"
@@ -33,7 +34,7 @@ CHAIR_DISPOSITIONS = ("READY", "TARGETED REVISION", "HOLD", "REFRAME")
 def plan(source, evidence=(), mode="INDEPENDENT", frozen_protocols=(), author_brief=None, *,
          confirmed_cp=None, cp_approval=None):
     primary = descriptor(source)
-    return {
+    record = {
         "protocol": PROTOCOL,
         "framework_version": FRAMEWORK_VERSION,
         "mode": mode,
@@ -85,6 +86,8 @@ def plan(source, evidence=(), mode="INDEPENDENT", frozen_protocols=(), author_br
             },
         },
     }
+    assign_identities(record, (*record["runs"].values(), record["chair"], record["liaison"]))
+    return record
 
 
 def recorded(value):
