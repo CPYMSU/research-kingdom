@@ -1,6 +1,6 @@
 # Research Kingdom
 
-[Traditional Chinese](README.zh-Hant.md) · [Try a case](#the-first-case) · [Install](#install-the-skill) · [Author and research](#author-and-research) · [Discussions](https://github.com/CPYMSU/research-kingdom/discussions)
+[Traditional Chinese](README.zh-Hant.md) · [Architecture](ARCHITECTURE.md) · [Try a case](#the-first-case) · [Install](#install-the-skill) · [Author and research](#author-and-research) · [Discussions](https://github.com/CPYMSU/research-kingdom/discussions)
 
 **An open-source workflow for doctoral research, peer review and revision.**
 
@@ -17,6 +17,23 @@ The **V2.6 workflow** starts with scope and evidence, locks the relevant records
 The **Institute of Scientific Assessment** asks what the evidence establishes. The **Institute of Economic Thought & Scholarly Taste** studies the reasoning and how the paper conveys it. Its economists examine how people form expectations, choose under constraints, and change one another's options. The **Institute of Research Advancement** asks what the findings contribute to existing knowledge.
 
 Ask for a **comprehensive Three-Institute Review** to see what each institute concludes about the same locked manuscript. Each lead first reads independently, weighs the specialists' evidence and compares the work with relevant primary studies. The joint report preserves each lead's score and disagreements and displays their equal-weight average when all three assessed the work. [Three Institutes Charter](skills/research-kingdom/references/three-institutes.md) · [Personnel registry](skills/research-kingdom/references/personnel-registry.json)
+
+## How the work fits together
+
+```mermaid
+flowchart LR
+    A["Author decision and versioned research records"] --> B["Lock the manuscript, proposition and scope"]
+    B --> C["Independent readings and evidence checks"]
+    C --> D["Three institutes seal their judgments"]
+    D --> E["Joint report retains disagreements"]
+    E --> F{"Author authorizes a revision"}
+    F -->|Yes| G["Chair records decisions and assigns blocks"]
+    F -->|Review only| J["Deliver the report"]
+    G --> H["Integrate and verify a separate new draft"]
+    H -->|A subsequent review| B
+```
+
+The review binds all findings to the same draft. An author-authorized revision turns selected findings into work with named owners and verification checks. A subsequent review can tell whether the change resolved the original finding. The [architecture guide](ARCHITECTURE.md) explains each handoff, its authority, what can run in parallel, and when a result stays open.
 
 Created and maintained by Peiyuan Cai. [Author and research](#author-and-research) · [Review and revision workflow](skills/research-kingdom/SKILL.md)
 

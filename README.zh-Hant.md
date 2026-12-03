@@ -1,6 +1,6 @@
 # 科研王國 Research Kingdom
 
-[English](README.md) · [試審第一案](#科研議會第一案) · [開始試用](#開始試用) · [加入討論](https://github.com/CPYMSU/research-kingdom/discussions)
+[English](README.md) · [完整架構與設計理由](ARCHITECTURE.zh-Hant.md) · [試審第一案](#科研議會第一案) · [開始試用](#開始試用) · [加入討論](https://github.com/CPYMSU/research-kingdom/discussions)
 
 **為博士研究、同行評審與稿件修訂設計的開源流程。**
 
@@ -17,6 +17,8 @@
 **學術評估院**核對證據能建立什麼。**學術品味院**研究同一環境下的人為何有不同預期和選擇，以及他們的決策如何改變彼此的條件。**科研成果院**判斷已建立的發現為既有知識增加了什麼。
 
 指定「三院綜合評估」時，三位院長先各自讀稿，再核對本院專家的獨立解讀，與同領域的最接近研究及代表性高水平原始研究比較。聯席報告保留三份定論、三項分數及分歧。三院都完成同一範圍的評估時，顯示等權平均。重大科學疑點待核驗或未通過時，正式品級暫緩。 [三院章程](skills/research-kingdom/references/three-institutes.md) · [人事名冊](skills/research-kingdom/references/personnel-registry.json)
+
+指定研究和版本後，評審先獨立讀稿並檢查證據，最後合併三院已封存的定論。作者授權修訂時，主席把選定意見轉成有負責人和查核方式的工作。新稿可回到同一條證據鏈檢查當初的問題。 [查看完整流程、權限、例外與設計取捨](ARCHITECTURE.zh-Hant.md)
 
 由 Peiyuan Cai 發起與維護。 [作者與研究方向](README.md#author-and-research) · [評審與修訂流程](skills/research-kingdom/SKILL.md)
 
