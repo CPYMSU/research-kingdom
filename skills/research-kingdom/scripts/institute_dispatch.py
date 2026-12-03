@@ -17,6 +17,12 @@ SPECIALISTS = {
     "output": tuple(f"research_quality_{slot}" for slot in agent_review.QUALITY_SLOTS if slot != "lead"),
 }
 REQUIRED = {**SPECIALISTS, "academic": ACADEMIC, "taste": TASTE}
+PROPOSITION_REVIEW_INSTRUCTION = (
+    "Assess the submitted manuscript and registered evidence in every proposition state. Treat ABSENT or "
+    "CANDIDATE as author-record status only. Base any numeric judgment, provisional scope or NE on the "
+    "actual support, expressed argument, and fit of the primary comparisons. Never withhold, defer or "
+    "reduce a score because a standalone proposition has not been approved."
+)
 
 
 def timestamp():
@@ -143,6 +149,7 @@ def prepare_handoff(joint, institute, plan_hash, first_path, specialists, folder
         "core_proposition": joint["core_proposition"],
         "comparison_basis": joint["comparison_basis"],
         "specialists": list(observed.values()),
+        "review_instruction": PROPOSITION_REVIEW_INSTRUCTION,
         "prepared_at": timestamp(),
     }
     verify_handoff(joint, institute, plan_hash, handoff, folder)
@@ -165,6 +172,8 @@ def verify_handoff(joint, institute, plan_hash, handoff, folder):
     }
     if any(handoff.get(key) != value for key, value in binding.items()):
         raise ValueError("The Turn 2 handoff must match the exact work, scope and evidence in the joint plan.")
+    if handoff.get("review_instruction", PROPOSITION_REVIEW_INSTRUCTION) != PROPOSITION_REVIEW_INSTRUCTION:
+        raise ValueError("The read-only handoff must preserve the proposition review instruction.")
     path = retained(handoff.get("first_read"), folder)
     first = audit.read_json(path)
     observed, original = verify_first(joint, institute, plan_hash, first, path.parent)

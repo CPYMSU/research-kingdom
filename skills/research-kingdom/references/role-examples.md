@@ -72,9 +72,13 @@ The examples use fictional facts. Where a task refers to the paired bench experi
 
 ## research_creative_core
 
-**Assignment.** Formulate a central proposition for the paired bench experiment.
+**Assignment.** Independently explain why repair access can differ between workshops with equally long contractor lists. After recording the mechanism and deeper implication, study the finished proposition below.
 
-**Example result.** Use the measured directional pattern across the paired runs and the same-apparatus boundary to produce an exact, versioned candidate about comparative bench performance. Explain what further conclusion the current evidence would leave open. Send the candidate for the author's decision.
+**Finished seven-sentence proposition.**
+
+A manufacturer gains a dependable outside option only when a substitute can deliver under the conditions that interrupt its current supply. Two workshops may each list three repair contractors, yet a breakdown can leave one waiting much longer when all its contractors draw on the same pool of certified technicians. We use a stylized scheduling model to compare workshops with equally long contractor lists and identical failure risks, allowing their contractors to reserve either shared or separate technicians. In a modeled rush where the usual crew is occupied, three contracts backed by that crew yield the same earliest repair time as one contract with it, whereas access to a separate available crew can bring the repair forward. Workshop managers compare the earliest times at which contractors can actually repair their equipment, and contractors that depend on the occupied crew must all wait for the job already underway to finish. Where switching costs are small and the alternative crew can service the equipment, securing independent staffing from an existing contractor can improve continuity while the supplier list stays the same. A procurement manager can therefore assess continuity by checking which services would remain deliverable when the usual crew is occupied and direct the budget toward capacity that would actually shorten a stoppage.
+
+The fifth sentence identifies the shared constraint on actual delivery. The sixth derives what managers can change under feasible substitution. The seventh uses that inference to change procurement. See the [full bilingual example and notes](core-proposition-writing-example.md).
 
 ## research_creative_abstract
 

@@ -547,6 +547,8 @@ class InstituteReviewTests(unittest.TestCase):
         second = self.cli("prepare-turn-2", self.joint, "academic", "--first-read", out,
                           "--out", self.folder / "handoff.json")
         self.assertEqual(second["core_proposition"], plan["core_proposition"])
+        self.assertIn("CANDIDATE as author-record status only", second["review_instruction"])
+        self.assertIn("Never withhold, defer or", second["review_instruction"])
 
     def test_native_turn2_needs_same_run_and_exact_raw_specialist_material(self):
         self.native_plan()

@@ -21,7 +21,7 @@ When reviewing a core proposition, go sentence by sentence. Explain the intellec
 ## Establish and confirm the version
 
 1. At intake, record the proposition status as approved, candidate or absent. When a confirmed CP applies, preserve its exact path, version, SHA-256 and approval reference. Give it to the leads after their independent readings.
-2. In read-only review, reconstruct the actual manuscript claim and the strongest proposition the evidence can support. Compare the two with any available confirmed CP and locate the differences. A manuscript-only claim, an unapproved candidate and a finding the reviewers discover each retain their own status. The assessment proceeds with the available evidence.
+2. In read-only review, reconstruct the actual manuscript claim and the strongest proposition the evidence can support. Compare the two with any available confirmed CP and locate the differences. A manuscript-only claim, an unapproved candidate and a finding the reviewers discover each retain their own status. Assess the manuscript and available evidence in every status. The absence of approval for a standalone file never lowers or defers a review score.
 3. For a new manuscript or authorized revision, ask the author to confirm the exact proposed version before drafting the manuscript around it. Keep that decision and permission to change the manuscript as separate records. The proposition's scientific support comes from the evidence.
 
 ## From independent understanding to formal composition
