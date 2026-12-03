@@ -37,6 +37,8 @@
 
 語言與論證評審以段落或完整論證單元為範圍，找出會影響讀者理解的指代、證據或推理問題。歷史評審依照原先鎖定的規則重現。 [語言與論證規則](skills/research-kingdom/references/language.md) · [表述有效性](skills/research-kingdom/references/statement-validity.md)
 
+在支援段落覆核的 Bonfire 專案中，Codex 或 Claude Code 先記錄自己的判斷，再與 BonfireAi 逐段對照。每段留下採用、修後採用或保留原文的理由。主席可直接檢查影響推論的分歧。 [段落交叉覆核](skills/research-kingdom/references/paragraph-comparison.md)
+
 V2.5 正式版把評估與創作分開。評估員唯讀核查、評分並交付證據和診斷。L 分數、Q／W、逐句檢查與讀者測試按需要使用。科學真實性與原學術評分規則繼續適用。 [評估權限](AGENTS.md) · [診斷記錄](skills/research-kingdom/references/records.md#current-language-diagnostics)
 
 V2.6 品味委員會由七位專家提供合議成果，再由獨立主席作全文學術定論。主席判斷讀者獲得了甚麼新認知、經濟主體如何互動，以及哪些表達值得保留或補強。六項二元指標摘要主席的判斷。取得改稿授權後，可將主席統合的表達另存新版本。 [委員會流程](skills/research-kingdom/references/creative-committee.md) · [主席 AGENTS.md](skills/research-kingdom/references/chair/AGENTS.md)

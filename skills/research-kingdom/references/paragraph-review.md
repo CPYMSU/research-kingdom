@@ -26,6 +26,8 @@ Return the completed text in the assigned working block. Give the Chair a single
 
 The Chair resolves flagged decisions, coordinates the coverage and checks affected joins and consequential claims in the integrated draft. The Model specialist verifies notation dependencies when needed. Local wording remains the assigned editor's decision.
 
+For a requested BonfireAi cross-check, use the [paragraph comparison record](paragraph-comparison.md) for every in-scope paragraph. The assigned terminal editor seals its own reading and decides which text to hand off after comparison. Send unresolved shared decisions through the same flags.
+
 ## Read the whole argument unit
 
 In a full-scope pass, walk through the in-scope paragraphs in order. For a long manuscript, assign coherent sections to the existing Agents, with the argument that precedes and follows each section. Reconcile coverage by section and read the joins across assignments. Check the first introduction of a concept in each independently read document, including a companion summary or autoreferat. Use the stated scope for an excerpt or representative sample. Identify what was actually read.

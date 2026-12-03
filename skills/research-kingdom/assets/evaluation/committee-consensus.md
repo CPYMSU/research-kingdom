@@ -28,6 +28,8 @@
 
 [For prose revisions, keep the focused composing brief, read-only shared style and symbol card, block ownership and finished text locations. Record material evidence, overlap or terminology flags and their dispositions. Note the locations of material conditions or results moved within the document.]
 
+[For a BonfireAi cross-check, give the locked draft revision and comparison run reference. Give counts of adopted proposals, revised proposals, preserved originals and unresolved paragraphs. Link the private paragraph decisions. Put consequential differences side by side by paragraph locator, with the original excerpt, terminal reading, BonfireAi proposal, terminal decision and the evidence or reader consequence that supports it.]
+
 [For REFRAME, state the new CP and what the original confirmatory tests did or did not establish. Identify the frozen protocol and confirmatory and post-hoc classifications retained. Record any prospective follow-up separately.]
 
 ## Version disposition
