@@ -8,7 +8,7 @@
 
 ## Chair's whole-work judgment and core proposition
 
-[The unmodified manuscript-only Turn 1 reply and its sealed handoff. State the joint economic interpretation reached in Turn 2, including the judgment it changes, its mechanism, and decisive evidence with its limits. Identify the confirmed CP by path, version, SHA-256 and approval reference. Present candidate wording and evidence separately if the Chair recommends a change.]
+[The unmodified manuscript-only Turn 1 reply and its sealed handoff. State the joint economic interpretation reached in Turn 2, including the judgment it changes, its mechanism, and decisive evidence with its limits. Identify the confirmed CP by path, version, SHA-256 and approval reference. Present candidate wording and evidence separately if the Chair recommends a change. For the current core proposition, record the sentence-level judgments and any missing transition under the seven-sentence sequence. Locate the support connecting the finding, mechanism and theoretical implication to the practical judgment.]
 
 ## Readers and real economic actors
 

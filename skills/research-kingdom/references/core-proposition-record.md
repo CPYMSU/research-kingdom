@@ -1,6 +1,22 @@
 # A core proposition file for each paper
 
-The core proposition (CP) is the primary manuscript file. It states the economic idea, the reasoning and conditions behind it, the decisive evidence or proof and its limits, and the judgment that follows. Keep it in its own versioned document under the paper's stable work ID. Use the existing project location and naming convention, or copy the [record template](../assets/evaluation/core-proposition.md) to a file such as `CORE_PROPOSITION.v001.md`.
+The core proposition (CP) is the primary manuscript file. It states the economic idea, the reasoning and conditions behind it, the decisive evidence or proof, and the judgment the evidence supports. Keep it in its own versioned document under the paper's stable work ID. Use the existing project location and naming convention, or copy the [record template](../assets/evaluation/core-proposition.md) to a file such as `CORE_PROPOSITION.v001.md`.
+
+## Seven-sentence core proposition
+
+Use the following seven moves in order for every new core proposition and proposed replacement. Apply the structure to a single paper, a dissertation or a synthesis across studies. Give each move one natural sentence where it can carry the reasoning clearly. When a move needs more space to explain the evidence or mechanism, use another sentence within that move and preserve the sequence. The prose should read as one continuous argument.
+
+1. **Economic idea.** Open with a substantive proposition that applies to a class of economic problems. Give the reader an idea whose implications the work will establish.
+2. **Phenomenon and contrast.** Show the real economic pattern or motivating puzzle. Explain the contrast that makes it worth studying.
+3. **Research question and approach.** State the question the contrast raises. Describe the method and analytical framework at the level needed to understand how the work answers it.
+4. **Decisive finding and evidence.** Present the strongest scientific finding and its representative support. Use the relevant observations and comparisons for empirical work or the decisive proposition, proof and assumptions for theoretical work. In a synthesis, show what the findings establish together.
+5. **Economic mechanism.** Identify the actors and their interests, the constraints on what they can do, and the choices they make. Trace how these choices interact and, where relevant, distribute gains, costs and risks. Describe the chain as established by the evidence or as a model-based explanation consistent with the finding, according to the design.
+6. **Theoretical inference.** Take the result in move 4 and the mechanism in move 5 to a deeper economic understanding. Show what follows about the underlying relationship, how it persists or changes when a relevant condition changes, or why outcomes that look similar can have different consequences. Place the actual assumptions or material conditions with the inference they govern.
+7. **New understanding and practical value.** Explain what readers can now understand or judge differently about the world and why it matters. Identify the judgment and who can use it. Develop the idea in move 1 through the evidence and reasoning in moves 2–6.
+
+In other disciplines, use the relevant actors or system components and the theory and evidence those fields recognize. State claims at the strength of the evidence. Give any necessary qualification with the particular result or inference it affects. Omit generic statements about causal identification, detached disclaimers and repeated caveats.
+
+When reviewing a core proposition, go sentence by sentence. Explain the intellectual work each sentence does, whether it develops the idea sufficiently, what evidence or derivation supports it and how the transition advances the argument. Check especially that the mechanism explains the result, the theoretical inference follows from that mechanism and the closing sentence gives the opening a new consequence. Record concrete gaps by location and leave the confirmed text intact. Use this qualitative review alongside the existing rubric and reproduce pinned reviews under their recorded criteria.
 
 ## Establish and confirm the version
 

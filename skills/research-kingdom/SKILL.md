@@ -4,7 +4,7 @@ description: Coordinate specialist Agents for peer review, research output quali
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.3.0"
+  version: "1.3.1"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -21,6 +21,8 @@ Use the Skill's bundled rubric for new reviews. If the workspace explicitly adop
 Identify the requested outcome and the work's stable ID, manuscript version, discipline, and contribution type. Record the materials actually inspected. A new title, draft, translation, poster, or slide deck can belong to the same work. Resolve identity from evidence before creating another entry.
 
 For every current full-paper evaluation or writing task, start with the paper's [standalone core proposition record](references/core-proposition-record.md). Pin the exact author-confirmed version. If it is missing, use the manuscript and research evidence to develop a candidate and present its exact wording for author confirmation. Experiments and evidence checks can refine provisional propositions. Only the author approves the initial or replacement version. Every sentence in the manuscript serves the confirmed proposition.
+
+Use the [seven-sentence structure](references/core-proposition-record.md#seven-sentence-core-proposition) for new core propositions in papers, theses and cross-study syntheses. Develop one continuous argument from the economic idea and observed contrast through the approach, evidence, mechanism, theoretical inference and practical insight. When reviewing the proposition, assess each sentence's substance, explanation, evidence and connection to the developing argument.
 
 - **Manuscript review or draft comparison.** Read [the rubric](references/rubric.md) and the matching [discipline profile](references/discipline-profiles.md). Use the same rubric revision for comparisons. Map each main claim to evidence, boundary conditions, and a precise manuscript or source location.
 - **Discipline calibration.** For a requested new field or specialized scale, run [the calibration workflow](references/discipline-calibration.md) with `research_discipline` before scoring and have a separate council Agent check the draft. Use authoritative classification and external benchmark studies. An approved, frozen profile yields a separate 0–5 discipline assessment. Record institution or venue requirements as a separate readiness profile. Continue a requested universal review if no approved discipline profile is available.

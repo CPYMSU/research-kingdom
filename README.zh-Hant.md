@@ -33,7 +33,7 @@
 
 ## 怎麼評審
 
-全文評審先用一段核心論點連結立論、方法、證據、機制、邊界和價值。六項完整性查核各附證據位置或缺項理由。原創性再與最接近的文獻逐項比較，分數依既有權重計算。缺少證據的項目標記 NE。[核心論點規則](skills/research-kingdom/references/rubric.md#core-proposition-v22)
+單篇論文、博士論文與跨研究綜合都以七句式建立核心論點。從經濟學思想與現實反差切入，經方法、證據與主體行為推向更深的理論認識，最後交代讀者能改變什麼經濟判斷。逐句審查思想、表達、證據及前後推理。原創性與既有權重依評分規則處理。 [七句式核心論點](skills/research-kingdom/references/core-proposition-record.md#seven-sentence-core-proposition)
 
 語言與論證評審以段落或完整論證單元為範圍，找出會影響讀者理解的指代、證據或推理問題。歷史評審依照原先鎖定的規則重現。 [語言與論證規則](skills/research-kingdom/references/language.md) · [表述有效性](skills/research-kingdom/references/statement-validity.md)
 

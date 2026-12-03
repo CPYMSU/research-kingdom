@@ -36,6 +36,8 @@ Use registered roles or start distinct Agent sessions with the bundled role inst
 
 Ground every material judgment in a location in the artifact, evidence or literature and say what inference or decision it affects. Discuss completeness, concept accuracy, theoretical depth, integration, disciplinary value, originality, real-world explanation and expression as they matter to the output. Use the depth needed for the issue. Record coverage gaps and the effect on the disposition. A case run on a short excerpt can establish problems in the excerpt and show the direction of a deeper review. This workflow adds no score or approval gate.
 
+When the locked output is a core proposition, use the [seven-sentence review](core-proposition-record.md#seven-sentence-core-proposition). Give a judgment on each sentence and identify the transitions that carry the evidence through the mechanism to a theoretical inference and a practical judgment.
+
 ## Optional run record
 
 Use the quality commands in `scripts/agent_review.py` to retain the output hash, exact first read, actual Agent replies and report in a private work area. The coordinator executes the assignments with the host's tools. The verifier checks file identity and recorded workflow facts. The lead and the specialists evaluate the research.

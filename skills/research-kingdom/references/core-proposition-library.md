@@ -4,17 +4,9 @@ Read this library after forming an independent interpretation of the manuscript.
 
 When the author provides a project library or has the optional `mk-core-proposition-library` Skill installed, use its authorized MK examples as direct references for the author's writing preferences. Start with the author-approved example when relevant. Use the published research cases below to learn how other fields handle a claim, a mechanism and the limits of evidence. Keep private examples within the author's authorized workspace.
 
-## Seven possible moves in a core argument
+## Use the seven-sentence structure
 
-1. State the economic idea in terms the intended reader can use.
-2. Show the tension the idea resolves or the distinction it makes consequential.
-3. Explain the study's approach at the level needed to understand the contribution.
-4. Use the decisive result. A theoretical paper can use the proven proposition and its assumptions. An empirical paper can use the relevant comparison, magnitude and uncertainty. Keep simulations, illustrations and observations identifiable in the prose.
-5. Explain whose choices and constraints could produce the outcome. Calibrate the mechanism to what the paper establishes.
-6. State the conditions that determine the reach or strength of the inference.
-7. Show what the reader now understands or can judge differently.
-
-These moves can be combined, reordered or expanded. Use the ones that earn their place in the paper's argument. This is a contemporary writing aid derived from the author's examples. The historical CP01–CP06 assessment criteria serve their own purpose in a pinned review. The abstract is the current paper's proposition in publishable form. Express it through the evidence and the economics, with a structure and voice suited to the reader. Follow the author's convention on numerical detail. In a number-free abstract, learn from how the examples connect premise, evidence and economic meaning, and express the comparison in words.
+Apply the [seven-sentence core proposition](core-proposition-record.md#seven-sentence-core-proposition) in order when developing new work or a candidate revision. Read each example for how it connects an economic contrast, representative evidence, actor decisions, theoretical inference and practical significance. The examples retain their recorded versions. For the abstract, express the same proposition and the same line of reasoning in publishable prose. Follow the author's convention on numerical detail. In a number-free abstract, express the decisive comparison in words.
 
 ## Published research examples
 
