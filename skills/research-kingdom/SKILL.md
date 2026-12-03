@@ -4,7 +4,7 @@ description: Coordinate peer review, research identity records, manuscript inter
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.8.2"
+  version: "1.9.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -25,7 +25,7 @@ The [three institutes](references/three-institutes.md) answer distinct questions
 
 ## Choose the mode
 
-- **Comprehensive Three-Institute Review (三院綜合評估).** Use the [three-institute workflow](references/three-institutes.md) for a current overall numeric review or a request for all three perspectives. Each lead compares closest and field-leading primary research, gives an independent report and score or NE, and seals it before exchange. Show each score and the available equal-weight average. Hold the grade for material scientific defects or unresolved questions. The Taste Institute participates in this review through the read-only committee. Manuscript writing requires separate authorization.
+- **Comprehensive Three-Institute Review (三院綜合評估).** Lock the [comparison basis and indispensable evidence](references/score-comparability.md) before judging. Each lead compares a materially matched closest primary work and a relevant exemplary study, gives an independent report and score or NE, and seals it before exchange. Show the scores with their comparison basis and the eligible equal-weight average. Missing or unverified indispensable evidence leaves the academic judgment provisional or NE. Reserve a separately scored peer review for an explicit request. [Three-institute workflow](references/three-institutes.md)
 - **Evaluation, comparison or scoring (評估、評審、審稿、打分、答辯).** Use read-only [Agent review profiles](references/agent-reviews.md) for evidence-led interpretations. Prepare current academic workflows with `agent_review.py plan --interpretation-only`, and use `check PLAN --inputs-only` before dispatch for a full paper. Scoped reviews use the relevant roles. An explicitly requested single-institute score belongs to its lead; only pinned historical reviews use the previous weighted scoring procedure.
 - **Collective interpretation, a revision plan or manuscript writing.** Use the [Scholarly Taste Committee](references/creative-committee.md) with the Chair, seven experts and Author Requirements Liaison. Record the isolated first reading before the joint handoff. The verifier checks the authorized new-file path when manuscript writing was requested.
 - **Completed-output quality review (成果質量覆核).** Use the [independent six-role team](references/result-quality-review.md) when the author, committee or reviewing institution requests a deep check of a locked result or candidate. Preserve the lead's source-only reading before specialist findings. Deliver the evidence-linked judgment within the requested scope.
@@ -92,6 +92,6 @@ Deliver the joint result in an interpretation-only task. With explicit revision 
 
 Use the [evaluation dispatch record](references/agent-reviews.md) for assessment and the [committee plan](references/creative-committee.md#keep-the-source-and-new-version-separate) for the Chair, seven experts and liaison. The coordinator launches the assignments using the host's delegation tools. Use named roles when they match this Skill's bundled `agents/` definitions. If role names are unavailable or registered instructions are stale or unverified, start separate sessions with the bundled role instructions and the Skill directory as the reference root. Launch an isolated reader if that diagnostic is selected. Disclose shared-runtime specialist work and keep the Chair's independent reading and later conclusion in their own records.
 
-Give each Agent its personnel card and its existing role instructions. Use `personnel.py card PLAN SLOT` to prepare the first assignment with its permitted sources. The card identifies the fictional AI persona, institute, expertise, core question, authority and deliverable. Preserve source-only first readings for the Chair and output lead. Keep historical identities for explicitly pinned replays. Determine independence from actual run records and source exposure.
+Give each Agent its canonical English name and academic title, institute, office, role instructions, task scope, authority and expected deliverable. Use `personnel.py card PLAN SLOT` to prepare the assignment. For the scored academic council, use `--first-read` for its manuscript-only intake. Retain independent readings before supplying peer findings or examples. Use `--example-after-first-read` to prepare the [role-specific worked example](references/role-examples.md) for the later handoff. Use that example to understand the role's reasoning and deliverable. Ground the review in the actual work's evidence. Keep historical roles for explicitly pinned replays.
 
 Keep research materials within the user's authorized scope. Read by default and save a new review record only when requested. Seek explicit authorization before editing the source manuscript, publishing material, contacting a venue, changing submission status, or recording a formal appointment. State exactly which computations or proof checks were performed.

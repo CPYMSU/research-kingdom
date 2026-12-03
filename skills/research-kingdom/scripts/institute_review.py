@@ -13,10 +13,23 @@ import committee_review
 from personnel import PERSONNEL_VERSION, identity_card
 
 LEGACY_PROTOCOL = "research-kingdom/three-institute-review/1"
-PROTOCOL = "research-kingdom/three-institute-review/2"
-SEAL_PROTOCOL = "research-kingdom/institute-report-seal/2"
-EXCHANGE_PROTOCOL = "research-kingdom/institute-exchange/2"
+HOLISTIC_PROTOCOL = "research-kingdom/three-institute-review/2"
+PROTOCOL = "research-kingdom/three-institute-review/3"
+SEAL_PROTOCOL = "research-kingdom/institute-report-seal/3"
+EXCHANGE_PROTOCOL = "research-kingdom/institute-exchange/3"
+SEAL_PROTOCOLS = {
+    LEGACY_PROTOCOL: "research-kingdom/institute-report-seal/1",
+    HOLISTIC_PROTOCOL: "research-kingdom/institute-report-seal/2",
+    PROTOCOL: SEAL_PROTOCOL,
+}
+EXCHANGE_PROTOCOLS = {
+    LEGACY_PROTOCOL: "research-kingdom/institute-exchange/1",
+    HOLISTIC_PROTOCOL: "research-kingdom/institute-exchange/2",
+    PROTOCOL: EXCHANGE_PROTOCOL,
+}
 LEAD_JUDGMENT_PROTOCOL = "research-kingdom/institute-lead-judgment/1"
+COMPARISON_LIMIT = "MATCHED_RESEARCH_DESIGN_ONLY"
+EVIDENCE_STATES = ("SUPPORTED", "MISSING", "UNVERIFIED", "CONTRADICTED")
 INSTITUTES = {
     "academic": ("research_council", "academic_score"),
     "taste": ("research_creative_chair", "taste_score"),
@@ -43,8 +56,39 @@ def source_hash(proposition):
     return proposition["source"]["sha256"]
 
 
+def evidence_label(value, field):
+    label = audit.label(value, field)
+    placeholders = {"?", "-", "—", "…", "...", "na", "n/a", "ne", "none", "null", "tbd",
+                    "todo", "unknown", "not applicable", "placeholder"}
+    if label.casefold() in placeholders:
+        raise ValueError(f"{field} must state a substantive value.")
+    return label
+
+
+def comparison_basis(record):
+    record = audit.obj(record, "comparison_basis")
+    basis = {field: evidence_label(record.get(field), f"comparison_basis.{field}")
+             for field in ("field", "design", "claim_scope")}
+    rows = audit.array(record.get("required_evidence"), "comparison_basis.required_evidence")
+    if not rows:
+        raise ValueError("Register at least one indispensable evidence requirement for the assessed claim.")
+    requirements = []
+    ids = set()
+    for row in rows:
+        row = audit.obj(row, "required evidence")
+        requirement = {field: evidence_label(row.get(field), f"required_evidence.{field}")
+                       for field in ("id", "claim", "requirement")}
+        key = requirement["id"].casefold()
+        if key in ids:
+            raise ValueError("Each required evidence ID must be unique.")
+        ids.add(key)
+        requirements.append(requirement)
+    return {**basis, "required_evidence": requirements}
+
+
 def verify_inputs(record, folder):
-    if (record.get("protocol") not in (LEGACY_PROTOCOL, PROTOCOL)
+    protocol = record.get("protocol")
+    if (not isinstance(protocol, str) or protocol not in SEAL_PROTOCOLS
             or record.get("framework_version") != agent_review.FRAMEWORK_VERSION
             or record.get("mode") != "READ_ONLY"):
         raise ValueError("Use a current Three-Institute review plan.")
@@ -55,9 +99,13 @@ def verify_inputs(record, folder):
     if len(files) != len(set(files)):
         raise ValueError("Register each shared source once.")
     agent_review.verify_proposition(record.get("core_proposition"), folder, files)
+    if protocol == PROTOCOL:
+        basis = comparison_basis(record.get("comparison_basis"))
+        if basis != record["comparison_basis"]:
+            raise ValueError("Retain the validated comparison basis in the joint plan.")
 
 
-def plan(source, version, scope, cp, approval, evidence, *, protocol=PROTOCOL):
+def plan(source, version, scope, cp, approval, evidence, *, protocol=PROTOCOL, comparison=None):
     record = {
         "protocol": protocol,
         "framework_version": agent_review.FRAMEWORK_VERSION,
@@ -73,6 +121,10 @@ def plan(source, version, scope, cp, approval, evidence, *, protocol=PROTOCOL):
             for institute, (role, _) in INSTITUTES.items()
         },
     }
+    if protocol == PROTOCOL:
+        record["comparison_basis"] = comparison_basis(comparison)
+    elif comparison is not None:
+        raise ValueError("A historical review retains its original comparison procedure.")
     verify_inputs(record, Path.cwd())
     return record
 
@@ -89,7 +141,7 @@ def verify_workflow(institute, joint, workflow_path, report_hash):
     if institute == "academic":
         if record.get("profile") not in agent_review.FINAL_PROFILES:
             raise ValueError("The academic institute needs a full-work review profile.")
-        if joint["protocol"] == PROTOCOL and record.get("review_mode") != agent_review.INTERPRETATION_ONLY:
+        if joint["protocol"] != LEGACY_PROTOCOL and record.get("review_mode") != agent_review.INTERPRETATION_ONLY:
             raise ValueError("Use an interpretation-only academic workflow for the current lead judgment.")
         result = agent_review.validate(record, folder)
         if result["workflow"] != "COMPLETE":
@@ -143,7 +195,7 @@ def verify_workflow(institute, joint, workflow_path, report_hash):
     if institute == "taste":
         identities.add(record["liaison"]["run_id"].strip())
     used_hashes = set()
-    if joint["protocol"] == PROTOCOL:
+    if joint["protocol"] != LEGACY_PROTOCOL:
         used_hashes.update(item["sha256"] for item in [workflow_source, cp["source"], *evidence])
         used_hashes.update(row["reply"]["sha256"] for row in record["runs"].values())
         used_hashes.add(report_hash)
@@ -180,7 +232,7 @@ def score(institute, state, value, assessment, workflow_path):
     }
 
 
-def lead_comparators(record, *, scored):
+def lead_comparators(record, *, scored, scoped=False, final=False):
     comparisons, coverage = [], set()
     for item in audit.array(record.get("comparators", []), "comparators"):
         item = audit.obj(item, "comparator")
@@ -192,10 +244,43 @@ def lead_comparators(record, *, scored):
             coverage.update(("closest", "benchmark"))
         else:
             coverage.add(kind)
+        if scoped:
+            checked["fit"] = audit.option(item.get("fit"), ("MATCHED", "PARTIAL"), "comparator.fit")
+            checked["fit_reason"] = evidence_label(item.get("fit_reason"), "comparator.fit_reason")
         comparisons.append(checked)
     if scored and not {"closest", "benchmark"}.issubset(coverage):
         raise ValueError("A lead score requires the closest prior work and a relevant exemplary benchmark.")
+    if scoped and final and not any(item["kind"] in ("closest", "both") and item["fit"] == "MATCHED"
+                                    for item in comparisons):
+        raise ValueError("A final score requires a matched closest comparator for the recorded comparison basis.")
     return comparisons
+
+
+def evidence_checks(record, requirements, state, scientific_status):
+    expected = {row["id"] for row in requirements}
+    checks = {}
+    for item in audit.array(record.get("evidence_checks"), "evidence_checks"):
+        item = audit.obj(item, "evidence check")
+        key = evidence_label(item.get("id"), "evidence_check.id")
+        if key not in expected or key in checks:
+            raise ValueError("Supply exactly one evidence check per indispensable requirement in the comparison basis.")
+        checks[key] = {
+            "id": key,
+            "status": audit.option(item.get("status"), EVIDENCE_STATES, "evidence_check.status"),
+            "location": evidence_label(item.get("location"), "evidence_check.location"),
+            "reason": evidence_label(item.get("reason"), "evidence_check.reason"),
+        }
+    if checks.keys() != expected:
+        raise ValueError("Supply exactly one evidence check per indispensable requirement in the comparison basis.")
+    states = {check["status"] for check in checks.values()}
+    if "CONTRADICTED" in states and scientific_status != "FAIL":
+        raise ValueError("Contradicted indispensable evidence requires a scientific FAIL.")
+    if states & {"MISSING", "UNVERIFIED"}:
+        if scientific_status not in ("HOLD", "FAIL"):
+            raise ValueError("Missing or unverified indispensable evidence requires a scientific HOLD or FAIL.")
+        if state == "ASSESSED":
+            raise ValueError("Missing or unverified indispensable evidence requires a provisional score or NE.")
+    return [checks[row["id"]] for row in requirements]
 
 
 def lead_judgment(joint, institute, entry, folder, lead, report_hash, original_first, used_hashes):
@@ -230,13 +315,19 @@ def lead_judgment(joint, institute, entry, folder, lead, report_hash, original_f
             "location": audit.label(scientific.get("location"), "scientific_check.location"),
             "reason": audit.label(scientific.get("reason"), "scientific_check.reason"),
         }
-    return {
+    scoped = joint["protocol"] == PROTOCOL
+    result = {
         "value": value,
         "lead_name": identity_card(INSTITUTES[institute][0])["display_name"],
         "first_read": {"path": str(first), "sha256": first_hash},
-        "comparators": lead_comparators(record, scored=scored),
+        "comparators": lead_comparators(record, scored=scored, scoped=scoped, final=state == "ASSESSED"),
         "scientific_check": scientific,
     }
+    if scoped and institute == "academic":
+        result["evidence_checks"] = evidence_checks(
+            record, joint["comparison_basis"]["required_evidence"], state, scientific["status"],
+        )
+    return result
 
 
 def evaluate_entry(joint, institute, entry, folder):
@@ -265,8 +356,7 @@ def seal(joint_path, institute, workflow, report, basis, coverage, assessment, v
     joint = read(joint_path)
     verify_inputs(joint, joint_path.parent)
     entry = {
-        "protocol": "research-kingdom/institute-report-seal/1" if joint["protocol"] == LEGACY_PROTOCOL
-        else SEAL_PROTOCOL,
+        "protocol": SEAL_PROTOCOLS[joint["protocol"]],
         "plan_sha256": agent_review.digest(joint_path),
         "institute": institute,
         "prior_exposure": "WITHHELD",
@@ -279,7 +369,7 @@ def seal(joint_path, institute, workflow, report, basis, coverage, assessment, v
         "coverage": coverage,
         "sealed_at": timestamp(),
     }
-    if joint["protocol"] == PROTOCOL:
+    if joint["protocol"] != LEGACY_PROTOCOL:
         if judgment is None or assessment is not None:
             raise ValueError("Use --judgment for each lead and reserve --assessment for the historical protocol.")
         entry["lead_judgment"] = agent_review.descriptor(judgment)
@@ -314,7 +404,7 @@ def check(joint_path, seal_paths):
     plan_hash = agent_review.digest(joint_path)
     results, seals = {}, {}
     historical = joint["protocol"] == LEGACY_PROTOCOL
-    seal_protocol = "research-kingdom/institute-report-seal/1" if historical else SEAL_PROTOCOL
+    seal_protocol = SEAL_PROTOCOLS[joint["protocol"]]
     identities, readings = set(), set()
     for seal_path in seal_paths:
         entry = read(seal_path)
@@ -343,7 +433,7 @@ def check(joint_path, seal_paths):
         for institute, (role, key) in INSTITUTES.items()
     }
     result = {
-        "protocol": "research-kingdom/institute-exchange/1" if historical else EXCHANGE_PROTOCOL,
+        "protocol": EXCHANGE_PROTOCOLS[joint["protocol"]],
         "plan_sha256": plan_hash,
         "status": "PENDING" if missing else "READY_FOR_EXCHANGE",
         "pending_institutes": missing,
@@ -352,6 +442,8 @@ def check(joint_path, seal_paths):
     }
     if not historical:
         result["composite"] = combined_judgment(results, missing)
+    if joint["protocol"] == PROTOCOL:
+        result.update(comparison_basis=joint["comparison_basis"], comparison_limit=COMPARISON_LIMIT)
     return result
 
 
@@ -364,6 +456,8 @@ def main():
     prepare.add_argument("--cp-approval", required=True)
     prepare.add_argument("--version", required=True)
     prepare.add_argument("--scope", required=True)
+    prepare.add_argument("--comparison-basis", type=Path, required=True,
+                         help="JSON field, design, claim scope and indispensable evidence requirements")
     prepare.add_argument("--evidence", type=Path, action="append", default=[])
     prepare.add_argument("--out", type=Path, required=True)
     complete = commands.add_parser("seal", help="retain one institute's original report before exchange")
@@ -379,7 +473,7 @@ def main():
     mark.add_argument("--assessment", type=Path, help="academic calculator input for a historical /1 plan")
     mark.add_argument("--score", type=int, help="lead's holistic score from 0 to 100")
     mark.add_argument("--ne", action="store_true", help="insufficient evidence for a score")
-    complete.add_argument("--judgment", type=Path, help="retained lead judgment for a current /2 plan")
+    complete.add_argument("--judgment", type=Path, help="retained lead judgment for a holistic /2 or /3 plan")
     complete.add_argument("--provisional", action="store_true", help="only the stated scope supports the numeric score")
     complete.add_argument("--out", type=Path, required=True)
     verify = commands.add_parser("check", help="verify the three seals and any retained exchange record")
@@ -392,7 +486,8 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "plan":
-            result = plan(args.source, args.version, args.scope, args.confirmed_cp, args.cp_approval, args.evidence)
+            result = plan(args.source, args.version, args.scope, args.confirmed_cp, args.cp_approval,
+                          args.evidence, comparison=read(args.comparison_basis))
         elif args.action == "seal":
             if args.ne and args.provisional:
                 raise ValueError("Use a provisional numeric score or NE.")

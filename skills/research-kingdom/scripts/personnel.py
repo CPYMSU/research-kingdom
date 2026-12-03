@@ -61,11 +61,13 @@ def assign_identities(record, rows):
         row["identity_card"] = identity_card(row["role"])
 
 
-def dispatch_card(record, slot):
+def dispatch_card(record, slot, *, first_read=False, example_after_first_read=False):
     """Project an assignment without passing unrelated replies, scores or blind-reading keys."""
     if record.get("personnel_version") != PERSONNEL_VERSION:
         raise ValueError("Use the personnel edition recorded in the plan.")
     protocol = record.get("protocol", "")
+    if first_read and (protocol != "research-kingdom/agents/1" or slot != "council" or example_after_first_read):
+        raise ValueError("Use --first-read for the academic council's manuscript-only assignment.")
     row = record.get("runs", {}).get(slot)
     phase = "independent specialist reading"
     if protocol == "research-kingdom/agents/1":
@@ -74,8 +76,14 @@ def dispatch_card(record, slot):
         if slot.startswith("reader-"):
             phase = "blind reader"
             inputs = {"sources": record["sources"][:1], "questions": record["questions"]}
-        elif record.get("core_proposition"):
-            inputs["core_proposition"] = record["core_proposition"]["source"]
+        elif first_read:
+            phase = "manuscript-only first reading"
+            inputs = {"sources": record["sources"][:1]}
+        else:
+            if slot == "council":
+                phase = "academic synthesis"
+            if record.get("core_proposition"):
+                inputs["core_proposition"] = record["core_proposition"]["source"]
     elif protocol.startswith("research-kingdom/creative-committee/"):
         mode = f"read-only committee interpretation ({record['mode']})"
         inputs = {"sources": [record["source"]]}
@@ -104,14 +112,32 @@ def dispatch_card(record, slot):
     identity = identity_card(row["role"])
     if row.get("identity_card") != identity:
         raise ValueError(f"The identity for {slot!r} differs from its recorded personnel edition.")
-    return {
+    task = {"authority": "READ_ONLY", "responsibility": identity["mandate"], "deliverable": identity["deliverable"]}
+    if phase in ("manuscript-only first reading", "deliverable-only first reading"):
+        task.update(
+            responsibility="Read the locked work in isolation and reconstruct what it establishes.",
+            deliverable="Retain the original independent reading with the actual run identity.",
+        )
+    card = {
         "slot": slot,
         "task_mode": mode,
         "phase": phase,
         "role_guide": f"agents/{row['role']}.toml",
         "identity_card": identity,
+        "task": task,
         "inputs": inputs,
     }
+    if example_after_first_read:
+        card.update(phase="post-read worked example", inputs={}, example_reference={
+            "path": "references/role-examples.md",
+            "heading": row["role"],
+            "use": "Consult after retaining the original independent reading or initial diagnosis.",
+        })
+        task.update(
+            responsibility="Consult only the assigned role's worked example.",
+            deliverable="Apply the example's reasoning to the already recorded case where appropriate.",
+        )
+    return card
 
 
 def main():
@@ -124,13 +150,17 @@ def main():
     card = commands.add_parser("card", help="prepare the initial assignment for a planned slot")
     card.add_argument("plan", type=Path)
     card.add_argument("slot")
+    phase = card.add_mutually_exclusive_group()
+    phase.add_argument("--first-read", action="store_true", help="restrict the academic council to the manuscript")
+    phase.add_argument("--example-after-first-read", action="store_true", help="return a role example locator only")
     args = parser.parse_args()
     try:
         if args.command == "identity":
             result = identity_card(args.role, args.repo, historical=args.historical)
         else:
             record = json.loads(args.plan.read_text(encoding="utf-8-sig"))
-            result = dispatch_card(record, args.slot)
+            result = dispatch_card(record, args.slot, first_read=args.first_read,
+                                   example_after_first_read=args.example_after_first_read)
     except (KeyError, OSError, ValueError) as error:
         parser.exit(2, f"{parser.prog}: {error}\n")
     print(json.dumps(result, indent=2))

@@ -24,6 +24,8 @@ Give each work a portfolio rank of formal when it has a current confirmed submis
 
 For comparison across versions, keep original review records and show the location of changed evidence. Reuse a stable work ID across papers and versions only when the research contribution remains the same. If different versions support materially different claims, record the relationship and review them distinctly.
 
+Use current scores for direct numerical ordering only when the works have a [materially matched comparison basis](score-comparability.md). If a seat admits different kinds of research, explain the candidates' suitability from their evidence, remit and documented qualifications. Recorded historical assessments remain associated with their original protocols.
+
 ## Optional starter charter
 
 The original metaphor suggests a council for integrity and strategy, plus three houses for ideas, applications, and methods. Teams may add roles for portfolio synthesis, field leadership, and challenges to core evidence. A baseline of 90 for a house lead and 95 for a portfolio lead can preserve meaningful vacancies where the rubric is calibrated. Label these thresholds as local policy and allow teams to use a smaller charter. A vacancy, nomination, or appointment is an internal research-management decision.

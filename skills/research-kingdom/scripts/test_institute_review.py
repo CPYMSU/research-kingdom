@@ -158,11 +158,25 @@ class InstituteReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             joint.check(self.joint, [seal])
 
-    def current_plan(self):
+    def comparison_record(self):
+        return {
+            "field": "Household finance",
+            "design": "Administrative panel with a quasi-experimental comparison",
+            "claim_scope": "Repayment response under a specified adjustment to credit terms",
+            "required_evidence": [
+                {"id": "design", "claim": "Credit terms change repayment",
+                 "requirement": "Document the source of comparable variation in credit terms."},
+                {"id": "sample", "claim": "The response applies to the registered borrower sample",
+                 "requirement": "Provide traceable repayment measurements and sample coverage."},
+            ],
+        }
+
+    def current_plan(self, protocol=joint.PROTOCOL):
         self.joint = self.file("current.json", joint.plan(
             self.source, self.version, self.scope, self.cp, self.approval, [self.evidence],
+            protocol=protocol, comparison=self.comparison_record() if protocol == joint.PROTOCOL else None,
         ))
-        self.assertEqual(joint.read(self.joint)["protocol"], joint.PROTOCOL)
+        self.assertEqual(joint.read(self.joint)["protocol"], protocol)
 
     def current_inputs(self, institute, value, *, science="PASS"):
         if institute == "academic":
@@ -199,6 +213,16 @@ class InstituteReviewTests(unittest.TestCase):
             judgment["scientific_check"] = {
                 "status": science, "location": "Paragraph 1", "reason": "Scientific judgment for the fixture.",
             }
+        if joint.read(self.joint)["protocol"] == joint.PROTOCOL:
+            for comparison in judgment["comparators"]:
+                comparison["fit"] = "MATCHED" if comparison["kind"] == "closest" else "PARTIAL"
+                comparison["fit_reason"] = "The closest study uses the same design on borrower records."
+            if institute == "academic":
+                judgment["evidence_checks"] = [
+                    {"id": row["id"], "status": "SUPPORTED", "location": "Paragraph 1",
+                     "reason": "The fixture documents the relevant sample and design."}
+                    for row in self.comparison_record()["required_evidence"]
+                ]
         return workflow, report, self.file(f"lead-{institute}.json", judgment)
 
     def current_seal(self, institute, value, *, science="PASS", provisional=False):
@@ -217,11 +241,133 @@ class InstituteReviewTests(unittest.TestCase):
         args = (self.joint, *(arg for seal in seals for arg in ("--seal", seal)))
         exchange = self.folder / "current-exchange.json"
         result = self.cli("prepare-exchange", *args, "--out", exchange)
+        self.assertEqual(result["protocol"], joint.EXCHANGE_PROTOCOL)
+        self.assertEqual(result["comparison_basis"], self.comparison_record())
+        self.assertEqual(result["comparison_limit"], "MATCHED_RESEARCH_DESIGN_ONLY")
+        checks = result["scores"]["academic_score"]["evidence_checks"]
+        self.assertEqual([item["id"] for item in checks], ["design", "sample"])
         self.assertEqual([entry["value"] for entry in result["scores"].values()], [88, 94, 83])
         self.assertTrue(all(entry["lead_name"] for entry in result["scores"].values()))
         self.assertEqual(result["composite"], {
             "status": "ASSESSED", "value": 88.33, "raw_score": "265/3", "grade": 3, "scientific_status": "PASS",
         })
+        self.assertEqual(self.cli("check", *args, "--exchange", exchange)["status"], "EXCHANGE_VERIFIED")
+
+    def test_cli_plan_requires_and_locks_a_substantive_comparison_basis(self):
+        record = self.comparison_record()
+        basis = self.file("basis.json", record)
+        path = self.folder / "cli-plan.json"
+        args = ("plan", "--source", self.source, "--version", self.version, "--scope", self.scope,
+                "--confirmed-cp", self.cp, "--cp-approval", self.approval, "--out", path)
+        self.assertIn("--comparison-basis", self.cli(*args, exit_code=2))
+        for changes, error in (
+                ({"field": "N/A"}, "substantive value"),
+                ({"required_evidence": []}, "at least one"),
+                ({"required_evidence": record["required_evidence"] * 2}, "unique")):
+            with self.subTest(changes=changes):
+                self.file(basis.name, {**record, **changes})
+                self.assertIn(error, self.cli(*args, "--comparison-basis", basis, exit_code=2))
+        self.file(basis.name, record)
+        plan = self.cli(*args, "--comparison-basis", basis)
+        self.assertEqual(plan["comparison_basis"], record)
+        self.current_plan()
+        seal = self.current_seal("academic", 88)
+        registered = joint.read(self.joint)
+        registered["comparison_basis"]["claim_scope"] = "A different claim"
+        self.file(self.joint.name, registered)
+        with self.assertRaisesRegex(ValueError, "exact joint plan"):
+            joint.check(self.joint, [seal])
+
+    def test_unavailable_required_evidence_cannot_disappear_into_the_mean(self):
+        self.current_plan()
+        for status in ("MISSING", "UNVERIFIED"):
+            with self.subTest(status=status):
+                workflow, report, path = self.current_inputs("academic", 100, science="HOLD")
+                judgment = joint.read(path)
+                judgment["evidence_checks"][1].update(
+                    status=status, reason="The complete borrower records were unavailable.",
+                )
+                self.file(path.name, judgment)
+                with self.assertRaisesRegex(ValueError, "provisional score or NE"):
+                    self.seal("academic", workflow, report, value=100, judgment=path)
+                judgment["scientific_check"]["status"] = "PASS"
+                self.file(path.name, judgment)
+                with self.assertRaisesRegex(ValueError, "scientific HOLD or FAIL"):
+                    self.seal("academic", workflow, report, value=100, provisional=True, judgment=path)
+                judgment.update(score=None, comparators=[])
+                judgment["scientific_check"]["status"] = "HOLD"
+                self.file(path.name, judgment)
+                seals = [self.seal("academic", workflow, report, ne=True, judgment=path),
+                         self.current_seal("taste", 94), self.current_seal("output", 83)]
+                result = joint.check(self.joint, seals)
+                self.assertEqual(result["scores"]["academic_score"]["evidence_checks"][1]["status"], status)
+                self.assertEqual(result["composite"]["status"], "INCOMPLETE")
+                self.assertEqual(result["composite"]["scientific_status"], "HOLD")
+                self.assertIsNone(result["composite"]["value"])
+                self.assertIsNone(result["composite"]["grade"])
+
+    def test_required_evidence_checks_cannot_be_skipped_or_labeled_inapplicable(self):
+        self.current_plan()
+        workflow, report, path = self.current_inputs("academic", 88)
+        judgment = joint.read(path)
+        checks = judgment["evidence_checks"]
+        for rows, error in (
+                (checks[:1], "exactly one"),
+                (checks[:1] * 2, "exactly one"),
+                ([checks[0], {**checks[1], "status": "N/A"}], "must be one of"),
+                ([checks[0], {**checks[1], "location": "TBD"}], "substantive value")):
+            with self.subTest(rows=rows), self.assertRaisesRegex(ValueError, error):
+                self.file(path.name, {**judgment, "evidence_checks": rows})
+                self.seal("academic", workflow, report, value=88, judgment=path)
+
+    def test_contradicted_required_evidence_holds_grade(self):
+        self.current_plan()
+        workflow, report, path = self.current_inputs("academic", 88, science="HOLD")
+        judgment = joint.read(path)
+        judgment["evidence_checks"][0].update(
+            status="CONTRADICTED", reason="The stated comparison includes borrowers already in arrears.",
+        )
+        self.file(path.name, judgment)
+        with self.assertRaisesRegex(ValueError, "scientific FAIL"):
+            self.seal("academic", workflow, report, value=88, judgment=path)
+        judgment["scientific_check"]["status"] = "FAIL"
+        self.file(path.name, judgment)
+        seals = [self.seal("academic", workflow, report, value=88, judgment=path),
+                 self.current_seal("taste", 94), self.current_seal("output", 83)]
+        result = joint.check(self.joint, seals)["composite"]
+        self.assertEqual(result["status"], "DIAGNOSTIC")
+        self.assertEqual(result["value"], 88.33)
+        self.assertIsNone(result["grade"])
+
+    def test_partial_comparators_only_support_a_provisional_score(self):
+        self.current_plan()
+        workflow, report, path = self.current_inputs("taste", 94)
+        judgment = joint.read(path)
+        judgment["comparators"][0].update(
+            fit="PARTIAL", fit_reason="The field matches, but the contribution is descriptive.",
+        )
+        judgment["comparators"][1].update(
+            fit="MATCHED", fit_reason="The benchmark uses the same credit-term comparison.",
+        )
+        self.file(path.name, judgment)
+        with self.assertRaisesRegex(ValueError, "matched closest comparator"):
+            self.seal("taste", workflow, report, value=94, judgment=path)
+        seal = self.seal("taste", workflow, report, value=94, judgment=path, provisional=True)
+        self.assertEqual(joint.check(self.joint, [seal])["scores"]["taste_score"]["status"], "PROVISIONAL")
+
+    def test_prior_holistic_replay_retains_original_records(self):
+        self.current_plan(joint.HOLISTIC_PROTOCOL)
+        seals = [self.current_seal(kind, score) for kind, score in zip(joint.INSTITUTES, (88, 94, 83))]
+        args = (self.joint, *(arg for seal in seals for arg in ("--seal", seal)))
+        exchange = self.folder / "previous-exchange.json"
+        result = self.cli("prepare-exchange", *args, "--out", exchange)
+        self.assertEqual(joint.read(seals[0])["protocol"], "research-kingdom/institute-report-seal/2")
+        self.assertEqual(result["protocol"], "research-kingdom/institute-exchange/2")
+        self.assertNotIn("comparison_basis", result)
+        self.assertNotIn("comparison_limit", result)
+        self.assertNotIn("evidence_checks", result["scores"]["academic_score"])
+        self.assertNotIn("fit", result["scores"]["academic_score"]["comparators"][0])
+        self.assertEqual(result["composite"]["value"], 88.33)
         self.assertEqual(self.cli("check", *args, "--exchange", exchange)["status"], "EXCHANGE_VERIFIED")
 
     def test_current_missing_ne_and_provisional_never_yield_composite(self):

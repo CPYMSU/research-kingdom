@@ -6,7 +6,9 @@ V2.6 governs evaluation, the Scholarly Taste Committee and output quality review
 
 The author retains final research and manuscript authority. The three institutes use the same locked source and confirmed proposition. Specialists interpret independently. Each lead first reads the manuscript alone, then checks the institute's findings against related primary research and gives a holistic judgment. Seal the three independent reports before exchange. Show their separate scores and, when complete, the equal-weight average. Withhold formal grading for a material unresolved or failed scientific check. Follow the [Three-Institute Review](three-institutes.md).
 
-Use [the personnel registry](personnel-registry.json) to match each fictional AI identity to its existing technical role and authority. Confirm real independence from recorded sessions and their inputs.
+Lock the [score comparison basis](score-comparability.md) before a full numerical assessment. Show the field, research design, claim scope and evidence requirements alongside the scores. Use numeric comparisons only for materially matched assessments. Missing indispensable evidence leaves the academic result provisional or NE and the overall average unavailable. Assess a separate peer numerically only when requested and report exactly what is comparable.
+
+Give every Agent the [recorded fictional identity](personnel-registry.json), academic title, office, task, authority and expected deliverable. Use the [role-specific worked examples](role-examples.md) after the independent reading is retained. Confirm real independence from recorded sessions and their inputs.
 
 ## Work order
 

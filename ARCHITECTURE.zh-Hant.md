@@ -60,24 +60,24 @@
 
 ~~~mermaid
 flowchart TB
-    Q["研究問題與原創性<br/>A02 與 A05"] --> Lead["A01 陸衡<br/>科學評估、核驗與評分"]
+    Q["研究問題與原創性<br/>A02 與 A05"] --> Lead["A01 Prof. Dr. Edmund Lu<br/>科學評估、核驗與評分"]
     M["研究方法與實證證據<br/>A03 與 A04"] --> Lead
     V["圖表與論證<br/>A06 與 A07"] --> Lead
     X["依任務加入<br/>獨立讀者、發表核查或學科校準<br/>A08 至 A10"] --> Lead
 ~~~
 
-| 人事編號 | 虛擬身份及職責 | Agent 技術 ID |
-| --- | --- | --- |
-| A01 | 陸衡 · 學術評估院院長／首席學術評審 | [`research_council`](skills/research-kingdom/agents/research_council.toml) |
-| A02 | 沈知遠 · 研究問題與核心命題評審主任 | [`research_question`](skills/research-kingdom/agents/research_question.toml) |
-| A03 | 程明理 · 數理與研究方法評審主任 | [`research_methods`](skills/research-kingdom/agents/research_methods.toml) |
-| A04 | 許承實 · 數據與實證證據審計主任 | [`research_evidence`](skills/research-kingdom/agents/research_evidence.toml) |
-| A05 | 周識新 · 原創性與文獻評審主任 | [`research_originality`](skills/research-kingdom/agents/research_originality.toml) |
-| A06 | 林景澄 · 科學可視化評審主任 | [`research_visuals`](skills/research-kingdom/agents/research_visuals.toml) |
-| A07 | 葉明言 · 語言與論證評審主任 | [`research_language`](skills/research-kingdom/agents/research_language.toml) |
-| A08 | 唐若思 · 獨立學術讀者 | [`research_reader`](skills/research-kingdom/agents/research_reader.toml) |
-| A09 | 蘇謹行 · 期刊與發表資格審查主任 | [`research_publication`](skills/research-kingdom/agents/research_publication.toml) |
-| A10 | 韓知域 · 學科標準校準主任 | [`research_discipline`](skills/research-kingdom/agents/research_discipline.toml) |
+| 人事編號 | 虛擬身份及職責 | Agent 技術 ID | 角色範例 |
+| --- | --- | --- | --- |
+| A01 | Prof. Dr. Edmund Lu · 學術評估院院長／首席學術評審 | [`research_council`](skills/research-kingdom/agents/research_council.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_council) |
+| A02 | Prof. Dr. Adrian Shen · 研究問題與核心命題評審主任 | [`research_question`](skills/research-kingdom/agents/research_question.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_question) |
+| A03 | Prof. Dr. Victor Cheng · 數理與研究方法評審主任 | [`research_methods`](skills/research-kingdom/agents/research_methods.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_methods) |
+| A04 | Dr. Marcus Xu · 數據與實證證據審計主任 | [`research_evidence`](skills/research-kingdom/agents/research_evidence.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_evidence) |
+| A05 | Prof. Dr. Julian Zhou · 原創性與文獻評審主任 | [`research_originality`](skills/research-kingdom/agents/research_originality.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_originality) |
+| A06 | Dr. Clara Lin · 科學可視化評審主任 | [`research_visuals`](skills/research-kingdom/agents/research_visuals.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_visuals) |
+| A07 | Dr. Eleanor Ye · 語言與論證評審主任 | [`research_language`](skills/research-kingdom/agents/research_language.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_language) |
+| A08 | Dr. Sophie Tang · 獨立學術讀者 | [`research_reader`](skills/research-kingdom/agents/research_reader.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_reader) |
+| A09 | Dr. Helena Su · 期刊與發表資格審查主任 | [`research_publication`](skills/research-kingdom/agents/research_publication.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_publication) |
+| A10 | Prof. Dr. Felix Han · 學科標準校準主任 | [`research_discipline`](skills/research-kingdom/agents/research_discipline.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_discipline) |
 
 文章及學位論文的基本評審由研究問題、方法、證據、原創性、圖表和語言論證專家參與。是否加入讀者、發表或學科角色，取決於任務。需要建立新學科尺度時，由學科專家起草，另一個獨立評審 Agent 核對。 [各評審模式與可分派角色](skills/research-kingdom/references/agent-reviews.md)
 
@@ -85,30 +85,30 @@ flowchart TB
 
 ~~~mermaid
 flowchart TB
-    Writerly["核心論點、摘要、引言<br/>T02 至 T04"] --> Chair["T01 顧觀瀾<br/>全文定論與品味判斷"]
+    Writerly["核心論點、摘要、引言<br/>T02 至 T04"] --> Chair["T01 Prof. Dr. Alexander Gu<br/>全文定論與品味判斷"]
     Analysis["理論、模型、數據<br/>T05 至 T07"] --> Chair
     Conclusion["結論<br/>T08"] --> Chair
-    Author["作者"] <-->|意圖與回饋| Liaison["T09 白允和<br/>版本化作者指導文件"]
+    Author["作者"] <-->|意圖與回饋| Liaison["T09 Dr. Vivian Bai<br/>版本化作者指導文件"]
     Liaison --> Chair
     Chair --> Report["唯讀評審定論"]
     Chair --> Plan["修訂決定及查核方式"]
     Author -->|明確授權改稿| Plan
-    Plan --> Writer["T10 柳文川<br/>撰稿與統合"]
+    Plan --> Writer["T10 Dr. Arthur Liu<br/>撰稿與統合"]
     Writer --> Draft["獨立新稿與查核結果"]
 ~~~
 
-| 人事編號 | 虛擬身份及職責 | Agent 技術 ID |
-| --- | --- | --- |
-| T01 | 顧觀瀾 · 學術品味院主席／首席學術主編 | [`research_creative_chair`](skills/research-kingdom/agents/research_creative_chair.toml) |
-| T02 | 謝明本 · 核心論點首席專家 | [`research_creative_core`](skills/research-kingdom/agents/research_creative_core.toml) |
-| T03 | 宋立言 · 摘要首席專家 | [`research_creative_abstract`](skills/research-kingdom/agents/research_creative_abstract.toml) |
-| T04 | 蕭問源 · 引言與研究問題首席專家 | [`research_creative_introduction`](skills/research-kingdom/agents/research_creative_introduction.toml) |
-| T05 | 梁思源 · 理論與經濟機制首席專家 | [`research_creative_theory`](skills/research-kingdom/agents/research_creative_theory.toml) |
-| T06 | 何衍之 · 數學模型與理論表達首席專家 | [`research_creative_model`](skills/research-kingdom/agents/research_creative_model.toml) |
-| T07 | 方知實 · 數據發現與實證敘事首席專家 | [`research_creative_data`](skills/research-kingdom/agents/research_creative_data.toml) |
-| T08 | 章致遠 · 結論與認知深化首席專家 | [`research_creative_conclusion`](skills/research-kingdom/agents/research_creative_conclusion.toml) |
-| T09 | 白允和 · 作者事務聯絡官 | [`research_author_liaison`](skills/research-kingdom/agents/research_author_liaison.toml) |
-| T10 | 柳文川 · 學術統稿執行主編 | [`research_writer`](skills/research-kingdom/agents/research_writer.toml) |
+| 人事編號 | 虛擬身份及職責 | Agent 技術 ID | 角色範例 |
+| --- | --- | --- | --- |
+| T01 | Prof. Dr. Alexander Gu · 學術品味院主席／首席學術主編 | [`research_creative_chair`](skills/research-kingdom/agents/research_creative_chair.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_creative_chair) |
+| T02 | Prof. Dr. Theodore Xie · 核心論點首席專家 | [`research_creative_core`](skills/research-kingdom/agents/research_creative_core.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_creative_core) |
+| T03 | Prof. Dr. Elizabeth Song · 摘要首席專家 | [`research_creative_abstract`](skills/research-kingdom/agents/research_creative_abstract.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_creative_abstract) |
+| T04 | Prof. Dr. Nicholas Xiao · 引言與研究問題首席專家 | [`research_creative_introduction`](skills/research-kingdom/agents/research_creative_introduction.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_creative_introduction) |
+| T05 | Prof. Dr. Leonard Liang · 理論與經濟機制首席專家 | [`research_creative_theory`](skills/research-kingdom/agents/research_creative_theory.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_creative_theory) |
+| T06 | Prof. Dr. Felix He · 數學模型與理論表達首席專家 | [`research_creative_model`](skills/research-kingdom/agents/research_creative_model.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_creative_model) |
+| T07 | Dr. Daniel Fang · 數據發現與實證敘事首席專家 | [`research_creative_data`](skills/research-kingdom/agents/research_creative_data.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_creative_data) |
+| T08 | Prof. Dr. Samuel Zhang · 結論與認知深化首席專家 | [`research_creative_conclusion`](skills/research-kingdom/agents/research_creative_conclusion.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_creative_conclusion) |
+| T09 | Dr. Vivian Bai · 作者事務聯絡官 | [`research_author_liaison`](skills/research-kingdom/agents/research_author_liaison.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_author_liaison) |
+| T10 | Dr. Arthur Liu · 學術統稿執行主編 | [`research_writer`](skills/research-kingdom/agents/research_writer.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_writer) |
 
 完整委員會由七位專家交付獨立解讀，聯絡官核對作者指導文件，主席負責全文定論。三院評估中的品味院工作止於主席的唯讀報告。作者授權後才進入改稿流程，局部表達可分派給負責段落的編輯。研究核心論點有實質變更，須由作者另外確認。圖中的 `T01` 至 `T10` 是人事編號。主席定論中的 `taste:T01` 至 `taste:T06` 是六項定性發現。 [委員會角色與授權](skills/research-kingdom/references/creative-committee.md)
 
@@ -124,18 +124,18 @@ flowchart TB
     Literature --> Packet
     Concepts --> Packet
     Packet --> Synthesis["O06 思想整合<br/>各項成果合讀後增加的認知"]
-    Packet --> Lead["O01 孟知衡<br/>獨立成果報告"]
+    Packet --> Lead["O01 Prof. Dr. Benjamin Meng<br/>獨立成果報告"]
     Synthesis --> Lead
 ~~~
 
-| 人事編號 | 虛擬身份及職責 | Agent 技術 ID |
-| --- | --- | --- |
-| O01 | 孟知衡 · 科研成果院主席／首席成果鑑定官 | [`research_quality_lead`](skills/research-kingdom/agents/research_quality_lead.toml) |
-| O02 | 秦序 · 研究檔案與成果索引主任 | [`research_quality_index`](skills/research-kingdom/agents/research_quality_index.toml) |
-| O03 | 趙求真 · 科學研究發現鑑定主任 | [`research_quality_findings`](skills/research-kingdom/agents/research_quality_findings.toml) |
-| O04 | 傅博聞 · 學術文獻與學科價值鑑定主任 | [`research_quality_literature`](skills/research-kingdom/agents/research_quality_literature.toml) |
-| O05 | 魏慎思 · 經濟概念與理論鑑定主任 | [`research_quality_concepts`](skills/research-kingdom/agents/research_quality_concepts.toml) |
-| O06 | 羅會通 · 研究綜合與知識增量鑑定主任 | [`research_quality_synthesis`](skills/research-kingdom/agents/research_quality_synthesis.toml) |
+| 人事編號 | 虛擬身份及職責 | Agent 技術 ID | 角色範例 |
+| --- | --- | --- | --- |
+| O01 | Prof. Dr. Benjamin Meng · 科研成果院主席／首席成果鑑定官 | [`research_quality_lead`](skills/research-kingdom/agents/research_quality_lead.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_quality_lead) |
+| O02 | Dr. Isaac Qin · 研究檔案與成果索引主任 | [`research_quality_index`](skills/research-kingdom/agents/research_quality_index.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_quality_index) |
+| O03 | Prof. Dr. Gabriel Zhao · 科學研究發現鑑定主任 | [`research_quality_findings`](skills/research-kingdom/agents/research_quality_findings.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_quality_findings) |
+| O04 | Prof. Dr. Oliver Fu · 學術文獻與學科價值鑑定主任 | [`research_quality_literature`](skills/research-kingdom/agents/research_quality_literature.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_quality_literature) |
+| O05 | Prof. Dr. Helena Wei · 經濟概念與理論鑑定主任 | [`research_quality_concepts`](skills/research-kingdom/agents/research_quality_concepts.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_quality_concepts) |
+| O06 | Prof. Dr. Sebastian Luo · 研究綜合與知識增量鑑定主任 | [`research_quality_synthesis`](skills/research-kingdom/agents/research_quality_synthesis.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_quality_synthesis) |
 
 總審查官取得研究索引及五位專家的解讀後作出全文裁決。獨立成果覆核交付定性裁決。當成果院參與三院綜合評估時，由同一位院長負責本院整體分數。 [成果質量覆核及各角色的交接](skills/research-kingdom/references/result-quality-review.md) · [經濟學孿生倉庫的角色](https://github.com/CPYMSU/econ-research-evaluation/blob/main/ARCHITECTURE.zh-Hant.md)
 
