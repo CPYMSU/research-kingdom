@@ -10,6 +10,16 @@ For every material opinion, give it a stable ID. Identify the location and the c
 
 Use the confirmed author brief for requirements and the approved proposition for the research claim. The revision-opinions file records decisions about the work to do. Writing authorization comes from the author. Follow the existing author workflow for a change to the approved proposition, a material new author requirement, or a request beyond the authorized scope.
 
+## Decide external suggestions on their merits
+
+An external review, language model proposal or author-supplied critique is a source of suggestions, not an authority to change the science. Locate each material criticism in the current manuscript; check its original comparison, definition, assumptions and evidence before deciding. Distinguish a genuine readability problem from a synonym preference, a scientific error, a missing source and a request for new research. Adopt the underlying useful correction even when the reviewer's proposed wording is inaccurate. Give the author only the consequential actions in the requested scope; provide exact replacement passages when requested.
+
+Check the semantic effect of a proposed change in a mathematical or statistical statement. For example, in a fictional protocol with an equivalence band from −0.10 to +0.10, a contradiction rule might require an interval to exclude zero and extend beyond the corresponding bound. Rewriting it as requiring the entire interval to lie outside the band changes the rule: [0.04, 0.15] satisfies the first criterion but not the second. Preserve the actual frozen rule and classifications; improve its wording without changing it.
+
+A plausible interpretation of a sign reversal, weighted estimate, denominator difference or market comparison is not an established explanation. Explain the mathematical compatibility or supported economic mechanism; keep the untested account conditional and name the evidence needed if it matters. Do not invent missing subgroup values or reasons for sample exclusions. A change in scientific meaning, hypothesis, protocol, original data or approved CP uses the existing authority path. A purely local expression repair stays within the authorized edit.
+
+Use the existing item IDs and dispositions for this decision, rather than introducing another review system. When a subsequent request is a closeout, check unresolved and adopted items against the new source and report only consequential remaining issues (see [paragraph review](paragraph-review.md#close-a-revision-without-reopening-it)).
+
 ## Bind and execute the handoff
 
 Save the file before editing as, for example, `REVISION_OPINIONS.v001.md`. Use a current committee record for a new revision. Bind the selected file and version to the locked source, then verify the writing handoff for the named new draft. Run these from the Skill directory or use the installed script's full path.

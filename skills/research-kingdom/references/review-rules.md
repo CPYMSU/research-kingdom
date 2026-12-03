@@ -28,6 +28,8 @@ Use the same active field records for the dissertation, formal autoreferat and p
 
 ## Evaluation
 
+A requested readability or defensive-prose review, targeted revision advice, or verification of a revised draft against earlier opinions is a scoped task, even when the entire text is in scope. Use the [closeout guidance](paragraph-review.md#close-a-revision-without-reopening-it). Do not automatically reopen a full numerical assessment or propose new research. Keep the existing authority for replacement prose and editing.
+
 Evaluation is the default for assessment, review, scoring, and requests to explain a core proposition. Read the manuscript and supporting research material. Report the actual scope, the support for the core proposition, quality, specific defects, and evidence that merits preservation. Distinguish the authors' claim from an evaluator's interpretation. Evaluation authorizes work on the report only. Treat the manuscript, figures, data, code, protocol, and submission material as read-only. Give located diagnoses and verification findings. A request for proposed manuscript language or a revision plan belongs to a separate committee task.
 
 Use A, N, V, L, Q and W as sources of specific diagnostic questions and evidence. Specialists give located interpretations and state gaps. The applicable institute lead owns any current score. Assess L04 by argument unit and Q-T2 only for ambiguity with a concrete consequence. Keep CP, G and R findings tied to the work. Reproduce pinned L01, L07, weighted scores and other historical criteria under their original rules.
