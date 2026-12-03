@@ -2,7 +2,13 @@
 
 [Traditional Chinese](README.zh-Hant.md) · [Try a case](#the-first-case) · [Install](#install-the-skill) · [Author and research](#author-and-research) · [Discussions](https://github.com/CPYMSU/research-kingdom/discussions)
 
-**Which claim survives peer review?** Research Kingdom gives your paper a council of specialist Codex agents. Follow each judgment back to the manuscript, figure, or prior work that supports it. Then use the findings to decide what to revise, verify, or submit. Created and maintained by Peiyuan Cai. [Author and research](#author-and-research)
+**An open-source workflow for doctoral research, peer review and revision.**
+
+A dissertation has to show how a claim follows from its evidence and what would change the conclusion. Research Kingdom brings that discipline to the way research teams work. Reviews are tied to exact manuscript versions. Each finding points to a passage, result or prior study and explains what the author can decide from it and which questions still need evidence.
+
+The system applies separation of concerns to research. Specialist Codex agents examine the evidence, the author controls the core proposition, and an independent Chair coordinates the argument and its revision. Assigned editors can work in parallel within shared terms and evidence limits. When a new draft arrives, the team can revisit an earlier judgment on its original record and see whether the revision resolved it.
+
+Created and maintained by Peiyuan Cai. [Author and research](#author-and-research) · [Review and revision workflow](skills/research-kingdom/SKILL.md)
 
 [![Research Kingdom. Which claim survives peer review? An open-source research council by CPYMSU.](examples/council-challenge.png)](#the-first-case)
 
@@ -30,7 +36,7 @@ What is one claim your field sees too often, and what evidence would settle it? 
 | Research task | What to provide | What you get |
 | --- | --- | --- |
 | Peer-review a manuscript or assess thesis defense readiness | Draft with figures and tables, plus the thesis abstract or slides when relevant | A core proposition, evidence locations, weighted scores, and unresolved checks |
-| Review academic language and statement validity | An exact manuscript version and its core proposition | Passage-level findings, language scores, blocking defects, and any outstanding reader checks |
+| Review academic language and statement validity | An exact manuscript version and its core proposition | Located issues with their effect on the reader, plus language scores or reader checks when requested |
 | Check the originality of a paper or compare draft revisions | The core claim and closest prior work, or two identified manuscript versions | A traceable comparison of prior results and new contributions, or a revision assessment on the same rubric |
 | Calibrate a discipline-specific rubric | Discipline, jurisdiction, degree level and research type | Source-backed 0–5 anchors, external calibration and a proposal for council review and owner approval |
 | Audit submissions and publication stages | Work IDs with versioned submission and publication records | Counts of unique works, verified stages and outstanding confirmations |
@@ -79,11 +85,11 @@ In an existing workspace, named roles can be registered in `.codex/agents/`. A S
 | `research_methods` | Design, assumptions, derivations and alternative explanations |
 | `research_evidence` | Sources, claim support, integrity gates and verification depth |
 | `research_visuals` | Direct inspection of figures, tables and other displays |
-| `research_language` | Sentence meaning, argument progression, claim–evidence links and the statement validity audit |
+| `research_language` | Read-only language diagnosis or assigned prose edits during an authorized revision |
 | `research_reader` | Independent comprehension test on the locked manuscript |
 | `research_publication` | Verified publication stages, versions and duplicates |
 | `research_discipline` | Official field scope, 0–5 anchors and external benchmark calibration |
-| `research_writer` | Integrates the committee's completed work into a separately authorized new version |
+| `research_writer` | Revises assigned manuscript blocks and integrates the committee's work into a separately authorized new version |
 | `research_council` | Final manuscript review, research responsibilities, nominations and open seats |
 | `research_creative_*` | Seven research interpretation and writing roles activated by an explicit committee request |
 | `research_creative_chair` | Separate Chair with final academic authority over interpretation and expression |
