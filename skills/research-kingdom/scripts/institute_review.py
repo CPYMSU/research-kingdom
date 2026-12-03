@@ -4,6 +4,7 @@
 import argparse
 import json
 from datetime import datetime, timezone
+from fractions import Fraction
 from pathlib import Path
 
 import agent_review
@@ -11,9 +12,11 @@ import audit
 import committee_review
 from personnel import PERSONNEL_VERSION, identity_card
 
-PROTOCOL = "research-kingdom/three-institute-review/1"
-SEAL_PROTOCOL = "research-kingdom/institute-report-seal/1"
-EXCHANGE_PROTOCOL = "research-kingdom/institute-exchange/1"
+LEGACY_PROTOCOL = "research-kingdom/three-institute-review/1"
+PROTOCOL = "research-kingdom/three-institute-review/2"
+SEAL_PROTOCOL = "research-kingdom/institute-report-seal/2"
+EXCHANGE_PROTOCOL = "research-kingdom/institute-exchange/2"
+LEAD_JUDGMENT_PROTOCOL = "research-kingdom/institute-lead-judgment/1"
 INSTITUTES = {
     "academic": ("research_council", "academic_score"),
     "taste": ("research_creative_chair", "taste_score"),
@@ -41,7 +44,8 @@ def source_hash(proposition):
 
 
 def verify_inputs(record, folder):
-    if (record.get("protocol") != PROTOCOL or record.get("framework_version") != agent_review.FRAMEWORK_VERSION
+    if (record.get("protocol") not in (LEGACY_PROTOCOL, PROTOCOL)
+            or record.get("framework_version") != agent_review.FRAMEWORK_VERSION
             or record.get("mode") != "READ_ONLY"):
         raise ValueError("Use a current Three-Institute review plan.")
     for field in ("version", "scope"):
@@ -53,9 +57,9 @@ def verify_inputs(record, folder):
     agent_review.verify_proposition(record.get("core_proposition"), folder, files)
 
 
-def plan(source, version, scope, cp, approval, evidence):
+def plan(source, version, scope, cp, approval, evidence, *, protocol=PROTOCOL):
     record = {
-        "protocol": PROTOCOL,
+        "protocol": protocol,
         "framework_version": agent_review.FRAMEWORK_VERSION,
         "personnel_version": PERSONNEL_VERSION,
         "mode": "READ_ONLY",
@@ -81,9 +85,12 @@ def verify_workflow(institute, joint, workflow_path, report_hash):
     primary = joint["source"]["sha256"]
     cp = joint["core_proposition"]
     shared = {item["sha256"] for item in joint["evidence"]}
+    first_read = None
     if institute == "academic":
         if record.get("profile") not in agent_review.FINAL_PROFILES:
             raise ValueError("The academic institute needs a full-work review profile.")
+        if joint["protocol"] == PROTOCOL and record.get("review_mode") != agent_review.INTERPRETATION_ONLY:
+            raise ValueError("Use an interpretation-only academic workflow for the current lead judgment.")
         result = agent_review.validate(record, folder)
         if result["workflow"] != "COMPLETE":
             raise ValueError("Complete the academic workflow. " + " ".join(result["pending"]))
@@ -100,6 +107,7 @@ def verify_workflow(institute, joint, workflow_path, report_hash):
         if result["workflow"] != "COMPLETE" or result["chair_isolation"] != "RECORDED":
             raise ValueError("Complete the isolated committee workflow. " + " ".join(result["pending"]))
         lead = record["chair"]
+        first_read = lead["first_read"]
         workflow_source = record["source"]
         evidence = record["evidence"] + record["frozen_protocols"]
         expected_report = consensus["document"]
@@ -116,6 +124,7 @@ def verify_workflow(institute, joint, workflow_path, report_hash):
         evidence = record["sources"]
         shared.add(source_hash(cp))
         lead = record["runs"]["lead"]
+        first_read = record["lead_first"]["reply"]
         expected_report = record["report"]
 
     if workflow_source["sha256"] != primary:
@@ -133,7 +142,12 @@ def verify_workflow(institute, joint, workflow_path, report_hash):
     identities.add(lead["run_id"].strip())
     if institute == "taste":
         identities.add(record["liaison"]["run_id"].strip())
-    return lead["run_id"].strip(), identities
+    used_hashes = set()
+    if joint["protocol"] == PROTOCOL:
+        used_hashes.update(item["sha256"] for item in [workflow_source, cp["source"], *evidence])
+        used_hashes.update(row["reply"]["sha256"] for row in record["runs"].values())
+        used_hashes.add(report_hash)
+    return lead["run_id"].strip(), identities, first_read, used_hashes
 
 
 def score(institute, state, value, assessment, workflow_path):
@@ -166,6 +180,65 @@ def score(institute, state, value, assessment, workflow_path):
     }
 
 
+def lead_comparators(record, *, scored):
+    comparisons, coverage = [], set()
+    for item in audit.array(record.get("comparators", []), "comparators"):
+        item = audit.obj(item, "comparator")
+        kind = audit.option(item.get("kind"), ("closest", "benchmark", "both"), "comparator.kind")
+        fields = ("reference", "locator", "finding", "comparison")
+        checked = {"kind": kind, **{key: audit.label(item.get(key), f"comparator.{key}") for key in fields}}
+        if kind == "both":
+            checked["justification"] = audit.label(item.get("justification"), "comparator.justification")
+            coverage.update(("closest", "benchmark"))
+        else:
+            coverage.add(kind)
+        comparisons.append(checked)
+    if scored and not {"closest", "benchmark"}.issubset(coverage):
+        raise ValueError("A lead score requires the closest prior work and a relevant exemplary benchmark.")
+    return comparisons
+
+
+def lead_judgment(joint, institute, entry, folder, lead, report_hash, original_first, used_hashes):
+    path, _ = agent_review.quality_file(entry.get("lead_judgment"), folder)
+    record = read(path)
+    if (record.get("protocol") != LEAD_JUDGMENT_PROTOCOL or record.get("lead_run_id") != lead
+            or record.get("source_sha256") != joint["source"]["sha256"]
+            or record.get("report_sha256") != report_hash):
+        raise ValueError("Match the lead judgment to the actual lead run, locked manuscript and original report.")
+    first, first_hash = agent_review.quality_file(record.get("first_read"), path.parent)
+    if record.get("first_read_scope") != "MANUSCRIPT_ONLY" or first_hash in used_hashes:
+        raise ValueError("Retain a separate manuscript-only first reading by the same lead.")
+    if original_first is not None and first_hash != original_first["sha256"]:
+        raise ValueError("Match the original sealed first reading in this workflow.")
+
+    state, value = entry.get("state"), record.get("score")
+    scored = state in ("ASSESSED", "PROVISIONAL")
+    if entry.get("assessment") is not None:
+        raise ValueError("Use the lead's whole judgment rather than a weighted assessment in the current protocol.")
+    if state not in ("ASSESSED", "PROVISIONAL", "NE") or "score" not in record:
+        raise ValueError("Record an assessed, provisional or NE lead judgment.")
+    if (scored and (type(value) is not int or not 0 <= value <= 100)) or (not scored and value is not None):
+        raise ValueError("Record a whole-number lead score from 0 to 100, or null for NE.")
+    if type(entry.get("holistic_score")) is not type(value) or value != entry.get("holistic_score"):
+        raise ValueError("Use the score recorded by the lead.")
+
+    scientific = record.get("scientific_check")
+    if institute == "academic" or scientific is not None:
+        scientific = audit.obj(scientific, "scientific_check")
+        scientific = {
+            "status": audit.option(scientific.get("status"), ("PASS", "HOLD", "FAIL"), "scientific_check.status"),
+            "location": audit.label(scientific.get("location"), "scientific_check.location"),
+            "reason": audit.label(scientific.get("reason"), "scientific_check.reason"),
+        }
+    return {
+        "value": value,
+        "lead_name": identity_card(INSTITUTES[institute][0])["display_name"],
+        "first_read": {"path": str(first), "sha256": first_hash},
+        "comparators": lead_comparators(record, scored=scored),
+        "scientific_check": scientific,
+    }
+
+
 def evaluate_entry(joint, institute, entry, folder):
     basis = audit.label(entry.get("basis"), "basis")
     coverage = audit.label(entry.get("coverage"), "coverage")
@@ -173,21 +246,27 @@ def evaluate_entry(joint, institute, entry, folder):
         raise ValueError("Seal the independent report before sharing any other institute's review.")
     workflow, _ = agent_review.quality_file(entry.get("workflow"), folder)
     report, report_hash = agent_review.quality_file(entry.get("report"), folder)
-    lead, identities = verify_workflow(institute, joint, workflow, report_hash)
-    assessment = entry.get("assessment")
-    if assessment is not None:
-        assessment, _ = agent_review.quality_file(assessment, folder)
-    assessed, rubric = score(institute, entry.get("state"), entry.get("holistic_score"), assessment, workflow)
-    result = {"status": entry["state"], "value": assessed, "basis": basis, "coverage": coverage,
-              "lead_run_id": lead, "report": str(report), **rubric}
+    lead, identities, first_read, used_hashes = verify_workflow(institute, joint, workflow, report_hash)
+    result = {"status": entry["state"], "basis": basis, "coverage": coverage,
+              "lead_run_id": lead, "report": str(report)}
+    if joint["protocol"] == LEGACY_PROTOCOL:
+        assessment = entry.get("assessment")
+        if assessment is not None:
+            assessment, _ = agent_review.quality_file(assessment, folder)
+        assessed, rubric = score(institute, entry.get("state"), entry.get("holistic_score"), assessment, workflow)
+        result.update(value=assessed, **rubric)
+    else:
+        result.update(lead_judgment(joint, institute, entry, folder, lead, report_hash, first_read, used_hashes))
     return result, identities
 
 
-def seal(joint_path, institute, workflow, report, basis, coverage, assessment, value, provisional, ne):
+def seal(joint_path, institute, workflow, report, basis, coverage, assessment, value, provisional, ne,
+         *, judgment=None):
     joint = read(joint_path)
     verify_inputs(joint, joint_path.parent)
     entry = {
-        "protocol": SEAL_PROTOCOL,
+        "protocol": "research-kingdom/institute-report-seal/1" if joint["protocol"] == LEGACY_PROTOCOL
+        else SEAL_PROTOCOL,
         "plan_sha256": agent_review.digest(joint_path),
         "institute": institute,
         "prior_exposure": "WITHHELD",
@@ -200,8 +279,33 @@ def seal(joint_path, institute, workflow, report, basis, coverage, assessment, v
         "coverage": coverage,
         "sealed_at": timestamp(),
     }
+    if joint["protocol"] == PROTOCOL:
+        if judgment is None or assessment is not None:
+            raise ValueError("Use --judgment for each lead and reserve --assessment for the historical protocol.")
+        entry["lead_judgment"] = agent_review.descriptor(judgment)
+    elif judgment is not None:
+        raise ValueError("A historical seal uses its original scoring protocol.")
     entry["judgment"], _ = evaluate_entry(joint, institute, entry, joint_path.parent)
     return entry
+
+
+def combined_judgment(results, missing):
+    checks = [judgment["scientific_check"]["status"] for judgment in results.values()
+              if judgment["scientific_check"] is not None]
+    scientific = "FAIL" if "FAIL" in checks else "HOLD" if "HOLD" in checks or missing else "PASS"
+    result = {"status": "PENDING", "value": None, "raw_score": None, "grade": None,
+              "scientific_status": scientific}
+    if missing:
+        return result
+    if any(judgment["status"] != "ASSESSED" for judgment in results.values()):
+        result["status"] = "INCOMPLETE"
+        return result
+    mean = Fraction(sum(judgment["value"] for judgment in results.values()), len(INSTITUTES))
+    result.update(status="ASSESSED" if scientific == "PASS" else "DIAGNOSTIC", value=audit.display(mean),
+                  raw_score=str(mean))
+    if scientific == "PASS":
+        result["grade"] = next(rank for rank, minimum in enumerate(audit.GRADE_MINIMA, 1) if mean >= minimum)
+    return result
 
 
 def check(joint_path, seal_paths):
@@ -209,38 +313,46 @@ def check(joint_path, seal_paths):
     verify_inputs(joint, joint_path.parent)
     plan_hash = agent_review.digest(joint_path)
     results, seals = {}, {}
-    identities, reports = set(), set()
+    historical = joint["protocol"] == LEGACY_PROTOCOL
+    seal_protocol = "research-kingdom/institute-report-seal/1" if historical else SEAL_PROTOCOL
+    identities, readings = set(), set()
     for seal_path in seal_paths:
         entry = read(seal_path)
         institute = audit.label(entry.get("institute"), "institute")
-        if (entry.get("protocol") != SEAL_PROTOCOL or entry.get("plan_sha256") != plan_hash
+        if (entry.get("protocol") != seal_protocol or entry.get("plan_sha256") != plan_hash
                 or institute not in INSTITUTES or institute in results):
             raise ValueError("Supply one seal per institute from the exact joint plan.")
         if datetime.fromisoformat(audit.label(entry.get("sealed_at"), "sealed_at")).tzinfo is None:
             raise ValueError("Record when the institute's independent report was sealed.")
         judgment, runs = evaluate_entry(joint, institute, entry, seal_path.parent)
-        report_hash = entry["report"]["sha256"]
-        if runs & identities or report_hash in reports:
+        new_readings = {entry["report"]["sha256"]}
+        if not historical:
+            new_readings.add(judgment["first_read"]["sha256"])
+        if runs & identities or new_readings & readings:
             raise ValueError("Independent institutes require distinct runs and original reports.")
         if judgment != entry.get("judgment"):
             raise ValueError("The report or score differs from the sealed judgment.")
         identities.update(runs)
-        reports.add(report_hash)
+        readings.update(new_readings)
         results[institute] = judgment
         seals[institute] = agent_review.descriptor(seal_path)
     missing = [institute for institute in INSTITUTES if institute not in results]
     scores = {
-        key: results.get(institute, {"status": "PENDING", "value": None})
-        for institute, (_, key) in INSTITUTES.items()
+        key: results.get(institute, {"status": "PENDING", "value": None,
+                                    **({} if historical else {"lead_name": identity_card(role)["display_name"]})})
+        for institute, (role, key) in INSTITUTES.items()
     }
-    return {
-        "protocol": EXCHANGE_PROTOCOL,
+    result = {
+        "protocol": "research-kingdom/institute-exchange/1" if historical else EXCHANGE_PROTOCOL,
         "plan_sha256": plan_hash,
         "status": "PENDING" if missing else "READY_FOR_EXCHANGE",
         "pending_institutes": missing,
         "seals": seals,
         "scores": scores,
     }
+    if not historical:
+        result["composite"] = combined_judgment(results, missing)
+    return result
 
 
 def main():
@@ -264,9 +376,10 @@ def main():
     complete.add_argument("--isolated", action="store_true", required=True,
                           help="attest that other institutes' reviews and scores were withheld")
     mark = complete.add_mutually_exclusive_group(required=True)
-    mark.add_argument("--assessment", type=Path, help="input to the existing academic calculator")
-    mark.add_argument("--score", type=int, help="holistic taste or output score")
+    mark.add_argument("--assessment", type=Path, help="academic calculator input for a historical /1 plan")
+    mark.add_argument("--score", type=int, help="lead's holistic score from 0 to 100")
     mark.add_argument("--ne", action="store_true", help="insufficient evidence for a score")
+    complete.add_argument("--judgment", type=Path, help="retained lead judgment for a current /2 plan")
     complete.add_argument("--provisional", action="store_true", help="only the stated scope supports the numeric score")
     complete.add_argument("--out", type=Path, required=True)
     verify = commands.add_parser("check", help="verify the three seals and any retained exchange record")
@@ -284,7 +397,7 @@ def main():
             if args.ne and args.provisional:
                 raise ValueError("Use a provisional numeric score or NE.")
             result = seal(args.review, args.institute, args.workflow, args.report, args.basis, args.coverage,
-                          args.assessment, args.score, args.provisional, args.ne)
+                          args.assessment, args.score, args.provisional, args.ne, judgment=args.judgment)
         else:
             result = check(args.review, args.seal)
             if args.action == "prepare-exchange":

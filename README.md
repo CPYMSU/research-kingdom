@@ -10,13 +10,13 @@ The system applies separation of concerns to research. Specialist Codex agents e
 
 The **Academic Writing Standards** teach 22 distinct academic functions, from the research aim and hypothesis to findings, novelty and the conclusion. **Research Identity Records** give each work versioned sources for these fields. A dissertation, its autoreferat and its presentation can draw on the same research decisions, with locators for each expression and an impact report when academic content changes. [Academic records workflow](skills/research-kingdom/references/academic-records.md)
 
-The **V2.6 workflow** starts with scope and evidence, locks the applicable records, assigns specialists, and verifies their handoffs before reporting or authorized writing. The same sequence works for economics, engineering, proof-based and interpretive research. The discipline determines what establishes a claim. Numerical reviews cite the rubric edition alongside the workflow version. [Order of work](skills/research-kingdom/SKILL.md#order-of-work) · [Discipline guidance](skills/research-kingdom/references/discipline-profiles.md)
+The **V2.6 workflow** starts with scope and evidence, locks the relevant records, collects independent specialist interpretations and verifies their handoffs. It applies to economics, engineering, proof-based and interpretive work. The discipline determines what establishes a claim. Current overall scores come from the three institute leads after comparison with relevant primary research. [Order of work](skills/research-kingdom/SKILL.md#order-of-work) · [Discipline guidance](skills/research-kingdom/references/discipline-profiles.md)
 
 ## Three institutes, one locked manuscript
 
 The **Institute of Scientific Assessment** asks what the evidence establishes. The **Institute of Economic Thought & Scholarly Taste** studies the reasoning and how the paper conveys it. Its economists examine how people form expectations, choose under constraints, and change one another's options. The **Institute of Research Advancement** asks what the findings contribute to existing knowledge.
 
-Ask for a **comprehensive Three-Institute Review** to see all three perspectives. The institutes work on the same draft and confirmed core proposition and seal their judgments independently. The joint report retains three separate assessments and shows where their reasoning diverges. The author decides whether to authorize a new version. The 29 named AI personas include two companion plugin roles. Their fictional academic titles identify research responsibilities. [Three Institutes Charter](skills/research-kingdom/references/three-institutes.md) · [Personnel registry](skills/research-kingdom/references/personnel-registry.json)
+Ask for a **comprehensive Three-Institute Review** to see what each institute concludes about the same locked manuscript. Each lead first reads independently, weighs the specialists' evidence and compares the work with relevant primary studies. The joint report preserves each lead's score and disagreements and displays their equal-weight average when all three assessed the work. [Three Institutes Charter](skills/research-kingdom/references/three-institutes.md) · [Personnel registry](skills/research-kingdom/references/personnel-registry.json)
 
 Created and maintained by Peiyuan Cai. [Author and research](#author-and-research) · [Review and revision workflow](skills/research-kingdom/SKILL.md)
 
@@ -45,9 +45,9 @@ What is one claim your field sees too often, and what evidence would settle it? 
 
 | Research task | What to provide | What you get |
 | --- | --- | --- |
-| Peer-review a manuscript or assess thesis defense readiness | Draft with figures and tables, plus the thesis abstract or slides when relevant | A core proposition, evidence locations, weighted scores, and unresolved checks |
-| Compare all three institutes' judgments | One locked draft, its author-confirmed core proposition, and applicable evidence | Three read-only judgments and scores, with an evidence-linked account of disagreements |
-| Review academic language and statement validity | An exact manuscript version and its core proposition | Located issues with their effect on the reader, plus language scores or reader checks when requested |
+| Peer-review a manuscript or assess thesis defense readiness | Draft with figures and tables, plus the abstract or slides when relevant | An independently reconstructed contribution, evidence locations, material weaknesses and readiness findings |
+| Compare all three institutes' judgments | One locked draft, its author-confirmed core proposition, and applicable evidence | Three lead-owned scores and reports, the available equal-weight average, and material disagreements |
+| Review academic language and statement validity | An exact manuscript version and its core proposition | Located issues and their concrete effects on the reader |
 | Check the originality of a paper or compare draft revisions | The core claim and closest prior work, or two identified manuscript versions | A traceable comparison of prior results and new contributions, or a revision assessment on the same rubric |
 | Calibrate a discipline-specific rubric | Discipline, jurisdiction, degree level and research type | Source-backed 0–5 anchors, external calibration and a proposal for council review and owner approval |
 | Audit submissions and publication stages | Work IDs with versioned submission and publication records | Counts of unique works, verified stages and outstanding confirmations |
@@ -64,7 +64,7 @@ With GitHub CLI you can also install it using `gh skill install CPYMSU/research-
 
 ### Try it in Codex
 
-The installed Skill includes all specialist instructions. Ask it to evaluate a manuscript, thesis, passage, or portfolio. It assigns the relevant Agents, preserves their actual responses, and invokes the matching calculator. A full comprehension assessment uses a fresh, isolated Agent for each reader. A repository checkout also includes the worked example. [Agent review profiles and records](skills/research-kingdom/references/agent-reviews.md)
+The installed Skill includes the specialist instructions. Ask it to evaluate a manuscript, thesis, passage, or portfolio. It assigns relevant Agents and preserves their independent findings. A scored full review uses the three institute leads and their sealed reports. [Review profiles and records](skills/research-kingdom/references/agent-reviews.md)
 
 ```sh
 git clone https://github.com/CPYMSU/research-kingdom.git
@@ -74,16 +74,16 @@ npx skills add . --skill research-kingdom --agent codex
 
 Start a new Codex session and try the bundled example with this prompt.
 
-> Use $research-kingdom to review examples/rain-garden-study.md. Use the originality and evidence agents to identify the closest supplied prior work and check the results table. Give me the scores, cited locations, and the checks still needed.
+> Use $research-kingdom to review examples/rain-garden-study.md. Ask the originality and evidence Agents to explain what the closest research established and what the results table adds. Give me their interpretations with source locations and unresolved checks.
 
 In an existing workspace, named roles can be registered in `.codex/agents/`. A Skill-only installation can supply the bundled definitions to separately launched general-purpose Agents. Keep private manuscripts and records in a private workspace. Agent delegation uses the host's existing tools and permissions. [Codex skills](https://learn.chatgpt.com/docs/build-skills) · [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 
 ## What it reviews
 
 - **Manuscripts, theses and research syntheses.** Develop the core proposition in seven ordered steps, from the economic idea and observed contrast to a finding, its mechanism, a deeper inference and the judgment it changes. A sentence-level review follows the reasoning and locates the supporting evidence. [Seven-sentence core proposition](skills/research-kingdom/references/core-proposition-record.md#seven-sentence-core-proposition)
-- **Academic language and argumentation.** Assess how a paragraph or argument unit advances the confirmed core proposition. Record evidence and scope for optional L02–L06 scores, contextual Q observations, or claim-preservation W observations. Describe style issues by their effect on the reader. Pinned earlier reviews use their original language scores and worksheets. [Language diagnostics](skills/research-kingdom/references/language.md)
+- **Academic language and argumentation.** Assess how an argument unit advances the confirmed proposition. Record located L02–L06 findings, contextual Q observations and W observations on claim preservation. Describe style effects on the reader. Pinned replays use their recorded diagnostic scores and worksheets. [Language diagnostics](skills/research-kingdom/references/language.md)
 - **Independent paragraph comparison.** On a BonfireAi-enabled project, Codex or Claude Code records its own reading before seeing the BonfireAi proposal. It then decides whether to adopt, revise or preserve each paragraph with a reason tied to the source. The Chair can review consequential disagreements. [Paragraph comparison workflow](skills/research-kingdom/references/paragraph-comparison.md)
-- **Read-only assessment.** Final V2.5 gives evaluators authority to assess and report. L scores, Q/W observations, and reader tests are optional diagnostics. Scientific judgments and the original academic weights retain their role. [Evaluation authority](AGENTS.md) · [Diagnostic records](skills/research-kingdom/references/records.md#current-language-diagnostics)
+- **Read-only assessment.** Specialists work from particular results, comparisons and conditions toward an account of what the research contributes. Institute leads explain and score the whole judgment. CP, A, N, V, L, Q, W, T, G and R supply review questions and evidence. [Evaluation authority](AGENTS.md)
 - **V2.6 Scholarly Taste Committee.** An independent Chair and seven specialists form their own readings before settling the paper's argument using the discipline's evidence and reasoning. The Author Requirements Liaison checks a versioned brief so the committee can address the author's binding requirements, preferences and context. The Chair integrates the work in an authorized revision. [Committee workflow](skills/research-kingdom/references/creative-committee.md) · [Author brief](skills/research-kingdom/references/author-brief.md) · [Economics writing library](skills/research-kingdom/references/core-proposition-library.md)
 - **Review decisions before editing.** The Chair records the evidence behind the changes, the items to take forward, and how to check each change. Editors receive the versioned file and their assigned item IDs. The revision report links those IDs to the checked locations in the new draft. [Revision-opinions workflow](skills/research-kingdom/references/revision-opinions.md)
 - **Research output quality review.** The author, Scholarly Taste Committee, or reviewing institution can ask a separate six-role team to check a finished proposition, chapter, paper or cross-study synthesis. The lead reads the output independently and delivers one qualitative, evidence-linked report on the findings used, concepts, reasoning, and the new judgment the work supports. [Output quality workflow](skills/research-kingdom/references/result-quality-review.md)
@@ -118,7 +118,7 @@ python skills/research-kingdom/scripts/audit.py portfolio examples/rain-garden-p
 python skills/research-kingdom/scripts/audit.py language /path/to/language-review
 ```
 
-For a current language diagnosis, copy the evaluation record to a private work folder, fill it for the exact manuscript version, and point `language` at that folder. Use the versioned worksheets when reproducing older reviews. [Current evaluation record](skills/research-kingdom/assets/evaluation/review.json) · [Historical worksheets](skills/research-kingdom/assets/language-review) · [Record format](skills/research-kingdom/references/records.md)
+For current language diagnosis use the qualitative evidence template. The numerical examples replay their own historical records. [Assessment report](skills/research-kingdom/assets/evaluation/report.md) · [Historical worksheets](skills/research-kingdom/assets/language-review) · [Record format](skills/research-kingdom/references/records.md)
 
 ## Bonfire BIU integration
 

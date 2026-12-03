@@ -1,8 +1,8 @@
 # Academic language and argumentation
 
-## Current V2.5 diagnostics
+## Current language diagnostics
 
-Read passages in context. Identify how the reader follows the reasoning and how accurately the prose represents the evidence. Use L02–L06 scores optionally, with the actual reading or sample and evidence for each score. Their relative weights are 10, 25, 20, 10 and 10. The calculator divides the weighted sum of the five scores by 75. Use Q-T2 when ambiguity persists in context and could cause a material misunderstanding. Identify what would be misunderstood and why it matters. W records material overstatement and loss of supported meaning. Route verified scientific errors to the applicable academic checks. [Current diagnostic records](records.md#current-language-diagnostics)
+Read passages in context. Use L02–L06 as qualitative prompts to explain how readers follow the reasoning and how accurately the text represents the evidence. Mark the actual reading scope, the location and the concrete consequence. Use Q-T2 when ambiguity persists in context and changes what a reader may understand. Use W to record material overstatement and losses of supported meaning. Route scientific defects to the applicable G finding. Use numerical language worksheets for pinned historical records. [Current diagnostic records](records.md#current-language-diagnostics)
 
 **L04 judges a paragraph or coherent argument unit.** Identify what it does in relation to the confirmed core proposition. It may advance a mechanism, present or test evidence, set a boundary or supply a necessary definition, transition or counterexample. Use a locator and explain how the unit helps the argument or where it stops doing so. L05 separately asks whether the explanation is sufficient for the intended reader.
 

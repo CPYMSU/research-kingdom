@@ -21,7 +21,7 @@
       "name": "學術評估院",
       "chair_id": "A01",
       "score": "academic_score",
-      "scheme": "沿用V2.5的A／E學術評分、N、V及適用Profile；G、R獨立記錄。",
+      "scheme": "院長先讀稿與核驗專家解讀，再依相關原始研究作0–100整體學術判斷。G及R獨立記錄。",
       "question": "研究本身是否可靠、重要且具有學術貢獻？",
       "name_en": "Institute of Scientific Assessment"
     },
@@ -46,7 +46,7 @@
   ],
   "rules": {
     "comprehensive_review": "read_only; three independent institutions; lock common source and CP; seal independent reports and scores before exchange; preserve disagreement",
-    "score_aggregation": "none; report three independent scores; existing academic grade only uses applicable academic rubric",
+    "score_aggregation": "Display the three lead-owned scores and their equal-weight average when all are final. A failed or unresolved material scientific check holds the grade. Preserve historical weighted and appointment records.",
     "score_to_edit": "forbidden; separate author-authorized creative workflow",
     "taste_binary_indicators": "retain T01–T06; no automatic conversion to score or writing gate",
     "insufficient_evidence": "NE or provisional with reasons; do not simulate absent independent runs",
@@ -54,7 +54,7 @@
     "scientific_limits": "data, mathematical truth, source evidence, research integrity, frozen protocols and author decisions remain binding",
     "persona_identity": "At dispatch include the internal display name, title, office, expertise persona, signature question, original role identifier, locked source and task mode. Keep all reports attributed to AI role simulation. Never fabricate actual human credentials or independent runs.",
     "taste_autonomy": "All creative experts may disregard assessment criteria, scores or editorial preferences on substantive scholarly grounds; author-confirmed CP, scientific truth, binding requirements and separate revision authorization remain in force.",
-    "cross_review": "Three institutes independently review the same locked version when a comprehensive assessment is explicitly requested. Optional evaluation scores from each do not trigger writing. Do not share other institutes’ scores before initial reports are sealed. Existing historical roles stay inactive unless historical replay requested."
+    "cross_review": "Three institutes independently review the same locked version. Specialists submit qualitative interpretations. Each institute lead first reads independently, then compares original research and seals a holistic score or NE before receiving other institutes’ judgments. Scores confer no writing authority. Keep historical roles for pinned replays."
   },
   "roles": [
     {
@@ -152,7 +152,7 @@
       "claude_alias": "novelty-comparator",
       "status": "current",
       "mandate": "比較最接近的原始研究，判斷新命題、新規律、新機制與知識增量，負責N系列。",
-      "authority": "可給原創性判斷與評分；不得以文獻不足冒充證實首創。",
+      "authority": "可比較原始文獻並交付有根據的獨立原創性解讀。歷史評分只按鎖定紀錄重現。",
       "deliverable": "文獻比較及N評估",
       "english_name": "Julian Zhou",
       "academic_title": "Prof. Dr.",

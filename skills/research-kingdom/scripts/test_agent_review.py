@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from agent_review import (
-    EVALUATION_POLICY, MK_NARRATIVE, PROFILES, QIDS, ROLES, SEVEN_DIMENSION_EVALUATION_POLICY,
+    EVALUATION_POLICY, INTERPRETATION_ONLY, MK_NARRATIVE, PROFILES, QIDS, ROLES, SEVEN_DIMENSION_EVALUATION_POLICY,
     SIX_DIMENSION_EVALUATION_POLICY, descriptor, plan, validate,
 )
 from audit import review
@@ -24,8 +24,9 @@ class AgentRecords(unittest.TestCase):
         file.write_text(data if isinstance(data, str) else json.dumps(data), encoding="utf8")
         return descriptor(file)
 
-    def fixture(self, profile="article", readers=2, narrative_profile=None, *, legacy=True):
-        result = plan(profile, readers, narrative_profile, legacy=legacy)
+    def fixture(self, profile="article", readers=2, narrative_profile=None, *, legacy=True,
+                interpretation_only=False):
+        result = plan(profile, readers, narrative_profile, legacy=legacy, interpretation_only=interpretation_only)
         result["coordinator_run"] = "synthetic-coordinator"
         source = self.save("subject.txt", "Fictional test document, section 1.")
         result["sources"] = [source]
@@ -170,6 +171,17 @@ class AgentRecords(unittest.TestCase):
         record = self.fixture("methods", 0, legacy=False)
         self.assertEqual(validate(record, self.p, inputs_only=True)["dispatch"], "READY")
         self.assertEqual(validate(record, self.p)["workflow"], "COMPLETE")
+
+    def test_interpretations_complete_without_a_weighted_academic_score(self):
+        record = self.fixture("article", 0, legacy=False, interpretation_only=True)
+        self.assertEqual(record["review_mode"], INTERPRETATION_ONLY)
+        self.assertEqual(validate(record, self.p)["workflow"], "COMPLETE")
+        self.save("interpretations.json", record)
+        with self.assertRaisesRegex(ValueError, "institute lead's judgment"):
+            review({"framework_version": "2.6", "rubric_version": "2.5", "review_depth": "R1"},
+                   agent_record=self.p / "interpretations.json")
+        with self.assertRaisesRegex(ValueError, "current review plan"):
+            plan("article", legacy=True, interpretation_only=True)
 
     def test_current_full_grade_requires_verified_dispatch_of_the_same_paper_and_proposition(self):
         plan_record = self.fixture("article", 0, legacy=False)

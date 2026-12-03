@@ -1,15 +1,16 @@
 # Three-Institute review
 
-Record the locked work, version, approved core proposition and author approval reference. Identify the evidence available across the three reviews, any additional sources used by a particular institute and the scope of its judgment. Attribute each report to its fictional AI research role and record the actual run.
+[Locked manuscript, version, confirmed proposition and approval, discipline, shared evidence and scope]
 
-| Institute | Score and status | Basis, coverage and original report |
+| Lead | Score and status | Decisive evidence, primary comparisons and original judgment |
 | --- | --- | --- |
-| Institute of Scientific Assessment | [Existing rubric score and grade, provisional or NE] | [Scientific judgment, decisive evidence and unresolved checks] |
-| Institute of Economic Thought & Scholarly Taste | [Holistic integer 0–100, provisional or NE] | [The Chair's whole-work judgment, supported interpretation and T01–T06] |
-| Institute of Research Advancement | [Holistic integer 0–100, provisional or NE] | [Supported discoveries, increment over prior knowledge and application] |
+| Edmund Lu · Scientific Assessment | [Holistic integer 0–100, provisional, pending or NE] | [What the evidence establishes, actual verification depth and material scientific check] |
+| Alexander Gu · Economic Thought & Scholarly Taste | [Holistic integer 0–100, provisional, pending or NE] | [Meaning recovered from the argument, deepest supported inference, reader consequence and T01–T06] |
+| Benjamin Meng · Research Advancement | [Holistic integer 0–100, provisional, pending or NE] | [Established discovery, nearest prior result and knowledge added] |
+| **Three-Institute average** | [Equal-weight mean of three final scores or unavailable] | [Grade, or pending scientific status with the exact reason and affected claim] |
 
-Retain three complete reports. Link the original judgments and scores recorded before reviewing the other institutes' reports. A pending assignment has no score. Give the evidence location and the scope of any provisional or NE judgment. Report academic grade and science checks under their existing rules. Taste indicators stay alongside the Chair's judgment.
+Attribute each judgment to its actual AI role and run. Link the lead's original manuscript-only first reading and sealed final report. State the closest and field-leading primary studies and the comparison that bears on the score. Record what each lead learned from the independent specialist interpretations and which disagreement remains material.
 
-## Joint discussion
+## Joint exchange
 
-Record when representatives exchanged the three sealed reports. Identify consequential agreements and disagreements, the evidence or interpretation that explains them, and the smallest check that could resolve each material dispute. Attribute each position to its institute. Preserve the original reports and all three scores. Keep these findings as read-only advice to the author.
+[When the reports were exchanged, points of agreement, outstanding disagreements, evidence or interpretation underlying each position and the smallest relevant check that might resolve it. Keep the original judgments and separate author authority.]

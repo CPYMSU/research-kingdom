@@ -8,8 +8,8 @@
 
 ## Academic assessment
 
-[Applicable scores and their evidence, CP, novelty, figures, research depth and substantive scientific judgments. Keep publication status and governance decisions separate.]
+[Evidence-led specialist interpretations and the lead’s whole-work findings. Cite decisive results, counterevidence, contribution and concrete implications. A requested score belongs to the lead after the necessary primary comparisons. Record research depth, scientific issues, publication and governance in their own fields.]
 
 ## Optional diagnostic findings
 
-[Locate the material reading or reasoning difficulty and explain the concrete effect on the argument. For a detached caveat, identify what it interrupts and whether there is a specific inference the qualification belongs with. Include L scores with the scope and basis if used. Record Q and W observations and ideas worth preserving.]
+[Locate the material difficulty and explain its effect on the argument or reader. Use L, Q and W as diagnostic prompts and preserve supported insights.]

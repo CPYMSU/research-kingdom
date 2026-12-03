@@ -10,13 +10,13 @@
 
 **學術寫作標準**逐項說明 22 個欄位的用途、寫法和查核方式。**研究身份檔案**為每篇研究保存各欄位的有效版本、證據和作者決定。論文正文、Autoreferat 和簡報都可以引用這些記錄，並標出各自的表達位置。實質研究內容變更時，可追查需要重審的欄位與位置。 [學術檔案流程](skills/research-kingdom/references/academic-records.md)
 
-**V2.6 共用流程**先定範圍與證據，鎖定適用的研究檔案，再分派專家並核對交接。經濟、工程、數學和詮釋研究沿用同一順序，各學科以相符的證據建立主張。數值評審同時標明流程和量表版本。 [工作順序](skills/research-kingdom/SKILL.md#order-of-work) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
+**V2.6 共用流程**先定範圍與證據，再讓專家從具體事實、推理和反例建立獨立解讀。經濟、工程、數學及詮釋研究採用各自適用的證據。現行全文評分由三位院長比較相關原始研究之後給出。 [工作順序](skills/research-kingdom/SKILL.md#order-of-work) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
 
 ## 三院科研組織
 
 **學術評估院**核對證據能建立什麼。**學術品味院**研究同一環境下的人為何有不同預期和選擇，以及他們的決策如何改變彼此的條件。**科研成果院**判斷已建立的發現為既有知識增加了什麼。
 
-指定「三院綜合評估」時，三院以同一稿件與作者確認的核心論點各自形成唯讀報告，封存後才聯席交流。交付三份定論、三項獨立分數與有證據依據的分歧。稿件改寫由作者另行授權。名冊記錄 29 個虛擬 AI 角色，包含兩個經濟學專項 Plugin 身份。 [三院章程](skills/research-kingdom/references/three-institutes.md) · [人事名冊](skills/research-kingdom/references/personnel-registry.json)
+指定「三院綜合評估」時，三位院長先各自讀稿，再核對本院專家的獨立解讀，與同領域的最接近研究及代表性高水平原始研究比較。聯席報告保留三份定論、三項分數及分歧。三院都完成同一範圍的評估時，顯示等權平均。重大科學疑點待核驗或未通過時，正式品級暫緩。 [三院章程](skills/research-kingdom/references/three-institutes.md) · [人事名冊](skills/research-kingdom/references/personnel-registry.json)
 
 由 Peiyuan Cai 發起與維護。 [作者與研究方向](README.md#author-and-research) · [評審與修訂流程](skills/research-kingdom/SKILL.md)
 
@@ -43,13 +43,13 @@
 
 ## 怎麼評審
 
-單篇論文、博士論文與跨研究綜合都以七句式建立核心論點。從經濟學思想與現實反差切入，經方法、證據與主體行為推向更深的理論認識，最後交代讀者能改變什麼經濟判斷。逐句審查思想、表達、證據及前後推理。原創性與既有權重依評分規則處理。 [七句式核心論點](skills/research-kingdom/references/core-proposition-record.md#seven-sentence-core-proposition)
+單篇論文、博士論文與跨研究綜合都以七句式建立核心論點。作者從核心思想展開到機制和證據。評審從具體研究重建推論，判斷讀者能獲得什麼新理解。 [七句式核心論點](skills/research-kingdom/references/core-proposition-record.md#seven-sentence-core-proposition)
 
 語言與論證評審以段落或完整論證單元為範圍，找出會影響讀者理解的指代、證據或推理問題。歷史評審依照原先鎖定的規則重現。 [語言與論證規則](skills/research-kingdom/references/language.md) · [表述有效性](skills/research-kingdom/references/statement-validity.md)
 
 在支援段落覆核的 Bonfire 專案中，Codex 或 Claude Code 先記錄自己的判斷，再與 BonfireAi 逐段對照。每段留下採用、修後採用或保留原文的理由。主席可直接檢查影響推論的分歧。 [段落交叉覆核](skills/research-kingdom/references/paragraph-comparison.md)
 
-V2.5 正式版把評估與創作分開。評估員唯讀核查、評分並交付證據和診斷。L 分數、Q／W、逐句檢查與讀者測試按需要使用。科學真實性與原學術評分規則繼續適用。 [評估權限](AGENTS.md) · [診斷記錄](skills/research-kingdom/references/records.md#current-language-diagnostics)
+評估專家唯讀核查並提交解讀和證據。三院院長形成整體判斷與分數。A、N、V、L、Q、W 與 T 提供可追查的評審線索，G 與 R 記錄科學查核及深度。歷史加權分依原規則重現，改稿仍由作者另行授權。 [評估權限](AGENTS.md) · [評審記錄](skills/research-kingdom/references/records.md)
 
 V2.6 品味委員會由七位專家提供合議成果，再由獨立主席作全文學術定論。主席判斷讀者獲得甚麼新認知、研究的推理與證據是否講透，以及哪些表達值得保留或補強。作者對接 Agent 負責核對指導文件與處理情形。取得改稿授權後，可將主席統合的表達另存新版本。 [委員會流程](skills/research-kingdom/references/creative-committee.md) · [主席 AGENTS.md](skills/research-kingdom/references/chair/AGENTS.md)
 
@@ -65,9 +65,9 @@ V2.6 品味委員會由七位專家提供合議成果，再由獨立主席作全
 
 | 科研任務 | 提供的材料 | 評審結果 |
 | --- | --- | --- |
-| 同行評審、評估學位論文答辯準備度 | 論文、圖表，以及相關摘要或簡報 | 完整核心論點、證據位置、評分和待查事項 |
-| 三院綜合評估 | 同一版稿件、作者確認的核心論點及適用證據 | 三份唯讀定論、三項獨立分數及分歧紀錄 |
-| 評審學術語言與表述有效性 | 特定版本的論文及其核心論點 | 有位置的問題診斷、理解影響，以及按需要提供的語言評分或讀者檢查 |
+| 同行評審、評估學位論文答辯準備度 | 論文、圖表，以及相關摘要或簡報 | 核心論點、證據位置、實質缺陷及待查事項 |
+| 三院綜合評估 | 同一版稿件、作者確認的核心論點及適用證據 | 三位院長的定論與獨立分數、可得的等權平均及分歧紀錄 |
+| 評審學術語言與表述有效性 | 特定版本的論文及其核心論點 | 有位置的問題診斷，以及具體的理解影響 |
 | 核對原創性、比較修訂稿 | 核心論點和最接近的文獻，或兩個明確版本 | 既有成果與新增貢獻的對照，或用同一套標準比較修訂前後 |
 | 核對投稿與發表狀態 | 作品編號與各版本的投稿或出版憑證 | 去重後的作品數、已核實狀態和待確認事項 |
 
@@ -89,11 +89,11 @@ npx skills add . --skill research-kingdom --agent codex
 
 在 Codex 開啟這個資料夾並開始新對話。可以直接輸入這段提示。
 
-> 使用 $research-kingdom 審閱 examples/rain-garden-study.md。請原創性與證據 Agents 各自檢查最接近的既有研究和結果表，列出分數、引用位置與待核驗事項。
+> 使用 $research-kingdom 審閱 examples/rain-garden-study.md。請原創性與證據 Agents 各自檢查最接近的既有研究和結果表，交付有引用位置的獨立解讀及待查事項。
 
 在既有研究工作區安裝 Skill 後，可直接向獨立啟動的 Agent 提供套件內的角色指引，也可在 `.codex/agents/` 登記具名角色。倉庫範例是合成資料。自己的未公開論文與評審紀錄可以保存在私人工作區。 [評審標準](skills/research-kingdom/references/rubric.md) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
 
-將 L 和 Q 共用的評審範本複製到私人工作區並填入稿件紀錄後，可用下列指令計算分數及查核缺項。 [範本](skills/research-kingdom/assets/language-review) · [記錄格式](skills/research-kingdom/references/records.md)
+重現有原始版本紀錄的語言評審時，可用下列指令核對該版本的計算與缺項。 [範本](skills/research-kingdom/assets/language-review) · [記錄格式](skills/research-kingdom/references/records.md)
 
 ```sh
 python skills/research-kingdom/scripts/audit.py language /path/to/language-review

@@ -202,7 +202,7 @@ def core_proposition_fields(record, *, required):
 
 
 def review_dispatch(record, agent_record):
-    from agent_review import FINAL_PROFILES, FRAMEWORK_VERSION, validate
+    from agent_review import FINAL_PROFILES, FRAMEWORK_VERSION, INTERPRETATION_ONLY, validate
     from chair_quotes import manuscript_paragraphs
 
     if agent_record is None:
@@ -210,6 +210,12 @@ def review_dispatch(record, agent_record):
     folder = agent_record.resolve().parent
     try:
         plan = read_json(agent_record)
+    except (OSError, ValueError) as error:
+        return f"Verify the Agent record: {error}"
+    if plan.get("review_mode") == INTERPRETATION_ONLY:
+        raise ValueError("An interpretation-only plan uses the institute lead's judgment. "
+                         "Use institute_review.py for the Three-Institute Review.")
+    try:
         if plan.get("framework_version") != FRAMEWORK_VERSION or plan.get("profile") not in FINAL_PROFILES:
             return "Use a current full-paper Agent record."
         verification = validate(plan, folder)

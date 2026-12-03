@@ -24,7 +24,7 @@ class InstituteReviewTests(unittest.TestCase):
         self.version = "v1"
         self.scope = "Entire synthetic article"
         self.joint = self.file("joint.json", joint.plan(self.source, self.version, self.scope, self.cp,
-                                                      self.approval, [self.evidence]))
+                                                      self.approval, [self.evidence], protocol=joint.LEGACY_PROTOCOL))
 
     def file(self, name, data):
         path = self.folder / name
@@ -32,8 +32,9 @@ class InstituteReviewTests(unittest.TestCase):
         path.write_text(text, encoding="utf-8")
         return path
 
-    def make_academic(self):
-        draft = academic.plan("article", confirmed_cp=self.cp, cp_approval=self.approval)
+    def make_academic(self, *, interpretation_only=False):
+        draft = academic.plan("article", confirmed_cp=self.cp, cp_approval=self.approval,
+                              interpretation_only=interpretation_only)
         draft.update(coordinator_run="assessment-coordinator", sources=[
             academic.descriptor(self.source), academic.descriptor(self.evidence),
         ])
@@ -64,7 +65,7 @@ class InstituteReviewTests(unittest.TestCase):
         for slot, row in draft["runs"].items():
             reply = self.file(f"taste-{slot}.md", f"Taste {slot}: original interpretation.")
             row.update(run_id=f"taste-{slot}", reply=academic.descriptor(reply))
-        report = self.file("taste-chair.md", "Chair: the fixture introduces its mechanism too late. Taste score 73.")
+        report = self.file("taste-chair.md", "Chair: the fixture introduces its mechanism too late.")
         chair, liaison, consensus = (draft[key] for key in ("chair", "liaison", "consensus"))
         chair.update(run_id="taste-chair", prior_exposure="WITHHELD", first_read_inputs="MANUSCRIPT_ONLY",
                      first_read=academic.descriptor(self.file("taste-first.md", "Unexposed Chair reading.")))
@@ -94,15 +95,16 @@ class InstituteReviewTests(unittest.TestCase):
             for slot in academic.QUALITY_SLOTS[:-1]
         ]
         academic.quality_finish(draft, self.folder, replies, True, None)
-        report = self.file("output-lead.md", "Output lead: an informative comparison. Output quality score 90.")
+        report = self.file("output-lead.md", "Output lead: an informative comparison.")
         academic.quality_finish(draft, self.folder, [("lead", lead, report)], False, report)
         return self.file("output.json", draft), report
 
-    def seal(self, institute, workflow, report, assessment=None, value=None, provisional=False, ne=False):
+    def seal(self, institute, workflow, report, assessment=None, value=None, provisional=False, ne=False,
+             *, judgment=None):
         return self.file(
             f"{institute}.seal.json",
             joint.seal(self.joint, institute, workflow, report, "Paragraph 1 supports the fixture judgment.",
-                       self.scope, assessment, value, provisional, ne),
+                       self.scope, assessment, value, provisional, ne, judgment=judgment),
         )
 
     def cli(self, *args, exit_code=0):
@@ -121,6 +123,7 @@ class InstituteReviewTests(unittest.TestCase):
         exchange_file = self.folder / "exchange.json"
         exchange = self.cli("prepare-exchange", *args, "--out", exchange_file)
         score = exchange["scores"]
+        self.assertNotIn("composite", exchange)
         self.assertEqual(set(score), {"academic_score", "taste_score", "output_quality_score"})
         self.assertEqual([score[key]["value"] for key in score], [82.5, 73, 90])
         self.assertEqual(score["academic_score"]["grade"], 4)
@@ -154,6 +157,127 @@ class InstituteReviewTests(unittest.TestCase):
         self.file(self.source.name, "A different draft.")
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             joint.check(self.joint, [seal])
+
+    def current_plan(self):
+        self.joint = self.file("current.json", joint.plan(
+            self.source, self.version, self.scope, self.cp, self.approval, [self.evidence],
+        ))
+        self.assertEqual(joint.read(self.joint)["protocol"], joint.PROTOCOL)
+
+    def current_inputs(self, institute, value, *, science="PASS"):
+        if institute == "academic":
+            workflow, report, _ = self.make_academic(interpretation_only=True)
+            plan = joint.read(workflow)
+            lead = plan["runs"]["council"]["run_id"]
+            first = academic.descriptor(self.file("council-first.md", "Independent account of the fixture."))
+        elif institute == "taste":
+            workflow, report = self.make_taste()
+            chair = joint.read(workflow)["chair"]
+            lead, first = chair["run_id"], chair["first_read"]
+        else:
+            workflow, report = self.make_output()
+            reading = joint.read(workflow)["lead_first"]
+            lead, first = reading["run_id"], reading["reply"]
+        judgment = {
+            "protocol": joint.LEAD_JUDGMENT_PROTOCOL,
+            "lead_run_id": lead,
+            "source_sha256": academic.digest(self.source),
+            "report_sha256": academic.digest(report),
+            "first_read_scope": "MANUSCRIPT_ONLY",
+            "first_read": first,
+            "score": value,
+            "comparators": [
+                {"kind": "closest", "reference": "Synthetic close work", "locator": "Section 2",
+                 "finding": "The benchmark holds repayment terms fixed.",
+                 "comparison": "The fixture varies terms with repayment otherwise fixed."},
+                {"kind": "benchmark", "reference": "Synthetic exemplary work", "locator": "Section 3",
+                 "finding": "The benchmark tests repayment after an external shock.",
+                 "comparison": "The fixture does not test the shock mechanism."},
+            ] if value is not None else [],
+        }
+        if institute == "academic" or science != "PASS":
+            judgment["scientific_check"] = {
+                "status": science, "location": "Paragraph 1", "reason": "Scientific judgment for the fixture.",
+            }
+        return workflow, report, self.file(f"lead-{institute}.json", judgment)
+
+    def current_seal(self, institute, value, *, science="PASS", provisional=False):
+        workflow, report, judgment = self.current_inputs(institute, value, science=science)
+        return self.seal(institute, workflow, report, value=value, judgment=judgment,
+                         ne=value is None, provisional=provisional)
+
+    def test_current_complete_three_institute_equally_weighted_judgments(self):
+        self.current_plan()
+        academic_workflow, academic_report, academic_judgment = self.current_inputs("academic", 88)
+        academic_seal = self.folder / "academic.seal.json"
+        self.cli("seal", self.joint, "academic", "--workflow", academic_workflow, "--report", academic_report,
+                 "--judgment", academic_judgment, "--score", 88, "--basis", "Fixture judgment, paragraph 1.",
+                 "--coverage", self.scope, "--isolated", "--out", academic_seal)
+        seals = [academic_seal, self.current_seal("taste", 94), self.current_seal("output", 83)]
+        args = (self.joint, *(arg for seal in seals for arg in ("--seal", seal)))
+        exchange = self.folder / "current-exchange.json"
+        result = self.cli("prepare-exchange", *args, "--out", exchange)
+        self.assertEqual([entry["value"] for entry in result["scores"].values()], [88, 94, 83])
+        self.assertTrue(all(entry["lead_name"] for entry in result["scores"].values()))
+        self.assertEqual(result["composite"], {
+            "status": "ASSESSED", "value": 88.33, "raw_score": "265/3", "grade": 3, "scientific_status": "PASS",
+        })
+        self.assertEqual(self.cli("check", *args, "--exchange", exchange)["status"], "EXCHANGE_VERIFIED")
+
+    def test_current_missing_ne_and_provisional_never_yield_composite(self):
+        self.current_plan()
+        academic_seal = self.current_seal("academic", 88)
+        taste_seal = self.current_seal("taste", 94)
+        partial = joint.check(self.joint, [academic_seal, taste_seal])["composite"]
+        self.assertEqual(partial["status"], "PENDING")
+        self.assertIsNone(partial["value"])
+        for value, provisional in ((None, False), (83, True)):
+            with self.subTest(value=value):
+                output_seal = self.current_seal("output", value, provisional=provisional)
+                incomplete = joint.check(self.joint, [academic_seal, taste_seal, output_seal])["composite"]
+                self.assertEqual(incomplete["status"], "INCOMPLETE")
+                self.assertIsNone(incomplete["value"])
+                self.assertIsNone(incomplete["grade"])
+
+    def test_current_scientific_fail_or_hold_keeps_mean_diagnostic(self):
+        self.current_plan()
+        for institute, status in (("academic", "FAIL"), ("output", "FAIL"), ("academic", "HOLD")):
+            with self.subTest(institute=institute, status=status):
+                seals = [self.current_seal(kind, score, science=status if kind == institute else "PASS")
+                         for kind, score in zip(joint.INSTITUTES, (88, 94, 83))]
+                composite = joint.check(self.joint, seals)["composite"]
+                self.assertEqual(composite["status"], "DIAGNOSTIC")
+                self.assertEqual(composite["scientific_status"], status)
+                self.assertEqual(composite["value"], 88.33)
+                self.assertIsNone(composite["grade"])
+
+    def test_current_judgment_binds_lead_score_first_read_and_original_material(self):
+        self.current_plan()
+        workflow, report, path = self.current_inputs("taste", 94)
+        original = joint.read(path)
+        changes = {
+            "lead_run_id": ("taste-specialist", "actual lead run"),
+            "report_sha256": ("0" * 64, "original report"),
+            "source_sha256": ("0" * 64, "locked manuscript"),
+            "first_read": (academic.descriptor(self.file("other.md", "Different reading.")), "sealed first reading"),
+            "first_read_scope": ("WITH_SPECIALIST_REPORTS", "manuscript-only"),
+            "score": (92, "score recorded by the lead"),
+            "comparators": ([], "exemplary benchmark"),
+        }
+        for field, (value, message) in changes.items():
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, message):
+                self.file(path.name, {**original, field: value})
+                self.seal("taste", workflow, report, value=94, judgment=path)
+
+    def test_current_uses_interpretations_and_rejects_weighted_assessment(self):
+        self.current_plan()
+        workflow, report, marks = self.make_academic()
+        with self.assertRaisesRegex(ValueError, "historical protocol"):
+            self.seal("academic", workflow, report, assessment=marks)
+        _, _, judgment = self.current_inputs("academic", 88)
+        self.make_academic()  # Restore the ordinary assessment plan at the same path.
+        with self.assertRaisesRegex(ValueError, "interpretation-only"):
+            self.seal("academic", workflow, report, value=88, judgment=judgment)
 
 
 if __name__ == "__main__":

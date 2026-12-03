@@ -1,6 +1,6 @@
 # Review rubric
 
-The V2.6 evaluation workflow applies the V2.5 calculator rubric to current default scores. Choose and record the applicable version before scoring. Use the field and contribution type to decide what evidence can support each criterion. An approved [discipline profile](discipline-calibration.md) produces a separate assessment. Assess documented venue or institutional requirements as readiness findings. Reproduce pinned historical scores with their original criteria, weights, source versions and recorded requirements. [Dispatch and evidence examples](agent-reviews.md) · [Record format](records.md)
+For current V2.6 reviews these dimensions guide scientific interpretation. An institute lead compares relevant research and gives a whole-work judgment using the [Three-Institute workflow](three-institutes.md). The weighted arithmetic and scale details below reproduce pinned historical records. Apply the field and contribution type to the evidence and keep documented venue requirements and governance in their own records.
 
 ## Core proposition V2.2
 
@@ -17,7 +17,7 @@ Use the six core proposition checks in V2.2 through V2.5 scoring records. A curr
 
 Record each check as sufficient, partial, missing, or NE. Cite an exact locator for supported or partial findings and explain gaps or unavailable evidence. Use these checks when judging A01 or E05, comparing novelty, and tracing G2, G3, and G5 to evidence. Record completeness separately from weighted scores.
 
-## Default article review · V2.1–V2.5
+## Historical weighted article review · V2.1–V2.5
 
 | ID | Dimension | Weight | Evidence to look for |
 |---|---|---:|---|

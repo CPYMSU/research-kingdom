@@ -13,6 +13,7 @@ from personnel import assign_identities
 
 PROTOCOL = "research-kingdom/agents/1"
 FRAMEWORK_VERSION = "2.6"
+INTERPRETATION_ONLY = "INTERPRETATION_ONLY"
 EVALUATION_POLICY = "MK-V2.5-2026-12-03-L3"
 SIX_DIMENSION_EVALUATION_POLICY = "MK-V2.5-2026-12-03-L2"
 SEVEN_DIMENSION_EVALUATION_POLICY = "MK-V2.5-2026-12-03"
@@ -94,8 +95,11 @@ def empty_checks(names):
     }
 
 
-def plan(profile, readers=None, narrative_profile=None, *, legacy=False, confirmed_cp=None, cp_approval=None):
+def plan(profile, readers=None, narrative_profile=None, *, legacy=False, confirmed_cp=None, cp_approval=None,
+         interpretation_only=False):
     roles = PROFILES[profile]
+    if legacy and interpretation_only:
+        raise ValueError("An interpretation-only assignment requires a current review plan.")
     if profile == "scholarly-taste" and not legacy:
         raise ValueError("Use committee_review.py for the current seven-expert committee, or --legacy for a pinned V1.1 review.")
     if narrative_profile is not None and (
@@ -132,6 +136,8 @@ def plan(profile, readers=None, narrative_profile=None, *, legacy=False, confirm
     if not legacy:
         record["framework_version"] = FRAMEWORK_VERSION
         record["evaluation_policy"] = EVALUATION_POLICY
+        if interpretation_only:
+            record["review_mode"] = INTERPRETATION_ONLY
         assign_identities(record, assignments.values())
         if profile in FINAL_PROFILES or confirmed_cp is not None or cp_approval is not None:
             record["core_proposition"] = proposition_descriptor(confirmed_cp, cp_approval)
@@ -182,6 +188,11 @@ def validate(record, folder, require_final=False, require_narrative=None, *, inp
     legacy = policy is None
     if legacy and record.get("framework_version") == FRAMEWORK_VERSION:
         raise ValueError("Current framework plans require a recorded evaluation policy.")
+    if "review_mode" in record and (
+        legacy or record.get("framework_version") != FRAMEWORK_VERSION
+        or record["review_mode"] != INTERPRETATION_ONLY
+    ):
+        raise ValueError("Use a current plan for interpretation-only assignments.")
     if not legacy and (require_final or require_narrative or "final_review" in record):
         raise ValueError("Historical text acceptance applies only to a legacy review record.")
     base = plan(record["profile"], record.get("reader_count"), require_narrative, legacy=legacy)
@@ -712,6 +723,8 @@ def main():
     prepare.add_argument("--key", type=Path)
     prepare.add_argument("--out", type=Path)
     prepare.add_argument("--legacy", action="store_true", help="use the historical text-acceptance protocol")
+    prepare.add_argument("--interpretation-only", action="store_true",
+                         help="retain qualitative specialist findings for current review or institute judgment")
     prepare.add_argument("--narrative-profile", choices=(MK_NARRATIVE,))
     check = sub.add_parser("check", help="verify retained Agent replies and input hashes")
     check.add_argument("record", type=Path)
@@ -743,7 +756,8 @@ def main():
     try:
         if args.action == "plan":
             result = plan(args.profile, args.readers, args.narrative_profile, legacy=args.legacy,
-                          confirmed_cp=args.confirmed_cp, cp_approval=args.cp_approval)
+                          confirmed_cp=args.confirmed_cp, cp_approval=args.cp_approval,
+                          interpretation_only=args.interpretation_only)
             result["sources"] = [descriptor(p) for p in args.source]
             result["coordinator_run"] = args.coordinator_run
             if "final_review" in result and result["sources"]:
