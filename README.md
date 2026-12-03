@@ -14,9 +14,18 @@ The **V2.6 workflow** starts with scope and evidence, locks the relevant records
 
 ## Three institutes, one locked manuscript
 
+```mermaid
+flowchart TB
+    Author["Author<br/>Research direction, core proposition, writing authorization"]
+    Author --> Scope["Shared manuscript and research records"]
+    Scope --> Science["Scientific Assessment<br/>Edmund Lu and assessment specialists"]
+    Scope --> Taste["Economic Thought and Scholarly Taste<br/>Alexander Gu, seven experts and author liaison"]
+    Scope --> Output["Research Advancement<br/>Benjamin Meng and five output specialists"]
+```
+
 The **Institute of Scientific Assessment** asks what the evidence establishes. The **Institute of Economic Thought & Scholarly Taste** studies the reasoning and how the paper conveys it. Its economists examine how people form expectations, choose under constraints, and change one another's options. The **Institute of Research Advancement** asks what the findings contribute to existing knowledge.
 
-Ask for a **comprehensive Three-Institute Review** to see what each institute concludes about the same locked manuscript. Each lead first reads independently, weighs the specialists' evidence and compares the work with relevant primary studies. The joint report preserves each lead's score and disagreements and displays their equal-weight average when all three assessed the work. [Three Institutes Charter](skills/research-kingdom/references/three-institutes.md) · [Personnel registry](skills/research-kingdom/references/personnel-registry.json)
+Ask for a **comprehensive Three-Institute Review** to see what each institute concludes about the same locked manuscript. Each lead first reads independently, weighs the specialists' evidence and compares the work with relevant primary studies. The joint report preserves each lead's score and disagreements and displays their equal-weight average when all three assessed the work. The names in the diagram identify fictional AI roles. [Agent organization and assignments](ARCHITECTURE.md#agent-organization) · [Three Institutes Charter](skills/research-kingdom/references/three-institutes.md)
 
 ## How the work fits together
 

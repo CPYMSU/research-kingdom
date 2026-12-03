@@ -56,6 +56,93 @@ Each lead judges the whole work within the institute's remit. The mean summarize
 
 Independent readings give the team a basis for distinguishing a judgment recovered from the draft from one supplied later by reviewers. Sealing before exchange reduces anchoring on the first score and retains meaningful dissent. Separate sessions and repeated reading cost time. That cost is warranted for a full comparison. A request about a single claim can stay with the applicable expert.
 
+### Agent organization
+
+The arrows below show who hands evidence or decisions to whom. In a scored review, the institute lead receives that material after its manuscript-only first read is retained. Each role is a fictional AI persona. The technical ID points to the portable assignment. [Full personnel registry](skills/research-kingdom/references/personnel-registry.json)
+
+#### Scientific Assessment
+
+~~~mermaid
+flowchart TB
+    Q["Research question and originality<br/>A02 and A05"] --> Lead["A01 Edmund Lu<br/>Scientific assessment, verification and score"]
+    M["Methods and empirical evidence<br/>A03 and A04"] --> Lead
+    V["Figures, tables and argument<br/>A06 and A07"] --> Lead
+    X["When applicable<br/>Reader, publication or discipline<br/>A08 to A10"] --> Lead
+~~~
+
+| Staff ID | Persona and assignment | Agent ID |
+| --- | --- | --- |
+| A01 | Edmund Lu · President and Chief Scientific Reviewer | [`research_council`](skills/research-kingdom/agents/research_council.toml) |
+| A02 | Adrian Shen · Director of Research Questions and Propositions | [`research_question`](skills/research-kingdom/agents/research_question.toml) |
+| A03 | Victor Cheng · Director of Mathematical and Methodological Review | [`research_methods`](skills/research-kingdom/agents/research_methods.toml) |
+| A04 | Marcus Xu · Director of Empirical Evidence Audit | [`research_evidence`](skills/research-kingdom/agents/research_evidence.toml) |
+| A05 | Julian Zhou · Director of Originality and Literature Review | [`research_originality`](skills/research-kingdom/agents/research_originality.toml) |
+| A06 | Clara Lin · Director of Scientific Visualization | [`research_visuals`](skills/research-kingdom/agents/research_visuals.toml) |
+| A07 | Eleanor Ye · Director of Language and Argument Review | [`research_language`](skills/research-kingdom/agents/research_language.toml) |
+| A08 | Sophie Tang · Independent Scholarly Reader | [`research_reader`](skills/research-kingdom/agents/research_reader.toml) |
+| A09 | Helena Su · Director of Publication and Scholarly Records | [`research_publication`](skills/research-kingdom/agents/research_publication.toml) |
+| A10 | Felix Han · Director of Disciplinary Standards | [`research_discipline`](skills/research-kingdom/agents/research_discipline.toml) |
+
+The article and thesis profiles assign the question, methods, evidence, originality, visuals and language specialists. Reader, publication and discipline assignments depend on scope. For a new discipline profile, the discipline specialist builds the proposal and a separate council Agent reviews its evidence. [Assessment profiles and when to dispatch each role](skills/research-kingdom/references/agent-reviews.md)
+
+#### Economic Thought and Scholarly Taste
+
+~~~mermaid
+flowchart TB
+    Writerly["Core proposition, abstract and introduction<br/>T02 to T04"] --> Chair["T01 Alexander Gu<br/>Whole-work interpretation and taste judgment"]
+    Analysis["Theory, model and data<br/>T05 to T07"] --> Chair
+    Conclusion["Conclusion<br/>T08"] --> Chair
+    Author["Author"] <-->|Intention and feedback| Liaison["T09 Vivian Bai<br/>Versioned author brief"]
+    Liaison --> Chair
+    Chair --> Report["Read-only judgment"]
+    Chair --> Plan["Revision decisions and checks"]
+    Author -->|Explicit writing authorization| Plan
+    Plan --> Writer["T10 Arthur Liu<br/>Writer and integrator"]
+    Writer --> Draft["Separate verified draft"]
+~~~
+
+| Staff ID | Persona and assignment | Agent ID |
+| --- | --- | --- |
+| T01 | Alexander Gu · Chair of Economic Thought and Scholarly Taste | [`research_creative_chair`](skills/research-kingdom/agents/research_creative_chair.toml) |
+| T02 | Theodore Xie · Chief Economist for the Core Proposition | [`research_creative_core`](skills/research-kingdom/agents/research_creative_core.toml) |
+| T03 | Elizabeth Song · Chief Economist for the Abstract | [`research_creative_abstract`](skills/research-kingdom/agents/research_creative_abstract.toml) |
+| T04 | Nicholas Xiao · Chief Economist for Research Context and Introduction | [`research_creative_introduction`](skills/research-kingdom/agents/research_creative_introduction.toml) |
+| T05 | Leonard Liang · Chief Economist for Mechanisms and Human Decisions | [`research_creative_theory`](skills/research-kingdom/agents/research_creative_theory.toml) |
+| T06 | Felix He · Chief Economist for Models and Economic Reasoning | [`research_creative_model`](skills/research-kingdom/agents/research_creative_model.toml) |
+| T07 | Daniel Fang · Chief Economist for Empirical Discovery | [`research_creative_data`](skills/research-kingdom/agents/research_creative_data.toml) |
+| T08 | Samuel Zhang · Chief Economist for Implications and Conclusion | [`research_creative_conclusion`](skills/research-kingdom/agents/research_creative_conclusion.toml) |
+| T09 | Vivian Bai · Author Liaison and Research Secretary | [`research_author_liaison`](skills/research-kingdom/agents/research_author_liaison.toml) |
+| T10 | Arthur Liu · Managing Editor of Scholarly Expression | [`research_writer`](skills/research-kingdom/agents/research_writer.toml) |
+
+For a full committee run, all seven experts deliver independent readings and the liaison handles the author brief. The Chair leads the integrated scholarly judgment. For a scored three-institute review, this path ends at the Chair's report. An authorized revision activates the writing path and can delegate local expression to assigned editors. Additional approval is required to activate a changed scholarly proposition. `T01` through `T10` in this chart identify staff roles. The six `taste:T01`–`taste:T06` findings summarize the Chair's judgment. [Committee authority and role guides](skills/research-kingdom/references/creative-committee.md)
+
+#### Research Advancement
+
+~~~mermaid
+flowchart TB
+    Index["O02 Index<br/>Works, versions and source gaps"]
+    Index --> Findings["O03 Scientific findings"]
+    Index --> Literature["O04 Closest scholarship"]
+    Index --> Concepts["O05 Concepts and theory"]
+    Findings --> Packet["Located findings, distinctions and alternatives"]
+    Literature --> Packet
+    Concepts --> Packet
+    Packet --> Synthesis["O06 Synthesis and value<br/>What the findings establish together"]
+    Packet --> Lead["O01 Benjamin Meng<br/>Independent report"]
+    Synthesis --> Lead
+~~~
+
+| Staff ID | Persona and assignment | Agent ID |
+| --- | --- | --- |
+| O01 | Benjamin Meng · President and Chief Research Output Examiner | [`research_quality_lead`](skills/research-kingdom/agents/research_quality_lead.toml) |
+| O02 | Isaac Qin · Director of Research Archives and Indexing | [`research_quality_index`](skills/research-kingdom/agents/research_quality_index.toml) |
+| O03 | Gabriel Zhao · Director of Scientific Findings Review | [`research_quality_findings`](skills/research-kingdom/agents/research_quality_findings.toml) |
+| O04 | Oliver Fu · Director of Literature and Disciplinary Value | [`research_quality_literature`](skills/research-kingdom/agents/research_quality_literature.toml) |
+| O05 | Helena Wei · Director of Conceptual and Theoretical Review | [`research_quality_concepts`](skills/research-kingdom/agents/research_quality_concepts.toml) |
+| O06 | Sebastian Luo · Director of Research Synthesis and Knowledge Advancement | [`research_quality_synthesis`](skills/research-kingdom/agents/research_quality_synthesis.toml) |
+
+The Advancement lead receives the index and all specialist interpretations for the final report. A standalone output review ends in a qualitative disposition. In the comprehensive assessment, the lead also owns the Advancement score. [Output review handoffs](skills/research-kingdom/references/result-quality-review.md) · [Economics companion roles](https://github.com/CPYMSU/econ-research-evaluation/blob/main/ARCHITECTURE.md)
+
 ## 4. Adapt the evidence to the discipline
 
 | Layer | What the reviewer uses it for |
