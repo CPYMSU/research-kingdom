@@ -1,11 +1,11 @@
 # Review, language and portfolio records
 
-Run from the repository root with Python 3.10 or newer. The script reads UTF-8 JSON and, for language reviews, CSV records. It writes a JSON result. Invalid input reports a field or reason and exits with code 2.
+Run from the Skill directory with Python 3.10 or newer. The script reads UTF-8 JSON and, for language reviews, CSV records. It writes a JSON result. Invalid input reports a field or reason and exits with code 2.
 
 ```sh
-python skills/research-kingdom/scripts/audit.py review examples/rain-garden-review.json
-python skills/research-kingdom/scripts/audit.py portfolio examples/rain-garden-portfolio.json
-python skills/research-kingdom/scripts/audit.py language /path/to/language-review
+python scripts/audit.py review assets/examples/rain-garden-review.json
+python scripts/audit.py portfolio assets/examples/rain-garden-portfolio.json
+python scripts/audit.py language assets/examples/rain-garden-language
 ```
 
 ## Review record
@@ -34,7 +34,7 @@ Use the criterion and gate definitions in the [review rubric](rubric.md).
 - `review_depth` is `R0`, `R1`, `R2`, or `R3`. `R0` is incomplete. `R1` covers the full main document and available visuals. `R2` adds checks of needed appendices, core derivations, result/source consistency, and representative provenance. `R3` adds an independent rerun of the core computation or independent verification of the proof. The reviewer establishes and records the depth.
 - `scope` is optional. Use `full_document`, `passage`, `abstract`, `visual`, or `mixed`. At `R1` and above, an omitted scope uses the full-document scoring rules.
 - Set `rubric_version` to `"2.5"` for new standalone academic reviews. V2.1 through V2.5 use the novelty-based calculation. Records marked `"2.0"` or with no version use direct A02 scoring.
-- In V2.2 through V2.4 full-document reviews and defense assessments at `R1` or higher, record one paragraph in `core_proposition`. Apply Markdown bold to the opening claim and closing implication. Provide `core_proposition_checks` with `CP01` through `CP06` for claim, method, evidence, mechanism, limits, and value. Use `SUFFICIENT`, `PARTIAL`, `MISSING`, or `NE` for each `status`. `SUFFICIENT` and `PARTIAL` require a `location`. `MISSING` and `NE` require a `reason`. For `R0` and scoped reviews such as visual inspection, use the fields when there is enough material. The audit returns these fields separately from weighted scores. [Complete example](../../../examples/rain-garden-review.json)
+- In V2.2 through V2.4 full-document reviews and defense assessments at `R1` or higher, record one paragraph in `core_proposition`. Apply Markdown bold to the opening claim and closing implication. Provide `core_proposition_checks` with `CP01` through `CP06` for claim, method, evidence, mechanism, limits, and value. Use `SUFFICIENT`, `PARTIAL`, `MISSING`, or `NE` for each `status`. `SUFFICIENT` and `PARTIAL` require a `location`. `MISSING` and `NE` require a `reason`. For `R0` and scoped reviews such as visual inspection, use the fields when there is enough material. The audit returns these fields separately from weighted scores. [Complete example](../assets/examples/rain-garden-review.json)
 - In V2.1 through V2.4, `criteria` accepts `A01` and `A03`–`A05` as numbers from 0 to 100. For every score, record the exact `location` and a short `reason`. A criterion may be omitted, set to `null`, or supplied with `score: null` and available context. Zero is a scored judgment and carries the criterion's weight.
 - In V2.1 through V2.4, `novelty.criteria` accepts `N01`–`N05` with the same score, location, and reason fields. A scored N01 requires a `novelty.comparators` entry with `reference` and `location`. Include `prior_result`, `advance`, `limits`, and `testable_difference` as available. Record `search_scope` and `search_date` in the novelty object. Complete novelty supplies A02. Optional `novelty.minimum_score` applies a local threshold to the exact novelty score and returns a separate gate. A missing total leaves that gate on hold.
 - `visuals.status` accepts `inspected`, `not_inspected`, or `not_applicable`. `visuals.criteria` accepts `V01`–`V05` as numbers from 0 to 100 after inspection. A directly observed table or diagram can provide the visual evidence. The calculator derives `A06` from the complete visual rubric. Unobserved and inapplicable visuals leave `A06` unscored.

@@ -4,7 +4,7 @@ description: Coordinate research identity records, specialist peer review, manus
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.4.0"
+  version: "1.4.1"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -12,7 +12,7 @@ metadata:
 
 Developed by Peiyuan Cai. [Author and research](https://github.com/CPYMSU/research-kingdom#author-and-research)
 
-For 評估、評審、審稿、打分、答辯 or a request to explain the core proposition, use read-only evaluation. Select the [Agent review profile](references/agent-reviews.md), register the inputs, and launch the applicable specialists. A request for committee interpretation, a revision plan, or writing uses the separate [seven-expert committee](references/creative-committee.md). Follow the [active authority rules](references/review-rules.md).
+For 評估、評審、審稿、打分、答辯 or a request to explain the core proposition, use read-only evaluation. Select the [Agent review profile](references/agent-reviews.md), register the inputs, and launch the applicable specialists. For a standalone field candidate, use the scoped assignment below. For collective interpretation, manuscript writing or a revision plan, convene the [seven-expert committee](references/creative-committee.md). Follow the [active authority rules](references/review-rules.md).
 
 The author, Scholarly Taste Committee, or reviewing institution may initiate 成果質量覆核 or `result-quality-review` through the independent [Research Output Quality Review Team](references/result-quality-review.md). Its six roles review a consequential locked result or candidate against applicable research and the closest scholarship, then produce one qualitative report. Use the materials authorized for the review. Locate any applicable approved proposition and keep the reviewed artifact and its approval status distinct.
 
@@ -20,7 +20,7 @@ Use the Skill's bundled rubric for new reviews. If the workspace explicitly adop
 
 Identify the requested outcome and the work's stable ID, manuscript version, discipline, and contribution type. Record the materials actually inspected. A new title, draft, translation, poster, or slide deck can belong to the same work. Resolve identity from evidence before creating another entry.
 
-For every current full-paper evaluation or writing task, start with the paper's [standalone core proposition record](references/core-proposition-record.md). Pin the exact author-confirmed version. If it is missing, use the manuscript and research evidence to develop a candidate and present its exact wording for author confirmation. Experiments and evidence checks can refine provisional propositions. Only the author approves the initial or replacement version. Every sentence in the manuscript serves the confirmed proposition.
+For every current full-paper evaluation or writing task, start with the paper's [standalone core proposition record](references/core-proposition-record.md). Pin the exact author-confirmed version. If it is missing, send the manuscript and evidence to the Chair and applicable specialists to develop a candidate. Get the author's approval of its exact wording before starting full evaluation or drafting. Experiments and evidence checks can refine provisional propositions. Only the author approves the initial or replacement version. Every sentence in the manuscript serves the confirmed proposition.
 
 Use the [seven-sentence structure](references/core-proposition-record.md#seven-sentence-core-proposition) for new core propositions in papers, theses and cross-study syntheses. Develop one continuous argument from the economic idea and observed contrast through the approach, evidence, mechanism, theoretical inference and practical insight. When reviewing the proposition, assess each sentence's substance, explanation, evidence and connection to the developing argument.
 
@@ -31,6 +31,7 @@ For a new research plan, full-work review or substantive revision, use the [Rese
 - **Thesis or defense readiness.** Use the thesis rubric and assess the actual chapter structure. Check the abstract and slides against the main text. Record institutional requirements and their source separately.
 - **Language and argumentation.** Assess material reading or reasoning issues at the depth needed. [L/Q/W diagnostics](references/language.md) can use a whole-work reading, representative examples, or an optional detailed worksheet or reader test. Keep diagnostic findings separate from scientific judgments.
 - **Economics interpretation or revision.** Convene the [V2.6 Scholarly Taste Committee](references/creative-committee.md) on request. Launch a separate Chair for an independent reading. The seven experts jointly develop the interpretation and CP. The Chair makes the final academic judgment and decides the integrated expression. Only an explicitly authorized revision proceeds to a new manuscript file.
+- **Candidate academic field.** For a requested standalone field proposal, send the relevant standard, confirmed CP if available, and source evidence to the specialist with a candidate-only assignment. Use `research_creative_introduction` for aim, object, subject and tasks and `research_creative_data` for empirical findings. Present candidate wording and its basis.
 - **Figures and tables.** Inspect the rendered artifact before judging it. Record unreadable or unavailable material as NE. Apply the visual criteria to meaningful figures, tables, maps, diagrams, or other scientific representations.
 - **Publication and portfolio governance.** Read [the governance rules](references/governance.md). Track evidence review, submission-based rank, key-seat candidacy, and confirmed appointments independently. A work that meets a seat's overall threshold and field fit can appear as a candidate while its separate novelty requirement remains open.
 - **Host a private kingdom on Bonfire BIU.** Use [the terminal quickstart](scripts/biu_quickstart.py) when the researcher wants a hosted page, with optional rubric JSON. Have them sign in or explicitly choose terminal registration. Return the personal page URL. Keep credentials in the terminal prompt or the local process environment.
@@ -74,6 +75,6 @@ Deliver the joint result in an interpretation-only task. With explicit revision 
 
 ## Delegate independent work
 
-Use the [evaluation dispatch record](references/agent-reviews.md) for assessment. Launch separate Agents for the applicable roles, including a fresh and isolated reader if that diagnostic is selected. For committee work, use the separate record for the seven experts and the Chair. When specialist work shares a runtime, disclose its delegation mode. Keep the Chair's independent reading and later conclusion separate from the specialists' records.
+Use the [evaluation dispatch record](references/agent-reviews.md) for assessment and the [committee plan](references/creative-committee.md#keep-the-source-and-new-version-separate) for the Chair, seven experts and liaison. The coordinator launches the assignments using the host's delegation tools. Use named roles when they match this Skill's bundled `agents/` definitions. If role names are unavailable or registered instructions are stale or unverified, start separate sessions with the bundled role instructions and the Skill directory as the reference root. Launch an isolated reader if that diagnostic is selected. Disclose shared-runtime specialist work and keep the Chair's independent reading and later conclusion in their own records.
 
 Keep research materials within the user's authorized scope. Read by default and save a new review record only when requested. Seek explicit authorization before editing the source manuscript, publishing material, contacting a venue, changing submission status, or recording a formal appointment. State exactly which computations or proof checks were performed.

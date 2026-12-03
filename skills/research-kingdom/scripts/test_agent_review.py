@@ -1,6 +1,7 @@
 """Synthetic checks of the dispatch contract. Fixtures contain no real Agent work."""
 
 import json
+import re
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -94,10 +95,15 @@ class AgentRecords(unittest.TestCase):
         checkout_examples = skill.parents[1] / "examples"
         rules = skill.parents[1] / "AGENTS.md"
         if rules.is_file() and checkout_examples.is_dir():
+            bundled_rules = skill / "references" / "review-rules.md"
+            bundled_text = bundled_rules.read_text(encoding="utf8")
             self.assertEqual(
-                rules.read_text(encoding="utf8"),
-                (skill / "references" / "review-rules.md").read_text(encoding="utf8"),
+                rules.read_text(encoding="utf8").replace("](skills/research-kingdom/references/", "]("),
+                bundled_text,
             )
+            for target in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", bundled_text):
+                if "://" not in target:
+                    self.assertTrue((bundled_rules.parent / target).exists(), target)
         if (checkout_examples / "rain-garden-study.md").is_file():
             for source in bundled.rglob("*"):
                 if source.is_file():

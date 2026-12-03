@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from agent_review import descriptor
-from committee_review import CHAIR_PROTOCOL, LEGACY_PROTOCOL, SEALED_PROTOCOL, SLOTS, plan, prepare_turn_2, validate
+from committee_review import BRIEF_PROTOCOL, CHAIR_PROTOCOL, LEGACY_PROTOCOL, SEALED_PROTOCOL, SLOTS, plan, prepare_turn_2, validate
 
 
 class CommitteeReviewTests(unittest.TestCase):
@@ -15,8 +15,9 @@ class CommitteeReviewTests(unittest.TestCase):
         self.source = self.write("paper-v1.txt", "Synthetic locked manuscript.\n\nHouseholds face a budget constraint.")
         self.protocol = self.write("protocol.md", "The income test is Confirmatory. The subgroup test is Post-hoc.")
         self.brief = self.write("author-guidance.md", "The author requests sources for quantitative claims.")
+        self.proposition = self.write("core-v1.md", "Synthetic confirmed core proposition.")
         self.output = self.folder / "paper-v2.txt"
-        self.record = plan(self.source, frozen_protocols=[self.protocol], author_brief=self.brief)
+        self.record = plan(self.source, evidence=[self.proposition], frozen_protocols=[self.protocol], author_brief=self.brief)
         for slot in SLOTS:
             row = self.record["runs"][slot]
             row.update(
@@ -36,6 +37,13 @@ class CommitteeReviewTests(unittest.TestCase):
             prior_exposure="WITHHELD",
             first_read_inputs="MANUSCRIPT_ONLY",
         )
+        self.seal()
+        liaison = self.record["liaison"]
+        liaison.update(
+            run_id="fixture-liaison",
+            reply=descriptor(self.write("liaison.md", "Synthetic check of the committee's treatment of the author's brief.")),
+        )
+        self.record["consensus"]["liaison"] = {"run_id": liaison["run_id"], "sha256": liaison["reply"]["sha256"]}
         chair = self.record["consensus"]["chair"]
         chair.update(
             run_id="fixture-chair", readership="Applied economists studying the fixture.",
@@ -53,7 +61,6 @@ class CommitteeReviewTests(unittest.TestCase):
                 },
             )
         self.bind_replies()
-        self.seal()
 
     def write(self, filename, text):
         path = self.folder / filename
@@ -101,6 +108,34 @@ class CommitteeReviewTests(unittest.TestCase):
         self.record["author_brief"] = self.record["source"]
         with self.assertRaisesRegex(ValueError, "a separate file"):
             self.seal()
+
+    def test_consultation_and_write_require_the_liaison_receipt(self):
+        self.authorize()
+        self.record["consensus"]["liaison"]["sha256"] = "unrelated reply"
+        self.assertEqual(self.check(self.output)["write"], "BLOCKED")
+        del self.record["liaison"]
+        result = self.check()
+        self.assertEqual(result["workflow"], "INCOMPLETE")
+        self.assertTrue(any("Assign the Author Requirements Liaison" in item for item in result["pending"]))
+
+    def test_handoff_binds_the_exact_evidence_including_the_proposition(self):
+        self.authorize()
+        candidate = descriptor(self.write("core-v2.md", "Synthetic unapproved replacement proposition."))
+        for evidence in ([candidate], []):
+            with self.subTest(evidence=evidence):
+                self.record["evidence"] = evidence
+                result = self.check(self.output)
+                self.assertEqual(result["write"], "BLOCKED")
+                self.assertEqual(result["chair_isolation"], "PROVISIONAL")
+                self.assertTrue(any("handoff differs" in item and "evidence" in item for item in result["pending"]))
+
+    def test_version_four_consultation_keeps_its_original_handoff_and_roster(self):
+        self.record["protocol"] = BRIEF_PROTOCOL
+        del self.record["liaison"]
+        del self.record["consensus"]["liaison"]
+        self.seal()
+        self.assertEqual(self.check()["workflow"], "COMPLETE")
+        self.assertEqual(self.check()["chair_isolation"], "RECORDED")
 
     def test_result_acknowledges_the_exact_author_guidance(self):
         consensus = self.record["consensus"]
