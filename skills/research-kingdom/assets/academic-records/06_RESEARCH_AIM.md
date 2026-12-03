@@ -12,7 +12,7 @@
 
 ## Research basis
 
-State the scientific understanding the completed study seeks. Link the problem, object and tasks that collectively answer it, and preserve the authority for the exact wording.
+State the understanding the completed study seeks. Link the problem, object and tasks that collectively answer it, and preserve the authority for the exact wording.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

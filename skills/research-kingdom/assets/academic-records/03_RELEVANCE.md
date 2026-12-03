@@ -12,7 +12,7 @@
 
 ## Research basis
 
-Record the real conditions that make the problem significant, the affected actors, and the decisions or understanding that could improve if the problem is solved.
+Record what gives the question scholarly or practical stakes, the sources of that judgment, and whose understanding or decisions its answer could change.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

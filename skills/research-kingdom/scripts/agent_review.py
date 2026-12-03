@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 PROTOCOL = "research-kingdom/agents/1"
+FRAMEWORK_VERSION = "2.6"
 EVALUATION_POLICY = "MK-V2.5-2026-12-03-L3"
 SIX_DIMENSION_EVALUATION_POLICY = "MK-V2.5-2026-12-03-L2"
 SEVEN_DIMENSION_EVALUATION_POLICY = "MK-V2.5-2026-12-03"
@@ -91,7 +92,7 @@ def empty_checks(names):
     }
 
 
-def plan(profile, readers=None, narrative_profile=None, *, legacy=False):
+def plan(profile, readers=None, narrative_profile=None, *, legacy=False, confirmed_cp=None, cp_approval=None):
     roles = PROFILES[profile]
     if profile == "scholarly-taste" and not legacy:
         raise ValueError("Use committee_review.py for the current seven-expert committee, or --legacy for a pinned V1.1 review.")
@@ -127,7 +128,12 @@ def plan(profile, readers=None, narrative_profile=None, *, legacy=False):
         "runs": assignments,
     }
     if not legacy:
+        record["framework_version"] = FRAMEWORK_VERSION
         record["evaluation_policy"] = EVALUATION_POLICY
+        if profile in FINAL_PROFILES or confirmed_cp is not None or cp_approval is not None:
+            record["core_proposition"] = proposition_descriptor(confirmed_cp, cp_approval)
+    elif confirmed_cp is not None or cp_approval is not None:
+        raise ValueError("Use the inputs recorded under the pinned historical rules.")
     elif profile in FINAL_PROFILES:
         record["final_review"] = {
             "version": FINAL_VERSION,
@@ -145,7 +151,24 @@ def plan(profile, readers=None, narrative_profile=None, *, legacy=False):
     return record
 
 
-def validate(record, folder, require_final=False, require_narrative=None):
+def proposition_descriptor(path, approval):
+    if path is None and approval is None:
+        return {}
+    if path is None or not isinstance(approval, str) or not approval.strip():
+        raise ValueError("Provide the confirmed proposition file and the exact author approval reference together.")
+    return {"source": descriptor(path), "approval": approval.strip()}
+
+
+def verify_proposition(proposition, folder, excluded=()):
+    if not isinstance(proposition, dict) or not quality_reported(proposition.get("approval")):
+        raise ValueError("Record the author's approval of the exact standalone core proposition.")
+    path, _ = quality_file(proposition.get("source"), folder)
+    if path in excluded:
+        raise ValueError("Keep the approved core proposition in a separate file.")
+    return path
+
+
+def validate(record, folder, require_final=False, require_narrative=None, *, inputs_only=False):
     if not isinstance(record, dict) or record.get("protocol") != PROTOCOL:
         raise ValueError("Unknown Agent review protocol.")
     if not isinstance(record.get("profile"), str) or record["profile"] not in PROFILES:
@@ -154,6 +177,8 @@ def validate(record, folder, require_final=False, require_narrative=None):
     if policy is not None and policy not in EVALUATION_POLICIES:
         raise ValueError("Unknown evaluation policy.")
     legacy = policy is None
+    if legacy and record.get("framework_version") == FRAMEWORK_VERSION:
+        raise ValueError("Current framework plans require a recorded evaluation policy.")
     if not legacy and (require_final or require_narrative or "final_review" in record):
         raise ValueError("Historical text acceptance applies only to a legacy review record.")
     base = plan(record["profile"], record.get("reader_count"), require_narrative, legacy=legacy)
@@ -203,6 +228,15 @@ def validate(record, folder, require_final=False, require_narrative=None):
     if len(set(input_paths)) != len(input_paths):
         note("sources", "duplicate source files")
     primary = sources[0].get("sha256") if sources and isinstance(sources[0], dict) else None
+    if not legacy and record.get("framework_version") == FRAMEWORK_VERSION and (
+        record["profile"] in FINAL_PROFILES or record.get("core_proposition")
+    ):
+        try:
+            proposition = verify_proposition(record.get("core_proposition"), folder, input_paths[:1])
+            if proposition not in input_paths:
+                input_paths.append(proposition)
+        except (OSError, RuntimeError, ValueError) as error:
+            note("core_proposition", str(error))
     coordinator = record.get("coordinator_run")
     if not text(coordinator):
         note("coordinator_run", "actual host run identity required")
@@ -245,6 +279,9 @@ def validate(record, folder, require_final=False, require_narrative=None):
     if set(runs) != set(base["runs"]):
         note("runs", "return every registered assignment and keep each reader")
     shared_inputs_valid = not issues
+    if inputs_only:
+        return {"profile": record["profile"], "dispatch": "READY" if shared_inputs_valid else "PENDING",
+                "pending": issues}
     ids = [r.get("run_id") for r in runs.values() if isinstance(r, dict) and text(r.get("run_id"))]
     council_run = None
     council_reply = ""
@@ -339,6 +376,8 @@ def validate(record, folder, require_final=False, require_narrative=None):
     }
     if not legacy:
         result["evaluation_policy"] = policy
+        if "framework_version" in record:
+            result["framework_version"] = record["framework_version"]
         del result["reader_gate"]
         del result["readers_below_threshold"]
         for reader in readers.values():
@@ -425,6 +464,7 @@ def validate(record, folder, require_final=False, require_narrative=None):
 def quality_plan(deliverables, version, scope, sources=(), missing_sources=(), creator_run="", mode="PROVISIONAL"):
     record = {
         "protocol": QUALITY_PROTOCOL,
+        "framework_version": FRAMEWORK_VERSION,
         "deliverable": {"version": version, "files": [descriptor(path) for path in deliverables]},
         "scope": scope,
         "sources": [descriptor(path) for path in sources],
@@ -568,10 +608,13 @@ def quality_validate(record, folder):
         status = "INVALID"
     elif pending:
         status = "PARTIAL"
-    return {
+    result = {
         "status": status, "declared_mode": mode, "version": record["deliverable"]["version"],
         "scope": record["scope"], "unavailable_sources": record["missing_sources"], "issues": errors + pending,
     }
+    if "framework_version" in record:
+        result["framework_version"] = record["framework_version"]
+    return result
 
 
 def quality_seal(record, folder, lead_run, first_read, deliverable_only):
@@ -659,12 +702,16 @@ def main():
         help="locked local input; primary manuscript first",
     )
     prepare.add_argument("--questions", type=Path)
+    prepare.add_argument("--confirmed-cp", type=Path, metavar="FILE", help="standalone author-approved core proposition")
+    prepare.add_argument("--cp-approval", metavar="REF", help="where the author confirmed the exact proposition")
+    prepare.add_argument("--coordinator-run", default="", metavar="ID", help="actual host coordinator run")
     prepare.add_argument("--key", type=Path)
     prepare.add_argument("--out", type=Path)
     prepare.add_argument("--legacy", action="store_true", help="use the historical text-acceptance protocol")
     prepare.add_argument("--narrative-profile", choices=(MK_NARRATIVE,))
     check = sub.add_parser("check", help="verify retained Agent replies and input hashes")
     check.add_argument("record", type=Path)
+    check.add_argument("--inputs-only", action="store_true", help="verify inputs before dispatch")
     check.add_argument("--require-final", action="store_true", help="verify FR-V1.0 for a pinned historical review")
     check.add_argument("--require-narrative", choices=(MK_NARRATIVE,), help="require the MK economics narrative checks")
     quality = sub.add_parser("quality-plan", help="lock the result deliverable and plan the six quality roles")
@@ -691,8 +738,10 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "plan":
-            result = plan(args.profile, args.readers, args.narrative_profile, legacy=args.legacy)
+            result = plan(args.profile, args.readers, args.narrative_profile, legacy=args.legacy,
+                          confirmed_cp=args.confirmed_cp, cp_approval=args.cp_approval)
             result["sources"] = [descriptor(p) for p in args.source]
+            result["coordinator_run"] = args.coordinator_run
             if "final_review" in result and result["sources"]:
                 result["final_review"]["source_sha256"] = result["sources"][0]["sha256"]
             for name in ("questions", "key"):
@@ -709,7 +758,8 @@ def main():
             result = quality_validate(record, args.record.resolve().parent)
         else:
             record = json.loads(args.record.read_text(encoding="utf-8-sig"))
-            result = validate(record, args.record.resolve().parent, args.require_final, args.require_narrative)
+            result = validate(record, args.record.resolve().parent, args.require_final, args.require_narrative,
+                              inputs_only=args.inputs_only)
         if args.action in ("plan", "quality-plan") and args.out:
             with args.out.open("x", encoding="utf-8") as stream:
                 json.dump(result, stream, indent=2, ensure_ascii=False)
@@ -721,6 +771,8 @@ def main():
         return int(result["status"] in ("PARTIAL", "INVALID"))
     if args.action.startswith("quality-"):
         return 0
+    if args.action == "check" and args.inputs_only:
+        return int(result["dispatch"] != "READY")
     return 0 if args.action == "plan" or result["workflow"] == "COMPLETE" else 1
 
 

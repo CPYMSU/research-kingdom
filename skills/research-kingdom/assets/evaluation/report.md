@@ -1,6 +1,6 @@
 # Independent research evaluation
 
-[Work, manuscript version, files and evidence inspected, and limitations of the review]
+[Work and manuscript version, framework version, rubric edition, discipline and contribution type, applicable profile status, files and evidence inspected, and review depth]
 
 ## Core proposition
 

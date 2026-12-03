@@ -8,11 +8,11 @@
 
 ## Chair's whole-work judgment and core proposition
 
-[The unmodified manuscript-only Turn 1 reply and its sealed handoff. State the joint economic interpretation reached in Turn 2, including the judgment it changes, its mechanism, and decisive evidence with its limits. Identify the confirmed CP by path, version, SHA-256 and approval reference. Present candidate wording and evidence separately if the Chair recommends a change. For the current core proposition, record the sentence-level judgments and any missing transition under the seven-sentence sequence. Locate the support connecting the finding, mechanism and theoretical implication to the practical judgment.]
+[The unmodified manuscript-only Turn 1 reply and its sealed handoff. State the joint interpretation reached in Turn 2, including the judgment it changes, the reasoning or mechanism that explains the finding, and decisive evidence with its limits. Identify the confirmed CP by path, version, SHA-256 and approval reference. Present candidate wording and evidence separately if the Chair recommends a change. For the current core proposition, record the sentence-level judgments and any missing transition under the seven-sentence sequence. Locate the support connecting the result and its explanation to the implication and closing judgment.]
 
-## Readers and real economic actors
+## Readers and the subjects of the argument
 
-[Primary and secondary readership, what each gains, and the reasoning from material actors' incentives, constraints, choices and interactions to outcomes and incidence. Clarify measured versus possible channels.]
+[Primary and secondary readership and what each gains. Identify the material actors, entities or concepts and how they support the claim. For economics, show how incentives, constraints, choices and interactions shape outcomes and incidence. Specify which links the evidence establishes and which remain conditional or possible.]
 
 ## Author brief disposition
 
@@ -20,11 +20,11 @@
 
 ## T01–T06
 
-[Record YES, NO, or Unassessed for core visibility, mechanism, natural expression, new understanding, actors, and audience fit. For YES, include the reviewed version, exact paragraph or sentence position, its verbatim quotation, and why it supports the finding. Refer missing or mismatched anchors as NO for targeted Chair review. Explain unavailable or unreviewed material. Identify both versions for comparisons.]
+[Record YES, NO, or Unassessed for core visibility, explanatory reasoning, natural expression, new understanding, clarity about the subjects of the argument and their roles, and audience fit. For YES, include the reviewed version, exact paragraph or sentence position, its verbatim quotation, and why it supports the finding. Refer missing or mismatched anchors as NO for targeted Chair review. Explain unavailable or unreviewed material. Identify both versions for comparisons.]
 
 ## Integrated expression and qualitative disposition
 
-[The manuscript-ready treatment or decision to retain existing prose. Show how the abstract expresses the final CP in full, with the evidence and economic implication that support it. Give the Chair's qualitative READY, TARGETED REVISION, HOLD, or REFRAME with its rationale.]
+[The manuscript-ready treatment or decision to retain existing prose. Show how the abstract expresses the final CP in full, carries its decisive support and ends with the implication the research establishes. Give the Chair's qualitative READY, TARGETED REVISION, HOLD, or REFRAME with its rationale.]
 
 [For prose revisions, keep the focused composing brief, read-only shared style and symbol card, block ownership and finished text locations. Record material evidence, overlap or terminology flags and their dispositions. Note the locations of material conditions or results moved within the document.]
 

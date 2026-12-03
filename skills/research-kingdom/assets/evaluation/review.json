@@ -1,10 +1,12 @@
 {
-  "rubric_version": "V2.5",
+  "framework_version": "2.6",
+  "rubric_version": "2.5",
   "evaluation_policy": "MK-V2.5-2026-12-03-L3",
   "review_id": "",
   "work_id": "",
   "manuscript_path": "",
   "sha256": "",
+  "core_proposition_sha256": "",
   "language_diagnostics": {
     "scope": null,
     "criteria": {}

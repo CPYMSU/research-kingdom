@@ -12,7 +12,7 @@
 
 ## Research basis
 
-Identify the phenomenon, system or relationship being studied and its boundaries. Record the actual units, settings or populations used to observe it.
+Identify what is studied and the boundaries that define it. Link the relevant domain, sources, units, setting or population as appropriate.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

@@ -17,7 +17,10 @@ class CommitteeReviewTests(unittest.TestCase):
         self.brief = self.write("author-guidance.md", "The author requests sources for quantitative claims.")
         self.proposition = self.write("core-v1.md", "Synthetic confirmed core proposition.")
         self.output = self.folder / "paper-v2.txt"
-        self.record = plan(self.source, evidence=[self.proposition], frozen_protocols=[self.protocol], author_brief=self.brief)
+        self.record = plan(
+            self.source, evidence=[self.proposition], frozen_protocols=[self.protocol], author_brief=self.brief,
+            confirmed_cp=self.proposition, cp_approval="Synthetic confirmed proposition decision.",
+        )
         for slot in SLOTS:
             row = self.record["runs"][slot]
             row.update(
@@ -93,6 +96,7 @@ class CommitteeReviewTests(unittest.TestCase):
         self.assertEqual(self.check(), {
             "workflow": "COMPLETE", "mode": "INDEPENDENT", "science": "UNRESOLVED",
             "write": "NOT_REQUESTED", "pending": [],
+            "framework_version": "2.6",
             "chair_indicators": {f"T{i:02d}": True for i in range(1, 7)},
             "chair_disposition": "READY",
             "chair_isolation": "RECORDED", "chair_targeted_revision": [],
@@ -117,6 +121,22 @@ class CommitteeReviewTests(unittest.TestCase):
         result = self.check()
         self.assertEqual(result["workflow"], "INCOMPLETE")
         self.assertTrue(any("Assign the Author Requirements Liaison" in item for item in result["pending"]))
+
+    def test_candidate_consultation_does_not_authorize_drafting(self):
+        self.authorize()
+        self.record.pop("core_proposition")
+        self.seal()
+        self.assertEqual(self.check()["workflow"], "COMPLETE")
+        result = self.check(self.output)
+        self.assertEqual(result["write"], "BLOCKED")
+        self.assertTrue(any("exact standalone core proposition" in item for item in result["pending"]))
+
+    def test_replacing_author_proposition_approval_invalidates_handoff(self):
+        self.authorize()
+        self.record["core_proposition"]["approval"] = "A different confirmation reference."
+        result = self.check(self.output)
+        self.assertEqual(result["chair_isolation"], "PROVISIONAL")
+        self.assertEqual(result["write"], "BLOCKED")
 
     def test_handoff_binds_the_exact_evidence_including_the_proposition(self):
         self.authorize()

@@ -8,7 +8,7 @@ Answer the research aim with the deepest synthesis the completed work supports a
 
 ## How to write it
 
-Recall the central question briefly. Integrate the strongest findings and mechanisms by showing how they explain a common relationship or establish different conditions for it. State what the combined evidence lets the reader infer and what decision or theoretical distinction changes. Keep any consequential unresolved question attached to the actual affected claim. End on the economic insight supported across the work.
+Recall the central question briefly. Show what the findings and reasoning together establish and under which conditions. Keep any consequential unresolved question attached to the affected claim. Close with the scholarly understanding or practical judgment the work changes. In economics, state the economic insight that follows from the evidence and mechanism.
 
 ## Review questions
 
@@ -19,7 +19,7 @@ Recall the central question briefly. Integrate the strongest findings and mechan
 
 ## Permanent record
 
-Link conclusion claims to the confirmed aim, CP, findings, mechanisms, novelty or provisions. Retain the reasoning for any synthesis beyond an individual result, its conditions and versions of its expression in each carrier.
+Link conclusion claims to the confirmed aim, CP, findings, supporting reasoning and applicable novelty or provisions. Retain the reasoning for any synthesis beyond an individual result, its conditions and versions of its expression in each carrier.
 
 ## Example
 

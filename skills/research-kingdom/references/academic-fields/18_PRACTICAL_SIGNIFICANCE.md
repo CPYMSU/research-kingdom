@@ -8,7 +8,7 @@ Specify who can use a result, in which decision and how the evidence changes tha
 
 ## How to write it
 
-Name the user, feasible decision, criterion or tool and the information needed to apply it. Explain what choice or assessment becomes better informed and under which conditions. Describe potential application, documented use and measured outcomes according to the evidence available for each.
+Where the work supports a practical implication, name the user, feasible decision, criterion or tool and the information needed to use it. Explain what choice or assessment becomes better informed and under which conditions. Describe potential application, documented use and measured outcomes according to the evidence available for each.
 
 ## Review questions
 
@@ -18,7 +18,7 @@ Name the user, feasible decision, criterion or tool and the information needed t
 
 ## Permanent record
 
-Keep the user and decision setting, proposed use and required inputs, finding and mechanism references, applicability and limitations, and evidence of actual use or measured effects where available.
+Keep the user and decision setting, proposed use and required inputs, links to supporting findings and reasoning, applicable conditions, and evidence of use or effects where available. If the research supports solely a scholarly implication, record the reason practical significance is inapplicable.
 
 ## Example
 
@@ -28,4 +28,4 @@ Keep the user and decision setting, proposed use and required inputs, finding an
 
 ## Related fields and uses
 
-Trace the use to [findings](14_SCIENTIFIC_RESULTS.md) and [mechanisms](12_THEORY_MECHANISMS.md). Refer to [formal support](22_FORMAL_SUPPORT.md) for documented implementation and to the [conclusion](21_CONCLUSION.md) for the broader implication.
+Trace the use to [findings](14_SCIENTIFIC_RESULTS.md) and the [reasoning that supports it](12_THEORY_MECHANISMS.md). Refer to [formal support](22_FORMAL_SUPPORT.md) for documented implementation and to the [conclusion](21_CONCLUSION.md) for the broader implication.

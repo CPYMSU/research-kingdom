@@ -12,7 +12,7 @@
 
 ## Research basis
 
-Within the object, identify the economic relations, mechanisms or regularities examined. Link relevant hypotheses and tasks and record the boundaries of the claim.
+Within the object, identify the properties, behavior, relationships or meanings examined. Link the tasks and applicable hypotheses and record the boundaries of the claim.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

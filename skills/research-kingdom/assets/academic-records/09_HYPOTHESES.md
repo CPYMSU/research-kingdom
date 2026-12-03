@@ -12,7 +12,7 @@
 
 ## Research basis
 
-For each material hypothesis, record its stable ID, exact testable relationship, scope, original date and protocol or design, and confirmatory or exploratory status. Link the actual results and retain rejected predictions and later hypothesis versions.
+Where applicable, record the stable ID, exact proposition, scope, original date and applicable protocol, design or premises. Preserve confirmatory and exploratory classifications where they apply, link the actual results and retain refuted claims and later versions. Give a reason if the design has no hypotheses.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

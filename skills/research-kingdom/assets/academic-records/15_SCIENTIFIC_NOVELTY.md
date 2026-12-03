@@ -12,7 +12,7 @@
 
 ## Research basis
 
-For each material contribution, identify the closest established knowledge, the specific new scientific understanding, supporting evidence or proof, and the mechanism and scope of the claim. Use stable IDs and link to full item records where useful.
+For each material contribution, identify the closest established knowledge, the specific addition, its supporting evidence or reasoning, and the scope of the claim. Use stable IDs and link to full item records where useful.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

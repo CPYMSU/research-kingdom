@@ -12,7 +12,7 @@
 
 ## Research basis
 
-Record the decision, actor and situation to which the results apply. Show how the supported inference changes that decision and which conditions matter.
+Where applicable, record the person or group, decision and setting to which the results apply. Show what information the result adds and which conditions matter.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

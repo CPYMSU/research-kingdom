@@ -254,7 +254,7 @@ def score_language(folder, read_json):
         pending.append("Missing review.json.")
     policy = meta.get("evaluation_policy")
     if policy is not None:
-        if policy not in EVALUATION_POLICIES or meta.get("rubric_version") != "V2.5":
+        if policy not in EVALUATION_POLICIES or meta.get("rubric_version") not in ("2.5", "V2.5"):
             raise ValueError("Expected V2.5 with a supported evaluation policy.")
         return score_diagnostics(meta)
     version = meta.get("rubric_version")

@@ -10,7 +10,7 @@
 
 ## Exact proposition
 
-[Write the seven moves as continuous prose in this order. Economic idea, phenomenon and contrast, research question and approach, decisive finding and evidence, economic mechanism, theoretical inference, and new understanding with practical value. Use the exact wording proposed for approval or confirmed.]
+[Write one continuous argument from the central idea and motivating contrast through the question and approach, decisive finding and support, explanatory reasoning, further inference, and what the reader can now judge. Use the discipline's reasoning and evidence. Record the exact wording proposed for approval or confirmed.]
 
 ## Evidence and scope
 

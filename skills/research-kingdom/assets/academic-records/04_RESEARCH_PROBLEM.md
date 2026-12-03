@@ -12,7 +12,7 @@
 
 ## Research basis
 
-State the scientific question and the observed puzzle or unresolved theoretical relationship that motivates it. Link to the closest literature and the relevant evidence.
+State the research question and the uncertainty that motivates it. Link to the closest literature and relevant reasoning or evidence.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

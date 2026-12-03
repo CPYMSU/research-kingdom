@@ -8,7 +8,7 @@ Carry the same research claims across the dissertation, formal dissertation summ
 
 ## How to write it
 
-Write the short abstract as the publishable expression of the approved core proposition. For an author who uses number-free abstracts, express the decisive finding, mechanism and scope in words and anchor exact values in the main text, tables or appendix. Use the applicable institutional headings for an autoreferat and express the distinct academic purpose of each formal field. On slides, use the time, format and visual evidence to make the central reasoning legible. Carry the relevant conditions, comparison and strength of evidence through every condensed or translated form. Give each approved record a precise section, page or slide locator in each version where it appears.
+Write the short abstract as the publishable expression of the approved core proposition. Establish the central claim, the decisive support and its scope, and what the result lets the reader understand or judge. For an author who uses number-free abstracts, convey the relevant findings in words and anchor exact values in the main text, tables or appendix. Use the applicable institutional headings for an autoreferat and express the distinct academic purpose of each formal field. On slides, use the time, format and visual evidence to make the central reasoning legible. Carry the relevant conditions, comparison and strength of evidence through every condensed or translated form. Give each approved record a precise section, page or slide locator in each version where it appears.
 
 ## Review questions
 

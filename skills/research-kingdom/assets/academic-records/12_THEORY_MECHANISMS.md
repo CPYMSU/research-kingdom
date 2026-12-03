@@ -12,7 +12,7 @@
 
 ## Research basis
 
-Record each relevant actor, objective, feasible choice, constraint and interaction. Locate the applicable assumptions, derivations, counterfactual and evidence for each mechanism.
+Record the premises, concepts or mechanisms and the steps that connect them to the claim. Locate supporting sources, analyses or proofs and their scope. In economics, give the relevant actors, objectives, feasible choices, constraints and interactions.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

@@ -8,7 +8,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from agent_review import descriptor, digest
+from agent_review import FRAMEWORK_VERSION, descriptor, digest, proposition_descriptor, verify_proposition
 from chair_quotes import manuscript_paragraphs, quote_matches
 
 PROTOCOL = "research-kingdom/creative-committee/5"
@@ -30,12 +30,15 @@ CHAIR_FINDINGS = tuple(f"T{i:02d}" for i in range(1, 7))
 CHAIR_DISPOSITIONS = ("READY", "TARGETED REVISION", "HOLD", "REFRAME")
 
 
-def plan(source, evidence=(), mode="INDEPENDENT", frozen_protocols=(), author_brief=None):
+def plan(source, evidence=(), mode="INDEPENDENT", frozen_protocols=(), author_brief=None, *,
+         confirmed_cp=None, cp_approval=None):
     primary = descriptor(source)
     return {
         "protocol": PROTOCOL,
+        "framework_version": FRAMEWORK_VERSION,
         "mode": mode,
         "source": primary,
+        "core_proposition": proposition_descriptor(confirmed_cp, cp_approval),
         "evidence": [descriptor(item) for item in evidence],
         "frozen_protocols": [descriptor(item) for item in frozen_protocols],
         "author_brief": descriptor(author_brief) if author_brief is not None else {},
@@ -153,6 +156,10 @@ def first_read_binding(record, folder):
         for item in evidence:
             inspect(item, folder)
         binding.update(protocol=HANDOFF_PROTOCOL, evidence=evidence)
+        if record.get("framework_version") == FRAMEWORK_VERSION and record.get("core_proposition"):
+            proposition = record["core_proposition"]
+            verify_proposition(proposition, folder, (source, first_read, brief, *protocol_paths))
+            binding["core_proposition"] = proposition
     return binding
 
 
@@ -170,7 +177,7 @@ def verify_turn_2(record, folder, handoff):
     timestamp = sealed.pop("sealed_at", None)
     if not isinstance(timestamp, str) or datetime.fromisoformat(timestamp).tzinfo is None or sealed != expected:
         if record["protocol"] == PROTOCOL:
-            raise ValueError("Turn 2 handoff differs from the locked first reading, evidence, frozen research records or author guidance.")
+            raise ValueError("Turn 2 handoff differs from the locked first reading, evidence, core proposition, frozen research records or author guidance.")
         if record["protocol"] == BRIEF_PROTOCOL:
             raise ValueError("Turn 2 handoff differs from the locked first reading, frozen research records or author guidance.")
         raise ValueError("Turn 2 handoff differs from the locked first reading or frozen research records.")
@@ -373,6 +380,8 @@ def validate(record, folder, output=None):
     workflow = "INCOMPLETE" if pending else "COMPLETE"
     write_status = "NOT_REQUESTED"
     if output is not None:
+        if current and record.get("framework_version") == FRAMEWORK_VERSION and not record.get("core_proposition"):
+            pending.append("Record the author's approval of the exact standalone core proposition before writing.")
         if science != "CLEAR":
             pending.append("Resolve material scientific issues in the proposed content.")
         if requirements_state == "OPEN":
@@ -397,6 +406,8 @@ def validate(record, folder, output=None):
         "workflow": workflow, "mode": mode, "science": science,
         "write": write_status, "pending": pending,
     }
+    if "framework_version" in record:
+        result["framework_version"] = record["framework_version"]
     if has_chair:
         result["chair_indicators"] = indicators
         result["chair_disposition"] = disposition
@@ -416,6 +427,8 @@ def main():
     prepare.add_argument("--evidence", type=Path, action="append", default=[])
     prepare.add_argument("--frozen-protocol", type=Path, action="append", default=[])
     prepare.add_argument("--author-brief", type=Path, help="separate file containing the applicable author guidance")
+    prepare.add_argument("--confirmed-cp", type=Path, metavar="FILE", help="standalone author-approved core proposition")
+    prepare.add_argument("--cp-approval", metavar="REF", help="where the author confirmed the exact proposition")
     prepare.add_argument("--mode", choices=MODES, default=MODES[0])
     prepare.add_argument("--out", type=Path)
     handoff = sub.add_parser("prepare-turn-2", help="seal and retain the isolated first read before handoff")
@@ -427,7 +440,8 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "plan":
-            result = plan(args.source, args.evidence, args.mode, args.frozen_protocol, author_brief=args.author_brief)
+            result = plan(args.source, args.evidence, args.mode, args.frozen_protocol, author_brief=args.author_brief,
+                          confirmed_cp=args.confirmed_cp, cp_approval=args.cp_approval)
             if args.out:
                 with args.out.open("x", encoding="utf-8") as stream:
                     stream.write(json.dumps(result, indent=2, ensure_ascii=False) + "\n")

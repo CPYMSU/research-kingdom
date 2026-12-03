@@ -8,11 +8,11 @@ Divide the aim into complementary scientific problems whose answers can be asses
 
 ## How to write it
 
-Give each task a scientific output, such as defining a consequential distinction, distinguishing explanations, deriving a condition or evaluating a prediction. Specify the portion of the aim it addresses. Choose the number and level of tasks to suit the study. Put data acquisition and estimation steps in the methods as work that supports the task.
+Give each task a research output, such as proving a necessary condition, comparing explanations, establishing the provenance of a source or evaluating a prediction. Specify the portion of the aim it addresses. Choose the number and level of tasks to suit the study. Put supporting procedures in the methods or link them when the procedure itself is part of the contribution.
 
 ## Review questions
 
-- What scientific question will this task answer and what result would show its completion?
+- What question will this task answer and what result would show its completion?
 - How does the task complement the others and contribute to the aim?
 - Can the reader trace each task to the chapter, analysis or result that addresses it?
 

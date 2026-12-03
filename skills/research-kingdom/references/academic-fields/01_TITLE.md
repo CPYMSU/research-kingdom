@@ -8,7 +8,7 @@ Set the reader's expectation of the phenomenon, question and scope the work actu
 
 ## How to write it
 
-Use a title that identifies the substantive problem and the relevant setting. State a mechanism or institutional distinction when it defines the contribution. Keep sample and method details in the subtitle or text when needed for interpretation. For a registered dissertation title, check the institutional wording and the approved language versions as part of any naming decision.
+Use a title that identifies the substantive problem and the relevant setting or class of cases. Name a defining relationship, design, theorem or source corpus where it sets the scope of the contribution. Keep supporting method or sample details in the subtitle or text when needed for interpretation. For a registered dissertation title, check the institutional wording and the approved language versions as part of any naming decision.
 
 ## Review questions
 

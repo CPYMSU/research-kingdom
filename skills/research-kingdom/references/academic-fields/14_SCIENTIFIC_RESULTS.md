@@ -8,23 +8,25 @@ Record what the work actually established and the evidence that supports each fi
 
 ## How to write it
 
-State the comparison, direction, magnitude where relevant, population, time and conditions. For theory, state the proposition, assumptions and proof that support it. Keep observations and proposed explanations identifiable as different evidentiary roles. Relate the result to the original hypothesis with its actual classification and status. Keep negative, inconclusive and sensitivity results that affect interpretation.
+State exactly what was established and which conditions delimit it. Give the population, time, comparator, direction and magnitude where relevant to an empirical result. For formal work, give the proposition, assumptions and supporting proof or counterexample. For an engineered artifact, label each result by what was derived, simulated or measured and under which conditions. For interpretive work, identify the claim and the source evidence that supports the reading. Relate results to original hypotheses where applicable, with their actual classifications. Keep negative, inconclusive and sensitivity results that affect interpretation.
 
 ## Review questions
 
-- What did the study find or prove, and where is the supporting artifact?
-- Which comparison and outcome establish it? Does the statement preserve their scope?
-- How did the actual result bear on the proposed hypothesis?
+- What did the study establish, and where is the supporting evidence?
+- Which proof, comparison, test or source passage establishes the claim? What bounds its scope?
+- How did the result bear on the research question or proposed hypothesis?
 
 ## Permanent record
 
-Maintain result IDs, exact statements, evidence type and location, underlying quantities and definitions, model assumptions or empirical scope, hypothesis and method links, test outcome, counterevidence and version. Keep later interpretations traceable to their sources.
+Maintain result IDs, exact statements, evidence type and location, relevant quantities and definitions, bounds on the inference, applicable hypothesis and method links, counterevidence and version. Keep later interpretations traceable to their sources.
 
 ## Example
 
 **Needs revision** We linked supplier and depot data and estimated several models.
 
 **Stronger** In this hypothetical order comparison, 17 of 20 urgent orders with an unaffected alternate depot met the deadline, compared with 10 of 20 using only the disrupted depot. The groups had the same number of qualified vendors.
+
+**Mathematics** The sequence `f_n(x) = x^n` consists of continuous functions on `[0, 1]` and converges pointwise to zero on `[0, 1)` and one at `1`. The discontinuity at the endpoint refutes the conjecture that pointwise convergence preserves continuity on this interval.
 
 ## Related fields and uses
 

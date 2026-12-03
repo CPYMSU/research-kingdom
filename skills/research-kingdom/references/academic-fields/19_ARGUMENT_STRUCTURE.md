@@ -8,7 +8,7 @@ Give every part of the work a specific intellectual job and connect those jobs i
 
 ## How to write it
 
-For each section, state the question it takes up, the result or reasoning it relies on, what it establishes and what the next section can use. Let theory explain possibilities or derive conditions, let evidence establish the supported outcome, and let synthesis draw the implications jointly warranted by the work. Respect the documented structure of each output and match its level of detail to the audience.
+For each section, state the question it takes up, the result or reasoning it relies on, what it establishes and what the next section can use. Order the argument by what the inference depends on, such as definitions and lemmas before a proof, source provenance before a disputed reading, or a model prediction before its validation. In a synthesis, show which implications follow from the components together. Respect the documented structure of each output and match its level of detail to the audience.
 
 ## Review questions
 
@@ -18,7 +18,7 @@ For each section, state the question it takes up, the result or reasoning it rel
 
 ## Permanent record
 
-Use existing chapter and section IDs with versioned titles and scope. Link each section to the aim, relevant tasks, findings, models and provisions. Record fixed institutional structure and material cross-section dependencies.
+Use existing chapter and section IDs with versioned titles and scope. Link each section to the aim, relevant tasks, reasoning, findings and applicable provisions. Record fixed institutional structure and material cross-section dependencies.
 
 ## Example
 

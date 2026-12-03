@@ -12,7 +12,7 @@
 
 ## Research basis
 
-Map each task to the scientific question it answers and its evidence, method or result. Describe how completion of the tasks answers the overall aim.
+Map each task to the question it answers and the reasoning, method or result used to answer it. Describe how completion of the tasks answers the overall aim.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

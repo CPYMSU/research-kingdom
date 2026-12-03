@@ -7,5 +7,7 @@ Identify the concepts the argument relies on. Trace each material definition or 
 
 Trace each material inference from the assumptions, mechanisms and observed or modeled conditions to its conclusion. For economic claims, name the relevant actors, choices and constraints where they determine the result. Examine necessary conditions, boundary cases, counterexamples and alternative explanations. Distinguish implications established by the argument or proof from conjectures and empirical interpretations. Specify any proof or computation actually checked and its scope. Identify the missing link where the asserted conclusion exceeds the argument.
 
+Use the kind of claim to decide which distinctions matter. Check the quantifier or domain that a lemma needs, the difference between a design specification and its validated behavior, the mapping from a measured proxy to the concept used in an inference, or the historical context that makes two readings of a source diverge. Explain what follows when the decisive premise, definition or restriction changes.
+
 Return a map of material concepts and inferences with IDs or locators, actual support, any consequential gap, and the affected conclusion. Preserve defensible distinctions and useful negative or limiting results. State each result directly at the strength of its premises and attach a limit only where it changes a named inference. Give no scores or replacement prose and make no source changes.
 '''

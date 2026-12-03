@@ -201,7 +201,48 @@ def core_proposition_fields(record, *, required):
     return {"core_proposition": paragraph, field: normalized}
 
 
-def review(record):
+def review_dispatch(record, agent_record):
+    from agent_review import FINAL_PROFILES, FRAMEWORK_VERSION, validate
+    from chair_quotes import manuscript_paragraphs
+
+    if agent_record is None:
+        return "Supply the completed Agent record with --agent-record for a current full-paper grade."
+    folder = agent_record.resolve().parent
+    try:
+        plan = read_json(agent_record)
+        if plan.get("framework_version") != FRAMEWORK_VERSION or plan.get("profile") not in FINAL_PROFILES:
+            return "Use a current full-paper Agent record."
+        verification = validate(plan, folder)
+    except (OSError, ValueError) as error:
+        return f"Verify the Agent record: {error}"
+    if verification["workflow"] != "COMPLETE":
+        return "\n".join(verification["pending"])
+    if record.get("sha256") != plan["sources"][0]["sha256"]:
+        return "The reviewed manuscript SHA-256 must match the completed Agent record."
+    source = plan["core_proposition"]["source"]
+    if record.get("core_proposition_sha256") != source["sha256"]:
+        return "The approved core proposition SHA-256 must match the completed Agent record."
+    reviewed = record.get("core_proposition")
+    paragraphs = manuscript_paragraphs(folder / source["path"]) or []
+    sections = re.split(r"(?im)^ {0,3}#{1,6}[ \t]+exact proposition[ \t]*#*[ \t]*$",
+                        "\n\n".join(paragraphs), maxsplit=1)
+    if len(sections) == 2:
+        exact_section = re.split(r"(?m)^ {0,3}#{1,6}[ \t]+", sections[1], maxsplit=1)[0]
+        paragraphs = [exact_section]
+    if not isinstance(reviewed, str) or not any(
+        proposition_text(paragraph) == proposition_text(reviewed) for paragraph in paragraphs
+    ):
+        return "Use the complete author-approved proposition paragraph in the scoring record."
+    return None
+
+
+def proposition_text(paragraph):
+    lines = [re.sub(r"^>\s?", "", line.lstrip()) for line in paragraph.splitlines()
+             if not re.match(r"^\s*#{1,6}\s+", line)]
+    return " ".join(" ".join(lines).replace("**", "").split())
+
+
+def review(record, *, agent_record=None):
     version = option(record.get("rubric_version", "2.0"), ("2.0", "2.1", "2.2", "2.3", "2.4", "2.5"), "rubric_version")
     uses_novelty = version != "2.0"
     if "novelty" in record and not uses_novelty:
@@ -211,6 +252,8 @@ def review(record):
     if scope is not None:
         option(scope, ("full_document", "passage", "abstract", "visual", "mixed"), "scope")
     full_review = depth != "R0" and scope in (None, "full_document")
+    checks_dispatch = full_review and record.get("framework_version") == "2.6"
+    dispatch_issue = review_dispatch(record, agent_record) if checks_dispatch else None
     proposition = {}
     if version in ("2.2", "2.3", "2.4", "2.5"):
         proposition = core_proposition_fields(record, required=full_review or (depth != "R0" and "defense" in record))
@@ -246,7 +289,8 @@ def review(record):
     }
     ordered_criteria = {key: academic_criteria[key] for key in ACADEMIC}
     academic, _ = score_section(
-        ordered_criteria, ACADEMIC, 100, complete_depth=full_review, decimal_places=1 if uses_novelty else 2,
+        ordered_criteria, ACADEMIC, 100, complete_depth=full_review and dispatch_issue is None,
+        decimal_places=1 if uses_novelty else 2,
     )
 
     gates = {}
@@ -271,10 +315,15 @@ def review(record):
     }
     if uses_novelty:
         output["novelty"] = novelty
+    if "framework_version" in record:
+        output["framework_version"] = label(record["framework_version"], "framework_version")
+    if checks_dispatch:
+        output["dispatch_verification"] = {"status": "PENDING" if dispatch_issue else "COMPLETE",
+                                           "reason": dispatch_issue}
     if "defense" in record:
         defense = obj(record["defense"], "defense")
         defense_criteria = read_criteria(defense.get("criteria", {}), DEFENSE, 5, "defense.criteria")
-        output["defense"], _ = score_section(defense_criteria, DEFENSE, 5, complete_depth=True)
+        output["defense"], _ = score_section(defense_criteria, DEFENSE, 5, complete_depth=dispatch_issue is None)
     return output
 
 
@@ -481,14 +530,19 @@ def main():
     parser.add_argument("mode", choices=("review", "portfolio", "language"))
     parser.add_argument("record", type=Path)
     parser.add_argument("--output", type=Path, help="write the JSON result to a file as well as stdout")
+    parser.add_argument("--agent-record", type=Path, help="completed Agent record for a V2.6 full-paper grade")
     args = parser.parse_args()
     try:
+        if args.agent_record is not None and args.mode != "review":
+            raise ValueError("--agent-record applies to the review calculation.")
         if args.mode == "language":
             from language_audit import score_language
 
             result = score_language(args.record, read_json)
+        elif args.mode == "review":
+            result = review(read_json(args.record), agent_record=args.agent_record)
         else:
-            result = {"review": review, "portfolio": portfolio}[args.mode](read_json(args.record))
+            result = portfolio(read_json(args.record))
         output = json.dumps(result, indent=2)
         if args.output is not None:
             with args.output.open("x", encoding="utf-8") as stream:
@@ -499,6 +553,8 @@ def main():
     if args.mode == "language" and (result["structural_errors"] or
                                     result.get("statement_validity", {}).get("structural_errors")):
         return 2
+    if result.get("dispatch_verification", {}).get("status") == "PENDING":
+        return 1
     return 0
 
 

@@ -12,7 +12,7 @@
 
 ## Research basis
 
-Record the relevant field and specialization, applicable official classification or venue profile, boundaries of the study, and how the research question fits the field.
+Record the declared discipline and specialization, contribution type, applicable evidence, and the boundaries that matter to the claims. Give the name and status of any applicable discipline profile, or record its absence. Link any official classification and applicable institutional or venue requirements.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

@@ -12,7 +12,7 @@
 
 ## Research basis
 
-Record the registered title, verified language variants, approval or registration source, and the scope signalled by the title.
+Record the current title and the scope it signals. Link verified language variants, approval or registration where applicable.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

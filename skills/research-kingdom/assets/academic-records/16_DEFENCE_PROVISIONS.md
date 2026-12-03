@@ -12,7 +12,7 @@
 
 ## Research basis
 
-Link each institutionally applicable proposition to the exact confirmed wording, corresponding results, novelty and mechanism, and the applicable defence format. Record a reason when formal defence is outside this work's scope.
+Link each institutionally applicable proposition to the exact confirmed wording, corresponding results, novelty and supporting reasoning, and the applicable defence format. Record a reason when formal defence is outside this work's scope.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

@@ -4,17 +4,17 @@
 
 ## Academic function
 
-Frame the unresolved scientific question that organizes the work.
+Frame the unresolved research question that organizes the work.
 
 ## How to write it
 
-Show a tension between observations, between a prediction and an observation, or between competing explanations. State the relationship the work needs to explain or establish. For several component studies, identify the question that their answers jointly resolve. Preserve the development of that question as evidence accumulates.
+Name what makes the answer uncertain. A question may arise from conflicting observations or readings, a conjecture outside a proved domain, or a design requirement whose feasibility is unknown. State what the work seeks to explain, decide or interpret. For several component studies, identify the question that their answers jointly resolve. Preserve the development of that question as evidence accumulates.
 
 ## Review questions
 
-- Which observation or consequence still needs an explanation?
+- What remains unresolved, and under which conditions?
 - Can the work answer this question at the stated level of analysis?
-- What evidence would allow a reader to distinguish between the proposed answers?
+- What evidence or reasoning could resolve the question or distinguish proposed answers?
 
 ## Permanent record
 

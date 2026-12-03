@@ -4,11 +4,11 @@
 
 ## Academic function
 
-State the scientific question the completed study seeks to resolve and what understanding it aims to establish.
+State the question the completed study seeks to resolve and what understanding it aims to establish.
 
 ## How to write it
 
-Choose a knowledge-producing verb such as explain, determine, establish or distinguish and name the relationship it governs. Match the level of the aim to the whole study, the registered discipline where applicable, and the breadth of the object. The aim guides the work before the answers are known. Use the tasks to show how their distinct answers add up to the aim and the conclusion to give the answer actually reached.
+State what the work seeks to explain, determine, establish or interpret. Match the level of the aim to the whole study, the registered discipline where applicable, and the breadth of the object. The aim guides the work before the answers are known. Use the tasks to show how their distinct answers add up to the aim and the conclusion to give the answer actually reached.
 
 ## Review questions
 
@@ -28,4 +28,4 @@ Preserve the exact confirmed aim and language versions. Link the problem, object
 
 ## Related fields and uses
 
-The [object](07_RESEARCH_OBJECT.md) identifies the phenomenon and the [subject](08_RESEARCH_SUBJECT.md) identifies the relationships within it. The [hypotheses](09_HYPOTHESES.md) put forward testable propositions. The [conclusion](21_CONCLUSION.md) returns to the aim.
+The [object](07_RESEARCH_OBJECT.md) identifies what is studied and the [subject](08_RESEARCH_SUBJECT.md) identifies the aspects examined. The [hypotheses](09_HYPOTHESES.md) put forward propositions where the design calls for them. The [conclusion](21_CONCLUSION.md) returns to the aim.

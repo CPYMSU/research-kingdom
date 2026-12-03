@@ -1,17 +1,17 @@
 # Review rubric
 
-Choose a rubric and version before scoring. These defaults support review within a field. A discipline profile can refine the evidence needed for each dimension. Record local changes before comparing works. Calibrate fields separately when the evidence standards differ substantially.
+The V2.6 evaluation workflow applies the V2.5 calculator rubric to current default scores. Choose and record the applicable version before scoring. Use the field and contribution type to decide what evidence can support each criterion. An approved [discipline profile](discipline-calibration.md) produces a separate assessment. Assess documented venue or institutional requirements as readiness findings. Reproduce pinned historical scores with their original criteria, weights, source versions and recorded requirements. [Dispatch and evidence examples](agent-reviews.md) · [Record format](records.md)
 
-## Core proposition (V2.2)
+## Core proposition V2.2
 
-These rules apply from V2.2 through V2.5. Put the core proposition before scoring in a full review. Use the heading `<work ID> | Core Proposition` and write one self-contained paragraph. Bold the opening claim and the closing implication. Use the same paragraph as the basis for the originality assessment and adapt its supporting detail to the discipline and claim. When asked only for the core proposition, return its heading and paragraph.
+Use the six core proposition checks in V2.2 through V2.5 scoring records. A current full-paper review starts from the exact author-confirmed [standalone core proposition](core-proposition-record.md). Use that version to guide the evidence and originality checks and locate any divergence in the manuscript. For the calculator field, use the proposition in one paragraph with the opening claim and closing implication marked in bold. These are presentation requirements for the record. Preserve the approved wording. For a pinned review, use the proposition and presentation recorded at the time. For a historical request for the proposition alone, return its recorded heading and paragraph.
 
 | ID | Layer | What to check |
 |---|---|---|
 | CP01 | Claim | Identify what the work adds to or revises in existing understanding. |
 | CP02 | Method | Name the object of study and how the method, model, or argument addresses the claim. |
-| CP03 | Evidence | Select representative evidence with its comparator, scope, scale, or uncertainty as appropriate. For theoretical work, cite a proof, boundary condition, counterexample, or completed numerical check. |
-| CP04 | Mechanism | Explain the reasoning that connects evidence to the claim. Identify mechanisms or interpretations that still need testing. |
+| CP03 | Evidence | Cite the decisive observation, test, proof, source passage or comparison. Give its domain, scope, scale or uncertainty where it governs the finding. |
+| CP04 | Mechanism | Explain the argument, calculation, process or source reasoning that connects the evidence to the claim. Locate any premise or proposed explanation on which the inference still depends. |
 | CP05 | Limits | State where the finding applies. Disclose failed tests, counterexamples and consequential uncertainty. |
 | CP06 | Value | State what the result changes for research, interpretation, practice, or a concrete decision. |
 
@@ -23,9 +23,9 @@ Record each check as sufficient, partial, missing, or NE. Cite an exact locator 
 |---|---|---:|---|
 | A01 | Core question and claim | 25% | A consequential research question and a core proposition that connects method, evidence, reasoning, and conditions of application |
 | A02 | Core contribution novelty | 20% | The independent N01–N05 assessment below |
-| A03 | Significance | 20% | Who or what the result affects, its scale, and the conditions that matter for use |
+| A03 | Significance | 20% | The understanding or decision the result changes for an intended reader, at the scale and under the conditions established |
 | A04 | Claim and evidence | 15% | Evidence supports the stated strength of the claim, including uncertainty, rival explanations and failed checks |
-| A05 | Methods and reasoning | 10% | Definitions, assumptions, study design, derivation and validation appropriate to the question |
+| A05 | Methods and reasoning | 10% | Definitions, assumptions, study design, derivation, validation or interpretive procedure appropriate to the claim |
 | A06 | Scientific communication | 10% | The independent visual and scientific-display review below |
 
 A01, A03–A05, and the visual and novelty criteria use 0–100. A02 and A06 use their respective weighted results. State the expected evidence and actual gap for each deduction.
@@ -40,7 +40,7 @@ A01, A03–A05, and the visual and novelty criteria use 0–100. A02 and A06 use
 | N04 | New mechanism or boundary | 15% | Evidence of a mechanism, condition, limit, or source of heterogeneity that prior work leaves open |
 | N05 | Testable extensions | 10% | Distinguishable predictions, falsifiable claims, or concrete follow-up tests |
 
-Use the core proposition to identify which claim to compare. Record the selected comparator, inspected source and location, date, and search scope. For each core claim, compare the earlier result, the precise advance, its support and limits, and a testable difference. Use NE whenever evidence is insufficient for the particular dimension. Base claims of priority on the material actually inspected.
+Use the core proposition to identify which claim to compare. Record the selected comparator, inspected source and location, date, and search scope. Establish the earlier result and the result this work supports before specifying the increment. A changed proof, assumption, guarantee, validation setting, corpus, or interpretation matters when it changes what can be established or understood. Identify a difference that can be tested, checked in a proof, validated in another operating regime or adjudicated from sources as appropriate. Use NE whenever evidence is insufficient for the particular dimension. Base claims of priority on the material actually inspected.
 
 The complete weighted novelty score supplies A02 at 20% of the article total. An incomplete novelty assessment leaves A02 unscored. Use the exact novelty score for its independent grade and any locally configured appointment threshold. For a thesis, report novelty as supporting evidence for E06. Score E06 independently on its existing 0–5 scale.
 
@@ -54,7 +54,7 @@ The complete weighted novelty score supplies A02 at 20% of the article total. An
 | V04 | Coverage, comparison and stated limits | 20% |
 | V05 | Legibility, labels and fidelity to the underlying evidence | 10% |
 
-View each relevant figure, table, diagram, or rendered page. Record its identifier, location, purpose, an observation, and a concrete improvement. Check units, denominators, data coverage, comparisons and distinctions between observation, simulation, and forecast. For formal or interpretive work, use appropriate representations such as a proof diagram, transcription table, or traceable textual comparison. Score what the work actually provides and leave unavailable dimensions NE.
+View each relevant figure, table, diagram, or rendered page. Record its identifier, location, purpose, observed effect on interpretation and any concrete improvement supported by that finding. Check units, denominators, data coverage, comparisons and distinctions between observation, simulation and forecast where they apply. Check proof dependencies in a diagram, operating conditions in a benchmark display, or the source and context of a textual comparison. Score what the work actually provides and leave unavailable dimensions NE.
 
 ## Thesis profile
 
@@ -83,20 +83,20 @@ Use 5 for fully evidenced, 4 for substantially met, 3 for partially met, 2 for a
 
 ## Language, argumentation, and statement validity
 
-Final V2.5 uses L, Q and W as optional diagnostics. Observed reading or evidence problems can inform the relevant criteria, including E15 and E16 on the existing 0–5 scale. Route substantive claim, mathematics, evidence and integrity defects to the applicable scientific checks. Assess submission or defense requirements against documented venue or institutional rules. For historical text acceptance, preserve the pinned review and its versioned calculations. [Language review](language.md) · [Current authority](review-rules.md)
+Current reviews use the V2.5 L, Q and W diagnostics as needed. Observed reading or evidence problems can inform the relevant criteria, including E15 and E16 on the existing 0–5 scale. Route substantive claim, mathematics, evidence and integrity defects to the applicable scientific checks. Assess submission or defense requirements against documented venue or institutional rules. For historical text acceptance, preserve the pinned review and its versioned calculations. [Language review](language.md) · [Current authority](review-rules.md)
 
 ## Scores and verification
 
-The review calculator uses the available weighted points and assessed weight. It only reports a complete grade when required dimensions have scores and the manuscript has been reviewed at sufficient depth. Keep the unrounded result for comparisons and thresholds. The optional nine-band scale is 1 at 95–100, 2 at 90–<95, 3 at 85–<90, 4 at 80–<85, 5 at 75–<80, 6 at 70–<75, 7 at 60–<70, 8 at 50–<60, and 9 below 50. Use it as an internal review convention.
+The review calculator uses the available weighted points and assessed weight. A complete grade requires scores for the required dimensions and sufficient review depth. In a current V2.6 full review, link the completed Agent record for the same primary manuscript. Keep the unrounded result for comparisons and thresholds. The optional nine-band scale is 1 at 95–100, 2 at 90–<95, 3 at 85–<90, 4 at 80–<85, 5 at 75–<80, 6 at 70–<75, 7 at 60–<70, 8 at 50–<60, and 9 below 50. Use it as an internal review convention. [Scoring inputs](records.md#review-record)
 
 | Depth | What was checked |
 |---|---|
 | R0 | Incomplete reading, such as an excerpt or abstract |
 | R1 | Complete main manuscript and available visual exhibits |
-| R2 | Necessary supplements, core reasoning, outcome consistency, and representative sources |
+| R2 | Necessary supplements, core reasoning, outcome consistency, and representative sources, as appropriate to the contribution |
 | R3 | Independent recomputation of the core result or independent verification of the proof |
 
-Recomputing a printed table summary verifies that calculation. Assign R3 only after independent verification of the core result itself. Record the method and review scope.
+Recomputing a printed table summary verifies that calculation. Assign R3 only after independent verification of the core result itself. Record the method and review scope, including the specific derivation, result rerun or source materials actually examined.
 
 Gates track a different question from quality scores. Give each gate PASS, FAIL, or UNKNOWN with a reason and a verifiable location when available.
 

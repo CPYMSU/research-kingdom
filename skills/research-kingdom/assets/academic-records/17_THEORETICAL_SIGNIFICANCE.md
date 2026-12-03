@@ -12,7 +12,7 @@
 
 ## Research basis
 
-Identify the economic concept, theoretical relationship or condition the results refine, with the original benchmark and supported scope of the theoretical change.
+Identify the concept, proposition or condition the results refine, with the closest prior account and supported scope of the theoretical change.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

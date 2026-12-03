@@ -10,6 +10,8 @@
 
 **學術寫作標準**逐項說明 22 個欄位的用途、寫法和查核方式。**研究身份檔案**為每篇研究保存各欄位的有效版本、證據和作者決定。論文正文、Autoreferat 和簡報都可以引用這些記錄，並標出各自的表達位置。實質研究內容變更時，可追查需要重審的欄位與位置。 [學術檔案流程](skills/research-kingdom/references/academic-records.md)
 
+**V2.6 共用流程**先定範圍與證據，鎖定適用的研究檔案，再分派專家並核對交接。經濟、工程、數學和詮釋研究沿用同一順序，各學科以相符的證據建立主張。數值評審同時標明流程和量表版本。 [工作順序](skills/research-kingdom/SKILL.md#order-of-work) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
+
 由 Peiyuan Cai 發起與維護。 [作者與研究方向](README.md#author-and-research) · [評審與修訂流程](skills/research-kingdom/SKILL.md)
 
 [![Research Kingdom 科研王國。這篇論文還能主張什麼？](examples/council-challenge.png)](#科研議會第一案)
@@ -43,7 +45,7 @@
 
 V2.5 正式版把評估與創作分開。評估員唯讀核查、評分並交付證據和診斷。L 分數、Q／W、逐句檢查與讀者測試按需要使用。科學真實性與原學術評分規則繼續適用。 [評估權限](AGENTS.md) · [診斷記錄](skills/research-kingdom/references/records.md#current-language-diagnostics)
 
-V2.6 品味委員會由七位專家提供合議成果，再由獨立主席作全文學術定論。主席判斷讀者獲得了甚麼新認知、經濟主體如何互動，以及哪些表達值得保留或補強。六項二元指標摘要主席的判斷。取得改稿授權後，可將主席統合的表達另存新版本。 [委員會流程](skills/research-kingdom/references/creative-committee.md) · [主席 AGENTS.md](skills/research-kingdom/references/chair/AGENTS.md)
+V2.6 品味委員會由七位專家提供合議成果，再由獨立主席作全文學術定論。主席判斷讀者獲得甚麼新認知、研究的推理與證據是否講透，以及哪些表達值得保留或補強。作者對接 Agent 負責核對指導文件與處理情形。取得改稿授權後，可將主席統合的表達另存新版本。 [委員會流程](skills/research-kingdom/references/creative-committee.md) · [主席 AGENTS.md](skills/research-kingdom/references/chair/AGENTS.md)
 
 作者、學術品味委員會或評審機構都可以按需要發起成果質量覆核。六個角色分工核對相關研究、文獻、概念與思想整合。總審查官先獨立閱讀交付成果，再提交一份可追溯到證據位置的定性報告。適用於已形成的核心論點、章節、論文或跨研究綜合。 [成果質量覆核流程](skills/research-kingdom/references/result-quality-review.md)
 

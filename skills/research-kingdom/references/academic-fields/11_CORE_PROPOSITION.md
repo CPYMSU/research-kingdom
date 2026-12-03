@@ -8,17 +8,17 @@ State the strongest evidence-supported idea the work as a whole gives the reader
 
 ## How to write it
 
-Develop the [seven ordered moves](../core-proposition-record.md#seven-sentence-core-proposition) as one continuous economic argument. Move from the general idea to the real contrast, approach, decisive finding, mechanism, deeper theoretical inference and changed practical judgment. Give a step more than one grammatical sentence if clarity requires it. For several studies, show what their results together establish. Follow the [versioned proposition workflow](../core-proposition-record.md) to propose, confirm and reuse the exact active text.
+Use the [core proposition structure](../core-proposition-record.md#seven-sentence-core-proposition) to develop one continuous argument. Show what motivates the claim, which evidence or reasoning establishes it, and what the reader can now understand or judge. Explain what makes the result hold in the contribution's terms, such as a mechanism, a proof step, a design property linked to validation, or evidence that distinguishes interpretations. For several studies, show what their results together establish. Follow the [versioned proposition workflow](../core-proposition-record.md) to propose, confirm and reuse the exact active text.
 
 ## Review questions
 
-- Can the reader follow the route from the main evidence through the actors' choices to the inference?
-- What further knowledge follows from the mechanism and evidence together? How does the close develop the opening?
+- Can the reader follow how the method, evidence and reasoning support the central inference?
+- What further knowledge follows from the argument? How does the close develop the opening?
 - What source supports each claim, and which exact proposition did the author confirm?
 
 ## Permanent record
 
-Index the standalone CP file with its version, digest and confirmation evidence. Link the supporting hypothesis, model, result and novelty IDs and any separately versioned candidate. Keep the exact formal proposition in its existing authoritative file.
+Index the standalone CP file with its version, digest and confirmation evidence. Link the applicable supporting reasoning, evidence, result and novelty IDs and any separately versioned candidate. Keep the exact formal proposition in its existing authoritative file.
 
 ## Example
 
@@ -28,4 +28,4 @@ Index the standalone CP file with its version, digest and confirmation evidence.
 
 ## Related fields and uses
 
-The [hypotheses](09_HYPOTHESES.md) preserve what was proposed. The [findings](14_SCIENTIFIC_RESULTS.md) supply what was established. The [abstract](20_ABSTRACT_EXPRESSION.md) expresses the confirmed proposition for its reader and the [conclusion](21_CONCLUSION.md) develops its implications.
+Where applicable, the [hypotheses](09_HYPOTHESES.md) preserve what was proposed. The [findings](14_SCIENTIFIC_RESULTS.md) supply what was established. The [abstract](20_ABSTRACT_EXPRESSION.md) expresses the confirmed proposition for its reader and the [conclusion](21_CONCLUSION.md) develops its implications.

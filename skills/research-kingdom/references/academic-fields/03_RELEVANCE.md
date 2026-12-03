@@ -4,21 +4,21 @@
 
 ## Academic function
 
-Explain the present scientific or practical stakes of the observed phenomenon and whose judgment depends on understanding it.
+Explain the scholarly or practical stakes of the question and whose understanding or judgment it informs.
 
 ## How to write it
 
-Begin with a documented pattern, disruption or institutional change. Trace a concrete consequence for the affected actors and explain why the available evidence or understanding leaves that consequence hard to judge. Build the case in the context of the actual study. The literature gap handles the precise contribution relative to scholarship.
+Begin with the condition that makes the question matter, such as a documented pattern, a limitation of a result in common use, or inconsistent interpretations of an important source. Explain which scholarly judgment or practical decision depends on resolving it. Build the case in the context of the actual study. Use the literature gap for the precise comparison with scholarship.
 
 ## Review questions
 
-- Who faces a consequential choice or outcome, and what evidence shows the stakes?
-- What decision becomes harder if the phenomenon is misunderstood?
+- Whose scholarly judgment or decision depends on the answer?
+- What source or reasoning establishes the stakes?
 - Can the reader see how the stakes motivate the research problem?
 
 ## Permanent record
 
-Save the observed circumstances and supporting sources, relevant dates and definitions, the affected groups and consequences, and a link to the research problem.
+Save the motivating circumstances, questions or results and their sources. Record dates, definitions and affected groups where they matter, and link the research problem.
 
 ## Example
 

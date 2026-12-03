@@ -1,24 +1,24 @@
 # Theoretical Framework and Mechanisms
 
-**Russian field label** Теоретические основы и экономические механизмы
+**Russian field label** Теоретические основы и механизмы
 
 ## Academic function
 
-Explain how behavior and institutional arrangements produce an outcome under stated assumptions.
+Show which assumptions, concepts or mechanisms govern the inference and how.
 
 ## How to write it
 
-Name the actors, feasible actions, relevant costs and constraints and how choices interact. Specify how the model closes, for example through clearing, capacity allocation or an equilibrium response. Attribute established theory and identify the extension developed in the work. Give different mechanisms distinct models, definitions and scope where the work needs them. Show how an important change in assumptions changes the prediction.
+State the premises and the steps that connect them to the claim. Use what the contribution requires, such as model equations and boundary conditions, definitions and lemmas, or the concepts that guide a reading of sources. For an economic mechanism, specify the actors, feasible choices, constraints and how their interaction determines the outcome. Attribute the established theory or framework and show what the work adds. Explain how changing a substantive premise alters the inference where applicable.
 
 ## Review questions
 
-- What outcome follows from whose choice, and at what step does the constraint become binding?
-- Is the deduction valid under its stated assumptions? What would relax or reverse it?
-- Which mechanism is deduced, which is tested and which remains an explanation to examine?
+- Which assumption, concept or step carries the main inference?
+- Does the inference follow under the stated assumptions? What would change it?
+- What has been proved, measured or supported by sources, and which proposed explanation remains open?
 
 ## Permanent record
 
-Link each mechanism's stable ID, theoretical sources, actors, assumptions, proof or model version and scope. Record mappings to hypotheses, empirical implications and observed results.
+Link the stable IDs of substantive mechanisms or lines of reasoning to their theoretical sources, premises and scope. Cite the applicable proof, model or interpretive framework and its version. Map each argument to the claims and evidence it informs.
 
 ## Example
 
@@ -28,4 +28,4 @@ Link each mechanism's stable ID, theoretical sources, actors, assumptions, proof
 
 ## Related fields and uses
 
-Use the [hypotheses](09_HYPOTHESES.md) to state predictions and [methods](13_METHODS_EVIDENCE.md) to document tests or proof. The [theoretical significance](17_THEORETICAL_SIGNIFICANCE.md) explains what the model changes in prior reasoning.
+Use the [hypotheses](09_HYPOTHESES.md) for applicable predictions and [methods](13_METHODS_EVIDENCE.md) to document how the claims are supported. The [theoretical significance](17_THEORETICAL_SIGNIFICANCE.md) explains what the contribution changes in prior reasoning.

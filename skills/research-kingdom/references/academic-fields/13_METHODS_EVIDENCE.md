@@ -4,21 +4,21 @@
 
 ## Academic function
 
-Show which design addresses each question and make the derivation, data and findings traceable.
+Show which methods address each question and make the evidence and reasoning traceable.
 
 ## How to write it
 
-Give the evidence type, unit, sample, definitions, dates, comparator and procedure at the level needed to interpret the claim. Separate a descriptive pattern, an accounting identity, a causal estimate and a proof by their basis. Use explicit assumptions and proof steps for theoretical work. Explain deviations from dated protocols and relevant sensitivity analyses. Link original artifacts and record what was verified or reproduced.
+State which evidence supports each claim and under what conditions. For empirical work, give the design, sample or experimental unit, measurement, comparator and uncertainty as applicable. Explain material protocol deviations and sensitivity results. For proof, cite the assumptions and decisive steps. For engineering, distinguish analytic guarantees under model assumptions, numerical verification, measured validation and field performance. For interpretive work, locate and contextualize the sources and show the reasoning from the passages to the reading. Link original artifacts and record what was verified or reproduced.
 
 ## Review questions
 
 - What claim does this design support, and what conditions govern that inference?
-- Are the baseline, units, sample and protocol consistent across results and presentation?
-- Can the reader trace the estimate, table or proof to its source and verification status?
+- Are the definitions, conditions and comparators consistent across results and presentation?
+- Can the reader trace the estimate, proof, test report or interpreted passage to its source and verification status?
 
 ## Permanent record
 
-Reference protocol, dataset, model, code, tables and figures by stable location and version. Save the design-to-question mapping, measurement definitions, inference scope, verification and replication status, deviations and unresolved checks. Link the original evidence as the authoritative source.
+Reference applicable protocols, data, models, code, proofs, source editions or test reports by stable location and version. Record how the methods address each question, the scope of inference, the checks performed and any material gaps or deviations. Link the original evidence as the authoritative source.
 
 ## Example
 
@@ -26,6 +26,10 @@ Reference protocol, dataset, model, code, tables and figures by stable location 
 
 **Stronger** We compare on-time delivery shares among otherwise comparable emergency order groups during a recorded disruption. The logs identify orders and deadlines, and depot records identify fulfilment routes. The comparison establishes a descriptive difference within the recorded orders.
 
+**Engineering** We check numerical convergence for the predicted strain distribution and compare those predictions with gauge readings under the same fixture and load cycle. Agreement within measurement uncertainty supports that prediction for the tested setup. A claim about strain in service calls for evidence under service conditions.
+
+**History** We compare a draft ordinance and the enacted text by dated archival versions, then use council minutes to examine competing readings of a revision. The change and the discussion are traceable to specific passages. A claim about enforcement calls for records of how the ordinance was applied.
+
 ## Related fields and uses
 
-Tie the evidence to the [hypothesis](09_HYPOTHESES.md), [task](10_RESEARCH_TASKS.md), [mechanism](12_THEORY_MECHANISMS.md) and [result](14_SCIENTIFIC_RESULTS.md). Put technical detail in the applicable methods, appendix and formal verification record.
+Tie the evidence to the [task](10_RESEARCH_TASKS.md) and [result](14_SCIENTIFIC_RESULTS.md), and to any applicable [hypothesis](09_HYPOTHESES.md) and [theoretical framework](12_THEORY_MECHANISMS.md). Put technical detail in the applicable methods, appendix and formal verification record.

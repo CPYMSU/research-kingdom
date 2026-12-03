@@ -3,6 +3,7 @@
 | Review record | Entry |
 | --- | --- |
 | Output and exact version | |
+| Framework version and discipline | |
 | Initiator and authorized recipients | |
 | Scope and intended audience | |
 | Applicable approved proposition or candidate status | |
@@ -17,13 +18,13 @@ State its substantive claim and identify where the output develops and concludes
 
 ## Findings, concepts and evidence
 
-| Finding or concept | Source and location | Status in the output | Effect on the economic or academic argument |
+| Finding or concept | Source and location | Status in the output | Effect on the argument |
 | --- | --- | --- | --- |
 | | | | |
 
 ## What the studies establish together
 
-Trace the strongest connection from a change in conditions through consequential decisions to the outcome. Identify the contribution each finding makes and where the output leaves an important step unresolved. Explain what the synthesis could establish beyond a single study and at what evidential strength.
+Trace how the findings support a joint inference. Locate the assumptions, decisions, components, proof steps or source relationships that carry it, according to the discipline. Identify the contribution each result makes and where the output leaves a consequential step unresolved.
 
 ## Scholarly and practical value
 

@@ -8,7 +8,7 @@
 
 ## Research basis and links
 
-Link the standalone proposition to the findings, mechanisms, hypotheses and novelty that support its seven-sentence argument. Use the standalone file for the exact proposition.
+Link the standalone proposition to its supporting findings, evidence and reasoning, and any applicable hypothesis and novelty records. Use the standalone file for the exact proposition.
 
 ## Candidates and history
 

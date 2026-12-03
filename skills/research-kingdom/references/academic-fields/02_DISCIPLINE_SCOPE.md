@@ -8,23 +8,25 @@ Identify the field-level question the work advances and the boundaries that dete
 
 ## How to write it
 
-Name the discipline from the problem and the intended contribution. Specify relevant units, actors, market or institutional arrangements, timing and geography. Explain the scope wherever it changes an inference. If a dissertation has a registered discipline, retain its code and refer to the applicable documented standard. Use a venue or discipline profile when one actually applies.
+Record the declared discipline and show how the problem and contribution fit it. Identify the contribution type and applicable evidence. Specify the boundaries that change the inference, such as a population and period, axioms and domain, an operating envelope, or a source corpus and historical context. If a dissertation has a registered discipline, retain its code and refer to the applicable documented standard. Record the applicable discipline profile by name and status, or record its absence. Note where an institutional or venue profile applies. [Profile selection](../discipline-profiles.md)
 
 ## Review questions
 
 - Which problem or debate places the research in this discipline?
-- Do the geographic, temporal and substantive boundaries match the analysis and claims?
+- Do the declared contribution type, evidence and scope match the claims?
 - What is based on an official registration, and what is the author's analytical choice?
 
 ## Permanent record
 
-Record the field, subfield, substantive boundaries and rationale for inclusion or exclusion. Link any registration, discipline profile version and applicable institutional requirements.
+Record the field, subfield, contribution type, applicable evidence and substantive boundaries. Link any registration, named profile and its status and version where available, and applicable institutional requirements.
 
 ## Example
 
 **Needs revision** Health economics, because we use hospital data.
 
 **Stronger** Public procurement economics. The analysis covers emergency medicine purchasing by municipal hospitals and examines how supplier and depot arrangements shape their feasible choices during interruptions.
+
+**Engineering** Structural engineering. A design and validation study of a bridge-deck connection combines a load-transfer model with laboratory strain measurements under specified loading and supports. Its scope is the modeled configurations and tested conditions.
 
 ## Related fields and uses
 

@@ -10,6 +10,7 @@ from agent_review import (
     EVALUATION_POLICY, MK_NARRATIVE, PROFILES, QIDS, ROLES, SEVEN_DIMENSION_EVALUATION_POLICY,
     SIX_DIMENSION_EVALUATION_POLICY, descriptor, plan, validate,
 )
+from audit import review
 
 
 class AgentRecords(unittest.TestCase):
@@ -30,6 +31,16 @@ class AgentRecords(unittest.TestCase):
         result["sources"] = [source]
         if profile == "comparison":
             result["sources"].append(self.save("earlier.txt", "An earlier fixture."))
+        if "core_proposition" in result:
+            result["core_proposition"] = {
+                "source": self.save(
+                    "confirmed.md",
+                    "# Approved claim\n\n## Exact proposition\n\n"
+                    "A fixture claim. With its reasoning. A fixture implication.\n\n"
+                    "## Revision basis\n\nA different claim. With its reasoning. A fixture implication.",
+                ),
+                "approval": "Synthetic author approval of the locked proposition.",
+            }
         if readers:
             result["questions"] = self.save(
                 "questions.json", {q: f"Synthetic prompt {q}?" for q in QIDS}
@@ -98,7 +109,9 @@ class AgentRecords(unittest.TestCase):
             bundled_rules = skill / "references" / "review-rules.md"
             bundled_text = bundled_rules.read_text(encoding="utf8")
             self.assertEqual(
-                rules.read_text(encoding="utf8").replace("](skills/research-kingdom/references/", "]("),
+                rules.read_text(encoding="utf8")
+                .replace("](skills/research-kingdom/references/", "](")
+                .replace("](skills/research-kingdom/SKILL.md", "](../SKILL.md"),
                 bundled_text,
             )
             for target in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", bundled_text):
@@ -132,12 +145,70 @@ class AgentRecords(unittest.TestCase):
     def test_plans_use_current_policy_and_pinned_previous_plans_still_validate(self):
         record = self.fixture("article", 0, legacy=False)
         self.assertEqual(record["evaluation_policy"], EVALUATION_POLICY)
+        record.pop("framework_version")
+        record.pop("core_proposition")
         for policy in (SIX_DIMENSION_EVALUATION_POLICY, SEVEN_DIMENSION_EVALUATION_POLICY):
             with self.subTest(policy=policy):
                 record["evaluation_policy"] = policy
                 report = validate(record, self.p)
                 self.assertEqual(report["workflow"], "COMPLETE")
                 self.assertEqual(report["evaluation_policy"], policy)
+
+    def test_full_review_verifies_confirmed_proposition_before_dispatch_and_afterward(self):
+        record = self.fixture("article", 0, legacy=False)
+        self.assertEqual(validate(record, self.p, inputs_only=True)["dispatch"], "READY")
+        proposition = record.pop("core_proposition")
+        preflight = validate(record, self.p, inputs_only=True)
+        self.assertEqual(preflight["dispatch"], "PENDING")
+        self.assertIn("author's approval", " ".join(preflight["pending"]))
+        self.assertEqual(validate(record, self.p)["workflow"], "INCOMPLETE")
+        record["core_proposition"] = proposition
+        Path(proposition["source"]["path"]).write_text("Different claim.", encoding="utf8")
+        self.assertEqual(validate(record, self.p, inputs_only=True)["dispatch"], "PENDING")
+
+    def test_scoped_review_can_dispatch_without_a_full_paper_proposition(self):
+        record = self.fixture("methods", 0, legacy=False)
+        self.assertEqual(validate(record, self.p, inputs_only=True)["dispatch"], "READY")
+        self.assertEqual(validate(record, self.p)["workflow"], "COMPLETE")
+
+    def test_current_full_grade_requires_verified_dispatch_of_the_same_paper_and_proposition(self):
+        plan_record = self.fixture("article", 0, legacy=False)
+        agent_record = self.p / "article.json"
+        agent_record.write_text(json.dumps(plan_record), encoding="utf8")
+        criterion = {"score": 80, "location": "sec. 1", "reason": "Fixture support."}
+        scoring_record = {
+            "framework_version": "2.6",
+            "rubric_version": "2.5",
+            "review_depth": "R1",
+            "sha256": plan_record["sources"][0]["sha256"],
+            "core_proposition_sha256": plan_record["core_proposition"]["source"]["sha256"],
+            "core_proposition": "**A fixture claim.** With its reasoning. **A fixture implication.**",
+            "core_proposition_checks": {
+                f"CP{i:02d}": {"status": "SUFFICIENT", "location": "sec. 1"} for i in range(1, 7)
+            },
+            "criteria": {name: criterion for name in ("A01", "A03", "A04", "A05")},
+            "novelty": {"criteria": {f"N{i:02d}": criterion for i in range(1, 6)},
+                        "comparators": [{"reference": "Fixture source", "location": "sec. 1"}]},
+            "visuals": {"status": "inspected", "criteria": {f"V{i:02d}": criterion for i in range(1, 6)}},
+        }
+        self.assertIsNone(review(scoring_record)["academic"]["grade"])
+        assessed = review(scoring_record, agent_record=agent_record)
+        self.assertEqual(assessed["dispatch_verification"]["status"], "COMPLETE")
+        self.assertEqual(assessed["academic"]["score"], 80)
+        approved_text = scoring_record["core_proposition"]
+        scoring_record["core_proposition"] = "**A different claim.** With its reasoning. **A fixture implication.**"
+        self.assertIn("author-approved proposition paragraph",
+                      review(scoring_record, agent_record=agent_record)["dispatch_verification"]["reason"])
+        scoring_record["core_proposition"] = approved_text
+        pinned = {**plan_record, "evaluation_policy": None}
+        agent_record.write_text(json.dumps(pinned), encoding="utf8")
+        self.assertIn("evaluation policy",
+                      review(scoring_record, agent_record=agent_record)["dispatch_verification"]["reason"])
+        agent_record.write_text(json.dumps(plan_record), encoding="utf8")
+        scoring_record["core_proposition_sha256"] = "a different version"
+        self.assertIsNone(review(scoring_record, agent_record=agent_record)["academic"]["score"])
+        scoring_record.pop("framework_version")
+        self.assertEqual(review(scoring_record)["academic"]["score"], 80)
 
     def test_all_readers_must_pass(self):
         r = self.fixture()

@@ -12,7 +12,7 @@
 
 ## Research basis
 
-Map claims to the original data, design, model, proof, code and verification artifacts. Record actual files, versions, test classification and conditions needed to interpret the evidence.
+Map claims to the original evidence, such as data, design, model, proof, source passages, code or test reports. Record actual files and versions, applicable classifications, checks performed and conditions needed to interpret the evidence.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

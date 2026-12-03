@@ -12,7 +12,7 @@
 
 ## Research basis
 
-Record the answer to the research aim, the joint inference the evidence and mechanisms support, and the theoretical and practical judgment that follows.
+Record the answer to the research aim, the joint inference the evidence and reasoning support, and what readers can now understand or judge.
 
 [Use stable IDs and references to the original scientific or formal records.]
 

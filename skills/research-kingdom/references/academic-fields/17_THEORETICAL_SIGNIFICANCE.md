@@ -8,17 +8,17 @@ Explain how the findings alter the reach, interpretation or use of an existing t
 
 ## How to write it
 
-Start from a supported result and identify the particular proposition or concept it develops. Explain the new implication, its conditions and the class of cases to which it can inform reasoning. Specify whether the result extends a model, demonstrates a counterexample, reconciles prior findings or separates concepts previously treated together.
+Start from a supported result and identify the particular proposition or concept it develops. Explain the new implication and the cases and conditions for which it informs reasoning. A result may extend the scope of a theorem, delimit a model, reconcile prior findings or separate concepts previously treated together.
 
 ## Review questions
 
 - Which theoretical judgment changes after the reader understands the result?
 - What conditions permit the new inference and how far does it extend?
-- Does the proposed significance follow from the result and the mechanism?
+- Does the proposed significance follow from the result and its supporting reasoning?
 
 ## Permanent record
 
-Link the existing theory or concept, closest sources, exact implication, model, finding and novelty IDs, applicable conditions and any open extension the work has identified.
+Link the existing theory or concept, closest sources, exact implication, applicable reasoning, finding and novelty IDs, relevant conditions and any open extension the work has identified.
 
 ## Example
 

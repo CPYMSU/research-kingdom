@@ -12,7 +12,7 @@
 
 ## Research basis
 
-Reference the applicable official requirements, documented author contributions, publication and presentation records, research approvals and evidence of compliance relevant to this work.
+Reference applicable official requirements, documented author contributions, publication and presentation records, research approvals and evidence of compliance. For a material technical standard, record the issuer, edition, applicable clause, basis of applicability and scope of the check.
 
 [Use stable IDs and references to the original scientific or formal records.]
 
