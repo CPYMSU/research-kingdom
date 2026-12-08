@@ -8,7 +8,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-PERSONNEL_VERSION = "1.1"
+PERSONNEL_VERSION = "1.2"
 REPOSITORY = "research-kingdom"
 COMPANION = "econ-research-evaluation"
 REGISTRY = Path(__file__).resolve().parents[1] / "references" / "personnel-registry.json"

@@ -12,6 +12,8 @@ The **Academic Writing Standards** teach 22 distinct academic functions, from th
 
 The **V2.6 workflow** starts with scope and evidence, locks the relevant records, collects independent specialist interpretations and verifies their handoffs. It applies to economics, engineering, proof-based and interpretive work. The discipline determines what establishes a claim. Current overall scores come from the three institute leads after comparison with relevant primary research. [Order of work](skills/research-kingdom/SKILL.md#order-of-work) · [Discipline guidance](skills/research-kingdom/references/discipline-profiles.md)
 
+**Target-journal submission strategy (JOM-V1.0).** Name a journal and article type to obtain a dated journal profile, separate fit diagnosis, audience-oriented revision advice and fresh simulated editorial screening. JFS-V1.0 measures fit, not scientific rank or acceptance probability; author approvals and evidence remain binding. [Submission strategy](skills/research-kingdom/references/journal-submission-strategy.md)
+
 ## Three institutes, one locked manuscript
 
 ```mermaid
@@ -129,6 +131,7 @@ In an existing workspace, named roles can be registered in `.codex/agents/`. A S
 | `research_publication` | Verified publication stages, versions and duplicates |
 | `research_discipline` | Official field scope, 0–5 anchors and external benchmark calibration |
 | `research_writer` | Revises assigned manuscript blocks and integrates the committee's work into a separately authorized new version |
+| `research_journal_strategy` | Target-journal profile, fit diagnosis, targeted revision advice and fresh simulated editorial screening |
 | `research_council` | Final manuscript review, research responsibilities, nominations and open seats |
 | `research_creative_*` | Seven research interpretation and writing roles activated by an explicit committee request |
 | `research_creative_chair` | Separate Chair with final academic authority over interpretation and expression |

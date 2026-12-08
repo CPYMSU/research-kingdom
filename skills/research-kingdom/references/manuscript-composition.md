@@ -16,6 +16,8 @@ Apply the existing author confirmation and editing permissions. A prose proposal
 
 When BonfireAi cross-checking is requested, the assigned Codex or Claude Code editor independently assesses each source paragraph, compares the two readings and records the local decision before handing off the block. The Chair receives the evidence-backed disagreements that affect the whole argument. [Compare and decide by paragraph](paragraph-comparison.md)
 
+For targeted submission writing, also pass the verified article-type rules, pinned profile excerpts, specific reader value and adopted actions from [JOM-V1.0](journal-submission-strategy.md). Preserve the approved CP, evidence classifications and scope; audience-specific emphasis does not authorize a different scientific proposition. Do not use a fit score as a prose template. Apply the existing two-read check plus the separate editorial simulation.
+
 ## Build a line of reasoning the reader can follow
 
 Start from the substance of the passage. Show how the decisive comparison, formal step or reading of a source leads to the finding or its implication. For an economics passage, show who faces a change, which decisions become more or less attractive, and how those decisions lead to the outcome. Name the actor again when the subject changes between countries, firms or markets. Repeat a precise technical term when a shortened form has several possible meanings. Keep a simple, memorable original sentence when it already explains the idea clearly.

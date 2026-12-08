@@ -39,6 +39,10 @@ For a synthesis across studies, have the Chair connect the findings before draft
 
 For a full-paper assessment, the seven specialists and Chair work in [Scholarly Interpretation](three-institutes.md#scholarly-interpretation-in-the-taste-institute) under the shared three-institute protocol. Their output is a read-only scholarly judgment. Existing author background can be shared when applicable. The separate liaison, author brief, revision-opinions and approval workflow governs composition. Replay prior taste assessments with their locked records.
 
+## Target-journal committee handoff
+
+When the author targets a venue, commission the optional [journal submission strategy](journal-submission-strategy.md) from T11. Keep its findings out of manuscript-only first readings and independent academic scoring. After the independent readings, include the pinned venue profile, relevant mandatory rules and located recommendations in the Chair's sealed handoff. The liaison confirms material author requirements. The Chair decides each recommendation through the normal revision-opinions record, preserving the approved CP and evidence. T11 advises but does not join the seven core experts or issue an institute score. Use a fresh simulated editorial screening and separate meaning check after authorized revision.
+
 ## The abstract is the core proposition
 
 Follow the author's abstract convention, venue requirements and the needs of the argument. Where the author requests an abstract without numerical details, convey the decisive evidence in words and keep the verified quantities in the body, tables or appendix. Explain what accounts for the finding, which assumptions matter and what the reader can now understand. For an economics paper, show how the relevant choices and constraints produce the outcome and which economic judgment changes.

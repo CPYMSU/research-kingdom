@@ -169,3 +169,9 @@ The fifth sentence identifies the shared constraint on actual delivery. The sixt
 **Historical replay only.** A retained report explicitly identifies the older taste protocol, its edition and reviewed version for a fictional research draft.
 
 **Example result.** Reopen that exact version and apply the identified historical judgment criteria. Reproduce and locate the earlier findings or state which recorded artifact is needed. Use the original report format and retain the pinned edition in the replay record.
+
+## research_journal_strategy
+
+**Assignment.** In a synthetic target-journal review of the bundled rain-garden bench study, identify the real audience-relevant contribution without broadening its evidence. A hypothetical venue publishes both laboratory methods and field planning articles. This is not evidence about an actual journal.
+
+**Example result.** Foreground the paired-cell comparison for the laboratory-method audience. The field-planning audience might value flood-risk implications, but Table 1 cannot establish in-service flood reduction. Title and abstract clarification is EXPRESS; missing field validation is RESEARCH; demanding field-scale causal claims can be VENUE_MISMATCH or CP_CANDIDATE, not a wording fix. Preserve the observed comparison and limitations. Without actual official sources and adequate recent-paper coverage, the JFS total is NE and readiness HOLD. A fresh editorial simulation independently recovers the bench result and evidence boundary; it never establishes actual acceptance.
