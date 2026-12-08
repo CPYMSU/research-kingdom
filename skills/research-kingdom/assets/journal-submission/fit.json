@@ -1,0 +1,126 @@
+{
+  "protocol": "JFS-V1.0",
+  "work_id": "",
+  "manuscript": {
+    "version": "",
+    "sha256": "",
+    "scope": "",
+    "full_scope_read": false
+  },
+  "venue": {
+    "journal": "",
+    "article_type": "",
+    "section": "",
+    "profile_version": "",
+    "profile_sha256": "",
+    "checked_date": "",
+    "official_sources_verified": false,
+    "relevant_papers_read": 0,
+    "closest_full_text_read": 0,
+    "sample_evidence_complete": false
+  },
+  "review": {
+    "run_id": "",
+    "actual_execution": ""
+  },
+  "criteria": [
+    {
+      "id": "JF01",
+      "weight": 20,
+      "score": "NE",
+      "reason": "",
+      "profile_source_ids": [],
+      "manuscript_locators": []
+    },
+    {
+      "id": "JF02",
+      "weight": 20,
+      "score": "NE",
+      "reason": "",
+      "profile_source_ids": [],
+      "manuscript_locators": []
+    },
+    {
+      "id": "JF03",
+      "weight": 15,
+      "score": "NE",
+      "reason": "",
+      "profile_source_ids": [],
+      "manuscript_locators": []
+    },
+    {
+      "id": "JF04",
+      "weight": 15,
+      "score": "NE",
+      "reason": "",
+      "profile_source_ids": [],
+      "manuscript_locators": []
+    },
+    {
+      "id": "JF05",
+      "weight": 15,
+      "score": "NE",
+      "reason": "",
+      "profile_source_ids": [],
+      "manuscript_locators": []
+    },
+    {
+      "id": "JF06",
+      "weight": 10,
+      "score": "NE",
+      "reason": "",
+      "profile_source_ids": [],
+      "manuscript_locators": []
+    },
+    {
+      "id": "JF07",
+      "weight": 5,
+      "score": "NE",
+      "reason": "",
+      "profile_source_ids": [],
+      "manuscript_locators": []
+    }
+  ],
+  "weighted_total": null,
+  "hard_gates": [
+    {
+      "id": "scope",
+      "status": "UNKNOWN",
+      "reason": "",
+      "locators": []
+    },
+    {
+      "id": "mandatory_requirements",
+      "status": "UNKNOWN",
+      "reason": "",
+      "locators": []
+    },
+    {
+      "id": "ethics_disclosures_data_originality",
+      "status": "UNKNOWN",
+      "reason": "",
+      "locators": []
+    },
+    {
+      "id": "scientific_meaning_integrity",
+      "status": "UNKNOWN",
+      "reason": "",
+      "locators": []
+    },
+    {
+      "id": "submission_conflicts",
+      "status": "UNKNOWN",
+      "reason": "",
+      "locators": []
+    },
+    {
+      "id": "binding_author_constraints",
+      "status": "UNKNOWN",
+      "reason": "",
+      "locators": []
+    }
+  ],
+  "readiness": "HOLD",
+  "comparison_basis": "",
+  "unresolved": []
+}

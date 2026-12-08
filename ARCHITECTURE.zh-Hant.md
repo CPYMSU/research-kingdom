@@ -14,6 +14,7 @@
 | 全面評估一項研究 | 三院綜合評估 | 三份獨立定論、三項分數、符合條件的等權平均和科學狀態 |
 | 理解或發展論文思想 | 學術品味委員會 | 主席統合七位專家與作者聯絡官後的完整解讀 |
 | 修改現有論文 | 經授權的品味委員會修訂 | 版本化評審修改意見、新稿、採納項目查核結果 |
+| 指定期刊定向優化 | 期刊投稿策略辦公室 | 期刊畫像、適配度、定向修訂及模擬初審 |
 | 深入檢查重要章節、理論成果或綜合論點 | 科研成果質量覆核 | 知識增量、遺漏成果、重要分歧和定性裁決 |
 | 比較兩套系統對同一段文字的理解 | 選用 BonfireAi 與終端 Agent 逐段比較 | 每個選定自然段均有採用、修改採用或保留原文的紀錄 |
 
@@ -95,6 +96,8 @@ flowchart TB
     Author -->|明確授權改稿| Plan
     Plan --> Writer["T10 Dr. Arthur Liu<br/>撰稿與統合"]
     Writer --> Draft["獨立新稿與查核結果"]
+    Journal["T11 Dr. Lydia Lin<br/>期刊畫像及適配度"] -->|獨立讀稿後| Chair
+    Draft --> Screen["獨立模擬初審"]
 ~~~
 
 | 人事編號 | 虛擬身份及職責 | Agent 技術 ID | 角色範例 |
@@ -109,8 +112,11 @@ flowchart TB
 | T08 | Prof. Dr. Samuel Zhang · 結論與認知深化首席專家 | [`research_creative_conclusion`](skills/research-kingdom/agents/research_creative_conclusion.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_creative_conclusion) |
 | T09 | Dr. Vivian Bai · 作者事務聯絡官 | [`research_author_liaison`](skills/research-kingdom/agents/research_author_liaison.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_author_liaison) |
 | T10 | Dr. Arthur Liu · 學術統稿執行主編 | [`research_writer`](skills/research-kingdom/agents/research_writer.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_writer) |
+| T11 | Dr. Lydia Lin · 期刊投稿策略辦公室主任 | [`research_journal_strategy`](skills/research-kingdom/agents/research_journal_strategy.toml) | [範例](skills/research-kingdom/references/role-examples.md#research_journal_strategy) |
 
-品味院的唯讀評估由七位專家及主席完成學術解讀，實際作者要求有需要時由聯絡官跟進。授權創作則依作者指導文件及獨立的寫作授權辦理。作者授權後才進入改稿流程，局部表達可分派給負責段落的編輯。研究核心論點有實質變更，須由作者另外確認。圖中的 `T01` 至 `T10` 是人事編號。主席定論中的 `taste:T01` 至 `taste:T06` 是六項定性發現。 [委員會角色與授權](skills/research-kingdom/references/creative-committee.md)
+品味院的唯讀評估由七位專家及主席完成學術解讀，實際作者要求有需要時由聯絡官跟進。授權創作則依作者指導文件及獨立的寫作授權辦理。作者授權後才進入改稿流程，局部表達可分派給負責段落的編輯。研究核心論點有實質變更，須由作者另外確認。圖中的 `T01` 至 `T11` 是人事編號。主席定論中的 `taste:T01` 至 `taste:T06` 是六項定性發現。 [委員會角色與授權](skills/research-kingdom/references/creative-committee.md)
+
+T11 是品味院專項投稿策略角色，不加入原七位專家，也不改變三院評分。期刊證據在獨立讀稿後交給主席。新稿須經模擬初審和證據核對；實際投稿仍由 A09 核實。 [JOM-V1.0](skills/research-kingdom/references/journal-submission-strategy.md)
 
 #### 科研成果院
 

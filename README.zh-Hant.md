@@ -12,6 +12,8 @@
 
 **V2.6 共用流程**先定範圍與證據，再讓專家從具體事實、推理和反例建立獨立解讀。經濟、工程、數學及詮釋研究採用各自適用的證據。現行全文評分由三位院長比較相關原始研究之後給出。 [工作順序](skills/research-kingdom/SKILL.md#order-of-work) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
 
+**目標期刊投稿策略（JOM-V1.0）**：指定期刊及文章類型後，建立有日期與來源的期刊畫像、獨立適配度評估、定向修訂與模擬編輯初審。JFS-V1.0 不改變三院評分或學術排名，也不代表錄用概率；核心論點、證據及作者授權仍須保留。 [投稿策略](skills/research-kingdom/references/journal-submission-strategy.md)
+
 ## 三院科研組織
 
 ```mermaid

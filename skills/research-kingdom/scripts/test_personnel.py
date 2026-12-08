@@ -1,4 +1,4 @@
-"""Check V1.1 role coverage and the information visible at dispatch."""
+"""Check V1.2 role coverage and the information visible at dispatch."""
 
 import unittest
 from pathlib import Path
@@ -21,7 +21,8 @@ class PersonnelTests(unittest.TestCase):
 
     def test_registry_preserves_technical_roles_and_separates_archives(self):
         roles = registry()["roles"]
-        self.assertEqual(len(roles), 29)
+        self.assertEqual(len(roles), 30)
+        self.assertEqual(identity_card("research_journal_strategy")["staff_id"], "staff:T11")
         for key in ("id", "agent_id", "english_name"):
             self.assertEqual(len({role[key] for role in roles}), len(roles))
         local = [role for role in roles if role["repo"] == "research-kingdom"]

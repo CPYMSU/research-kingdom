@@ -14,6 +14,7 @@ The public architecture combines versioned research records, independent scholar
 | Assess the whole work across three perspectives | Comprehensive Three-Institute Review | Three independently sealed judgments, eligible composite and scientific status |
 | Understand and develop the argument | Scholarly Taste Committee | Chair's integrated interpretation, after seven specialists and the author liaison contribute |
 | Improve an existing manuscript | Authorized committee revision | Versioned revision opinions, new draft and verification of adopted changes |
+| Optimize for a named journal | Office of Journal Submission Strategy | Journal profile, fit, targeted revisions and simulated editorial screening |
 | Examine a completed chapter, synthesis or theoretical result in depth | Research Output Quality Review | Independent account of the knowledge added, overlooked findings and unresolved questions |
 | Compare paragraph treatments from two systems | Optional BonfireAi and terminal editor comparison | A source-bound decision for every selected paragraph |
 
@@ -99,6 +100,8 @@ flowchart TB
     Author -->|Explicit writing authorization| Plan
     Plan --> Writer["T10 Dr. Arthur Liu<br/>Writer and integrator"]
     Writer --> Draft["Separate verified draft"]
+    Journal["T11 Dr. Lydia Lin<br/>Journal profile and fit"] -->|After independent reading| Chair
+    Draft --> Screen["Fresh simulated editorial screening"]
 ~~~
 
 | Staff ID | Persona and assignment | Agent ID | Worked example |
@@ -113,8 +116,11 @@ flowchart TB
 | T08 | Prof. Dr. Samuel Zhang · Chief Economist for Implications and Conclusion | [`research_creative_conclusion`](skills/research-kingdom/agents/research_creative_conclusion.toml) | [Example](skills/research-kingdom/references/role-examples.md#research_creative_conclusion) |
 | T09 | Dr. Vivian Bai · Author Liaison and Research Secretary | [`research_author_liaison`](skills/research-kingdom/agents/research_author_liaison.toml) | [Example](skills/research-kingdom/references/role-examples.md#research_author_liaison) |
 | T10 | Dr. Arthur Liu · Managing Editor of Scholarly Expression | [`research_writer`](skills/research-kingdom/agents/research_writer.toml) | [Example](skills/research-kingdom/references/role-examples.md#research_writer) |
+| T11 | Dr. Lydia Lin · Director of Journal Submission Strategy | [`research_journal_strategy`](skills/research-kingdom/agents/research_journal_strategy.toml) | [Example](skills/research-kingdom/references/role-examples.md#research_journal_strategy) |
 
-In a scored review, the seven experts and Chair complete Scholarly Interpretation. The liaison handles actual author requirements when applicable. In composition, the author brief and separate approval govern writing. An authorized revision activates the writing path and can delegate local expression to assigned editors. Additional approval is required to activate a changed scholarly proposition. `T01` through `T10` in this chart identify staff roles. The six `taste:T01`–`taste:T06` findings summarize the Chair's judgment. [Committee authority and role guides](skills/research-kingdom/references/creative-committee.md)
+In a scored review, the seven experts and Chair complete Scholarly Interpretation. The liaison handles actual author requirements when applicable. In composition, the author brief and separate approval govern writing. An authorized revision activates the writing path and can delegate local expression to assigned editors. Additional approval is required to activate a changed scholarly proposition. `T01` through `T11` in this chart identify staff roles. The six `taste:T01`–`taste:T06` findings summarize the Chair's judgment. [Committee authority and role guides](skills/research-kingdom/references/creative-committee.md)
+
+T11 is an optional Taste Institute strategy role, not an eighth core expert or academic scorer. Venue evidence reaches the Chair after independent reading. A fresh simulation and evidence check assess authorized drafts; A09 verifies actual submission. [JOM-V1.0](skills/research-kingdom/references/journal-submission-strategy.md)
 
 #### Research Advancement
 
