@@ -1,4 +1,4 @@
 interface:
   display_name: "Research Kingdom"
-  short_description: "Review research and optimize manuscripts for target journals"
-  default_prompt: "Use $research-kingdom to review my manuscript, check statement validity and argumentation, and assess its readiness for submission. If I specify a target journal, research its actual requirements and recent articles and propose targeted evidence-preserving revisions."
+  short_description: "Review research, audit English and optimize manuscripts for journals"
+  default_prompt: "Use $research-kingdom to review my manuscript, check statement validity and argumentation, audit English with ELQA when requested, and assess its readiness for submission. If I specify a target journal, research its actual requirements and recent articles and propose targeted evidence-preserving revisions."

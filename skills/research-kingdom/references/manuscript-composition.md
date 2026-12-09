@@ -62,6 +62,8 @@ Verify applicable official English headings and institutional terms when a propo
 
 During a cross-artifact revision, pin each file version and locate the relevant statement by page, section, figure or slide. Check which research question it answers, what it refers to, what the evidence warrants, and any material qualification. A shorter expression can omit technical detail where it preserves what the audience can infer. Keep approved headings, layouts, figures and tables in the supplied formats for the authorized work. Review the affected locations after a confirmed scientific change and keep the artifacts' version histories.
 
+For English quality edits, receive the confirmed [ELQA-V1.0](english-language-quality.md) error IDs, exact source spans, actual applicable conventions, proposed corrections and meaning checks through the adopted revision opinions. Preserve valid language and specialized terms. Complete argument-level revisions before the final English pass; request a fresh independent audit of the exact new version, not a recalculation from old errors. ELQA does not authorize changes to scientific claims.
+
 ## Read the result twice
 
 Use the [paragraph review pass](paragraph-review.md) within these two reads. Walk through the revised scope with the source and surrounding argument. In a condensed companion document, check first mentions and comparisons in that document's own reading order.

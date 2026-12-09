@@ -22,6 +22,9 @@ Use adjacent fit.json; separate score/NE and gates.
 | --- | --- | --- | --- | --- | --- |
 | | | | | | | |
 
+## English quality (for full English preparation)
+Baseline ELQA record/digest, actual scope, score or NE, confirmed error IDs and open meaning issues; adopted revision items; fresh final ELQA on exact draft, comparable scope and internal target. Keep separate from JFS and publisher scores.
+
 ## Authorized revision
 Confirmed CP and brief, Chair decisions, pinned revision-opinions IDs, authorization, new path/version/digest, adopted changes and meaning checks; unresolved research separately.
 

@@ -14,6 +14,8 @@ The **V2.6 workflow** starts with scope and evidence, locks the relevant records
 
 **Target-journal submission strategy (JOM-V1.0).** Name a journal and article type to obtain a dated journal profile, separate fit diagnosis, audience-oriented revision advice and fresh simulated editorial screening. JFS-V1.0 measures fit, not scientific rank or acceptance probability; author approvals and evidence remain binding. [Submission strategy](skills/research-kingdom/references/journal-submission-strategy.md)
 
+**English language quality (ELQA-V1.0).** A07 combines an offline rule candidate scan with actual contextual language-model review. A deterministic Python calculator validates sentence coverage and confirmed error records, then computes grammar (35%), readability (30%), mechanics/style (20%) and vocabulary (15%) scores. Serious errors and meaning checks stay separate; the provisional internal target is 95, not a publisher-equivalent score. [English quality protocol](skills/research-kingdom/references/english-language-quality.md)
+
 ## Three institutes, one locked manuscript
 
 ```mermaid
@@ -126,7 +128,7 @@ In an existing workspace, named roles can be registered in `.codex/agents/`. A S
 | `research_methods` | Design, assumptions, derivations and alternative explanations |
 | `research_evidence` | Sources, claim support, integrity gates and verification depth |
 | `research_visuals` | Direct inspection of figures, tables and other displays |
-| `research_language` | Read-only language diagnosis or assigned prose edits during an authorized revision |
+| `research_language` | Read-only ELQA English audit, language/argument diagnosis or assigned prose edits during an authorized revision |
 | `research_reader` | Independent comprehension test on the locked manuscript |
 | `research_publication` | Verified publication stages, versions and duplicates |
 | `research_discipline` | Official field scope, 0–5 anchors and external benchmark calibration |

@@ -1,10 +1,10 @@
 ---
 name: research-kingdom
-description: Coordinate peer review, research identity records, manuscript interpretation and revision, target-journal submission optimization, and output quality review across disciplines. Use for an article, dissertation, presentation, or research synthesis requiring evidence checks, discipline calibration, or readiness assessment.
+description: Coordinate peer review, research identity records, manuscript interpretation and revision, target-journal submission optimization, sentence-level English quality auditing, and output quality review across disciplines. Use for an article, dissertation, presentation, or research synthesis requiring evidence checks, discipline calibration, or readiness assessment.
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "2.1.0"
+  version: "2.2.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -28,6 +28,8 @@ The [three institutes](references/three-institutes.md) answer distinct questions
 - **Complete-paper evaluation (評估論文、審稿、打分).** Default to read-only [Three-Institute Review](references/three-institutes.md), with Scholarly Interpretation for the Taste Institute. Lock the [comparison basis](references/score-comparability.md). Each lead compares the original specialist readings and primary studies before giving a holistic judgment or NE. Show the three available judgments, scope, execution, scientific state and any eligible mean. Reserve a separate peer score for an explicit request.
 - **Explicitly scoped review.** Use the read-only [Agent review profiles](references/agent-reviews.md) when the author specifies a section, question, single institute or an assessment without scores. Current specialists give independent interpretations. A requested institute score belongs to its lead. Replay pinned weighted reviews with their own recorded rules.
 - **Readability, defensive-prose review or revision closeout (只給最必要的修改意見).** Treat a request to check a revised draft, improve expression, or find only consequential readability defects as a scoped task even when it covers the whole manuscript. Compare the latest source with the applicable previous opinions. Give exact locations, reader consequences and the smallest concrete repairs; provide complete replacement passages when requested. Use [reader-centred composition](references/manuscript-composition.md#organize-the-argument-for-the-reader) and the [closeout pass](references/paragraph-review.md#close-a-revision-without-reopening-it). Preserve the existing candidate-writing and manuscript-authorization routes. Do not initiate a new full scoring cycle or seek new research merely to generate edits.
+
+- **English language quality assessment (英文質量評估、逐句審查、語法檢查).** Use [ELQA-V1.0](references/english-language-quality.md) with A07 `research_language`. Lock the original and reconciled sentence inventory; run the offline rule scan and actual contextual model review, adjudicate every candidate and compute the four-category score from the validated ledgers. Report scope, coverage, grade or NE, serious errors and concrete corrections. ELQA is separate from current L/Q/W, academic scores and JFS. For authorized writing, preserve meaning and require a new audit on the final manuscript. Apply in full English submission preparation, not automatically to unrelated scoped research reviews.
 
 - **Target-journal submission strategy (目標期刊投稿優化、定向修訂、模擬編輯初審).** Use [JOM-V1.0](references/journal-submission-strategy.md) and `research_journal_strategy` to verify current official rules and representative recent articles, map the real contribution to the intended audience, and report JFS-V1.0 fit or NE with hard gates. Keep venue evidence out of independent academic first readings and scoring. Route targeted plans and writing through the existing Chair, approved CP, confirmed author brief and separate revision authorization. Verify authorized new drafts with fresh simulated editorial screening and independent meaning checks. Prepare submission materials only as requested; actual submission requires separate permission.
 
