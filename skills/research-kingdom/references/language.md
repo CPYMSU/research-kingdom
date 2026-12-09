@@ -10,6 +10,10 @@ For style, report a located change in what the intended reader can understand, s
 
 Use the [paragraph review pass](paragraph-review.md) for current paragraph-level work. Read around each unit, including the joins between assigned sections. Locate the reference, premise, interpretation or relationship that affects the reader's understanding.
 
+## English-language quality (ELQA)
+
+For a requested English assessment or full English submission preparation, use the separate [ELQA-V1.0 protocol](english-language-quality.md). The A07 role records every included language unit and confirmed primary defect, combines a conservative local rule scan with contextual model review and calculates the weighted score using the dedicated script. Keep this English diagnostic, internal target and coverage separate from current L02–L06/Q/W, scientific gates and historical L-V1.1. Do not replace academic argument diagnosis with grammar scores or apply a historical threshold to a current ELQA record.
+
 ## Historical protocol and optional detailed methods
 
 The following sections describe versioned worksheets and historical text decisions. Reuse their diagnostic methods selectively under the current authority. Their thresholds and closure requirements apply to pinned historical assessments.

@@ -204,6 +204,10 @@ The public rain-garden case is fictional. The experiment records lower overflow 
 
 The architecture keeps all three questions in view. The evidence review can identify the measurement issue. The writing review can explain why the apparatus result is still worth stating precisely. The contribution review can locate the earlier work and distinguish the new comparison from the established rule. A report can retain all three findings and the concrete checks they imply, even while qualification for a formal grade is open. [Try the case and inspect its artifacts](examples/README.md)
 
+## 8a. English language quality before submission
+
+A07 owns the optional ELQA-V1.0 English diagnostic. Offline candidate rules and actual contextual review produce a reconciled sentence/error ledger; Python verifies the snapshot partition, version hashes, candidate dispositions, error deduplication and exact score arithmetic. The host remains responsible for faithful extraction, complete actual model review, expert adjudication and meaning preservation. T10 makes authorized edits after scientific interpretation; a fresh A07 audit and T11 editorial simulation assess the final English version. No new institute, personnel identifier or academic/JFS score weight is created. [ELQA protocol](skills/research-kingdom/references/english-language-quality.md)
+
 ## 9. What is enforced by code and what the host must do
 
 | Component | Responsibility |

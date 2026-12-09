@@ -1,0 +1,17 @@
+{
+  "protocol": "ELQA-V1.0",
+  "rule_version": "ELQA-RULES-V1.0",
+  "work_id": "",
+  "manuscript_version": "",
+  "manuscript_sha256": "",
+  "source_sha256": "",
+  "scope": "FULL",
+  "scope_description": "",
+  "language_variant": "",
+  "reviewer": "",
+  "review_date": "",
+  "model_backend": "",
+  "model_execution": "",
+  "inventory_verified": false,
+  "extraction_verified": false
+}

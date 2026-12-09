@@ -44,7 +44,7 @@ The examples use fictional facts. Where a task refers to the paired bench experi
 
 **Assignment.** Review a draft paragraph reporting the bench comparison and proposing a field interpretation.
 
-**Example result.** Locate a jump from “lower recorded overflow on this rig” to “the gate reduces flood damage.” Explain why the change of outcome and setting alters what the reader understands. Deliver a claim-linked diagnosis, or an edited paragraph only under explicit block-level revision authority.
+**Example result.** Locate a jump from “lower recorded overflow on this rig” to “the gate reduces flood damage.” Explain why the change of outcome and setting alters what the reader understands. Deliver a claim-linked diagnosis, or an edited paragraph only under explicit block-level revision authority. For an ELQA assignment, the synthetic sentence “The results shows that X is associated with Y” has a GR01/P1 subject–verb agreement error; change shows to show without changing associated with to causes. Record the exact span once even if two detection passes flag it. A valid repeated-word candidate such as “that that estimate” can be dismissed after contextual review. Do not invent a full ELQA score from an excerpt or a missing model pass.
 
 ## research_reader
 
