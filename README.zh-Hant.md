@@ -16,6 +16,8 @@
 
 **英文語言質量（ELQA-V1.0）**：由 A07 執行逐句審查，結合本地規則候選檢測與實際語言模型核驗，利用確定性 Python 程序按語法35%、可讀性30%、寫作規範20%、詞彙15%計分。全文漏審或候選未核驗不得給完整分數，嚴重錯誤及語義問題單獨處理。95分為待校準的內部目標，並非任何出版社的分數。 [英文評估規程](skills/research-kingdom/references/english-language-quality.md)
 
+**V2.7 綜合科研能力（CRS-V1.0）**：完整經濟學論文保留三院學術質量 AQS，另按固定權重計算思想20%、創新20%、實證計量20%、數學建模15%、現實意義15%、學術表達10%。確認缺少實證或數理成果記0分；未核驗或棄權則不給完整總分。只有與原稿、三院封存記錄一致的正式結果可用於新版綜合能力排名。 [完整評分規程](skills/research-kingdom/references/comprehensive-research-score.md)
+
 ## 三院科研組織
 
 ```mermaid
@@ -112,6 +114,14 @@ npx skills add . --skill research-kingdom --agent codex
 
 ```sh
 python skills/research-kingdom/scripts/audit.py language /path/to/language-review
+```
+
+### 經濟學能力評分及科研治理
+
+[六維評分模板](skills/research-kingdom/assets/evaluation/capacity-review.json) · [新版治理模板](skills/research-kingdom/assets/evaluation/capacity-portfolio.json)。綜合官職採 CRS，專業官職採 AQS 及事先確定的專項門檻；兩者均須正式核驗及作者批准。綜合國力按六個維度報告覆蓋率及全體上下界，不得把未評論文當作滿分。舊分數、舊任命保留原始記錄，不自動重排。
+
+```sh
+python skills/research-kingdom/scripts/research_capacity.py portfolio /private/current-portfolio.json
 ```
 
 ## Bonfire BIU API

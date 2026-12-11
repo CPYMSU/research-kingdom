@@ -2,6 +2,10 @@
 
 For current V2.6 reviews these dimensions guide scientific interpretation. An institute lead compares relevant research and gives a whole-work judgment using the [Three-Institute workflow](three-institutes.md). The weighted arithmetic and scale details below reproduce pinned historical records. Apply the field and contribution type to the evidence and keep documented venue requirements and governance in their own records.
 
+## Current V2.7 score separation
+
+The existing three-institute academic mean is AQS. Its nine-grade convention and older weighted scores remain independent. For new full economics-paper reviews and portfolio governance, the [CRS-V1.0 fixed capacity rubric](comprehensive-research-score.md) adds six weighted dimensions, with ERQ-V1.0 and MRQ-V1.0 subcriteria. Confirmed absent results are zero even when the method is outside the paper's scientific claim; NE or abstention is unresolved, never redistributed. Keep AQS, CRS, scientific checks, ELQA and JFS separate. Use only verified formal CRS for current economics capacity ordering; this is not an academic-quality ranking across contribution types.
+
 ## Core proposition V2.2
 
 Use the six core proposition checks in V2.2 through V2.5 scoring records. A current full-paper review starts from the exact author-confirmed [standalone core proposition](core-proposition-record.md). Use that version to guide the evidence and originality checks and locate any divergence in the manuscript. For the calculator field, use the proposition in one paragraph with the opening claim and closing implication marked in bold. These are presentation requirements for the record. Preserve the approved wording. For a pinned review, use the proposition and presentation recorded at the time. For a historical request for the proposition alone, return its recorded heading and paragraph.

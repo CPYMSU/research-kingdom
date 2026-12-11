@@ -5,11 +5,53 @@
   "statement_validity_version": "Q-V1.0",
   "narrative_version": "W-V1.0",
   "narrative_gate": {
-    "required_gates": ["W01", "W02", "W03", "W04", "W05", "W06"],
-    "statuses": ["PASS", "FAIL", "UNKNOWN"],
+    "required_gates": [
+      "W01",
+      "W02",
+      "W03",
+      "W04",
+      "W05",
+      "W06"
+    ],
+    "statuses": [
+      "PASS",
+      "FAIL",
+      "UNKNOWN"
+    ],
     "required_coverage": 1
   },
   "historical_text_gate": {
-    "required_gates": ["L", "Q", "W"]
+    "required_gates": [
+      "L",
+      "Q",
+      "W"
+    ]
+  },
+  "current_capacity_policy": "CRS-V1.0",
+  "capacity_profile": "ECONOMICS",
+  "capacity_weights": {
+    "CR01": 20,
+    "CR02": 20,
+    "CR03": 20,
+    "CR04": 15,
+    "CR05": 15,
+    "CR06": 10
+  },
+  "empirical_capacity_policy": "ERQ-V1.0",
+  "mathematical_capacity_policy": "MRQ-V1.0",
+  "empirical_capacity_weights": {
+    "ER01": 15,
+    "ER02": 20,
+    "ER03": 20,
+    "ER04": 20,
+    "ER05": 15,
+    "ER06": 10
+  },
+  "mathematical_capacity_weights": {
+    "MR01": 15,
+    "MR02": 30,
+    "MR03": 25,
+    "MR04": 20,
+    "MR05": 10
   }
 }

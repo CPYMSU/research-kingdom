@@ -1,0 +1,72 @@
+{
+  "protocol": "CRS-V1.0",
+  "profile": "ECONOMICS",
+  "work_id": "",
+  "version": "",
+  "manuscript_id": "",
+  "source_sha256": "",
+  "scope": "",
+  "scope_kind": "FULL",
+  "dimensions": [
+    {
+      "id": "CR01",
+      "owner": "taste",
+      "status": "NE",
+      "score": null,
+      "reason": "",
+      "locator": "",
+      "review_ref": "",
+      "result_ids": []
+    },
+    {
+      "id": "CR02",
+      "owner": "output",
+      "status": "NE",
+      "score": null,
+      "reason": "",
+      "locator": "",
+      "review_ref": "",
+      "result_ids": []
+    },
+    {
+      "id": "CR03",
+      "owner": "academic",
+      "status": "NE",
+      "score": null,
+      "reason": "",
+      "locator": "",
+      "review_ref": "",
+      "result_ids": []
+    },
+    {
+      "id": "CR04",
+      "owner": "academic",
+      "status": "NE",
+      "score": null,
+      "reason": "",
+      "locator": "",
+      "review_ref": "",
+      "result_ids": []
+    },
+    {
+      "id": "CR05",
+      "owner": "output",
+      "status": "NE",
+      "score": null,
+      "reason": "",
+      "locator": "",
+      "review_ref": "",
+      "result_ids": []
+    },
+    {
+      "id": "CR06",
+      "owner": "taste",
+      "status": "NE",
+      "score": null,
+      "reason": "",
+      "locator": "",
+      "review_ref": "",
+      "result_ids": []
+    }
+  ]
+}

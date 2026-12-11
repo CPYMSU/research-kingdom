@@ -1,6 +1,6 @@
-# V2.6 research authority
+# V2.7 research authority
 
-V2.6 governs evaluation, the Scholarly Taste Committee and output quality review across disciplines. The current numerical workflow uses holistic institute-lead judgments. Reproduce V2.5 weighted assessments under their original rules when pinned.
+V2.7 adds fixed-weight economics research capacity and governance while retaining the V2.6 independent three-institute academic workflow and its historical records. AQS is the holistic academic mean; CRS is a separate measure of actual completed research capacity. Reproduce historical weighted assessments only under their original pinned rules.
 
 ## Three institutes
 
@@ -9,6 +9,10 @@ The author retains final research and manuscript authority. An evaluation of a c
 Lock the [score comparison basis](score-comparability.md) before a full numerical assessment. Show the field, research design, claim scope and evidence requirements alongside the scores. Use numeric comparisons only for materially matched assessments. Missing indispensable evidence leaves the academic result provisional at a genuinely narrower scope or NE. A provisional or diagnostic average still requires three supported judgments at the same scope. Assess a separate peer numerically only when requested and report exactly what is comparable.
 
 Give every Agent the [recorded fictional identity](personnel-registry.json), academic title, office, task, authority and expected deliverable. Use the [role-specific worked examples](role-examples.md) after the independent reading is retained. Confirm real independence from recorded sessions and their inputs.
+
+## Fixed research capacity and anti-inflation rules
+
+In a complete economics-paper assessment or current economics portfolio assessment, apply [CRS-V1.0, ERQ-V1.0 and MRQ-V1.0](comprehensive-research-score.md). Use all six fixed dimensions; a confirmed absence of empirical results or mathematical deduction earns ZERO, never N/A or redistributed weight. NE means insufficient verification and ABSTAIN requires reassignment; neither yields a complete CRS. AQS remains discipline-appropriate and does not punish legitimately out-of-scope methods. The existing scientific gates remain binding. The three responsible leads record their exact CRS rows in their /4 lead-judgment JSON before sealing, and the calculator verifies those rows against the same source and seals. Current economics rankings, seats and strength use compatible formal capacity records, not old grades or assumed scores. Comprehensive seats apply CRS; specialist seats apply AQS plus explicit dimension minima and full verification. The owner must still approve actual appointments.
 
 ## Work order
 

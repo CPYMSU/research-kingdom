@@ -4,7 +4,7 @@ description: Coordinate peer review, research identity records, manuscript inter
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "2.2.0"
+  version: "2.3.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -12,7 +12,7 @@ metadata:
 
 Developed by Peiyuan Cai. [Author and research](https://github.com/CPYMSU/research-kingdom#author-and-research)
 
-Research Kingdom uses the V2.6 research framework across disciplines. Follow the [active authority rules](references/review-rules.md). For current full-paper scores use [Three-Institute Review](references/three-institutes.md). V2.5 weighted records remain available for pinned historical review and governance uses.
+Research Kingdom uses the V2.7 assessment and governance policy with the existing V2.6 independent scientific workflow across disciplines. Follow the [active authority rules](references/review-rules.md). The [Three-Institute Review](references/three-institutes.md) provides Academic Quality Score (AQS). For current complete economics-paper and portfolio assessments also use [CRS-V1.0, ERQ-V1.0 and MRQ-V1.0](references/comprehensive-research-score.md): six fixed capacity weights, verified absent results score zero, NE and abstention withhold a total. Preserve historical scores and governance records under their pinned rules.
 
 The [three institutes](references/three-institutes.md) answer distinct questions. The Institute of Scientific Assessment judges the reliability of the research. The Institute of Economic Thought & Scholarly Taste develops and judges the reasoning and its expression. The Institute of Research Advancement judges what established findings add to knowledge. The author retains final authority over the research direction, approved proposition and manuscript. The [personnel registry](references/personnel-registry.json) supplies fictional AI role identities alongside the existing technical Agent IDs.
 
@@ -52,7 +52,9 @@ For a new research plan, full-work review or substantive revision, use the [Rese
 - **Language and argumentation.** Assess material reading or reasoning issues at the depth needed. [L/Q/W diagnostics](references/language.md) can use a whole-work reading, representative examples, or an optional detailed worksheet or reader test. Keep diagnostic findings separate from scientific judgments.
 - **Candidate academic field.** For a requested standalone field proposal, send the relevant standard, confirmed CP if available, and source evidence to the specialist with a candidate-only assignment. Use `research_creative_introduction` for aim, object, subject and tasks and `research_creative_data` for empirical findings. Present candidate wording and its basis.
 - **Figures and tables.** Inspect the rendered artifact before judging it. Record unreadable or unavailable material as NE. Apply the visual criteria to meaningful figures, tables, maps, diagrams, or other scientific representations.
-- **Publication and portfolio governance.** Read [the governance rules](references/governance.md). Track evidence review, submission-based rank, key-seat candidacy, and confirmed appointments independently. A work that meets a seat's overall threshold and field fit can appear as a candidate while its separate novelty requirement remains open.
+
+
+- **Economics research capacity and portfolio governance.** In a full economics-paper score, provide the AQS and separate [CRS-V1.0](references/comprehensive-research-score.md) fixed six-dimension ledger, with mandatory ERQ and MRQ, verified absence ZERO, unresolved NE or ABSTAIN (reassign), and actual scope. The responsible lead records its CRS rows before sealing the /4 judgment. Run the capacity calculator against the source and sealed records. For current economics rankings, seats and overall research strength, use the [governance rules](references/governance.md) and the CRS portfolio verifier. Do not import historical numbers as current eligibility or treat unknown results as zero. Track actual submission and owner approval separately; only qualified and evidenced current records can authorize formal rank/seat decisions under the relevant charter.
 - **Host a private kingdom on Bonfire BIU.** Use [the terminal quickstart](scripts/biu_quickstart.py) when the researcher wants a hosted page, with optional rubric JSON. Have them sign in or explicitly choose terminal registration. Return the personal page URL. Keep credentials in the terminal prompt or the local process environment.
 
 ## Review with evidence
@@ -60,7 +62,7 @@ For a new research plan, full-work review or substantive revision, use the [Rese
 1. Recover what the manuscript claims from its actual writing and evidence. Compare the strongest supported interpretation with any available [confirmed core proposition](references/core-proposition-record.md). Record the differences or the proposition's current status.
 2. Establish what the material result adds to the closest primary research. Record the located earlier claim, the new result, and what changes for a specific reader. Use the [novelty criteria](references/rubric.md#core-contribution-novelty) as discussion prompts.
 3. Ask specialists for their own source-linked interpretations, including contrary evidence, conditions and unresolved alternatives. Institute leads reason from those findings and comparisons to a judgment of the whole work. They give a score only after explaining what the work establishes and what evidence limits its contribution.
-4. Retain the lead's basis, scope and report with any score. Use [Three-Institute Review](references/three-institutes.md) to verify the three independent reports and calculate their equal-weight average. Report the science decision and actual depth of verification.
+4. Retain the lead's basis, scope and report with any score. Use [Three-Institute Review](references/three-institutes.md) to verify the three independent reports and calculate their equal-weight AQS. Report the science decision and actual depth of verification. In full economics reviews record the six CRS rows within their responsible lead judgments before sealing; compute the separate [fixed capacity score](references/comprehensive-research-score.md). No missing criterion is redistributed; withhold the total on NE or ABSTAIN and record reassignment.
 
 ## Read-only evaluation
 

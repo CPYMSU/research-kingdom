@@ -16,6 +16,8 @@ The **V2.6 workflow** starts with scope and evidence, locks the relevant records
 
 **English language quality (ELQA-V1.0).** A07 combines an offline rule candidate scan with actual contextual language-model review. A deterministic Python calculator validates sentence coverage and confirmed error records, then computes grammar (35%), readability (30%), mechanics/style (20%) and vocabulary (15%) scores. Serious errors and meaning checks stay separate; the provisional internal target is 95, not a publisher-equivalent score. [English quality protocol](skills/research-kingdom/references/english-language-quality.md)
 
+**V2.7 comprehensive economics capacity (CRS-V1.0).** Full economics assessments retain the three independent academic judgments and their AQS while reporting a separate fixed six-dimension capacity score: thought 20%, originality 20%, empirical results 20%, mathematical results 15%, real-world significance 15%, expression 10%. A verified absent empirical/model result scores zero; incomplete or abstained judgments withhold the total. The independent lead records and exact source are required for formal capacity ranking. [Capacity protocol](skills/research-kingdom/references/comprehensive-research-score.md)
+
 ## Three institutes, one locked manuscript
 
 ```mermaid
@@ -150,6 +152,17 @@ python skills/research-kingdom/scripts/audit.py language /path/to/language-revie
 ```
 
 For current language diagnosis use the qualitative evidence template. The numerical examples replay their own historical records. [Assessment report](skills/research-kingdom/assets/evaluation/report.md) · [Historical worksheets](skills/research-kingdom/assets/language-review) · [Record format](skills/research-kingdom/references/records.md)
+
+### Current economics capacity and governance
+
+Use the six-row [capacity review](skills/research-kingdom/assets/evaluation/capacity-review.json) and [portfolio template](skills/research-kingdom/assets/evaluation/capacity-portfolio.json). The responsible institute leads add their exact two capacity rows to each independent /4 lead judgment before sealing. The local verifier recomputes the exact fixed-weight scores and accepts no missing-weight redistribution. For the new portfolio use:
+
+```sh
+python skills/research-kingdom/scripts/research_capacity.py portfolio /private/current-portfolio.json
+python -m unittest discover -s skills/research-kingdom/scripts -p test_research_capacity.py -v
+```
+
+The rain-garden portfolio above is a historical example, not a current economics-capacity ledger. AQS and historical grades remain on their original terms. No new formal appointment is created without explicit owner approval.
 
 ## Bonfire BIU integration
 

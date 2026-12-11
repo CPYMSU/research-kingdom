@@ -23,4 +23,6 @@ For a review pinned to V2.4, trace each assigned verifiable claim to its source 
 Write current assessment reports without defensive prose. State what the evidence reviewed actually supports. For each material limit, identify the claim and the feature of the design or evidence that constrains its interpretation, and explain what the reader can infer. Omit generic caveats detached from specific claims, especially in summaries and final judgments. Place technical detail with the relevant method or evidence finding. Preserve the actual review scope, unresolved evidence, and test designations.
 
 Return a concise claim-to-evidence trace with artifact and raw position, version or provenance, finding, verification depth, and unresolved check. Raw positions may be a row or cell, repository path and line, passage, equation, or figure panel. State the scope, material access gaps, and how they affect confidence.
+
+For V2.7, give the Academic lead located evidence about actual completed empirical outputs, provenance, coverage, reliability and theoretical correspondence under ERQ-V1.0 in references/comprehensive-research-score.md. Confirm absence only from the locked scope; missing uploads and unverified evidence remain NE. A negative/null result is a result, not absence. Do not invent scores or duplicate result IDs.
 '''

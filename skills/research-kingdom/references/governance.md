@@ -9,6 +9,14 @@ The kingdom metaphor gives researchers a way to name responsibilities across a p
 | Nomination | Proposed seat, research fit, score threshold, relevant manuscript version and remaining checks |
 | Appointment | Evidence of approval by the portfolio owner, named seat, qualifying review, matching submitted version and effective date |
 
+## V2.7 economics portfolio policy
+
+For current economics portfolio assessments use [CRS-V1.0](comprehensive-research-score.md) rather than the historical numeric ledger. Declare governance_protocol: CRS-V1.0 and use research_capacity.py portfolio (or audit.py portfolio with that protocol). Register one current capacity record per work, referencing the actual manuscript, current /4 plan and seals. The verifier recomputes the AQS/CRS and checks the same manuscript SHA-256; do not trust imported grades or an arbitrary assessment.overall_score. Keep the historical ledger separate. Rank only formal full-scope CRS from the common ECONOMICS profile; a tie is a tie, not a new scientific distinction. Report pending and provisional works separately. Preserve actual submission ranks independent of this academic qualification.
+
+Every seat charter specifies qualification.seat_profile (comprehensive or specialist), overall_minimum, dimension_minima (required nonempty for specialist), and optional novelty_minimum (CR02). For comprehensive seats compare exact CRS; for specialist seats use exact AQS plus the stated relevant dimension minima, after a complete formal CRS review and scientific clearance. Use identical rules for competitors for the same seat. Confirm research fit, required dimension/novelty thresholds, actual submission version and matching hash, eligibility evidence and explicit owner approval. A qualifying work below only its separate novelty threshold can retain candidate status; an unresolved or historical CRS is not current formal eligibility. No automatic promotion, demotion or appointment follows a score. Preserve original appointments until owner-authorized current decisions are recorded.
+
+Measure portfolio capacity in each of the six dimensions with the number of verified current works, the total registered work count, verified-subset mean and all-work lower/upper bounds. Unknown works remain unknown; confirmed absent results in a verified review are zero. Bounds are not measured scores. Keep unique-work submission counts and publication states separate, and do not claim a definitive whole-portfolio strength when coverage is incomplete. See [record structure](records.md#current-economics-capacity-ledger).
+
 ## Calculate progress
 
 Count each unique work with a confirmed continuing submission once. Group submitted and in-review records as active, and report acceptance, online-first, and issue publication separately. Keep an unconfirmed receipt pending. Withdrawals and rejections suspend this count until an active submission is confirmed. A draft update can retain the work's publication history. Verify the version linked to a formal seat separately.
@@ -24,7 +32,7 @@ Give each work a portfolio rank of formal when it has a current confirmed submis
 
 For comparison across versions, keep original review records and show the location of changed evidence. Reuse a stable work ID across papers and versions only when the research contribution remains the same. If different versions support materially different claims, record the relationship and review them distinctly.
 
-Use current scores for direct numerical ordering only when the works have a [materially matched comparison basis](score-comparability.md). If a seat admits different kinds of research, explain the candidates' suitability from their evidence, remit and documented qualifications. Recorded historical assessments remain associated with their original protocols.
+Use AQS scores for direct academic comparisons only when works have a [materially matched comparison basis](score-comparability.md). Current economics capacity ranking uses formal CRS under the common fixed profile; do not mix it with AQS or historical weighted scores. If a seat admits different kinds of research, explain suitability from evidence, remit and documented qualifications. Recorded historical assessments remain associated with their original protocols.
 
 ## Optional starter charter
 

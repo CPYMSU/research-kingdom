@@ -548,7 +548,17 @@ def main():
         elif args.mode == "review":
             result = review(read_json(args.record), agent_record=args.agent_record)
         else:
-            result = portfolio(read_json(args.record))
+            ledger = read_json(args.record)
+            policy = ledger.get("governance_protocol")
+            if policy == "CRS-V1.0":
+                from research_capacity import portfolio as capacity_portfolio
+
+                result = capacity_portfolio(ledger, args.record.parent)
+            elif policy is None or policy == "HISTORICAL_REPLAY":
+                result = portfolio(ledger)
+                result["governance_protocol"] = "HISTORICAL_REPLAY_ONLY"
+            else:
+                raise ValueError("Unknown governance protocol; use CRS-V1.0 for current economics capacity decisions.")
         output = json.dumps(result, indent=2)
         if args.output is not None:
             with args.output.open("x", encoding="utf-8") as stream:
