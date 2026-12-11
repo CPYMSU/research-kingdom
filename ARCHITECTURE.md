@@ -208,6 +208,12 @@ The architecture keeps all three questions in view. The evidence review can iden
 
 A07 owns the optional ELQA-V1.0 English diagnostic. Offline candidate rules and actual contextual review produce a reconciled sentence/error ledger; Python verifies the snapshot partition, version hashes, candidate dispositions, error deduplication and exact score arithmetic. The host remains responsible for faithful extraction, complete actual model review, expert adjudication and meaning preservation. T10 makes authorized edits after scientific interpretation; a fresh A07 audit and T11 editorial simulation assess the final English version. No new institute, personnel identifier or academic/JFS score weight is created. [ELQA protocol](skills/research-kingdom/references/english-language-quality.md)
 
+## 8b. V2.7 economics capacity and portfolio governance
+
+AQS continues to use the V2.6 /4 independent academic workflow. CRS-V1.0 adds a separate fixed-capacity record: Taste owns thought and expression, Advancement owns originality and real-world significance, Scientific Assessment owns ERQ and MRQ. After independent intake and specialist handoff, each lead includes its two exact rows in its own judgment before sealing. The capacity verifier checks source and scope binding, six fixed states, subcriterion arithmetic, independent AQS and scientific status. Confirmed absence is zero; unresolved evidence or abstention withholds the total. The host establishes the substantive results and actual independent work; a calculator does not verify scientific truth from a number alone.
+
+Current economics portfolio ranking uses verified CRS; specialist seats use AQS and explicit relevant dimension minima, comprehensive seats use CRS. The verifier reopens source reviews, rejects old-score eligibility, preserves submission/approval rules and reports six-dimensional strength with coverage and bounds. Historical ledgers are replay-only. See [the capacity protocol](skills/research-kingdom/references/comprehensive-research-score.md) and [governance](skills/research-kingdom/references/governance.md).
+
 ## 9. What is enforced by code and what the host must do
 
 | Component | Responsibility |

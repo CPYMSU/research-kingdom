@@ -63,6 +63,10 @@ This request body defines a 70/30 rubric and a separate calibration gate for the
 }
 ```
 
+### Local V2.7 capacity governance
+
+CRS-V1.0 is implemented in the local Skill verifier, with six fixed weights and a separate AQS record. The draft remote BIU API and quickstart do not establish that the server implements the new source-seal, absence, abstention or eligibility rules. Use the local [capacity verifier](../skills/research-kingdom/references/comprehensive-research-score.md) as the current economics governance authority. Do not label server-provided legacy scores or ranks as formal CRS until a compatible backend and migration have been verified. Existing server data and credentials are unchanged.
+
 ## Workspace access
 
 The draft contract uses short-lived BIU OAuth access tokens. BIU would support authorization code with PKCE and enforce the token’s issuer, audience, expiry, and scopes on every request. Each client receives a user-delegated access grant. The service resolves the active workspace from the token and checks membership and roles on every resource operation. Creating a kingdom assigns ownership to the authenticated researcher. A caller with access to the kingdom but insufficient scope or role receives `403`. A missing resource or one outside the caller’s workspace returns `404`.

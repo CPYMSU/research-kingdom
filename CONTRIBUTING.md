@@ -13,3 +13,5 @@ Label synthetic cases. For published work, link to a durable source and reuse te
 ## Validate a change
 
 Run the two example commands in the README after changing scoring or portfolio behavior. Test changes to thresholds, missing evidence, deduplication, or approval with a focused regression case. Describe what you checked in the pull request.
+
+For V2.7 capacity or governance changes, also run `python -m unittest discover -s skills/research-kingdom/scripts -p test_research_capacity.py -v`. Keep the historical AQS and weighted-score replay behavior unchanged. Test fixed denominators, verified absence versus unknown, abstention and reassignments, exact source/seal matching, scientific holds, and stale governance eligibility. Do not equate synthetic tests with real scholarly reviews.

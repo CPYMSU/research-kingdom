@@ -17,6 +17,10 @@
 
 Attribute each judgment to its actual AI role and run. Link the lead's original manuscript-only first reading and sealed final report. Explain the match of the closest primary work and the aspect the exemplary study illuminates. Give the status and consequence of each indispensable evidence check. Record what each lead learned from the specialists and which disagreement remains material. [Comparison basis and evidence states](../../references/score-comparability.md)
 
+## V2.7 economics capacity (separate from AQS)
+
+[Attach the six exact CRS rows to their responsible lead judgments before sealing; list ERQ/MRQ component scores, actual completed result IDs, verified absences, NE and ABSTAIN reassignments. Run the separate capacity verifier, report exact CRS or NE, status and known/upper-bound points. Keep the AQS, scientific status, ELQA/JFS and portfolio eligibility separate. See capacity-report.md and ../../references/comprehensive-research-score.md.]
+
 ## Joint exchange
 
 [When the reports were exchanged, points of agreement, outstanding disagreements, evidence or interpretation underlying each position and the smallest relevant check that might resolve it. Keep the original judgments and separate author authority.]

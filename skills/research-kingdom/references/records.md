@@ -85,7 +85,31 @@ Draft-era V2.5 keeps the individual L and Q decisions, adds `narrative.gate`, an
 
 `statement_validity` reports `sentence_tests` and `sentence_coverage` (`registered`, `fully_assessed`, and `fully_passed`). It lists `open_issues`, `verified_closed_issues`, `structural_errors`, `pending`, and `known_failures`, and gives `inventory_and_scope_confirmed`. `open_issue_counts_by_code` gives the observed counts for Q01 through Q08. With incomplete scope, a zero count applies only to the reviewed records.
 
-## Portfolio ledger
+## Current economics capacity ledger
+
+The V2.7 [CRS-V1.0](comprehensive-research-score.md) capacity record uses the [six-row review template](../assets/evaluation/capacity-review.json). The fixed rubric is documented in the protocol, not user-adjustable. Retain the three /4 lead judgments with their exact assigned crs_rows; run the assessment script against the locked manuscript and seals. The [portfolio template](../assets/evaluation/capacity-portfolio.json) starts a current economics ledger. Populate works and events as below, then add capacity_records entries with record, manuscript, joint_plan and seals (paths relative to the portfolio ledger; absolute private paths are supported). For a shared diagnostic record omit joint_plan and seals; it will not qualify. Use a single current capacity record for each work.
+
+For example, the new fields are:
+
+```json
+{"governance_protocol":"CRS-V1.0","capacity_records":[{"record":"study-01-capacity.json","manuscript":"study-01-v2.docx","joint_plan":"joint.json","seals":["academic.seal.json","taste.seal.json","output.seal.json"]}]}
+```
+
+Each current appointment includes the same legacy identity, submission, matching and approval fields shown below, plus manuscript_sha256 matching the reviewed source and a fixed charter object such as:
+
+```json
+{"qualification":{"seat_profile":"specialist","overall_minimum":90,"dimension_minima":{"CR04":85},"novelty_minimum":85}}
+```
+
+Use comprehensive for a general capacity seat; its overall threshold is CRS rather than AQS. The previous raw assessment object is not trusted for current decisions. Recompute with:
+
+```sh
+python scripts/research_capacity.py portfolio /private/current-portfolio.json --out /private/portfolio-result.json
+```
+
+The output includes current formal ranking, verified-subset strength and all-work bounds, missing capacity reviews, independent submission counts and verified appointment qualifications. Preserve the legacy ledger as historical evidence rather than mixing scores or automatically changing appointments. The legacy portfolio CLI labels old records as historical replay only.
+
+## Historical portfolio ledger
 
 Use the role and approval records in [research portfolio governance](governance.md).
 
