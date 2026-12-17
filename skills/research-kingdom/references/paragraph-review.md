@@ -54,6 +54,8 @@ Use L04 for a paragraph's function and Q-T2 for a material ambiguity that persis
 
 ## Close a revision without reopening it
 
+When checking highlights, apply the [four questions](revision-opinions.md#check-each-highlight) to each individual change against the designated original. A general assignment to improve expression gives no independent reason to keep a synonym change. Report restorations as recommendations when the review is read-only.
+
 When the author requests only essential improvements, or submits a new version after a targeted revision, read the requested scope and compare the actual source passages with the previous revision-opinion IDs. Verify their resolution and check affected joins, retained contributions and newly introduced problems. A whole-text expression check is not a request for a new numerical evaluation.
 
 For each remaining consequential issue, give the current version and exact locator or opening phrase, quote the relevant source wording, explain the concrete misunderstanding or stalled inference, and give the smallest effective correction. If the author requests concrete edits, supply the complete affected sentence or natural paragraph ready to substitute; distinguish replacement, insertion and deletion and preserve its citation, comparator, conditions and quantitative content. Group related edits only when they share a repair. Prioritize changes by the understanding they improve, not by the number of defects found.

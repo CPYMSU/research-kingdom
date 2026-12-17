@@ -16,4 +16,4 @@
 | --- | --- | --- | --- | --- |
 | R01 | | | Adopt / Adapt / Decline / Defer | |
 
-Group closely related changes within the assigned scope. For a declined or deferred item, give the reason or the finding needed to reconsider it. Retain this file as the pre-edit handoff. In the revision report, link to this version and record each assigned ID, its outcome, the new-draft location and the verification result.
+Closely related changes can share an item ID. Apply the [four questions](../../references/revision-opinions.md#check-each-highlight) separately to each change and give the reason for keeping it in the existing decision record. Restore the original when all four answers are no. For a declined or deferred item, give the reason or the finding needed to reconsider it. Retain this file as the pre-edit handoff. In the revision report, link to this version and record each assigned ID, its outcome, the new-draft location and the verification result.

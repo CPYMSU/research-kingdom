@@ -4,7 +4,7 @@ description: Coordinate peer review, replies to editors and reviewers, research 
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "2.4.0"
+  version: "2.4.1"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -79,6 +79,8 @@ For paragraph-level diagnosis and revisions, use the [paragraph review pass](ref
 Use the [evaluation templates](assets/evaluation/) for source-linked reports. Historical calculators remain available for pinned replays. Evaluation gives no authority to edit the manuscript.
 
 ## Committee synthesis and authorized writing
+
+For a manuscript revision, apply the [four questions for each change](references/revision-opinions.md#check-each-highlight) to every individual highlight against the designated original. If all four answers are no, restore the original in the new draft. In a read-only review, recommend the restoration and leave the files intact.
 
 For each current run, assign `research_author_liaison` to explain the committee's whole-paper direction to the author in plain language and to turn the author's feedback into a checked, versioned [author brief](references/author-brief.md). Preserve original wording and verify the expanded actions against it. Let the committee give feedback on a new or materially changed brief after independent readings. Give it to the Chair in the sealed Turn 2 handoff. Discuss the draft and material choices with the author, then pin the confirmed version alongside the separate core proposition. Reuse an unchanged confirmed brief after checking its scope. Record how the committee handled the `REQUIRED`, `PREFERRED` and `CONTEXT` items. Writing requires the author's brief confirmation and resolution of applicable binding requirements.
 

@@ -12,7 +12,24 @@ Use the confirmed author brief for requirements and the approved proposition for
 
 ## Keep the repair local
 
-Identify the baseline for comparison separately from the current draft. For each proposed change ask which request, verified error or consequential inconsistency would remain if the original were restored. Preserve unaffected wording, organization, equations, estimates, figures and formatting. Follow a correction to dependent passages and outputs only where consistency requires it. An instruction about abstract prose applies to that prose. Treat a graphical abstract, its source file and alternative text as separate items.
+Identify the baseline for comparison separately from the current draft. Preserve unaffected wording, organization, equations, estimates, figures and formatting. Follow a correction to dependent passages and outputs only where consistency requires it. An instruction about abstract prose applies to that prose. Treat a graphical abstract, its source file and alternative text as separate items.
+
+### Check each highlight
+
+Compare each proposed edit and each final highlight with the designated original. Test changes separately even when they share a sentence, highlight or review ID. For an insertion, consider removing it. For a deletion, consider reinstating the original passage.
+
+| # | Question | 每一處高光都要逐項檢查 |
+| --- | --- | --- |
+| 1 | Would restoring the original introduce an error in the data or statistical interpretation? | 恢復原文是否會導致數據或統計解釋錯誤？ |
+| 2 | Would restoring the original leave a reviewer’s comment unanswered? | 恢復原文是否會導致審稿人的意見沒有得到回答？ |
+| 3 | Would restoring the original lead to an inference beyond what the evidence supports? | 恢復原文是否會造成超出證據支持範圍的推論？ |
+| 4 | Did the author or professor explicitly request this change? | 這是否是作者或教授明確要求的修改？ |
+
+**If all four answers are no, restore the original. 如果四個答案都是否，就應該恢復原文。** In an authorized revision, restore the content in both the clean and marked drafts and remove any obsolete annotation. In a read-only review, identify the change to undo without editing either file.
+
+For each retained change, identify the supporting evidence, unanswered point or explicit instruction in the existing revision record. General editing permission alone does not satisfy question 4. Keep the smallest supported correction within scope. For example, if a highlighted sentence corrects a reported total and also swaps a synonym, keep the verified correction and restore the original word unless the word change has its own justification.
+
+### Verify the copies and replies
 
 When generating a marked copy, compare against the designated submitted source. Follow the author's or journal's convention for edits and additions. Mark the smallest meaningful change, including the whole corrected quantity when needed. Reconcile comments to the current report IDs, remove obsolete annotations and check that the clean and marked copies convey the same final text, tables, equations and figures. Inspect the rendered result as well as the text difference.
 
@@ -39,4 +56,4 @@ python scripts/committee_review.py check committee-for-write.json --for-write dr
 
 Give each editor the exact file version, assigned item IDs and source passages. Work on the adopted and adapted items within the authorized scope. If a consequential new issue changes an item, preserve the earlier file, record a revised decision in a new version, and bind it before editing the affected passage. Refer changes involving the approved proposition or scope through their existing approval records.
 
-After drafting, match the new text to the item IDs. For each assigned item record its outcome, its location in the new draft, and the evidence or reading check performed. Explain any incomplete item or material departure. The Chair checks the joins and the completeness of the disposition record before delivering the new draft and the short revision report. Keep the pre-edit opinions as the record of the decisions used for that draft.
+After drafting, match the new text to the item IDs. For each assigned item record its outcome, its location in the new draft, and the evidence or reading check performed. Explain any incomplete item or material departure. Before delivery, the Chair checks the joins, the disposition record and [each final highlight](#check-each-highlight). Keep the pre-edit opinions as the record of the decisions used for that draft.
