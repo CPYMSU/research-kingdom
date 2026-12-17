@@ -10,6 +10,14 @@ For every material opinion, give it a stable ID. Identify the location and the c
 
 Use the confirmed author brief for requirements and the approved proposition for the research claim. The revision-opinions file records decisions about the work to do. Writing authorization comes from the author. Follow the existing author workflow for a change to the approved proposition, a material new author requirement, or a request beyond the authorized scope.
 
+## Keep the repair local
+
+Identify the baseline for comparison separately from the current draft. For each proposed change ask which request, verified error or consequential inconsistency would remain if the original were restored. Preserve unaffected wording, organization, equations, estimates, figures and formatting. Follow a correction to dependent passages and outputs only where consistency requires it. An instruction about abstract prose applies to that prose. Treat a graphical abstract, its source file and alternative text as separate items.
+
+When generating a marked copy, compare against the designated submitted source. Follow the author's or journal's convention for edits and additions. Mark the smallest meaningful change, including the whole corrected quantity when needed. Reconcile comments to the current report IDs, remove obsolete annotations and check that the clean and marked copies convey the same final text, tables, equations and figures. Inspect the rendered result as well as the text difference.
+
+For [editor and reviewer replies](reviewer-responses.md), reuse the verified decisions and locations. If a late change alters pagination or report order, refresh affected citations, comments, indexes and separate letters before delivery.
+
 ## Decide external suggestions on their merits
 
 An external review, language model proposal or author-supplied critique is a source of suggestions, not an authority to change the science. Locate each material criticism in the current manuscript; check its original comparison, definition, assumptions and evidence before deciding. Distinguish a genuine readability problem from a synonym preference, a scientific error, a missing source and a request for new research. Adopt the underlying useful correction even when the reviewer's proposed wording is inaccurate. Give the author only the consequential actions in the requested scope; provide exact replacement passages when requested.

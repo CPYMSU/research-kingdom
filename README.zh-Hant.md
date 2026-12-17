@@ -12,6 +12,8 @@
 
 **V2.6 共用流程**先定範圍與證據，再讓專家從具體事實、推理和反例建立獨立解讀。經濟、工程、數學及詮釋研究採用各自適用的證據。現行全文評分由三位院長比較相關原始研究之後給出。 [工作順序](skills/research-kingdom/SKILL.md#order-of-work) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
 
+**回覆編輯與審稿人。** 逐項回答問題，交代已核實的修改或理由，並指出可查閱的位置。可依上傳方式拆成獨立回信，精簡時保留影響判斷的證據與限制。[回覆審稿意見](skills/research-kingdom/references/reviewer-responses.md)
+
 **目標期刊投稿策略（JOM-V1.0）**：指定期刊及文章類型後，建立有日期與來源的期刊畫像、獨立適配度評估、定向修訂與模擬編輯初審。JFS-V1.0 不改變三院評分或學術排名，也不代表錄用概率；核心論點、證據及作者授權仍須保留。 [投稿策略](skills/research-kingdom/references/journal-submission-strategy.md)
 
 **英文語言質量（ELQA-V1.0）**：由 A07 執行逐句審查，結合本地規則候選檢測與實際語言模型核驗，利用確定性 Python 程序按語法35%、可讀性30%、寫作規範20%、詞彙15%計分。全文漏審或候選未核驗不得給完整分數，嚴重錯誤及語義問題單獨處理。95分為待校準的內部目標，並非任何出版社的分數。 [英文評估規程](skills/research-kingdom/references/english-language-quality.md)

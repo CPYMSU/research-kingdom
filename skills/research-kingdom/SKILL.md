@@ -1,10 +1,10 @@
 ---
 name: research-kingdom
-description: Coordinate peer review, research identity records, manuscript interpretation and revision, target-journal submission optimization, sentence-level English quality auditing, and output quality review across disciplines. Use for an article, dissertation, presentation, or research synthesis requiring evidence checks, discipline calibration, or readiness assessment.
+description: Coordinate peer review, replies to editors and reviewers, research identity records, manuscript interpretation and revision, target-journal submission optimization, sentence-level English quality auditing, and output quality review across disciplines. Use for an article, dissertation, presentation, or research synthesis requiring evidence checks, discipline calibration, or readiness assessment.
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "2.3.0"
+  version: "2.4.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -24,6 +24,8 @@ The [three institutes](references/three-institutes.md) answer distinct questions
 4. **Integrate and deliver.** Move from specific evidence through the reasoning to the work's contribution. In current scored reviews only the authorized institute leads give whole-work judgments and scores after primary-source comparisons. For authorized revision, bind the [revision-opinions file](references/revision-opinions.md), make the adopted changes and verify the new draft.
 
 ## Choose the mode
+
+- **Responses to editors and reviewers (回覆審稿人、回覆編輯、精簡回信、逐點回應).** For existing reports or decision letters, use [reviewer responses](references/reviewer-responses.md). Match each question to the verified answer, change or reason, and exact location. A reply-only request stays scoped to correspondence even when a journal is named. For authorized manuscript changes, also follow the [revision decisions](references/revision-opinions.md).
 
 - **Complete-paper evaluation (評估論文、審稿、打分).** Default to read-only [Three-Institute Review](references/three-institutes.md), with Scholarly Interpretation for the Taste Institute. Lock the [comparison basis](references/score-comparability.md). Each lead compares the original specialist readings and primary studies before giving a holistic judgment or NE. Show the three available judgments, scope, execution, scientific state and any eligible mean. Reserve a separate peer score for an explicit request.
 - **Explicitly scoped review.** Use the read-only [Agent review profiles](references/agent-reviews.md) when the author specifies a section, question, single institute or an assessment without scores. Current specialists give independent interpretations. A requested institute score belongs to its lead. Replay pinned weighted reviews with their own recorded rules.
