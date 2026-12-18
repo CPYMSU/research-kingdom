@@ -14,9 +14,21 @@ Reuse existing comment IDs and revision records. Match each request, including s
 
 Keep the reviewer's wording when quoting. Label a summary as such. Distinguish editor requirements, reviewer suggestions, ratings, praise and substantive questions. Acknowledge praise briefly. A rating alone needs no invented criticism or change. Link overlapping requests to one verified repair while answering each recipient directly.
 
+## Open with thanks
+
+Use one warm, modest paragraph. A typical English opening runs to about 45–65 words across three or four sentences. Adapt the length to the report and the author’s preference. Thank the reviewer for the time spent reading the paper, acknowledge the care taken in raising questions, and express appreciation for the guidance offered. Choose only sentiments the report supports. A critical report can receive sincere thanks without implying agreement or endorsement.
+
+When the author asks for a warmer opening, give the acknowledgment more room. Save technical details, results and lists of revisions for the point-by-point replies. If the author requests a specific acknowledgment, name a concern the reviewer actually raised. Never imply that a suggestion was adopted, an analysis was run or a problem was resolved without verification. Credit the editor and the reviewers for their respective contributions.
+
+**Illustrative opening for a detailed critical report**
+
+> We thank you for the time you devoted to reading our manuscript. We appreciate the care you took to explain your concerns and to show us where a reader might need a clearer account of our reasoning. We are grateful for the constructive spirit of your suggestions.
+
+For an opening-only edit, change just the acknowledgment after the salutation in each requested letter. Compare the rest with the designated source, including the reviewer’s wording, answers, tables, citations, locators and signature. Check that the opening fits on the page. Flag any unrelated issue separately and leave the accepted text intact.
+
 ## Write the shortest sufficient reply
 
-Open with a brief acknowledgment specific to the report. For each substantive point, answer the question first, give the change or reason, and point to the relevant passage. Use section, figure or table identifiers, adding page and line numbers when useful or required. Keep the labels and format the venue or author requested.
+For each substantive point, answer the question first, give the change or reason, and point to the relevant passage. Use section, figure or table identifiers, adding page and line numbers when useful or required. Keep the labels and format the venue or author requested.
 
 - **Correction.** State the corrected value or wording and where it now appears. One sentence can resolve a typo. Check other occurrences before saying the correction was made throughout.
 - **Method or interpretation.** Give the requested comparison, the result and the qualification that changes its interpretation. Put the full table or derivation in an accessible source and cite it precisely. Explain the inference in the reply even when the table is elsewhere.
@@ -33,6 +45,8 @@ A request for a more positive tone can move a supported contribution forward and
 **Synthetic example.** A reviewer asks whether a training result survives adjustment for course difficulty. A reply could read, “We added course fixed effects. The estimated difference in completion rates fell from 6 to 2 percentage points. The adjusted 95% interval spans −1 to 5 points, so the size and direction remain uncertain (Table 3, columns 1–2).” The point estimates share a sign. A claim of a confirmed improvement would exceed this evidence.
 
 ## Deliver to the right reader
+
+Check the requested recipients, file count and formats before delivery. Count reviewer letters separately from editorial correspondence. If the author asks only for one Word file per reviewer, provide exactly those DOCX files. Leave any editor letter, combined copy, PDF, archive and manuscript untouched unless requested. Check that each filename, salutation and report number refer to the same recipient.
 
 For an editor, summarize the contribution, major revisions and any unresolved editorial request. Answer explicit editorial questions individually. Keep a revision summary distinct from a submission cover letter and author declarations.
 
