@@ -60,12 +60,13 @@ class BlindTests(TestCase):
             self.assertEqual(set(payload),{'formula','inputs','context','unit'})
             return dict(verdict='uncertain',name='mock',definition='mock',basis='mock',
                         conditions='mock',counterexample='mock')
-        with mock.patch('semantic.ask',side_effect=fake) as ask:
+        with self.assertRaises(ValueError):
             bs.run(self.root,'A',True)
-            n = ask.call_count
-            self.assertGreater(n,0)
-            bs.run(self.root,'B',True)
-            self.assertGreater(ask.call_count,n)
+        with self.assertRaises(FileNotFoundError):
+            bs.freeze(self.root,'candidates')
+        with mock.patch('semantic.ask',side_effect=AssertionError('network')):
+            for k in ('A','B'):
+                bs.local_run(self.root,k)
         with self.assertRaises(ValueError):
             bs.freeze(self.root,'candidates')
         for name in ('ADJUDICATION','SELECTION','N_RESULTS','TRANSFER'):
@@ -73,6 +74,12 @@ class BlindTests(TestCase):
         with self.assertRaises(ValueError):
             bs.freeze(self.root,'external')
         bs.freeze(self.root,'candidates')
+        with mock.patch('semantic.ask',side_effect=fake) as ask:
+            bs.run(self.root,'A',True)
+            n = ask.call_count
+            self.assertGreater(n,0)
+            bs.run(self.root,'B',True)
+            self.assertGreater(ask.call_count,n)
         bs.freeze(self.root,'external')
         (self.root/'blind/B/map.json').write_text('{}'.format(
             json.dumps({**bs.read(self.root/'blind/B/map.json'),'altered':1})))

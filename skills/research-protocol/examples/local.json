@@ -1,0 +1,8 @@
+{
+  "config": {
+    "context":"One synthetic establishment and one period. Common sales and cost coverage. Positive inputs.",
+    "variables":{"v1":["receipts",{"USD":1},"positive"],"v2":["total cost",{"USD":1},"positive"],"v3":["employees",{"person":1},"positive"],"v4":["employee hours",{"hour":1},"positive"],"v5":["payroll",{"USD":1},"positive"]},
+    "identities":[], "operators":["+","-","*","/"], "depth":2, "budget":300, "state_budget":2000
+  },
+  "roles":{"v1":"receipts","v2":"cost","v3":"staff","v4":"time","v5":"payroll"}
+}

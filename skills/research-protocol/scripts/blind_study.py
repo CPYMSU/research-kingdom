@@ -8,6 +8,8 @@ import random
 import sys
 
 import logic_map
+import local_model
+import offline
 import semantic
 import project
 
@@ -37,7 +39,7 @@ UNITS = {'usd': {'USD':1}, 'index': {}, 'people': {'person':1}, 'hours': {'hour'
          'base_usd': {'constantUSD':1}}
 STAGES = ('A','B')
 FILES = ('PROTOCOL.md','DESIGN.json','SOURCES.md','KEY.md','SPLITS.md','ENDPOINTS.md')
-CODE = ('blind_study.py','logic_map.py','semantic.py','project.py')
+CODE = ('blind_study.py','logic_map.py','semantic.py','project.py','local_model.py','offline.py')
 
 
 def digest(path):
@@ -83,7 +85,8 @@ def inputs(root):
     design = read(root/'DESIGN.json')
     if set(design) != set(STAGES) or any(design[k]['source']!='N' for k in STAGES):
         raise ValueError('Both discovery arms use N. Reserve BLS for external testing.')
-    return dict(files={k:digest(root/k) for k in FILES},
+    graphs = {arm:semantic.key(local_model.read_graph(root/'knowledge'/arm)) for arm in STAGES}
+    return dict(knowledge=graphs,files={k:digest(root/k) for k in FILES},
                 code={k:digest(Path(__file__).parent/k) for k in CODE},
                 protocol=project.inspect(root),prompt=semantic.key(semantic.PROMPT),
                 packets={k:packet(design[k])[0] for k in STAGES})
@@ -119,6 +122,11 @@ def run(root, arm, live=False):
         data = logic_map.build(cfg,'queue',None)
         save(folder/'pending.json',[r['payload'] for r in data['corpus'] if 'payload' in r])
         return 'Offline first-layer queue only'
+    if not (root/'blind'/'candidates.json').exists():
+        raise ValueError('Freeze local candidates before an API comparison')
+    freeze(root,'candidates')
+    folder=folder/'api-comparison'
+    folder.mkdir(exist_ok=True)
     meta = dict(commit=token,model=os.environ['LOGIC_MODEL'],endpoint=semantic.key(os.environ['LOGIC_API_URL']))
     if (folder/'map.json').exists():
         raise ValueError('Finished arm')
@@ -150,6 +158,36 @@ def run(root, arm, live=False):
     return 'Provisional map saved'
 
 
+# Fixed input roles only. No output names or proposed economic findings.
+ROLES = dict(ship='shipments', price='price_index', jobs='staff', staff='production_staff',
+             time='production_hours',pay='payroll',wages='production_payroll',
+             inputs='materials',capex='investment',stock='capital')
+
+
+def replay(root,arm,token):
+    spec=read(root/'DESIGN.json')[arm]
+    cfg,aliases=packet(spec)
+    graph=local_model.read_graph(root/'knowledge'/arm)
+    if set(cfg['operators'])-graph['operators'].keys():
+        raise ValueError('Check operator dictionary')
+    model=local_model.fit(graph['rows'],seed=spec['seed'])
+    case=dict(config=cfg,roles={k:ROLES[v] for k,v in aliases.items()})
+    data=offline.discover(model,case)
+    offline.validate(data)
+    if verify(root)!=token:
+        raise ValueError('Changed during run')
+    data['session']=dict(commit=token,knowledge=semantic.key(graph),model=semantic.key(model))
+    return model,data
+
+
+def local_run(root,arm):
+    folder=root/'blind'/arm
+    model,data=replay(root,arm,verify(root))
+    save(folder/'weights.json',model)
+    save(folder/'map.json',data)
+    return 'Provisional local map saved'
+
+
 def freeze(root, phase):
     token = verify(root)
     folder = root/'blind'
@@ -159,13 +197,18 @@ def freeze(root, phase):
     for k in STAGES:
         path = folder/k/'map.json'
         data = read(path)
-        if (data['mode']!='api' or data['session']['commit']!=token or
-                data['session']!=read(folder/k/'session.json') or
+        weights=read(path.parent/'weights.json')
+        if (data['mode']!='local' or data['session']['commit']!=token or
+                data['session']['model']!=semantic.key(weights) or
                 data['config']!=read(folder/k/'packet.json') or
                 not any('review' in row for row in data['corpus'])):
-            raise ValueError('Missing live review')
+            raise ValueError('Missing local review or changed weights')
+        expected, regenerated=replay(root,k,token)
+        if weights!=expected or data!=regenerated:
+            raise ValueError('Local replay mismatch')
+        offline.validate(data)
         files[k] = digest(path)
-        files[k+'-requests'] = digest(path.parent/'requests.jsonl')
+        files[k+'-weights'] = digest(path.parent/'weights.json')
     for name in ('SELECTION.md','ADJUDICATION.md'):
         content = (root/name).read_text(encoding='utf8').strip()
         if not content or 'TODO' in content.upper():
@@ -198,14 +241,18 @@ def freeze(root, phase):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('step',choices=['prepare','verify','queue','run','candidates','external'])
+    p.add_argument('step',choices=['prepare','verify','queue','run','local','candidates','external'])
     p.add_argument('work',type=Path)
     p.add_argument('--arm',choices=STAGES)
     p.add_argument('--live',action='store_true')
     a=p.parse_args()
     root=a.work.resolve()
     try:
-        if a.step in ('queue','run'):
+        if a.step=='local':
+            if not a.arm or a.live:
+                p.error('Specify --arm A or --arm B without --live')
+            print(local_run(root,a.arm))
+        elif a.step in ('queue','run'):
             if not a.arm or a.live != (a.step=='run'):
                 p.error('Use queue --arm A or run --arm A --live')
             print(run(root,a.arm,a.live))

@@ -1,6 +1,7 @@
 """Create a private working record and preserve each protocol snapshot."""
 import argparse
 import hashlib
+import shutil
 from pathlib import Path
 import sys
 
@@ -22,6 +23,8 @@ def start(work, plan):
         content += b'\n\n' + (ROOT / 'plans' / 'manufacturing.md').read_bytes()
     work.mkdir(parents=True, exist_ok=False)
     if plan == 'logic-map':
+        for arm in ('A','B'):
+            shutil.copytree(ROOT / 'knowledge', work / 'knowledge' / arm)
         (work / 'DESIGN.json').write_bytes((ROOT / 'examples' / 'design.json').read_bytes())
         for name in ('KEY', 'SPLITS', 'ENDPOINTS', 'SELECTION', 'ADJUDICATION', 'N_RESULTS', 'TRANSFER'):
             (work / (name+'.md')).write_text('# '+name+'\n\nTODO\n', encoding='utf8')

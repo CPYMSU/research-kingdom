@@ -1,51 +1,34 @@
-# 制造业研究执行指南 | 仅供协调者使用
+# 制造业研究执行指南 | 协调者使用
 
-在研究仓库的 skills/research-protocol 目录运行。Python 3.10+，建议使用单独虚拟环境。WORK 表示私人绝对路径，不能直接使用字面量。所有包含研究问题的材料只在受控工作空间内使用。正式盲测只允许以下入口，文末工程例子不能替代。
-
-## 初始化和登记
+主实验只用本地知识表、训练代码与确定性数学运算。先按[离线教程](local-training.md)重跑教学算例。以下命令在 skills/research-protocol 目录运行，WORK 表示仓库外的私人路径。切换版本时另开目录并保留原始记录和旧代码。
 
 ```sh
-python -m pip install -r requirements-logic.txt
-python -B -m unittest discover -s scripts -v
 python scripts/project.py init WORK --plan logic-map
 python scripts/project.py status WORK
 ```
 
-已有研究先 status，核对旧快照，禁止覆盖原件。新版本可用新的私人目录接续，复制历史材料并记录旧工作 ID、旧锁和已知答案。在主 Skill 的 academic_records.py 初始化或复用同一工作 ID。归档实际代码提交号、依赖、源数据哈希和输入映射。
+读取 PROTOCOL.md。对接 Research Kingdom 的 academic_records.py，沿用原工作 ID。将 knowledge/A、knowledge/B 各自替换为独立审核、只含该组训练折的四张表。检查 scripts/blind_study.py 中的 ROLES 基础角色映射，只能依据字段字典调整，记录修改并在两组运行前一并锁定。切勿把生产工人数据和全员数据混为同一角色。实际观测、答案及预期结论放在训练目录之外。
 
-阅读 PROTOCOL.md。按附录填写 SOURCES.md、KEY.md、SPLITS.md、ENDPOINTS.md 和 DESIGN.json。按实际字段调整两个组。示例是预算上限建议，并非已授权额度。为对应记录填入实质内容。未完成预设时继续数据核对和工程测试，不得删除 TODO 冒充完成。锁定后不得向 SOURCES.md 追加运行日志，使用 EVIDENCE.md。
+填好 SOURCES.md、DESIGN.json、KEY.md、SPLITS.md 和 ENDPOINTS.md。SPLITS.md 登记领域、关系族、等价组、节点和上下游泄漏审计，预留开发折与真正的未见测试折。保存两组训练文件清单及独立摘要。先比对公式、单位、口径、许可与已有暴露情况。
 
 ```sh
 python scripts/project.py lock WORK
 python scripts/blind_study.py prepare WORK
 python scripts/blind_study.py verify WORK
-python scripts/blind_study.py queue WORK --arm A
-python scripts/blind_study.py queue WORK --arm B
+python scripts/blind_study.py local WORK --arm A
+python scripts/blind_study.py local WORK --arm B
 ```
 
-将 prepare 返回的 SHA-256 存入独立只读记录，后续 verify 与原摘要人工核对。queue 只生成第一轮未决请求。检查 pending.json 中的字段和口径，确认不含隐藏答案、研究提示、文件路径或观测值。核对失败另开版本，禁止手改 packet.json。脚本在保管人本机运行。发现模型是外部无记忆接口，不是在本目录读文件的 Codex。确保服务端未附加工具、跨请求历史或检索，且接受标准 chat/completions 消息。禁止复用已暴露的会话。
+保管人将 prepare 摘要独立存档。两组分别从本组训练目录和预设种子生成 weights.json 与 map.json。不得将项目文档作为模型输入。若角色未覆盖或图未增长，报告未知率，保留未决公式，禁止根据保留结果改词典。不得将示例表的运行包装成正式发现。已完成的组无需重新训练，冻结时自动重放。中断后保留部分文件用于诊断，按同一锁在干净工作副本重跑。
 
-## 获准的真实语义请求
-
-先按授权在本地配置 LOGIC_API_URL、LOGIC_MODEL 和 LOGIC_API_KEY，核对服务方数据权限、固定模型版本、运行预算与用量上限。若无法满足，只保留队列，不执行下列在线命令。默认两臂的候选预算合计 840，实际调用受去重和语义接受率影响。先用无关样例测算费用，不将同一数据的试验当作未见结果。
-
-```sh
-python scripts/blind_study.py run WORK --arm A --live
-python scripts/blind_study.py run WORK --arm B --live
-```
-
-分别归档 blind/A 和 blind/B。等待两组完成再分析任何结果。每轮从批准字段建立表达式，模型只看无状态的逐条判断请求和本组必要父定义。预设公式库为空。缓存只用于同一组中断恢复。出现异常记录请求、状态及已消耗预算，无需复制密钥。中断后保留目录，以相同命令恢复。完整运行计入重试开销，禁止无上限重试。没有 API 或真实评阅时，继续独立数据整理、证明、合成算例和留出前的程序验证。
-
-## 分阶段揭盲
-
-冻结前完成专家或明确标为暂定的独立评阅。将可核查候选清单和裁决填入 SELECTION.md、ADJUDICATION.md，包含外部证据文件摘要。执行下列第一条命令。保管人核验记录、签存摘要后才可对照 KEY.md 和评估主库留出段。完成 N_RESULTS.md 与 TRANSFER.md 后再执行第二条，通过后才打开 BLS 结果。
+独立复核并填写 SELECTION.md 和 ADJUDICATION.md 后运行第一条。复核两臂本地权重、候选、恢复路径和摘要，再开启主库答案与保留结果。完成 N_RESULTS.md 与 TRANSFER.md 后才运行第二条，核对通过才打开 BLS 保留结果。
 
 ```sh
 python scripts/blind_study.py candidates WORK
 python scripts/blind_study.py external WORK
 ```
 
-重复命令核对阶段摘要。脚本检查冻结文件与阶段先后，真实数据访问权由保管人隔离。不得用脚本成功替代语义复核、真实访问审计或经济学验证。任何方向均可接受。最终提交可复现研究报告，暂不写论文。
+程序不替代人工权限隔离、语义裁决和经济验证。更新 STATUS.md、EVIDENCE.md 和 HANDOFF.md。主研究结束无需任何网络模型。若已授权单独的 API 对照，在候选冻结后才设置 LOGIC_API_URL、LOGIC_MODEL、LOGIC_API_KEY，并使用 run WORK --arm A --live 或 B。对照仅写到各组 api-comparison 子目录，不得用于本地训练、候选筛选或代替本地冻结。queue 仍可离线检查第一层请求。
 
 ## 工程自测与输出解读
 
