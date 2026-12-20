@@ -1,0 +1,10 @@
+left,op,right,out,family,group,basis
+lab_total,-,lab_part,lab_remainder,allocation,lab_allocation,synthetic partition with positive slots
+lab_total,/,lab_count,lab_rate,allocation,lab_allocation,synthetic partition with positive slots
+lab_remainder,/,lab_count,lab_residual_rate,allocation,lab_allocation,synthetic partition with positive slots
+depot_total,-,depot_part,depot_remainder,allocation,depot_allocation,synthetic partition with positive slots
+depot_total,/,depot_count,depot_rate,allocation,depot_allocation,synthetic partition with positive slots
+depot_remainder,/,depot_count,depot_residual_rate,allocation,depot_allocation,synthetic partition with positive slots
+store_total,-,store_part,store_remainder,allocation,store_allocation,synthetic partition with positive slots
+store_total,/,store_count,store_rate,allocation,store_allocation,synthetic partition with positive slots
+store_remainder,/,store_count,store_residual_rate,allocation,store_allocation,synthetic partition with positive slots

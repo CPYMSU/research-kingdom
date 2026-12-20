@@ -22,11 +22,13 @@ def start(work, plan):
     if plan == 'logic-map':
         content += b'\n\n' + (ROOT / 'plans' / 'manufacturing.md').read_bytes()
     work.mkdir(parents=True, exist_ok=False)
-    if plan == 'logic-map':
+    if plan in ('logic-map','trade-map'):
         for arm in ('A','B'):
-            shutil.copytree(ROOT / 'knowledge', work / 'knowledge' / arm)
-        (work / 'DESIGN.json').write_bytes((ROOT / 'examples' / 'design.json').read_bytes())
-        for name in ('KEY', 'SPLITS', 'ENDPOINTS', 'SELECTION', 'ADJUDICATION', 'N_RESULTS', 'TRANSFER'):
+            folder = 'trade-knowledge' if plan=='trade-map' else 'knowledge'
+            shutil.copytree(ROOT / folder, work / 'knowledge' / arm)
+        (work / 'DESIGN.json').write_bytes((ROOT / 'examples' / ('trade-design.json' if plan=='trade-map' else 'design.json')).read_bytes())
+        results = 'PRIMARY_RESULTS' if plan=='trade-map' else 'N_RESULTS'
+        for name in ('KEY', 'SPLITS', 'ENDPOINTS', 'SELECTION', 'ADJUDICATION', results, 'TRANSFER'):
             (work / (name+'.md')).write_text('# '+name+'\n\nTODO\n', encoding='utf8')
     (work / 'PROTOCOL.md').write_bytes(content)
     for name, body in FILES.items():
@@ -59,7 +61,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('action', choices=('init', 'status', 'lock'))
     p.add_argument('work', type=Path)
-    p.add_argument('--plan', choices=('general', 'logic-map'), default='general')
+    p.add_argument('--plan', choices=('general', 'logic-map','trade-map'), default='general')
     args = p.parse_args()
     work = args.work.resolve()
     if args.action == 'init':

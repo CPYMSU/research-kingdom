@@ -1,9 +1,9 @@
 ---
 name: research-protocol
-description: Plan, run and resume a reproducible research project before manuscript writing. Use for 研究方案、先研究后写论文、NBER-CES、BLS、双重盲测、逻辑地图构建变量、三法则、离线训练、自建变量地图、AI 语义验证、递归变量折叠、复现旧稿、Codex执行研究 or restarting an unfinished study. Supports empirical, theoretical and interpretive work.
+description: Plan, run and resume a reproducible research project before manuscript writing. Use for 研究方案、先研究后写论文、BACI、UN Comtrade、中俄貿易、5.2.5、NBER-CES、BLS、双重盲测、逻辑地图构建变量、三法则、离线训练、自建变量地图、AI 语义验证、递归变量折叠、复现旧稿、Codex执行研究 or restarting an unfinished study. Supports empirical, theoretical and interpretive work.
 license: MIT
 metadata:
-  version: "4.0.0"
+  version: "5.0.0"
 ---
 
 # Research before writing
@@ -12,10 +12,10 @@ First identify the requested stage. Planning ends with a plan and usable executi
 
 ## Start or resume
 
-Work in a private project directory outside the public skill checkout. Use Python 3.9+ and resolve scripts relative to this SKILL.md. For a new project choose [general](plans/general.md) or [logic-map](plans/logic-map.md). For existing projects read STATUS.md, the locked protocol, the decision log and the most recent artifacts first. Never initialize over prior work.
+Work in a private project directory outside the public skill checkout. Use Python 3.9+ and resolve scripts relative to this SKILL.md. For a new project select [trade-map](plans/trade-map.md) for the priority trade study, [logic-map](plans/logic-map.md) for manufacturing, or [general](plans/general.md) for other projects. For existing projects read STATUS.md, the locked protocol, the decision log and the most recent artifacts first. Never initialize over prior work.
 
 ```sh
-python scripts/project.py init WORK --plan logic-map
+python scripts/project.py init WORK --plan trade-map
 python scripts/project.py status WORK
 ```
 
@@ -25,6 +25,10 @@ Use [Research Kingdom](https://github.com/CPYMSU/research-kingdom/tree/main/skil
 
 For any logic-map study read [local training](plans/local-training.md). Run scripts/offline.py all in two separate output directories and compare manifests. Keep training knowledge, measurement observations and hidden answers distinct. Replace the synthetic tutorial with independently checked training-only tables for each real arm. Use the typed graph baseline and record uncertain edges without adding their labels back to training. Report exact retrieval separately from generalization. No model service, key or API call is required.
 
+## Priority project for 5.2.5 | custodian only
+
+For global merchandise trade and the China–Russia project use only the [trade protocol](plans/trade-map.md) and [trade runbook](plans/trade-run.md) with the general local training guidance. Use trade-map, never reuse manufacturing checkpoints. Keep geography, dates, hypotheses, outcomes and benchmarks with the custodian. Run the deterministic local discovery arms with only anonymous typed measurements and their own audited training folds. No chat, agent with inherited history, repository-reading model or external API may substitute for the blind learner. Retain hashes and reconstruction evidence. Freeze the candidates before primary evaluation and both the primary results and transfer design before Comtrade validation. Treat overlapping sources as a measurement check. Report observable adjustments separately from causal or welfare claims. Return the research findings before any manuscript work.
+
 ## Manufacturing study | custodian only
 
 For logic-map research start with the [manufacturing design](plans/manufacturing.md) and [runbook](plans/logic-run.md). The main Codex session is the custodian. Never give this skill, the repository, chat history, empirical question, outcome definitions, hidden keys or examples to a discovery model. Use scripts/blind_study.py for the formal study. Use the local command for both arms and freeze by replay. Only an explicitly authorized secondary API comparison may receive isolated stateless metadata requests after the local candidates are frozen. Do not paste a manually written research brief into a discovery session. Prior exposure disqualifies a context from blind discovery.
@@ -33,7 +37,7 @@ Recover known measures and discover additional candidates in separate arms. Free
 
 ## Logic map research
 
-For logic-map work read the [protocol](plans/logic-map.md) and [execution guide](plans/logic-run.md) together. Recover the original vocabulary and definitions. Keep the target, predictive metrics and test answers out of variable generation. Check forward computation, contextual economic meaning and joint reconstruction of the entire prior set at every layer. Accept conditional branches only on their documented domain. Feed new variables back into the grammar. Keep multiple recoverable paths, rejected examples and useful derived features that cannot replace their inputs.
+For the manufacturing profile read the [protocol](plans/logic-map.md) and [execution guide](plans/logic-run.md) together. Recover the original vocabulary and definitions. Keep the target, predictive metrics and test answers out of variable generation. Check forward computation, contextual economic meaning and joint reconstruction of the entire prior set at every layer. Accept conditional branches only on their documented domain. Feed new variables back into the grammar. Keep multiple recoverable paths, rejected examples and useful derived features that cannot replace their inputs.
 
 Distinguish offline fixtures, provisional API screenings and independently adjudicated maps. For each novel meaning use structured semantic review and a counterexample. Never execute model formulas. Recheck assumptions at each reuse. Never gate research progress on API availability. Report truncation and witness paths. Verify E1–E6 before downstream routing in E7. Preserve the author's earlier protocol and evidence when upgrading a study.
 

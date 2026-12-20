@@ -15,6 +15,11 @@ import project
 
 # Closed vocabulary. A private data steward must verify units and coverage first.
 FIELDS = {
+    'T': {
+        'v': ('edge value','usd'), 'q': ('edge net mass','kg'),
+        'ov': ('origin total value','usd'), 'dv': ('destination total value','usd'),
+        'oc': ('positive outbound links','links'), 'dc': ('positive inbound links','links')
+    },
     'N': {
         'ship': ('nominal shipments', 'usd'),
         'price': ('shipment price index with fixed reference year', 'index'),
@@ -35,11 +40,11 @@ FIELDS = {
         'sales': ('current dollar sectoral output', 'usd'),
     }
 }
-UNITS = {'usd': {'USD':1}, 'index': {}, 'people': {'person':1}, 'hours': {'hour':1},
+UNITS = {'kg':{'kg':1},'links':{'link':1},'usd': {'USD':1}, 'index': {}, 'people': {'person':1}, 'hours': {'hour':1},
          'base_usd': {'constantUSD':1}}
 STAGES = ('A','B')
 FILES = ('PROTOCOL.md','DESIGN.json','SOURCES.md','KEY.md','SPLITS.md','ENDPOINTS.md')
-CODE = ('blind_study.py','logic_map.py','semantic.py','project.py','local_model.py','offline.py')
+CODE = ('blind_study.py','logic_map.py','semantic.py','project.py','local_model.py','offline.py','trade_panel.py','trade_events.py')
 
 
 def digest(path):
@@ -70,6 +75,10 @@ def packet(spec):
     aliases = {f'v{i:02}':n for i,n in enumerate(names,1)}
     # Domain is a predeclared positive-support scenario, not a claim about all rows.
     variables = {i:[catalog[n][0], UNITS[catalog[n][1]], 'positive'] for i,n in aliases.items()}
+    if spec['source']=='T':
+        return dict(context='Directed observations, one item and period. Positive support only. Totals use the same reporting universe.',
+                    variables=variables,identities=[],operators=['+','-','*','/'],
+                    **{k:spec[k] for k in ('depth','budget','state_budget')}),aliases
     return dict(context='One manufacturing industry and calendar year. Common coverage unless a subgroup is stated. Positive domain only. Respect price bases and population coverage.',
                 variables=variables, identities=[], operators=['+','-','*','/'],
                 **{k:spec[k] for k in ('depth','budget','state_budget')}), aliases
@@ -83,8 +92,11 @@ def inputs(root):
         if not data or 'TODO' in data.upper() or data == project.FILES.get(name,'').strip():
             raise ValueError('Incomplete '+name)
     design = read(root/'DESIGN.json')
-    if set(design) != set(STAGES) or any(design[k]['source']!='N' for k in STAGES):
-        raise ValueError('Both discovery arms use N. Reserve BLS for external testing.')
+    src='T' if (root/'PRIMARY_RESULTS.md').exists() else 'N'
+    if set(design)!=set(STAGES) or any(design[k]['source']!=src for k in STAGES):
+        raise ValueError('Use only the locked primary source for both arms')
+    if src=='T' and any(set(design[k]['fields'])!=set(list(FIELDS['T'])[:4 if k=='A' else 6]) for k in STAGES):
+        raise ValueError('Keep symmetric input sets')
     graphs = {arm:semantic.key(local_model.read_graph(root/'knowledge'/arm)) for arm in STAGES}
     return dict(knowledge=graphs,files={k:digest(root/k) for k in FILES},
                 code={k:digest(Path(__file__).parent/k) for k in CODE},
@@ -122,6 +134,8 @@ def run(root, arm, live=False):
         data = logic_map.build(cfg,'queue',None)
         save(folder/'pending.json',[r['payload'] for r in data['corpus'] if 'payload' in r])
         return 'Offline first-layer queue only'
+    if (root/'PRIMARY_RESULTS.md').exists():
+        raise ValueError('Trade study is local only')
     if not (root/'blind'/'candidates.json').exists():
         raise ValueError('Freeze local candidates before an API comparison')
     freeze(root,'candidates')
@@ -159,7 +173,8 @@ def run(root, arm, live=False):
 
 
 # Fixed input roles only. No output names or proposed economic findings.
-ROLES = dict(ship='shipments', price='price_index', jobs='staff', staff='production_staff',
+ROLES = dict(v='part',q='mass',ov='total',dv='total',oc='count',dc='count',
+             ship='shipments', price='price_index', jobs='staff', staff='production_staff',
              time='production_hours',pay='payroll',wages='production_payroll',
              inputs='materials',capex='investment',stock='capital')
 
@@ -226,7 +241,8 @@ def freeze(root, phase):
         return digest(first)
     second = folder/'external.json'
     manifest = dict(candidates=digest(first))
-    for name in ('N_RESULTS.md','TRANSFER.md'):
+    primary='PRIMARY_RESULTS.md' if (root/'PRIMARY_RESULTS.md').exists() else 'N_RESULTS.md'
+    for name in (primary,'TRANSFER.md'):
         content = (root/name).read_text(encoding='utf8').strip()
         if not content or 'TODO' in content.upper():
             raise ValueError('Incomplete '+name)

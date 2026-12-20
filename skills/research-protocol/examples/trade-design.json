@@ -1,0 +1,4 @@
+{
+  "A":{"source":"T","fields":["v","q","ov","dv"],"seed":817,"depth":2,"budget":150,"state_budget":3000},
+  "B":{"source":"T","fields":["v","q","ov","dv","oc","dc"],"seed":1031,"depth":3,"budget":600,"state_budget":15000}
+}
