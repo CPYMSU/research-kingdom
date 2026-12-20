@@ -20,6 +20,16 @@
 
 **V2.7 綜合科研能力（CRS-V1.0）**：完整經濟學論文保留三院學術質量 AQS，另按固定權重計算思想20%、創新20%、實證計量20%、數學建模15%、現實意義15%、學術表達10%。確認缺少實證或數理成果記0分；未核驗或棄權則不給完整總分。只有與原稿、三院封存記錄一致的正式結果可用於新版綜合能力排名。 [完整評分規程](skills/research-kingdom/references/comprehensive-research-score.md)
 
+## 先研究，再寫論文
+
+使用 [Research Protocol](skills/research-protocol/SKILL.md) 建立私人研究目錄，選擇[通用方案](skills/research-protocol/plans/general.md)或[邏輯地圖實例](skills/research-protocol/plans/logic-map.md)。保留舊稿、鎖定驗證方案、記錄反例與復現命令。先交研究報告，再由作者決定論文主張。
+
+```sh
+npx skills add CPYMSU/research-kingdom --skill research-protocol --agent codex
+```
+
+搭配下方 Research Kingdom 安裝指引使用。
+
 ## 三院科研組織
 
 ```mermaid

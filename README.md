@@ -20,6 +20,16 @@ The **V2.6 workflow** starts with scope and evidence, locks the relevant records
 
 **V2.7 comprehensive economics capacity (CRS-V1.0).** Full economics assessments retain the three independent academic judgments and their AQS while reporting a separate fixed six-dimension capacity score: thought 20%, originality 20%, empirical results 20%, mathematical results 15%, real-world significance 15%, expression 10%. A verified absent empirical/model result scores zero; incomplete or abstained judgments withhold the total. The independent lead records and exact source are required for formal capacity ranking. [Capacity protocol](skills/research-kingdom/references/comprehensive-research-score.md)
 
+## Start a study before drafting
+
+Use [Research Protocol](skills/research-protocol/SKILL.md) for a new project or a replication. Choose the [general plan](skills/research-protocol/plans/general.md) or the [logic-map pilot](skills/research-protocol/plans/logic-map.md). Keep data and results in a private workspace. The first deliverable is an evidence report.
+
+```sh
+npx skills add CPYMSU/research-kingdom --skill research-protocol --agent codex
+```
+
+Install Research Kingdom as described below for academic records and manuscript handoff.
+
 ## Three institutes, one locked manuscript
 
 ```mermaid

@@ -4,7 +4,7 @@ description: Coordinate peer review, replies to editors and reviewers, research 
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "2.4.4"
+  version: "2.4.5"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -24,6 +24,8 @@ Before drafting or editing, pin the author’s claims and filter objections thro
 2. **Lock the inputs.** Record the manuscript, scope, evidence and known [core proposition status](references/core-proposition-record.md#establish-and-confirm-the-version). A read-only assessment can begin with a manuscript alone. Match and record a confirmed proposition when available. Obtain the author's confirmation of the exact version before drafting a manuscript around it.
 3. **Assign and verify.** Use the host's native delegation as described in the [three-institute workflow](references/three-institutes.md#record-and-verify-a-run). Start each lead in a fresh manuscript-only context. Preserve the actual inputs, host run and first reply. Seal the handoff of the original specialist readings, evidence and proposition status to the same lead. Record actual execution separately from the academic score and scientific status.
 4. **Integrate and deliver.** Move from specific evidence through the reasoning to the work's contribution. In current scored reviews only the authorized institute leads give whole-work judgments and scores after primary-source comparisons. For authorized revision, bind the [revision-opinions file](references/revision-opinions.md), make the adopted changes and verify the new draft.
+
+For executable research plans, replication or resuming a study before manuscript drafting, use the companion [Research Protocol](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-protocol) when available. Link its private protocol and run records to the academic fields. Keep study execution separate from manuscript authorization.
 
 ## Choose the mode
 
