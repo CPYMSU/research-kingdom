@@ -4,6 +4,8 @@ Referees at general economics journals test a manuscript against a short, predic
 
 ## When to use
 
+Screen possible objections privately through the [author review](author-review.md). Include a repair only when a located passage and verified evidence justify it. Do not insert denials of hypothetical stronger claims.
+
 - In [target-journal preparation](journal-submission-strategy.md) and its fresh simulated editorial screening: list every check that the locked draft would fail and classify the repair as EXPRESS, RESEARCH, CP_CANDIDATE or FORMAT.
 - In a scoped or full review: `research_methods` owns checks 1–5, 7 and 9; `research_evidence` owns checks 6 and 8; `research_originality` owns check 10. Each finding names the claim, the locator and the inference that changes.
 - When planning replies to an actual decision letter, map each item to its check here to find related items and overlaps. Answer the items through [reviewer responses](reviewer-responses.md).

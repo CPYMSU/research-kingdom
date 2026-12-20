@@ -6,6 +6,8 @@ Before editors begin an authorized revision, the Chair prepares the standalone, 
 
 ## Give the writer a focused brief
 
+Apply the [author review](author-review.md) before the handoff and again on the delivered version. Pass only verified objections that change an inference. Preserve conditional reasoning and evidence against the preferred explanation.
+
 After the independent readings and joint interpretation, prepare the handoff in the existing committee record or assignment. Include the exact approved core proposition, relevant confirmed author requirements and the pinned revision-opinions file with the assigned item IDs for a revision. For the requested passage, supply its purpose, what the reader already knows, and what they should understand after reading. Give the locked passage and useful neighboring text, the decisive evidence with locators, and the claim each piece supports. Identify any indispensable condition or contrary result, the place for technical detail, and verified format requirements that affect this assignment. Give an abstract writer the settled claim, decisive evidence and scope. Give writers of later sections the exact settled abstract.
 
 For a formal field, supply the [applicable writing standard](academic-fields/INDEX.md) and the exact [active record and authority](academic-records.md), including its scope and relevant evidence. A field with no verified source or approval stays unresolved. A scoped language assignment needs only the affected fields and surrounding argument. If the evidence calls for a different scientific claim, give the Chair its location, evidence and affected fields so the author can consider a separate candidate.

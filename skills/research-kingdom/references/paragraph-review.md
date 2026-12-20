@@ -66,6 +66,8 @@ Report which manuscript and companion files were inspected, which previous items
 
 ## Remove defensive prose
 
+Use the [author review](author-review.md) to find lost reasoning even when no hedge remains. Check the speaker, actual evidence and consequence before changing a qualification. Reconcile all material claims at closeout.
+
 Apply zero tolerance for defensive prose in every assigned paragraph. Judge each expression by what it contributes to the reader. Correct empty hedges, detached disclaimers, repeated qualifications and preemptive denials. Remove methodological self-certification, repeated descriptions of how or when a finding was reached, and verdict-style labels about estimates when they add no substantive information. Check inherited wording, new prose and the joins between edited blocks.
 
 1. Identify the claim the expression is trying to qualify. When it contains a genuine assumption, competing explanation or evidence limit, state that information with the affected claim. Explain what follows under the supported condition, what decision changes, or which observation would distinguish consequential alternatives. Use a conditional deduction when the premises support one and keep untested explanations conditional.

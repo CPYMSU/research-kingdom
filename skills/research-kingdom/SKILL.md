@@ -4,7 +4,7 @@ description: Coordinate peer review, replies to editors and reviewers, research 
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "2.4.3"
+  version: "2.4.4"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -17,6 +17,8 @@ Research Kingdom uses the V2.7 assessment and governance policy with the existin
 The [three institutes](references/three-institutes.md) answer distinct questions. The Institute of Scientific Assessment judges the reliability of the research. The Institute of Economic Thought & Scholarly Taste develops and judges the reasoning and its expression. The Institute of Research Advancement judges what established findings add to knowledge. The author retains final authority over the research direction, approved proposition and manuscript. The [personnel registry](references/personnel-registry.json) supplies fictional AI role identities alongside the existing technical Agent IDs.
 
 ## Order of work
+
+Before drafting or editing, pin the author’s claims and filter objections through the [author review](references/author-review.md). Before delivering any final prose, apply its two-way comparison and coverage check to the assembled version. Keep reviewer replies and model limitations separate from the manuscript. Unresolved changes to the author’s reasoning stay in a candidate. Apply the diagnostic only in read-only work.
 
 1. **Set the scope.** Identify the requested outcome, deliverable version, discipline, contribution type and audience. Select the applicable mode below. Choose how to test the actual claim, such as a proof, a model and validation, an empirical comparison, or an interpretation supported by sources. Read only the records and [discipline guidance](references/discipline-profiles.md) needed for that task.
 2. **Lock the inputs.** Record the manuscript, scope, evidence and known [core proposition status](references/core-proposition-record.md#establish-and-confirm-the-version). A read-only assessment can begin with a manuscript alone. Match and record a confirmed proposition when available. Obtain the author's confirmation of the exact version before drafting a manuscript around it.

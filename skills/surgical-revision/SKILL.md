@@ -4,7 +4,7 @@ description: Surgical (外科手術級) manuscript revision in response to edito
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.0.0"
+  version: "1.0.1"
   companion: research-kingdom
 ---
 
@@ -39,6 +39,7 @@ This skill supplies the discipline and the tools. Judgments about what each requ
 7. **Apply:** `python scripts/apply_edits.py build/edits.json --out-dir out` writes `<stem>_revised_highlighted.docx` (yellow + comments + red marks), `<stem>_revised_clean.docx` and `<stem>_revision_ledger.json`. Equations, tables and figures are never re-typed: the engine edits runs in place and refuses an edit that cuts an equation.
 8. **Check:** `python scripts/check_revision.py out/<stem>_revision_ledger.json --items <all IDs> --out checks/revision_check.json` must pass. Then render both copies to PDF, look at the changed pages, and confirm the comment count and anchors in Word. Follow [the checklist](references/checklist.md).
 9. **Replies.** One separate file per recipient (each reviewer, plus the editor when the decision carries editor comments), never one combined letter for upload, in the journal's response format (for MDPI: Summary; Questions for General Evaluation with that reviewer's ratings; point-by-point Comment N verbatim / Response N with "Revised text (section, page)" quotes cut from the clean copy; Quality of English Language). Build them from the ledger and opinions file with a script; page and line from the final highlighted PDF. Every revision a letter quotes must carry that recipient's item in its margin comment. Re-check locations and re-export PDFs after any later change.
-10. **Package and record.** Highlighted and clean copies, replies, supplement if changed, the author's three-column table (comment / response / revision) and the red-number list, with a README. State what is prepared, what is checked and what awaits the author. Nothing is sent.
+10. **Verify author meaning before packaging.** Follow the author check in [the checklist](references/checklist.md) on both copies and the final rendering. Repeat after later edits.
+11. **Package and record.** Highlighted and clean copies, replies, supplement if changed, the author's three-column table (comment / response / revision) and the red-number list, with a README. State what is prepared, what is checked and what awaits the author. Nothing is sent.
 
 Run `python scripts/test_surgical.py` after changing the scripts. Scripts need `python-docx` and `lxml`.
