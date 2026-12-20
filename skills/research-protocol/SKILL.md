@@ -1,9 +1,9 @@
 ---
 name: research-protocol
-description: Plan, run and resume a reproducible research project before manuscript writing. Use for 研究方案、先研究后写论文、逻辑地图构建变量、三法则、AI 语义验证、递归变量折叠、复现旧稿、Codex执行研究 or restarting an unfinished study. Supports empirical, theoretical and interpretive work.
+description: Plan, run and resume a reproducible research project before manuscript writing. Use for 研究方案、先研究后写论文、NBER-CES、BLS、双重盲测、逻辑地图构建变量、三法则、AI 语义验证、递归变量折叠、复现旧稿、Codex执行研究 or restarting an unfinished study. Supports empirical, theoretical and interpretive work.
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
 ---
 
 # Research before writing
@@ -20,6 +20,12 @@ python scripts/project.py status WORK
 ```
 
 Use [Research Kingdom](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-kingdom) alongside this skill. In its directory consult references/academic-records.md and references/academic-fields/INDEX.md. Reuse the existing records. For new work run python scripts/academic_records.py init WORK --work-id ID with the same absolute WORK and a stable project ID. Link the protocol and findings to those records. Preserve active hypotheses, author decisions and all earlier versions. An ID for a sandbox carries no publication or MK status.
+
+## Manufacturing study | custodian only
+
+For logic-map research start with the [manufacturing design](plans/manufacturing.md) and [runbook](plans/logic-run.md). The main Codex session is the custodian. Never give this skill, the repository, chat history, empirical question, outcome definitions, hidden keys or examples to a discovery model. Use scripts/blind_study.py for the formal study. Run fresh stateless semantic requests with no tools, memory or retrieval. Only send the generated operation and minimal measurement metadata. Do not paste a manually written research brief into a discovery session. Prior exposure disqualifies a context from blind discovery.
+
+Recover known measures and discover additional candidates in separate arms. Freeze both candidate records before opening benchmark answers and primary holdout results. Lock primary results and mapping before exposing BLS outcomes. Distinguish externally checked findings from partial comparisons. Use no directional result as a completion condition. If isolation cannot be established, label the exercise exploratory and explain exactly what was exposed. No API permission or budget means offline queues and continued independent preparation.
 
 ## Logic map research
 

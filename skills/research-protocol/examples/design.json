@@ -1,0 +1,4 @@
+{
+  "A": {"source":"N", "fields":["ship","price","jobs","staff","time","pay","wages","inputs"], "seed":817, "depth":2, "budget":240, "state_budget":10000},
+  "B": {"source":"N", "fields":["ship","price","jobs","staff","time","pay","wages","inputs","capex","stock"], "seed":1031, "depth":3, "budget":600, "state_budget":20000}
+}

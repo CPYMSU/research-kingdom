@@ -18,7 +18,13 @@ def start(work, plan):
     if ROOT in work.parents or work == ROOT or any((p / '.git').exists() for p in (work, *work.parents)):
         raise ValueError('Choose a private location outside the checkout')
     content = (ROOT / 'plans' / (plan + '.md')).read_bytes()
+    if plan == 'logic-map':
+        content += b'\n\n' + (ROOT / 'plans' / 'manufacturing.md').read_bytes()
     work.mkdir(parents=True, exist_ok=False)
+    if plan == 'logic-map':
+        (work / 'DESIGN.json').write_bytes((ROOT / 'examples' / 'design.json').read_bytes())
+        for name in ('KEY', 'SPLITS', 'ENDPOINTS', 'SELECTION', 'ADJUDICATION', 'N_RESULTS', 'TRANSFER'):
+            (work / (name+'.md')).write_text('# '+name+'\n\nTODO\n', encoding='utf8')
     (work / 'PROTOCOL.md').write_bytes(content)
     for name, body in FILES.items():
         (work / name).write_text(body, encoding='utf8')
