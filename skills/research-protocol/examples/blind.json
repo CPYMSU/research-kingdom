@@ -1,0 +1,13 @@
+{
+  "context": "Same firm, product, accounting period, currency and sold units. Expense covers precisely the goods sold. All inputs positive.",
+  "variables": {
+    "v1": ["sales revenue", {"USD": 1}, "positive"],
+    "v2": ["total expense", {"USD": 1}, "positive"],
+    "v3": ["units sold", {"item": 1}, "positive"]
+  },
+  "identities": [],
+  "operators": ["-", "/"],
+  "depth": 2,
+  "budget": 50,
+  "state_budget": 5000
+}

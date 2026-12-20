@@ -1,9 +1,9 @@
 ---
 name: research-protocol
-description: Plan, run and resume a reproducible research project before manuscript writing. Use for 研究方案、先研究后写论文、逻辑地图构建变量、复现旧稿、Codex执行研究 or restarting an unfinished study. Supports empirical, theoretical and interpretive work.
+description: Plan, run and resume a reproducible research project before manuscript writing. Use for 研究方案、先研究后写论文、逻辑地图构建变量、三法则、AI 语义验证、递归变量折叠、复现旧稿、Codex执行研究 or restarting an unfinished study. Supports empirical, theoretical and interpretive work.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
 ---
 
 # Research before writing
@@ -20,6 +20,12 @@ python scripts/project.py status WORK
 ```
 
 Use [Research Kingdom](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-kingdom) alongside this skill. In its directory consult references/academic-records.md and references/academic-fields/INDEX.md. Reuse the existing records. For new work run python scripts/academic_records.py init WORK --work-id ID with the same absolute WORK and a stable project ID. Link the protocol and findings to those records. Preserve active hypotheses, author decisions and all earlier versions. An ID for a sandbox carries no publication or MK status.
+
+## Logic map research
+
+For logic-map work read the [protocol](plans/logic-map.md) and [execution guide](plans/logic-run.md) together. Recover the original vocabulary and definitions. Keep the target, predictive metrics and test answers out of variable generation. Check forward computation, contextual economic meaning and joint reconstruction of the entire prior set at every layer. Accept conditional branches only on their documented domain. Feed new variables back into the grammar. Keep multiple recoverable paths, rejected examples and useful derived features that cannot replace their inputs.
+
+Distinguish offline fixtures, provisional API screenings and independently adjudicated maps. For each novel meaning use structured semantic review and a counterexample. Never execute model formulas. Recheck assumptions at each reuse. Pause only dependent API steps if the endpoint, authority or budget is missing. Report truncation and witness paths. Verify E1–E6 before downstream routing in E7. Preserve the author's earlier protocol and evidence when upgrading a study.
 
 ## Execution order
 

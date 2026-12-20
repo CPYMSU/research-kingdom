@@ -1,0 +1,17 @@
+{
+  "context": "Synthetic single firm, one product and period, USD, identical sales and cost coverage, strictly positive quantity and average price. Cost covers exactly units sold.",
+  "variables": {
+    "Q": ["units sold", {"item": 1}, "positive"],
+    "p": ["average sales price", {"USD": 1, "item": -1}, "positive"],
+    "c": ["average cost per sold unit", {"USD": 1, "item": -1}, "positive"]
+  },
+  "identities": [
+    ["R","sales revenue","p","*","Q"],
+    ["C","total cost","c","*","Q"],
+    ["P","profit","R","-","C"]
+  ],
+  "operators": ["-", "/"],
+  "depth": 2,
+  "budget": 300,
+  "state_budget": 2000
+}
