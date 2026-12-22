@@ -1,0 +1,121 @@
+"""Synthetic review records. These exercise verification logic, not scholarly quality."""
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import readiness as gate
+
+
+class ReadinessTests(unittest.TestCase):
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.base = Path(folder.name)
+        self.votes = self.base/"votes"
+        self.votes.mkdir()
+        self.plan = self.base/"plan.json"
+        self.graph = dict(root="T", claims=[dict(id="T", text="The fictional table lists 11 rows",
+            status="supported", reason="Counted the data rows", challenge="Excluded the table header",
+            evidence=[dict(family="demo", locator="Table 1")])])
+        self.spec = dict(version="fictional revision", scope="Six questions", proposition="candidate",
+                         agents=["one","two","three"], visuals=["T1"], files={}, arguments={"map":"supported"})
+        self.source = self.base/"paper.txt"
+        self.source.write_text("Fictional candidate", encoding="utf8")
+        self.lock()
+
+    def lock(self):
+        graph = self.base/"support.json"
+        graph.write_text(json.dumps(self.graph), encoding="utf8")
+        for name, path in (("paper",self.source),("map",graph)):
+            self.spec["files"][name] = dict(path=path.name,sha256=gate.digest(path.read_bytes()))
+        self.plan.write_text(json.dumps(self.spec), encoding="utf8")
+        self.key = gate.manifest(self.plan)[1]
+        self.rows = {}
+        for agent in self.spec["agents"]:
+            scores = {k: dict(grade="CAN", impact="minor", where="paper p. 1",
+                             finding=f"{agent} checked {k} in the synthetic file",
+                             challenge="Compared the totals with the itemized rows", action="Label units")
+                      for k in gate.DIMENSIONS}
+            self.rows[agent] = dict(agent=agent, run=f"test/{agent}", lock=self.key,
+                                    visuals=["T1"], judgments=scores)
+        self.save()
+
+    def save(self):
+        for agent, row in self.rows.items():
+            (self.votes/(agent+".json")).write_text(json.dumps(row), encoding="utf8")
+
+    def result(self):
+        self.save()
+        return gate.assess(self.plan, self.votes, self.key)
+
+    def test_minimum_unanimous_grade_and_one_veto(self):
+        self.assertEqual(self.result()["status"],"PASS")
+        for row in self.rows.values():
+            for item in row["judgments"].values():
+                item.update(grade="YES", impact="clear")
+        self.assertEqual(self.result()["status"],"PASS")
+        for dim in gate.DIMENSIONS:
+            with self.subTest(dim=dim):
+                item = self.rows["three"]["judgments"][dim]
+                item.update(grade="MUST",impact="material")
+                self.assertEqual(self.result()["status"],"HOLD")
+                item.update(grade="YES",impact="clear")
+
+    def test_missing_or_unavailable_cannot_pass(self):
+        item = self.rows["two"]["judgments"]["D1"]
+        for grade in ("NA","NE"):
+            item.update(grade=grade,impact="unknown")
+            self.assertEqual(self.result()["status"],"INCOMPLETE")
+        item.update(grade="CAN",impact="material")
+        self.assertNotEqual(self.result()["status"],"PASS")
+        item.update(impact="minor", challenge="TBD")
+        self.assertEqual(self.result()["status"],"INCOMPLETE")
+        del self.rows["two"]["judgments"]["D1"]
+        self.assertEqual(self.result()["status"],"INCOMPLETE")
+        self.lock()
+        del self.rows["one"]
+        (self.votes/"one.json").unlink()
+        self.assertEqual(self.result()["status"],"INCOMPLETE")
+
+    def test_partial_visuals_repeated_votes_and_hidden_extra(self):
+        self.rows["two"]["visuals"] = []
+        self.assertEqual(self.result()["status"],"INCOMPLETE")
+        self.lock()
+        self.rows["two"]["run"] = "test/one"
+        self.assertEqual(self.result()["status"],"INCOMPLETE")
+        self.lock()
+        self.rows["three"]["judgments"] = self.rows["two"]["judgments"]
+        self.assertEqual(self.result()["status"],"INCOMPLETE")
+        self.lock()
+        (self.votes/"extra.json").write_text("{}")
+        self.assertEqual(self.result()["status"],"INCOMPLETE")
+
+    def test_changed_source_or_plan_and_forged_receipt(self):
+        self.rows["two"]["lock"]="another round"
+        self.assertEqual(self.result()["status"],"INCOMPLETE")
+        self.spec["agents"].pop()
+        self.plan.write_text(json.dumps(self.spec),encoding="utf8")
+        with self.assertRaisesRegex(ValueError,"Changed plan"):
+            self.result()
+        self.source.write_text("reflow")
+        with self.assertRaisesRegex(ValueError,"Source changed"):
+            self.result()
+        with self.assertRaisesRegex(ValueError,"Duplicate key"):
+            gate.parse(b'{"D1":"MUST","D1":"YES"}')
+
+    def test_supported_minor_votes_cannot_clear_broken_argument(self):
+        row=self.graph["claims"][0]
+        for state in ("unresolved","contradicted","conditional"):
+            row.update(status=state, assumption="If the calendar is fixed")
+            self.lock()
+            self.assertEqual(self.result()["status"],"HOLD")
+        self.spec["arguments"]["map"]="conditional"
+        self.lock()
+        self.assertEqual(self.result()["status"],"PASS")
+
+
+if __name__ == "__main__":
+    unittest.main()

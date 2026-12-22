@@ -1,0 +1,42 @@
+{
+  "example": "Fictional transit study",
+  "root": "C",
+  "claims": [
+    {
+      "id": "M",
+      "text": "The counter records boardings, including transfers.",
+      "status": "supported",
+      "reason": "Manual counts agree with the reader totals on both sampled routes.",
+      "evidence": [{"family": "route audit", "locator": "Audit sheet, rows 2–9"}]
+    },
+    {
+      "id": "R",
+      "text": "Recorded boardings rose after the timetable change.",
+      "status": "supported",
+      "reason": "The same weekdays and routes are recorded in both periods.",
+      "evidence": [{"family": "route audit", "locator": "Boardings, table 1"}]
+    },
+    {
+      "id": "D",
+      "text": "There were more boardings on the sampled routes.",
+      "status": "supported",
+      "requires": [["M", "R"]],
+      "reason": "The totals count comparable events.",
+      "challenge": "A rider can board more than once."
+    },
+    {
+      "id": "U",
+      "text": "Repeat boardings per passenger stayed constant.",
+      "status": "unresolved",
+      "reason": "Anonymous counts do not link trips to people."
+    },
+    {
+      "id": "C",
+      "text": "More distinct people used the sampled routes.",
+      "status": "unresolved",
+      "requires": [["D", "U"]],
+      "reason": "The count of distinct passengers depends on repeat use.",
+      "challenge": "A new transfer requirement could increase boardings with unchanged passenger numbers."
+    }
+  ]
+}

@@ -18,4 +18,6 @@
 | --- | --- | --- | --- | --- |
 | R01 | | | Adopt / Adapt / Decline / Defer | |
 
+When a disputed analysis moves between versions, record its first known source, prior disposition, affected inference, current reason and required locations here. Follow the [scope check](../../references/revision-scope.md) through every recipient copy.
+
 Closely related changes can share an item ID. Apply the [four questions](../../references/revision-opinions.md#check-each-highlight) separately to each change and give the reason for keeping it in the existing decision record. Restore the original when all four answers are no. For a declined or deferred item, give the reason or the finding needed to reconsider it. Retain this file as the pre-edit handoff. In the revision report, link to this version and record each assigned ID, its outcome, the new-draft location and the verification result.

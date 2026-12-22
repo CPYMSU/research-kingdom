@@ -1,5 +1,7 @@
 # Academic function and delivery review
 
+For an internal manuscript clearance decision, also apply the [strict six-question review](readiness.md) to the locked version. Keep this separate from academic scores, author decisions, historical replays and any journal verdict.
+
 A statement can be true, unchanged, clear in two languages and still fail to do the work of its heading. The Chair owns the assembled work. The scoped reviewer or editor owns only the requested passage and affected joins. Use the checks below for current manuscript, dissertation, autoreferat and presentation work. Preserve the recorded workflow for historical replay. This process supplies no new score or writing authority.
 
 ## What to look for

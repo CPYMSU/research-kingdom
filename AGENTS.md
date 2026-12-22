@@ -68,6 +68,10 @@ For an English-language assessment or full English submission preparation, use [
 
 For an existing report or decision, use [reviewer responses](skills/research-kingdom/references/reviewer-responses.md). A correspondence-only task uses the supplied reports and verified revision. Keep each material answer, evidence limit and location clear to that recipient. Manuscript changes, new research and submission each require their own authorization.
 
+## Current manuscript clearance
+
+Require the [six-question review](skills/research-kingdom/references/readiness.md) before declaring an internal manuscript pass. Lock the whole assigned review roster, exact files and principal [argument dependencies](skills/research-kingdom/references/claim-support.md). Every reviewer must check every question independently with evidence and return Yes or Can be improved on all six. A single material defect or unsupported necessary premise blocks passage. Missing coverage or a non-answer cannot pass. Preserve existing scores, historical rules and separate scientific holds. Recheck after changes.
+
 ## Target-journal submission strategy
 
 For target selection, venue fit or submission strategy, use [JOM-V1.0](skills/research-kingdom/references/journal-submission-strategy.md). The Taste Institute's optional Office of Journal Submission Strategy (T11) researches current journal rules and representative papers, diagnoses fit and advises the Chair after independent academic readings. JFS-V1.0 is not a scientific score, rank, appointment or acceptance probability. Preserve the author-approved CP, brief confirmation, separate writing permission, revision opinions and new-file path. Fresh simulated editorial screening and independent evidence checks assess the draft. Mandatory/scientific blockers override fit. A09 independently verifies actual submission status. Contact or submission requires separate authorization.

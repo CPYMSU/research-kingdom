@@ -1,5 +1,7 @@
 # Three Institutes Charter · Scholarly Judgment
 
+For an internal manuscript clearance decision, also apply the [strict six-question review](readiness.md) to the locked version. Keep this separate from academic scores, author decisions, historical replays and any journal verdict.
+
 The author decides the work's direction, confirms the exact core proposition and authorizes any manuscript changes. Three independent AI leads assess the same locked research. The institutes share their judgments only after each has recorded its interpretation and score.
 
 | Institute | Lead | Question |

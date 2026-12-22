@@ -14,6 +14,8 @@ Reuse existing comment IDs and revision records. Match each request, including s
 
 Keep the reviewer's wording when quoting. Label a summary as such. Distinguish editor requirements, reviewer suggestions, ratings, praise and substantive questions. Acknowledge praise briefly. A rating alone needs no invented criticism or change. Link overlapping requests to one verified repair while answering each recipient directly.
 
+For a repeated round, [reconcile earlier decisions](revision-scope.md). Distinguish a previously reported analysis from a new interpretation or check. If the author delegates the choice, include only what answers the objection or materially limits the claim. Preserve the complete private record.
+
 ## Open with thanks
 
 Use one warm, modest paragraph. A typical English opening runs to about 45–65 words across three or four sentences. Adapt the length to the report and the author’s preference. Thank the reviewer for the time spent reading the paper, acknowledge the care taken in raising questions, and express appreciation for the guidance offered. Choose only sentiments the report supports. A critical report can receive sincere thanks without implying agreement or endorsement.

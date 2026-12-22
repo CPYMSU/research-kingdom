@@ -1,5 +1,7 @@
 # Review findings and revision decisions
 
+For an internal manuscript clearance decision, also apply the [strict six-question review](readiness.md) to the locked version. Keep this separate from academic scores, author decisions, historical replays and any journal verdict.
+
 Use a standalone, versioned revision-opinions file before an authorized manuscript edit. The Chair prepares it after reviewing the material findings and before the writer or a delegated editor starts changing the draft. For a short edit, one well-specified entry can cover the requested scope. When the author asks for revision advice alone, deliver the file as the proposed revision plan.
 
 ## Prepare the file
@@ -13,6 +15,8 @@ Use the confirmed author brief for requirements and the approved proposition for
 ## Keep the repair local
 
 Identify the baseline for comparison separately from the current draft. Preserve unaffected wording, organization, equations, estimates, figures and formatting. Follow a correction to dependent passages and outputs only where consistency requires it. An instruction about abstract prose applies to that prose. Treat a graphical abstract, its source file and alternative text as separate items.
+
+For a contested analysis, trace the [claim and its prerequisites](claim-support.md), then [reconcile earlier inclusion and removal decisions](revision-scope.md) across recipient files. Preserve required contrary evidence and name what the new round actually changes.
 
 ### Check each highlight
 

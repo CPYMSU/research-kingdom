@@ -8,6 +8,10 @@
 
 這套流程用清楚的分工來管理研究。Codex 專家檢查證據，作者決定核心論點，獨立主席統籌論證與修訂。各段編輯可以在共用的術語與證據約定下並行工作。新稿完成後，研究團隊可以回到原來的評審紀錄，查清哪些問題已解決、哪些仍影響結論。
 
+**內審採用[逐人六項門檻](skills/research-kingdom/references/readiness.md)。** 每位參評者都必須獨立核對六個問題，逐項提供依據並給出 Yes 或 Can be improved。任何一項 Must be improved 或主張缺少必要證據都不能通過。缺評列為未完成，學術分數另計。
+
+**一個主張需要幾層證明？** 先[沿著推論找必要前提](skills/research-kingdom/references/claim-support.md)，分清哪些必須同時成立、哪些可以互相替代。[虛構的客運案例](skills/research-kingdom/assets/evaluation/claim-support.json)說明上車人次增加為何未必表示乘客人數增加。多輪修訂時，依[前次決定逐檔核對](skills/research-kingdom/references/revision-scope.md)正文、圖說、附錄和回信。[精簡入口](skills/research-kingdom/SKILL.md#choose-the-mode)讓每次任務只讀相應指南。
+
 **學術寫作標準**逐項說明 22 個欄位的用途、寫法和查核方式。**研究身份檔案**為每篇研究保存各欄位的有效版本、證據和作者決定。論文正文、Autoreferat 和簡報都可以引用這些記錄，並標出各自的表達位置。實質研究內容變更時，可追查需要重審的欄位與位置。 [學術檔案流程](skills/research-kingdom/references/academic-records.md)
 
 **學者翻開這一頁，會讀出什麼？** 先連讀每頁前幾段和每段首句，再回到全文核對。讀者看到一個現象，應能明白哪個學科問題值得追問，作者的研究又改變了哪項判斷。[掃讀與寫作](skills/research-kingdom/references/reading-path.md)說明如何安排關鍵段落。[交付核查](skills/research-kingdom/references/delivery-review.md)追蹤沿用舊文時漏掉的學術功能，以及歷次審閱仍未解決的問題。
