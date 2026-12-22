@@ -9,6 +9,8 @@
 | Author's writing authorization and authorized scope | |
 | Intended new draft destination | |
 | Chair and source review references | |
+| Last delivery record and open finding IDs, including scope referrals | |
+| Reader inference to protect at each affected opening, with source and page | |
 
 ## Decisions before editing
 

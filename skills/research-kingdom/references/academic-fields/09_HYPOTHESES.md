@@ -10,6 +10,8 @@ State a proposition the work seeks to test or decide, where appropriate to the d
 
 For a test hypothesis, specify the units, comparison or condition, expected outcome and evidence that could challenge it. In formal work, distinguish assumptions from a conjecture or proposition to be proved or refuted, and state the domain and quantifiers. Where a study uses research questions without hypotheses, record why the field is inapplicable or point to the questions in their canonical record where the institutional format permits.
 
+Search the body, summary tables, slides and appendices for every passage called the main hypothesis. Compare their scope with the active statement. Keep founding assumptions, conditional model implications and the original test predictions distinct. If an observation challenges a prediction, show which premise or margin the comparison tests. Preserve the result and its original classification.
+
 ## Review questions
 
 - Which outcome or derivation would strengthen, narrow or challenge the hypothesis?

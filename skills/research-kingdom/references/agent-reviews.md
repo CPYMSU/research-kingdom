@@ -37,6 +37,8 @@ Use [Research Identity Records](academic-records.md) to trace tasks, findings, n
 
 ## Issue and collect real assignments
 
+Current diagnostic coverage and manuscript delivery are separate. For a [page reading](reading-path.md) give the reader the reduced copy before the close review. For a [delivery comprehension check](delivery-review.md) dispatch a fresh independent reader per packet with that packet alone. Keep qualitative replies separate from language scores, prior judgments, and committee and institute first readings. A completed diagnostic may report open issues.
+
 Work in order from scope and confirmed authority to locked evidence, independent specialist readings, the lead's synthesis and verification. Current Agent review plans use interpretation-only by default. Register the manuscript as the first source and any comparison draft or supporting materials after it. Record the actual coordinator's host session ID.
 
 ```sh

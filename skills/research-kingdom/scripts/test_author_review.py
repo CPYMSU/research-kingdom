@@ -68,6 +68,14 @@ class Coverage(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.pair('X', ' ')
 
+    def test_no_cue_still_needs_a_real_basis(self):
+        p = self.pair('The reservoir fills.', 'The reservoir fills.')
+        r = self.reviewed()
+        for text in ('—', '原樣', 'checked in context.', 'Verified!'):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                r['items']['whole argument and rendered copy']['basis'] = text
+                check(p, r)
+
 
 if __name__ == '__main__':
     unittest.main()

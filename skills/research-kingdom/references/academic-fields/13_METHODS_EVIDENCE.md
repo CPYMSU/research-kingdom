@@ -10,6 +10,8 @@ Show which methods address each question and make the evidence and reasoning tra
 
 State which evidence supports each claim and under what conditions. For empirical work, give the design, sample or experimental unit, measurement, comparator and uncertainty as applicable. Explain material protocol deviations and sensitivity results. For proof, cite the assumptions and decisive steps. For engineering, distinguish analytic guarantees under model assumptions, numerical verification, measured validation and field performance. For interpretive work, locate and contextualize the sources and show the reasoning from the passages to the reading. Link original artifacts and record what was verified or reproduced.
 
+For a compressed result, reconstruct which observations enter the numerator, denominator and comparison. Inspect the order of filtering, weighting and aggregation. Verify the source calculation before accepting an objection to a label. Distinguish an allocation under fixed conditions from a measured behavioural response, and the unit used for reporting from the unit of decision.
+
 ## Review questions
 
 - What claim does this design support, and what conditions govern that inference?

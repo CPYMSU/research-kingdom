@@ -14,7 +14,7 @@ Give every Agent the [recorded fictional identity](skills/research-kingdom/refer
 
 In a complete economics-paper assessment or current economics portfolio assessment, apply [CRS-V1.0, ERQ-V1.0 and MRQ-V1.0](skills/research-kingdom/references/comprehensive-research-score.md). Use all six fixed dimensions; a confirmed absence of empirical results or mathematical deduction earns ZERO, never N/A or redistributed weight. NE means insufficient verification and ABSTAIN requires reassignment; neither yields a complete CRS. AQS remains discipline-appropriate and does not punish legitimately out-of-scope methods. The existing scientific gates remain binding. The three responsible leads record their exact CRS rows in their /4 lead-judgment JSON before sealing, and the calculator verifies those rows against the same source and seals. Current economics rankings, seats and strength use compatible formal capacity records, not old grades or assumed scores. Comprehensive seats apply CRS; specialist seats apply AQS plus explicit dimension minima and full verification. The owner must still approve actual appointments.
 
-For protocol design, pre-manuscript research and replication, use [Research Protocol](skills/research-protocol/SKILL.md). Keep working records outside the public checkout. Respect the requested stage and hand back evidence before moving to manuscript writing.
+For protocol design, pre-manuscript research and replication, use [Research Protocol](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-protocol). Keep working records outside the public checkout. Respect the requested stage and hand back evidence before moving to manuscript writing.
 
 ## Work order
 
@@ -73,6 +73,10 @@ For an existing report or decision, use [reviewer responses](skills/research-kin
 For target selection, venue fit or submission strategy, use [JOM-V1.0](skills/research-kingdom/references/journal-submission-strategy.md). The Taste Institute's optional Office of Journal Submission Strategy (T11) researches current journal rules and representative papers, diagnoses fit and advises the Chair after independent academic readings. JFS-V1.0 is not a scientific score, rank, appointment or acceptance probability. Preserve the author-approved CP, brief confirmation, separate writing permission, revision opinions and new-file path. Fresh simulated editorial screening and independent evidence checks assess the draft. Mandatory/scientific blockers override fit. A09 independently verifies actual submission status. Contact or submission requires separate authorization.
 
 ## Authorized revision
+
+For current writing or review, check the [scholar's reading path](skills/research-kingdom/references/reading-path.md) before the close reading. Read actual page openings, the first sentence of each paragraph and the passages a reader will use to reconstruct the argument. Judge each in context. Keep first readings independent of later handoffs.
+
+Use [academic function and delivery review](skills/research-kingdom/references/delivery-review.md) on the assembled work. Test the opening without the benefit of later explanations. Verify functions carried forward unchanged, trace unresolved findings across versions, and distinguish a checked excerpt, a candidate with open issues, and a whole work ready for the Chair to inspect. Preserve the original authority and rubric for historical replays.
 
 Before editing a manuscript, create and bind a standalone, versioned [revision-opinions file](skills/research-kingdom/references/revision-opinions.md). The Chair records each material review finding and its location, decision, reason, and the concrete change and check for items taken forward. Give editors only their assigned items within the author's authorized scope. After editing, match the item IDs to locations and checks in the new draft. Preserve the version used for the handoff and explain any unresolved item or material departure.
 

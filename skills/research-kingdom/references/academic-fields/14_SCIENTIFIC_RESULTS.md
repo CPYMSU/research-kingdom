@@ -12,6 +12,8 @@ State exactly what was established and which conditions delimit it. Give the pop
 
 Write the result as knowledge, not just the procedure or verdict that produced it. Explain what the decisive numbers, proof or source comparison mean for the research question and give a supported implication where the argument warrants one. Keep an unsuccessful or inconclusive test visible, but avoid repeating its classification as the ending of every paragraph. Distinguish a formal result from a measured association; an explanatory model does not turn a descriptive benchmark into a causal decomposition. See [reader-centred results](../manuscript-composition.md#organize-the-argument-for-the-reader).
 
+Give the relationship learned early in the result. Show the evidence that separates it from a plausible alternative. Where the same observation fits opposite outcomes, name the comparison that determines the sign. Distinguish a measured outcome, a model implication, a descriptive comparison and a possible application. Respect the scope and time of the original test.
+
 ## Review questions
 
 - What did the study establish, and where is the supporting evidence?

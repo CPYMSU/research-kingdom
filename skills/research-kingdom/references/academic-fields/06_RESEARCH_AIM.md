@@ -14,6 +14,7 @@ State what the work seeks to explain, determine, establish or interpret. Match t
 
 - What understanding will the reader gain when the work is complete?
 - Do the tasks and available evidence cover the aim jointly?
+- Can a reader recover the problem this aim addresses before seeing the aim itself?
 - Would a reader mistake one data operation, variable, mechanism or hypothesis for the whole aim?
 
 ## Permanent record

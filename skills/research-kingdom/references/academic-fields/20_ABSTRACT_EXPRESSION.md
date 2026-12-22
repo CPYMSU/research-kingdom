@@ -12,6 +12,8 @@ Write the short abstract as the publishable expression of the approved core prop
 
 Let the intended reader understand the central contrast before encountering an unfamiliar statistic or procedural verdict. Explain the decisive benchmark in natural language if it is needed in the abstract. Put the theoretical or empirical status with the finding it governs. Keep the seven ordered moves of the approved CP and the applicable exact sentence-count convention; where allowed, split an overloaded move without cutting an essential comparison. Avoid a list of test failures before the question is intelligible, and avoid hiding those results when they materially affect the conclusion. End with the judgment the research changes.
 
+Read the short version without consulting the full one first. Record any actor, premise, scope or economic implication the reader has to import from elsewhere. Preserve the inferential link when removing detail. Test the opening without the aid of a speaker's notes or another language, then compare the versions.
+
 ## Review questions
 
 - Which active record and evidence support each academic claim on each output?

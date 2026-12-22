@@ -4,6 +4,8 @@ Use this check for every language, including translation, polishing, abridgement
 
 ## Before composing
 
+Run the [page and paragraph reading pass](reading-path.md) on the source. Keep the first reading separate from the reviewer's expectations. Record the idea a reader has to supply and check whether the surrounding argument actually supplies it. Compare the [academic function](delivery-review.md) at the original and current locations even if the two texts are identical.
+
 1. Pin the author's original, current authorized changes and applicable proposition and evidence records. Always compare against the author baseline as well as the last revision. For new prose use the source brief and verified findings. If the original is unavailable, identify the actual source used and leave historical fidelity unverified. Never reconstruct a missing original as evidence.
 2. In the private working record, locate each material claim and its function (observation, estimate, proof, conditional deduction, proposed mechanism, conjecture, prediction or unresolved question). Preserve the actor, comparison, direction, magnitude, units, time, population, premises, uncertainty, contrary evidence and implication where applicable. Include the reasons linking claims. A headline result alone cannot stand in for the argument.
 3. Keep reviewer questions, model access problems and author correspondence in separate records. For each objection, verify the source passage and evidence, specify the inference at risk and decide the smallest warranted action. Give the writer only the accepted task, evidence, protected meaning and required opinion IDs with access to the pinned record. Never use the raw objection list as a paragraph outline. Route unverified concerns to the private review record. A higher simulated score supplies no evidence for changing a claim.
@@ -30,6 +32,8 @@ Read for meaning even without cue words. A concise limit is complete when the su
 - **Speaker.** 「您未提供附錄，本文無法檢驗此機制」混淆了編輯與研究者。查閱附錄和研究設計，在工作記錄列出缺件。研究聊天機器人的論文若逐字引用「以下是修改後的版本」，保留引文和出處。
 
 ## Final decision on the exact deliverable
+
+Use the [academic function and delivery review](delivery-review.md) on the current handoff copy. Include previous reports, unchanged passages, the original author baseline and the exact rendered reading. Distinguish an authorized edit from an open problem discovered during that edit. Keep the latter visible through each subsequent round until its resolution is demonstrated or the objection is refuted with evidence.
 
 Read the assembled text once without reviewer prompts, then compare against the baseline and evidence. Map every material claim to its final location or justified disposition in the private revision record. Trace every new assertion and limit back to its basis. Check omissions across rounds, headings, abstract, contribution, discussion, conclusion, notes, captions, tables, appendices, translated versions and affected joins. Inspect visible and hidden editorial content, comments, tracked changes and the actual rendering. Keep authorized annotations only in their designated copies. For excerpts check the supplied scope and joins and report that scope accurately.
 

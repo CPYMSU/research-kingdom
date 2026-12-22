@@ -10,11 +10,14 @@ Frame the unresolved research question that organizes the work.
 
 Name what makes the answer uncertain. A question may arise from conflicting observations or readings, a conjecture outside a proved domain, or a design requirement whose feasibility is unknown. State what the work seeks to explain, decide or interpret. For several component studies, identify the question that their answers jointly resolve. Preserve the development of that question as evidence accumulates.
 
+Try reading the passage without its most vivid example. State the unresolved relationship that still connects the parts of the work. Check whether a reader could answer the stated problem by completing only one subsidiary task. A sequence of questions needs a reason for asking them together. A bounded case study may legitimately ask about that case alone.
+
 ## Review questions
 
 - What remains unresolved, and under which conditions?
 - Can the work answer this question at the stated level of analysis?
 - What evidence or reasoning could resolve the question or distinguish proposed answers?
+- What links the subquestions to the scope, actors and time horizon of the title and aim?
 
 ## Permanent record
 

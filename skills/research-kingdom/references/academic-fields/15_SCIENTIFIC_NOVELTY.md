@@ -12,6 +12,8 @@ Compare each proposed contribution with the closest verified theorem, result, me
 
 Protect the specific addition during language revision. A supported comparison condition, theorem, identified mechanism or distinctive empirical contrast should not disappear into a general sentence about integrating methods or improving understanding. Retain the precise comparison with prior knowledge and its intellectual payoff. A concise presentation can omit derivation detail while carrying the same substantive addition and linking its support in the full work.
 
+Have a scholar read the opening of each contribution and say what distinction becomes possible. Identify the nearest established explanation and the result that changes it. A method may itself be the advance when the reader can see which previously inaccessible inference, construction or measurement it enables.
+
 ## Review questions
 
 - What is known already, and what exactly could the reader learn from this work?

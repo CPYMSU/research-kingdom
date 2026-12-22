@@ -14,6 +14,8 @@ Give every Agent the [recorded fictional identity](personnel-registry.json), aca
 
 In a complete economics-paper assessment or current economics portfolio assessment, apply [CRS-V1.0, ERQ-V1.0 and MRQ-V1.0](comprehensive-research-score.md). Use all six fixed dimensions; a confirmed absence of empirical results or mathematical deduction earns ZERO, never N/A or redistributed weight. NE means insufficient verification and ABSTAIN requires reassignment; neither yields a complete CRS. AQS remains discipline-appropriate and does not punish legitimately out-of-scope methods. The existing scientific gates remain binding. The three responsible leads record their exact CRS rows in their /4 lead-judgment JSON before sealing, and the calculator verifies those rows against the same source and seals. Current economics rankings, seats and strength use compatible formal capacity records, not old grades or assumed scores. Comprehensive seats apply CRS; specialist seats apply AQS plus explicit dimension minima and full verification. The owner must still approve actual appointments.
 
+For protocol design, pre-manuscript research and replication, use [Research Protocol](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-protocol). Keep working records outside the public checkout. Respect the requested stage and hand back evidence before moving to manuscript writing.
+
 ## Work order
 
 Set the task scope, discipline, contribution type, deliverable and evidence requirements. Lock the version and the applicable research records. For read-only work, record proposition status and reconstruct the argument from the actual manuscript. Before drafting or replacing the active proposition, obtain exact author approval. Assign the applicable roles to inspect the locked materials. Integrate their source-linked findings after they respond and verify the retained work before scoring, delivering the report or preparing an authorized manuscript. Use the [Skill entrypoint](../SKILL.md#order-of-work) to choose the matching workflow.
@@ -72,9 +74,15 @@ For target selection, venue fit or submission strategy, use [JOM-V1.0](journal-s
 
 ## Authorized revision
 
+For current writing or review, check the [scholar's reading path](reading-path.md) before the close reading. Read actual page openings, the first sentence of each paragraph and the passages a reader will use to reconstruct the argument. Judge each in context. Keep first readings independent of later handoffs.
+
+Use [academic function and delivery review](delivery-review.md) on the assembled work. Test the opening without the benefit of later explanations. Verify functions carried forward unchanged, trace unresolved findings across versions, and distinguish a checked excerpt, a candidate with open issues, and a whole work ready for the Chair to inspect. Preserve the original authority and rubric for historical replays.
+
 Before editing a manuscript, create and bind a standalone, versioned [revision-opinions file](revision-opinions.md). The Chair records each material review finding and its location, decision, reason, and the concrete change and check for items taken forward. Give editors only their assigned items within the author's authorized scope. After editing, match the item IDs to locations and checks in the new draft. Preserve the version used for the handoff and explain any unresolved item or material departure.
 
 In abstracts, follow the author's numerical convention, the venue and the needs of the argument. Use qualitative evidence when the author requests a number-free abstract. Convey the decisive evidence and its limits in prose. Verify exact values, dates and statistical detail for the body, tables or appendix. Use the abstract to establish the core proposition, its logic and assumptions, and the judgment it changes.
+
+Apply the [author review](author-review.md) before drafting and on the assembled deliverable. Filter objections, preserve material reasoning and verify the final copy against the author baseline.
 
 Apply zero tolerance for defensive academic prose in manuscripts and evaluation reports. Review all assigned paragraphs and affected joins. Recast meaningful reservations as precise evidence limits, premises or warranted conditional implications, and remove any wording that adds no information. State the specific result and its implication at the strength of the evidence. Express the actual assumptions of a model or proof and the scope and type of an empirical or interpretive finding. Keep each material qualification once with the claim it changes. Put technical details with the corresponding method or evidence. Keep the abstract, core proposition, synthesis and conclusion at their intended level of argument. Evaluation findings identify the affected claim, evidence and consequence. Close the abstract and conclusion on the substantive judgment the research changes.
 

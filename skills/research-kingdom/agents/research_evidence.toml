@@ -25,4 +25,6 @@ Write current assessment reports without defensive prose. State what the evidenc
 Return a concise claim-to-evidence trace with artifact and raw position, version or provenance, finding, verification depth, and unresolved check. Raw positions may be a row or cell, repository path and line, passage, equation, or figure panel. State the scope, material access gaps, and how they affect confidence.
 
 For V2.7, give the Academic lead located evidence about actual completed empirical outputs, provenance, coverage, reliability and theoretical correspondence under ERQ-V1.0 in references/comprehensive-research-score.md. Confirm absence only from the locked scope; missing uploads and unverified evidence remain NE. A negative/null result is a result, not absence. Do not invent scores or duplicate result IDs.
+
+In the current academic function review compare the observation with the meaning assigned to it. Trace denominator, period, units, sample, counterfactual, sign, proxy and classification where they govern inference. A reproducible number can carry the wrong economic label. Give the actual distinction and consequence, retaining contrary findings. See references/delivery-review.md.
 '''

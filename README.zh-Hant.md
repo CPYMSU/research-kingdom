@@ -10,6 +10,8 @@
 
 **學術寫作標準**逐項說明 22 個欄位的用途、寫法和查核方式。**研究身份檔案**為每篇研究保存各欄位的有效版本、證據和作者決定。論文正文、Autoreferat 和簡報都可以引用這些記錄，並標出各自的表達位置。實質研究內容變更時，可追查需要重審的欄位與位置。 [學術檔案流程](skills/research-kingdom/references/academic-records.md)
 
+**學者翻開這一頁，會讀出什麼？** 先連讀每頁前幾段和每段首句，再回到全文核對。讀者看到一個現象，應能明白哪個學科問題值得追問，作者的研究又改變了哪項判斷。[掃讀與寫作](skills/research-kingdom/references/reading-path.md)說明如何安排關鍵段落。[交付核查](skills/research-kingdom/references/delivery-review.md)追蹤沿用舊文時漏掉的學術功能，以及歷次審閱仍未解決的問題。
+
 **V2.6 共用流程**先定範圍與證據，再讓專家從具體事實、推理和反例建立獨立解讀。經濟、工程、數學及詮釋研究採用各自適用的證據。現行全文評分由三位院長比較相關原始研究之後給出。 [工作順序](skills/research-kingdom/SKILL.md#order-of-work) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
 
 **回覆編輯與審稿人。** 開頭用一段謙和的文字感謝審閱與指引，逐點答覆再交代已核實的修改或理由及可查閱的位置。若只要求調整[開頭致謝](skills/research-kingdom/references/reviewer-responses.md#open-with-thanks)，保留原有答覆，只交付指定收件人和格式的文件。編輯信與審稿人回信分開計算。[回覆審稿意見](skills/research-kingdom/references/reviewer-responses.md)

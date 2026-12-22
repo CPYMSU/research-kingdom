@@ -4,7 +4,7 @@ description: Coordinate peer review, replies to editors and reviewers, research 
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "2.4.5"
+  version: "2.5.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -17,6 +17,10 @@ Research Kingdom uses the V2.7 assessment and governance policy with the existin
 The [three institutes](references/three-institutes.md) answer distinct questions. The Institute of Scientific Assessment judges the reliability of the research. The Institute of Economic Thought & Scholarly Taste develops and judges the reasoning and its expression. The Institute of Research Advancement judges what established findings add to knowledge. The author retains final authority over the research direction, approved proposition and manuscript. The [personnel registry](references/personnel-registry.json) supplies fictional AI role identities alongside the existing technical Agent IDs.
 
 ## Order of work
+
+**Read as a scholar.** For current writing, diagnosis and revision use the [page and paragraph reading pass](references/reading-path.md). Before close reading, read the first few paragraphs on each displayed page and the first substantive sentence of every paragraph. Record what question, disciplinary relationship and contribution a reader can recover. Then read in context. In authorized writing, give particular care to those openings and the passages that carry the argument. Preserve the author's exact protected language. Keep independent first readings free of expected answers.
+
+**Test the assembled work.** Apply the [academic function and delivery review](references/delivery-review.md) to current research artifacts, including unchanged text. Check relevance and problem before showing the aim. Reconcile findings from prior rounds even when outside the edit. A file match, language pass or authorization to write leaves delivery unassessed. A scoped check stays scoped. Use the corresponding checks within a read-only diagnosis without acquiring writing authority.
 
 Before drafting or editing, pin the author’s claims and filter objections through the [author review](references/author-review.md). Before delivering any final prose, apply its two-way comparison and coverage check to the assembled version. Keep reviewer replies and model limitations separate from the manuscript. Unresolved changes to the author’s reasoning stay in a candidate. Apply the diagnostic only in read-only work.
 

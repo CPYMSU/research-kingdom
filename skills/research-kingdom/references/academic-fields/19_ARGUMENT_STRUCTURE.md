@@ -10,6 +10,8 @@ Give every part of the work a specific intellectual job and connect those jobs i
 
 For each section, state the question it takes up, the result or reasoning it relies on, what it establishes and what the next section can use. Order the argument by what the inference depends on, such as definitions and lemmas before a proof, source provenance before a disputed reading, or a model prediction before its validation. In a synthesis, show which implications follow from the components together. Respect the documented structure of each output and match its level of detail to the audience.
 
+Check the first few paragraphs of each page and the sequence of paragraph openings using the [scholar's reading path](../reading-path.md). Each chapter should take up a question the preceding argument leaves open. Follow each consequential change of population, period, scope and evidentiary status through the join.
+
 ## Review questions
 
 - What result or reasoning does the reader gain here that is needed later?

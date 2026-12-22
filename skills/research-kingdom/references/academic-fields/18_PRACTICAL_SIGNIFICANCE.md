@@ -10,6 +10,8 @@ Specify who can use a result, in which decision and how the evidence changes tha
 
 Where the work supports a practical implication, name the user, feasible decision, criterion or tool and the information needed to use it. Explain what choice or assessment becomes better informed and under which conditions. Describe potential application, documented use and measured outcomes according to the evidence available for each.
 
+Turn an instruction to compare two values into a usable judgment. Specify whose options and whose costs enter, the relevant alternative and how the choice changes on either side of the comparison. A rejected offer may still leave other terms acceptable to both parties. Distinguish entry, continuation and renewal when they depend on different decisions.
+
 ## Review questions
 
 - Who uses the finding, when and for what decision?

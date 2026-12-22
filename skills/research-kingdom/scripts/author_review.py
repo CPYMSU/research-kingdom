@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import unicodedata
 
 CUES = {
     'dialogue': r'\bas an ai\b|regenerate response|my (?:last )?knowledge (?:cutoff|update)|here (?:is|are) (?:your|a|the) (?:revised|possible|polished)|let me know if|作[為为]一[個个名]?\s*(?:AI|人工智能)|以下是.*(?:修改|修訂|润色|潤色)|重新生成回[答覆复]|как языковая модель',
@@ -38,6 +39,21 @@ def plan(source, final):
         key: {'allowed': values, 'decision': '', 'basis': ''} for key, values in items.items()}}
 
 
+def normal(value):
+    """Compare stock answers across punctuation, spacing and case."""
+    return ''.join(c for c in unicodedata.normalize('NFKC', value).casefold() if c.isalnum())
+
+
+def specific(value):
+    return isinstance(value, str) and normal(value) not in {
+        '', 'na', 'none', 'todo', 'tbd', 'ok', 'pending', 'pass', 'yes', 'no',
+        'true', 'false', 'reviewed', 'verified', 'unchanged', 'checked', 'done',
+        'checkedincontext', 'assessed', 'noissue', 'noissues', 'preserved',
+        '原樣', '原样', '已核對', '已核对', '通過', '通过', '無問題', '没问题', '已閱', '已阅',
+        'проверено', 'безизменений',
+    }
+
+
 def check(expected, report):
     if not isinstance(report, dict) or set(report) != set(expected):
         raise ValueError('Invalid report')
@@ -49,10 +65,11 @@ def check(expected, report):
         raise ValueError('Review coverage mismatch')
     for key, row in expected['items'].items():
         answer = rows[key]
-        if not isinstance(answer, dict) or answer.get('decision') not in row['allowed']:
+        if (not isinstance(answer, dict) or answer.get('allowed') != row['allowed']
+                or answer.get('decision') not in row['allowed']):
             raise ValueError('Unresolved: ' + key)
         basis = answer.get('basis')
-        if not isinstance(basis, str) or basis.strip().lower() in ('', '-', 'n/a', 'todo', 'pending', 'ok'):
+        if not specific(basis):
             raise ValueError('Missing basis: ' + key)
 
 
@@ -70,7 +87,8 @@ def main():
             print('Pending contextual review:', len(expected['items']))
         else:
             check(expected, json.loads(Path(args.report).read_text(encoding='utf-8')))
-            print('Inventory hashes and review coverage verified. Semantic judgments require inspection.')
+            print('Inventory and difference coverage verified. Delivery UNASSESSED. '
+                  'Use delivery_review.py for the assembled artifact and outstanding findings.')
     except (OSError, ValueError) as exc:
         p.error(str(exc))
 

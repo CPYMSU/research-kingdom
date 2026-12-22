@@ -424,6 +424,8 @@ def validate(record, folder, require_final=False, require_narrative=None, *, inp
     }
     if not legacy:
         result["evaluation_policy"] = policy
+        if policy == EVALUATION_POLICY:
+            result["delivery"] = "UNASSESSED"
         if "framework_version" in record:
             result["framework_version"] = record["framework_version"]
         del result["reader_gate"]

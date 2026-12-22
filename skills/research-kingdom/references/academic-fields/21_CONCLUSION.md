@@ -12,6 +12,8 @@ Recall the central question briefly. Show what the findings and reasoning togeth
 
 The conclusion is not a second results section. State the central answer and the decisive evidence in their scientific scope, then explain what the combined findings let readers judge differently. Do not replay exact confidence intervals, significance levels, equivalence rules or procedure details already explained in the body unless one is indispensable to the final inference. Avoid repeating the opening in different words or inserting an unrelated research proposal. End with a supported substantive insight, including the relevant actors or conditions, rather than a generic disclaimer.
 
+Close the chain from the question posed at the outset to the joint implication of the results. Test a case in which two component outcomes diverge. If the recommendation would change, make the decisive condition visible. Keep a proposal distinct from the documented effect of adopting it.
+
 ## Review questions
 
 - What answer does the conclusion give to the stated aim?

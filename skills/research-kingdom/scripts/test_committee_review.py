@@ -5,7 +5,7 @@ from pathlib import Path
 
 from agent_review import descriptor
 from committee_review import (
-    BRIEF_PROTOCOL, CHAIR_PROTOCOL, LEGACY_PROTOCOL, PROTOCOL, SEALED_PROTOCOL, SLOTS,
+    BRIEF_PROTOCOL, CHAIR_PROTOCOL, LEGACY_PROTOCOL, OPINIONS_PROTOCOL, PROTOCOL, SEALED_PROTOCOL, SLOTS,
     plan, prepare_turn_2, record_revision_opinions, validate,
 )
 
@@ -109,6 +109,7 @@ class CommitteeReviewTests(unittest.TestCase):
             "chair_disposition": "READY",
             "chair_isolation": "RECORDED", "chair_targeted_revision": [],
             "author_requirements_state": "CLEAR",
+            "delivery": "UNASSESSED",
         })
 
     def test_current_handoff_requires_separate_author_guidance(self):
@@ -284,8 +285,18 @@ class CommitteeReviewTests(unittest.TestCase):
 
     def test_pinned_version_five_without_opinions_keeps_its_write_check(self):
         self.authorize(with_opinions=False)
+        self.record["protocol"] = OPINIONS_PROTOCOL
         del self.record["revision_opinions_required"]
         self.assertEqual(self.check(self.output)["write"], "VALIDATED")
+
+    def test_current_plan_never_waives_opinions_or_certifies_delivery(self):
+        self.authorize(with_opinions=False)
+        for value in (False, None):
+            self.record["revision_opinions_required"] = value
+            self.assertEqual(self.check(self.output)["write"], "BLOCKED")
+        del self.record["revision_opinions_required"]
+        self.assertEqual(self.check(self.output)["write"], "BLOCKED")
+        self.assertEqual(self.check()["delivery"], "UNASSESSED")
 
     def test_write_check_rejects_a_different_or_existing_destination(self):
         self.authorize()

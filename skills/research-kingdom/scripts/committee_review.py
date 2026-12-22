@@ -12,7 +12,8 @@ from agent_review import FRAMEWORK_VERSION, descriptor, digest, proposition_desc
 from chair_quotes import manuscript_paragraphs, quote_matches
 from personnel import assign_identities
 
-PROTOCOL = "research-kingdom/creative-committee/5"
+PROTOCOL = "research-kingdom/creative-committee/6"
+OPINIONS_PROTOCOL = "research-kingdom/creative-committee/5"
 BRIEF_PROTOCOL = "research-kingdom/creative-committee/4"
 SEALED_PROTOCOL = "research-kingdom/creative-committee/3"
 CHAIR_PROTOCOL = "research-kingdom/creative-committee/2"
@@ -20,7 +21,8 @@ LEGACY_PROTOCOL = "research-kingdom/creative-committee/1"
 HANDOFF_PROTOCOL = "research-kingdom/chair-turn-2/3"
 BRIEF_HANDOFF_PROTOCOL = "research-kingdom/chair-turn-2/2"
 LEGACY_HANDOFF_PROTOCOL = "research-kingdom/chair-turn-2/1"
-BRIEF_PROTOCOLS = (PROTOCOL, BRIEF_PROTOCOL)
+LIAISON_PROTOCOLS = (PROTOCOL, OPINIONS_PROTOCOL)
+BRIEF_PROTOCOLS = (*LIAISON_PROTOCOLS, BRIEF_PROTOCOL)
 SEALED_PROTOCOLS = (*BRIEF_PROTOCOLS, SEALED_PROTOCOL)
 SLOTS = ("core", "abstract", "introduction", "theory", "model", "data", "conclusion")
 LIAISON_ROLE = "research_author_liaison"
@@ -107,7 +109,7 @@ def inspect(item, folder):
 
 
 def record_revision_opinions(record, folder, document, version):
-    if not isinstance(record, dict) or record.get("protocol") != PROTOCOL:
+    if not isinstance(record, dict) or record.get("protocol") not in LIAISON_PROTOCOLS:
         raise ValueError("Use a current committee plan to record revision opinions.")
     if not recorded(version):
         raise ValueError("Record the version of the reviewer revision-opinions document.")
@@ -175,7 +177,7 @@ def first_read_binding(record, folder):
         if brief in (source, first_read) or brief in protocol_paths:
             raise ValueError("Retain the author guidance in a separate file.")
         binding["author_brief_sha256"] = brief_record["sha256"]
-    if record["protocol"] == PROTOCOL:
+    if record["protocol"] in LIAISON_PROTOCOLS:
         evidence = record.get("evidence")
         if not isinstance(evidence, list):
             raise ValueError("Record the supporting evidence files as a list.")
@@ -202,7 +204,7 @@ def verify_turn_2(record, folder, handoff):
         raise ValueError("Use the retained Turn 2 handoff record.")
     timestamp = sealed.pop("sealed_at", None)
     if not isinstance(timestamp, str) or datetime.fromisoformat(timestamp).tzinfo is None or sealed != expected:
-        if record["protocol"] == PROTOCOL:
+        if record["protocol"] in LIAISON_PROTOCOLS:
             raise ValueError("Turn 2 handoff differs from the locked first reading, evidence, core proposition, frozen research records or author guidance.")
         if record["protocol"] == BRIEF_PROTOCOL:
             raise ValueError("Turn 2 handoff differs from the locked first reading, frozen research records or author guidance.")
@@ -249,7 +251,7 @@ def check_chair(judgment, chair_run, pending, referred, *, quote_source=None):
 def validate(record, folder, output=None):
     if not isinstance(record, dict) or record.get("protocol") not in (*SEALED_PROTOCOLS, CHAIR_PROTOCOL, LEGACY_PROTOCOL):
         raise ValueError("Unknown creative committee protocol.")
-    current = record["protocol"] == PROTOCOL
+    current = record["protocol"] in LIAISON_PROTOCOLS
     has_brief = record["protocol"] in BRIEF_PROTOCOLS
     strict = record["protocol"] in SEALED_PROTOCOLS
     has_chair = record["protocol"] != LEGACY_PROTOCOL
@@ -424,7 +426,7 @@ def validate(record, folder, output=None):
             approved_path = authorization.get("output_path")
             if not recorded(approved_path) or (folder / approved_path).resolve() != output.resolve():
                 pending.append("Name the same new draft destination in the permission record and check.")
-        if current and record.get("revision_opinions_required") is True:
+        if record["protocol"] == PROTOCOL or (current and record.get("revision_opinions_required") is True):
             opinions = record.get("revision_opinions")
             if not isinstance(opinions, dict) or not recorded(opinions.get("version")):
                 pending.append("Retain the versioned reviewer revision-opinions document before writing.")
@@ -459,6 +461,9 @@ def validate(record, folder, output=None):
         result["chair_targeted_revision"] = referred
     if has_brief:
         result["author_requirements_state"] = requirements_state
+    if record["protocol"] == PROTOCOL:
+        # The assembler has no final artifact to read at the pre-write stage.
+        result["delivery"] = "UNASSESSED"
     return result
 
 

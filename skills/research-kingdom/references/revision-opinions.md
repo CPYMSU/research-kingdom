@@ -47,6 +47,8 @@ Use the existing item IDs and dispositions for this decision, rather than introd
 
 ## Bind and execute the handoff
 
+In current committee protocol 6 the opinions record is required for writing, including when a flag is removed. The writing check covers a vacant destination. After assembly use [academic function and delivery review](delivery-review.md) to reconcile the original reports, the adopted opinion IDs, new findings and unresolved items in the actual output. An assignment may end before an outside issue is resolved. Preserve the item across rounds. Replay older protocols with their recorded rules.
+
 Save the file before editing as, for example, `REVISION_OPINIONS.v001.md`. Use a current committee record for a new revision. Bind the selected file and version to the locked source, then verify the writing handoff for the named new draft. Run these from the Skill directory or use the installed script's full path.
 
 ```sh

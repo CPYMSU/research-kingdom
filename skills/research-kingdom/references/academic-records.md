@@ -36,6 +36,8 @@ Use the existing authority process to activate substantive changes. Keep author 
 
 ## Express the same research in different deliverables
 
+Before aligning wording, read each artifact independently and reconstruct its argument. Include passages that have no verbatim match in the other files. In the [function review](delivery-review.md), check whether the reader can recover the major question and its stakes before reading the aim, and whether the conclusion answers it. Pin each artifact's active location even when an earlier round made no edits there. Index validation establishes provenance and coverage only.
+
 Register each current deliverable and its version with the applicable field IDs and actual locators. In a dissertation the introduction establishes the formal fields, the chapters develop and support the claims and the conclusion draws them together. An autoreferat gives the formally required statements and short supporting arguments. A slide deck gives the audience the corresponding claims and evidence at presentation scale. Preserve the applicable institutional format and give each field the level of explanation it needs. Locate slide numbers, headings and paragraphs in the **actual** version.
 
 Compare scientific meaning at those locations. Check the object and subject, research aim, status of any hypotheses or conjectures, decisive findings, scope of novelty, and strength of each proposition. Verify that apparent contradictions come from actual wording or evidence. Judge expression in the context of the artifact and the intended audience. Record meaningful divergences and their source, with the minimum repair appropriate to the authorized task.

@@ -307,6 +307,7 @@ class AgentRecords(unittest.TestCase):
         result = validate(record, self.p)
         self.assertEqual(result["workflow"], "COMPLETE")
         self.assertNotIn("reader_gate", result)
+        self.assertEqual(result["delivery"], "UNASSESSED")
         self.assertNotIn("final_gate", result)
         self.assertNotIn("final_review", record)
         with self.assertRaises(ValueError):

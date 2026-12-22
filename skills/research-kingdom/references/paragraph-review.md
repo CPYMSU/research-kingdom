@@ -4,6 +4,8 @@ Use this pass for language diagnosis and requested manuscript revision. Judge a 
 
 ## Assign scope and integrate the result
 
+Start with the [scholar's reading path](reading-path.md). Use the actual page and paragraph openings before checking every full argument unit. Record where the reader's first interpretation differs materially from the complete argument. The opening may set up a question, definition or condition which the next sentence develops. Evaluate its work in context.
+
 For authorized revision, the Chair records the [reviewer revision opinions](revision-opinions.md) before assigning each coherent block to one editor. Give the Writer or Language editor the exact opinions version, the adopted or adapted item IDs for the block, and the current writing authority. The assignment delegates decisions on expression in that block. The editor checks each paragraph in the source and reader passes and makes the needed fixes directly within the assigned items. Language diagnosis and formal assessment remain read-only. For a full language review, assign the full requested scope.
 
 An assigned editor may fix wording, attribution, referents, transitions and paragraph order within the block, including splits and merges that preserve scientific meaning and the agreed structure. If the original wording misstates a settled claim, restore its established meaning from the brief and locked sources. Check every assigned paragraph for [defensive prose](#remove-defensive-prose), including text carried forward unchanged. Record the revised prose in the assigned block and hand it off with its locator. Send the Chair only unresolved decisions under the coordination rules below.
@@ -53,6 +55,8 @@ The Chair coordinates section functions, terminology and parallel heading levels
 Use L04 for a paragraph's function and Q-T2 for a material ambiguity that persists in context. Protect the evidence under the existing scientific and claim-preservation checks. Continue using the recorded rules for a pinned historical review.
 
 ## Close a revision without reopening it
+
+In the [handoff record](delivery-review.md), carry material scope referrals forward with an ID, source, impact, owner and next check. A short assignment can finish while a wider problem remains open. Limit the reported completion to that assignment. Check the final pagination and lead sequence again if cuts have moved a paragraph to a new page.
 
 When checking highlights, apply the [four questions](revision-opinions.md#check-each-highlight) to each individual change against the designated original. A general assignment to improve expression gives no independent reason to keep a synonym change. Report restorations as recommendations when the review is read-only.
 

@@ -10,6 +10,8 @@ Explain how the findings alter the reach, interpretation or use of an existing t
 
 Start from a supported result and identify the particular proposition or concept it develops. Explain the new implication and the cases and conditions for which it informs reasoning. A result may extend the scope of a theorem, delimit a model, reconcile prior findings or separate concepts previously treated together.
 
+If several findings appear together, give the reasoning that connects them to a shared change in interpretation. Preserve distinct mechanisms when they lead to a common question. A reader should be able to explain how a familiar observation can receive different interpretations and which conditions discriminate between them.
+
 ## Review questions
 
 - Which theoretical judgment changes after the reader understands the result?

@@ -180,6 +180,7 @@ def inspect(work, allow_roots=()):
         "work_id": index["work_id"],
         "profile": index.get("profile", ""),
         "valid": not issues,
+        "delivery": "UNASSESSED",
         "field_statuses": {key: field.get("status") for key, field in fields.items()},
         "issues": issues,
         "stale_fields": stale_fields,

@@ -10,6 +10,8 @@ Divide the aim into complementary scientific problems whose answers can be asses
 
 Give each task a research output, such as proving a necessary condition, comparing explanations, establishing the provenance of a source or evaluating a prediction. Specify the portion of the aim it addresses. Choose the number and level of tasks to suit the study. Put supporting procedures in the methods or link them when the procedure itself is part of the contribution.
 
+Ask what would remain unresolved in the aim if this task were omitted. When a task concerns several populations, directions or horizons, look for an answer for each. One precisely estimated component may leave the wider question open. Use the structure of the problem to order the tasks.
+
 ## Review questions
 
 - What question will this task answer and what result would show its completion?
