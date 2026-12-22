@@ -426,6 +426,16 @@ class DeliveryTests(unittest.TestCase):
         self.dump("initial.json", first)
         return self.review()
 
+    def test_word_map_is_bound_to_the_reviewed_artifact(self):
+        self.paginated()
+        self.save("editable.docx", ["A revised source with different formatting."])
+        self.spec.update(artifact="editable.docx", render="proof.pdf")
+        layout = dr.read(self.p / "layout.json")
+        layout["docx_sha256"] = "0"*64
+        self.dump("layout.json", layout)
+        with self.assertRaisesRegex(ValueError, "Stale Word"):
+            self.review()
+
     def test_scholarly_entrance_uses_the_literal_lead_and_real_contribution(self):
         self.lines[1] += " Which farm is paid first?"
         self.save("new.txt", self.lines)

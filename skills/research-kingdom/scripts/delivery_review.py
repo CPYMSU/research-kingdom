@@ -292,7 +292,10 @@ class Review:
                 require(render == paths["artifact"], "Use the delivered PDF for page reading")
             elif paths["artifact"].suffix.lower() in {".docx", ".pptx", ".doc", ".ppt", ".odp", ".odt"}:
                 require(render != paths["artifact"], "Supply a separate fixed rendering of the editable artifact")
-            self.skims = reading_path.skim(paths["final"], render, read(page_map))
+            layout = read(page_map)
+            if "docx_sha256" in layout and paths["artifact"].suffix.lower() == ".docx":
+                require(layout["docx_sha256"] == pins["artifact"], "Stale Word formatting in the reading map")
+            self.skims = reading_path.skim(paths["final"], render, layout)
             initial = file_at(self.folder, s["impressions"])
             self.initial = read(initial)
             reading_path.check_impressions(self.skims, self.initial)

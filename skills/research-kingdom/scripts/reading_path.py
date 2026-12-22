@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 import unicodedata
+from xml.etree import ElementTree as ET
+from zipfile import BadZipFile, ZipFile
 
 from academic_records import file_hash, has_text
 from author_review import inventory, specific
@@ -12,9 +14,10 @@ from author_review import inventory, specific
 # These are suggested boundaries. Authors can specify a longer/shorter literal prefix.
 LABEL = re.compile(
     r"(?:\d+|[IVXLCDM]+|(?:question|task|result|hypothesis|proposition|finding|"
-    r"contribution|table|fig(?:ure)?|chapter|section)\s*[\dA-Z.]+|"
+    r"contribution|table|fig(?:ure)?|chapter|section)\s*(?-i:[\dA-Z.]+)|"
     r"relevance of the (?:research topic|topic|study|research)|research (?:problem|aim|object|subject|tasks?|methods)|"
     r"question|conclusions?|findings?|results?|discussion|introduction|abstract|"
+    r"proof|доказательство|證明|证明|economic insight|"
     r"scientific (?:novelty|hypothesis)|theoretical significance|practical significance|"
     r"degree of development of the research topic|актуальность (?:темы )?исследования|"
     r"цель исследования|научная проблема|актуальность работы|выводы|заключение|"
@@ -24,14 +27,24 @@ ABBREVIATION = re.compile(
     r"\b(?:[A-Za-zА-Яа-я]\.)+[A-Za-zА-Яа-я]|(?:^|\s)[A-ZА-Я])\.$")
 END = re.compile(r"""[。！？][”’」』»"')]*|[.!?][”’"')»\]]*(?=\s|$)""")
 PROSE = {"prose", "transition"}
-VISIBLE = PROSE | {"heading", "caption", "note"}
+VISIBLE = PROSE | {"heading", "caption", "note", "formula_intro"}
 KINDS = VISIBLE | {"metadata", "table", "reference", "display", "alt"}
 LEAD_ROLES = {"advance", "support", "orient", "bound", "transition", "context", "repair"}
+KEYWORDS = re.compile(r"^(?:key ?words|ключевые слова|關鍵詞|關鍵字|关键词|关键字)\s*[:：]", re.I)
+NAMED_RESULT = re.compile(
+    r"^(?:proposition|theorem|lemma|corollary|remark|definition|теорема|лемма|следствие|"
+    r"命題|命题|定理|引理|推論|推论)\s*(?-i:(?:[A-ZА-Я]\.)?\d+(?:\.\d+)*|[A-ZА-Я]|[IVXLCDM]+)"
+    r"(?:\s*[(（][^\n]{1,180}?[)）])?[.。:：](?:\s+|(?<=[。：]))", re.I)
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 
 
 def first_sentence(line):
-    begin = 0
+    result = NAMED_RESULT.match(line)
+    begin = result.end() if result else 0
     for match in END.finditer(line):
+        if match.start() < begin:
+            continue
         prefix = line[begin:match.end()].strip()
         if LABEL.fullmatch(prefix):
             begin = match.end()
@@ -45,6 +58,64 @@ def first_sentence(line):
             continue
         return line[:match.end()]
     return line
+
+
+def word_openings(docx):
+    """Index literal paragraphs. Never borrow formatting from a duplicate or a near match."""
+    with ZipFile(docx) as archive:
+        body = ET.fromstring(archive.read("word/document.xml")).find(W + "body")
+    if body is None:
+        raise ValueError("No Word document body")
+    found = {}
+    for paragraph in body.iter(W + "p"):
+        # Do not combine text box paragraphs with their enclosing paragraph.
+        if any(p is not paragraph for p in paragraph.iter(W + "p")):
+            continue
+        text, prefix, opening = [], [], True
+        for run in paragraph.iter():
+            if run.tag not in (W + "r", M + "r"):
+                continue
+            value = "".join((t.text or "") if t.tag in (W + "t", M + "t") else " "
+                            for t in run if t.tag in (W + "t", M + "t", W + "tab", W + "br"))
+            if not value:
+                continue
+            bold = run.find(f"{W}rPr/{W}b")
+            if value.strip() and (bold is None or bold.get(W + "val", "1").lower()
+                                  in ("0", "false", "off")):
+                opening = False
+            if opening:
+                prefix.append(value)
+            text.append(value)
+        key = " ".join("".join(text).split())
+        if key:
+            found[key] = None if key in found else " ".join("".join(prefix).split())
+    return found
+
+
+def word_hints(lines, page_map, docx):
+    """Extend a suggested lead through the sentence after a typographic label."""
+    lookup = word_openings(docx)
+    page_map["docx_sha256"] = file_hash(docx)
+    for line, unit in zip(lines, page_map["units"]):
+        if unit["kind"] not in PROSE:
+            continue
+        key = " ".join(line.split())
+        prefix = lookup.get(key)
+        if prefix is None:
+            unit["word_hint"] = "duplicate" if key in lookup else "unmatched"
+            continue
+        if not prefix or prefix == key or not prefix.endswith((".", "。", ":", "：")):
+            continue
+        # Retain the emphasis itself in case it expresses the claim. Keep the
+        # literal inventory spacing even when Word split a heading across runs.
+        cut = re.match(r"\s+".join(re.escape(t) for t in prefix.split()) + r"\s*", line)
+        if not cut or not line[cut.end():]:
+            continue
+        lead = line[:cut.end()] + first_sentence(line[cut.end():])
+        if len(lead) > len(unit["lead"]):
+            unit.update(lead=lead, word_hint="bold_prefix",
+                        boundary_note="Read the opening emphasis and the first sentence following it.")
+    return page_map
 
 
 def normalized(value):
@@ -68,7 +139,7 @@ def locate(lines, pages):
         yield start, end
 
 
-def layout(source, rendering, pages=None):
+def layout(source, rendering, pages=None, docx=None):
     sha, lines = inventory(source)
     if pages is None:
         try:
@@ -80,11 +151,13 @@ def layout(source, rendering, pages=None):
             locations = locate(lines, [page.get_text() for page in doc])
     else:
         locations = [(None, None)] * len(lines)
-    return {"inventory": sha, "render": file_hash(rendering), "pages": pages,
+    result = {"inventory": sha, "render": file_hash(rendering), "pages": pages,
             "depth": 2, "map_basis": "", "units": [
-                {"line": n, "page": start, "end": end, "kind": "prose",
+                {"line": n, "page": start, "end": end,
+                 "kind": "note" if KEYWORDS.match(line) else "prose",
                  "lead": first_sentence(line), "attend": False}
                 for n, (line, (start, end)) in enumerate(zip(lines, locations), 1)]}
+    return word_hints(lines, result, docx) if docx else result
 
 
 def skim(source, rendering, page_map):
@@ -117,8 +190,10 @@ def skim(source, rendering, page_map):
         mode = ("page_start" if starts[start] <= depth else "lead") if kind in PROSE else kind
         if mode == "lead" and unit.get("attend"):
             mode = "focus"
+        in_full = (mode in {"page_start", "heading", "focus", "formula_intro"}
+                   or (kind == "note" and KEYWORDS.match(line)))
         out[str(start)].append({"line": n, "role": mode, "lead": lead,
-                                "text": line if mode in {"page_start", "heading", "focus"} else lead})
+                                "text": line if in_full else lead})
         for page in range(start + 1, end + 1):
             # Identify the original paragraph. Its fragments must never be scored as new openers.
             out[str(page)].append({"line": n, "role": "continuation", "from_page": start,
@@ -176,12 +251,13 @@ def main(argv=None):
         command.add_argument("layout", type=Path)
         if name == "map":
             command.add_argument("--pages", type=int, help="Fill page locations manually from this rendering")
+            command.add_argument("--docx", type=Path, help="Check inline emphasis in the matching Word file")
         else:
             command.add_argument("output", type=Path)
     args = parser.parse_args(argv)
     try:
         if args.action == "map":
-            data = layout(args.inventory, args.render, args.pages)
+            data = layout(args.inventory, args.render, args.pages, args.docx)
             dest = args.layout
         elif args.action == "skim":
             data = skim(args.inventory, args.render, json.loads(args.layout.read_text(encoding="utf-8-sig")))
@@ -191,7 +267,7 @@ def main(argv=None):
             dest = args.output
         with dest.open("x", encoding="utf-8") as stream:
             json.dump(data, stream, indent=2, ensure_ascii=False)
-    except (OSError, TypeError, KeyError, ValueError, RuntimeError, AttributeError) as exc:
+    except (OSError, TypeError, KeyError, ValueError, RuntimeError, AttributeError, BadZipFile, ET.ParseError) as exc:
         parser.exit(2, f"Page check incomplete: {exc}\n")
 
 

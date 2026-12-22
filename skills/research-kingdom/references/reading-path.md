@@ -41,6 +41,8 @@ Use a reconciled UTF-8 reading-order inventory, one nonblank paragraph or other 
 
 ```sh
 python scripts/reading_path.py map final.txt proof.pdf layout.json
+# When the matching editable Word file is available, use this map instead.
+python scripts/reading_path.py map final.txt proof.pdf word.json --docx final.docx
 # Or supply the native page count and fill all page locations manually.
 python scripts/reading_path.py map final.txt proof.pdf native.json --pages 12
 # Reconcile the layout before preparing the reduced reading.
@@ -48,7 +50,11 @@ python scripts/reading_path.py skim final.txt proof.pdf layout.json skim.json
 python scripts/reading_path.py record skim.json impressions.json
 ```
 
-Automatic PDF suggestions use optional PyMuPDF and local text matching. The manual route uses the standard library. Neither route calls an external service. Verify the map visually, especially columns, fields, hyphenation, formulae, drawings, OCR, duplicated running heads and tables split across pages. The first matching character string can land on a different page from the displayed paragraph. Correct all omissions and false matches. Supply `map_basis`, the actual `page` and `end` (inclusive) for every unit, and `depth` of at least two. A one-paragraph page naturally supplies only one opening.
+Use the chosen map filename throughout. Automatic PDF suggestions use optional PyMuPDF and local text matching. The manual route uses the standard library. Neither route calls an external service. Verify the map visually, especially columns, fields, hyphenation, formulae, drawings, OCR, duplicated running heads and tables split across pages. The first matching character string can land on a different page from the displayed paragraph. Correct all omissions and false matches. Supply `map_basis`, the actual `page` and `end` (inclusive) for every unit, and `depth` of at least two. A one-paragraph page naturally supplies only one opening.
+
+**Check the words after the label.** An inline topic heading, proof label or named proposition can end in a full stop before the first claim. The optional Word check reads direct bold formatting in the main document and retains a unique matching prefix together with the following sentence. It records the Word file hash. Inspect `word_hint` values of `bold_prefix`, `duplicate` and `unmatched` in the displayed copy. Check unstyled labels, inherited formatting, hyperlinks, field codes, equations and other cases where the program may miss a boundary. Keep genuine opening emphasis intact. A list marked “Keywords” is provisionally a visible `note`. Restore prose if the paragraph makes an argument.
+
+For a short lead-in consisting solely of words that introduce a displayed equation, `formula_intro` keeps it visible without consuming a prose slot. Read the lead-in, display and ensuing interpretation as a unit. Keep paragraphs that define, derive or interpret a result in the prose check, including sentences split by a display. Record a longer literal lead when the printed sentence continues into the next line of argument.
 
 - Assign `prose` or `transition` to every new argument paragraph. Keep numbered findings and substantive bullets in the reading. `heading`, `caption` and `note` stay visible but do not consume the opening slots. Identify `metadata`, `table` cells, `reference`, `display` mathematics and `alt` text separately. Speaker notes belong to their own inventory or a separate check as non-visible material. Check technical and visual content on the actual page. No new paragraph is invented for a table-only page.
 - Check each suggested `lead` against the first substantive sentence. Retain labels as part of the literal prefix. For an unusual abbreviation, interrupted sentence or inline heading, correct the prefix and add `boundary_note`. A `continuation` points back to the original paragraph and supplies it for context. Read the actual continuation on the proof. It does not count as a new paragraph or use up an opening slot.

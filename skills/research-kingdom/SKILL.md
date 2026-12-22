@@ -4,7 +4,7 @@ description: Coordinate peer review, replies to editors and reviewers, research 
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "2.5.0"
+  version: "2.5.1"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -18,7 +18,7 @@ The [three institutes](references/three-institutes.md) answer distinct questions
 
 ## Order of work
 
-**Read as a scholar.** For current writing, diagnosis and revision use the [page and paragraph reading pass](references/reading-path.md). Before close reading, read the first few paragraphs on each displayed page and the first substantive sentence of every paragraph. Record what question, disciplinary relationship and contribution a reader can recover. Then read in context. In authorized writing, give particular care to those openings and the passages that carry the argument. Preserve the author's exact protected language. Keep independent first readings free of expected answers.
+**Read as a scholar.** For current writing, diagnosis and revision use the [page and paragraph reading pass](references/reading-path.md). Before close reading, read the first few paragraphs on each displayed page and the first substantive sentence of every paragraph. Read past inline headings to the claim. Use the matching Word file when available. Record what question, disciplinary relationship and contribution a reader can recover. Then read in context. In authorized writing, give particular care to those openings and the passages that carry the argument. Preserve the author's exact protected language. Keep independent first readings free of expected answers.
 
 **Test the assembled work.** Apply the [academic function and delivery review](references/delivery-review.md) to current research artifacts, including unchanged text. Check relevance and problem before showing the aim. Reconcile findings from prior rounds even when outside the edit. A file match, language pass or authorization to write leaves delivery unassessed. A scoped check stays scoped. Use the corresponding checks within a read-only diagnosis without acquiring writing authority.
 

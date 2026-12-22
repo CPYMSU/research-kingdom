@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 import reading_path as rp
 
@@ -72,6 +73,76 @@ class ReadingPathTests(unittest.TestCase):
         ]:
             with self.subTest(line=line):
                 self.assertEqual(rp.first_sentence(line), expected)
+
+    def test_first_argument_after_an_inline_proposition_or_proof(self):
+        for first, rest in [
+            ("Theorem A.1.2 (lease duration, cf. Eq. 3). A longer lease can lower rent.", " Compare leases."),
+            ("Lemma 2. The tenant leaves.", " A later buyer plants."),
+            ("Теорема 4. Срок договора меняет выбор.", " Сравним примеры."),
+            ("命題 2（租期）。承租人可以延後種植。", "第二年另計。"),
+            ("Proof. Subtract the rent.", " Then compare."),
+            ("Economic insight. The owner collects the return.", " The tenant pays for planting."),
+            ("Definition matters.", " The sample changes."),
+            ("Proposition withdrawn.", " The authors explain."),
+        ]:
+            with self.subTest(first=first):
+                self.assertEqual(rp.first_sentence(first + rest), first)
+
+    def word_map(self, xml, paragraphs):
+        self.source.write_text("\n".join(paragraphs)+"\n", encoding="utf-8")
+        docx = self.root / "proof.docx"
+        with ZipFile(docx, "w") as archive:
+            archive.writestr("word/document.xml",
+                             f'<w:document xmlns:w="{rp.W[1:-1]}" xmlns:m="{rp.M[1:-1]}">'
+                             f"<w:body>{xml}</w:body></w:document>")
+        out = self.root / "map.json"
+        rp.main(["map", str(self.source), str(self.render), str(out), "--pages", "1", "--docx", str(docx)])
+        data = json.loads(out.read_text("utf-8"))
+        self.assertEqual(data["docx_sha256"], rp.file_hash(docx))
+        return data["units"]
+
+    def test_word_label_split_across_runs_and_math_in_first_sentence(self):
+        xml = """<w:p>
+            <w:r><w:rPr><w:b/></w:rPr><w:t>Lease </w:t></w:r>
+            <w:r><w:rPr><w:b/></w:rPr><w:t>duration.</w:t></w:r>
+            <w:r><w:tab/><w:t>The term </w:t></w:r>
+            <m:oMath><m:r><m:t>T</m:t></m:r></m:oMath>
+            <w:r><w:t> exceeds one year. Now compare rents.</w:t></w:r></w:p>"""
+        lead = "Lease duration. The term T exceeds one year."
+        unit, = self.word_map(xml, [lead + " Now compare rents."])
+        self.assertEqual(unit["word_hint"], "bold_prefix")
+        self.assertEqual(unit["lead"], lead)
+
+    def test_word_formatting_is_not_inferred_for_ambiguous_matches(self):
+        line = "Short leases. Trees take longer."
+        bold = "<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Short leases.</w:t></w:r>"
+        plain = "<w:r><w:t> Trees take longer.</w:t></w:r></w:p>"
+        xml = bold + plain + f"<w:p><w:r><w:t>{line}</w:t></w:r></w:p>"
+        first, second = self.word_map(xml, [line, "Short leases. Tenants leave."])
+        self.assertEqual((first["word_hint"], second["word_hint"]), ("duplicate", "unmatched"))
+        self.assertEqual(first["lead"], "Short leases.")
+
+    def test_disabled_bold_and_whole_bold_do_not_add_another_sentence(self):
+        xml = """<w:p><w:r><w:rPr><w:b w:val="0"/></w:rPr><w:t>Winter comes.</w:t></w:r>
+                 <w:r><w:t> Water freezes.</w:t></w:r></w:p>
+                 <w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Rents fall. Farms expand.</w:t></w:r></w:p>"""
+        units = self.word_map(xml, ["Winter comes. Water freezes.", "Rents fall. Farms expand."])
+        self.assertEqual([u["lead"] for u in units], ["Winter comes.", "Rents fall."])
+        self.assertTrue(all("word_hint" not in u for u in units))
+
+    def test_keywords_and_formula_do_not_displace_prose(self):
+        notes = ["Keywords: farm. Rent.", "Ключевые слова: рента.", "關鍵詞：地租。"]
+        self.source.write_text("\n".join(notes + [
+            "The net return equals", "Y − R", "The owner collects R.", "The tenant pays R."]), encoding="utf-8")
+        self.layout = rp.layout(self.source, self.render, pages=1)
+        self.layout.update(map_basis="All units appear on the printed first page.")
+        for unit in self.layout["units"]:
+            unit.update(page=1, end=1)
+        self.layout["units"][3].update(kind="formula_intro")
+        self.layout["units"][4].update(kind="display")
+        page = self.skim()["1"]
+        self.assertEqual([u["role"] for u in page], ["note"]*3 + ["formula_intro", "page_start", "page_start"])
+        self.assertEqual([u["text"] for u in page[:3]], notes)
 
     def test_explicit_manual_boundary(self):
         row = self.layout["units"][3]
