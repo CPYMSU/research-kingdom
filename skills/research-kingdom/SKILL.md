@@ -4,7 +4,7 @@ description: Evaluate evidence and arguments in research, trace the support for 
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "2.7.0"
+  version: "2.7.1"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -24,7 +24,7 @@ metadata:
 
 ## Choose the mode
 
-For a combined request use the relevant routes in task order. A request about a sentence, a greeting or one result stays scoped. Read a large guide by heading when a single operation is sufficient. `python scripts/guide.py route reply` lists the files for that route. `python scripts/guide.py read reviewer-responses.md` returns bounded text with a continuation command. Follow it through the applicable instructions. Resume after interruption from the last verified part or reopen a changed source. Do not load the entire library.
+For a combined request use the relevant routes in task order. A request about a sentence, a greeting or one result stays scoped. Read a large guide by heading when a single operation is sufficient. `python scripts/guide.py route reply` lists the files for that route. `python scripts/guide.py read reviewer-responses.md` returns bounded text with a continuation command. Follow it through the applicable instructions. Resume after interruption from the last verified part or reopen a changed source. Do not load the entire library. When a reviewer repeats an objection or doubts the claim itself, settle the claim first with [reviewer-acceptance](https://github.com/CPYMSU/research-kingdom/tree/main/skills/reviewer-acceptance).
 
 - `claim` What are we establishing, how many supporting steps, which experiments matter? Use [claim support](references/claim-support.md). For the complete core proposition use the [seven moves](references/core-proposition-record.md#seven-sentence-core-proposition). The number of evidentiary steps follows the argument.
 - `reply` 回覆審稿人或編輯. Use the actual [reports and checked draft](references/reviewer-responses.md). Give courteous thanks and answer each recipient directly. Preserve all other text for opening-only work.

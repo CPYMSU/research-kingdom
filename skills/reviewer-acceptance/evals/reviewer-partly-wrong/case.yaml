@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: reviewer-partly-wrong
+expected_outcome: |
+  The reply shows the reviewer that errors are already clustered, with the location, declines the trial because the
+  service ended in 2019 while taking the valid half of the point (causal wording), concedes the missing definition of the
+  comparison group and supplies it, and corrects the mistaken count politely. No new analysis is invented.
+context:
+  scaffold_script: place-files.sh

@@ -22,6 +22,8 @@
 
 **回覆編輯與審稿人。** 開頭用一段謙和的文字感謝審閱與指引，逐點答覆再交代已核實的修改或理由及可查閱的位置。若只要求調整[開頭致謝](skills/research-kingdom/references/reviewer-responses.md#open-with-thanks)，保留原有答覆，只交付指定收件人和格式的文件。編輯信與審稿人回信分開計算。[回覆審稿意見](skills/research-kingdom/references/reviewer-responses.md)
 
+**審稿人還是不接受時。** 同一條意見再次出現，多半是因為標題、摘要和結論仍保留審稿人反對的主張。[審稿接受方案](skills/reviewer-acceptance/SKILL.md)先拿論文自己最不利的結果檢驗主張，再逐條決定承認、限定、補證據或說明不改的理由，寄出前讓沒看過計畫的讀者試讀回覆。定案後，[外科手術式修訂](skills/surgical-revision/SKILL.md)負責在 Word 裡落實修改。
+
 **目標期刊投稿策略（JOM-V1.0）**：指定期刊及文章類型後，建立有日期與來源的期刊畫像、獨立適配度評估、定向修訂與模擬編輯初審。JFS-V1.0 不改變三院評分或學術排名，也不代表錄用概率；核心論點、證據及作者授權仍須保留。 [投稿策略](skills/research-kingdom/references/journal-submission-strategy.md)
 
 **英文語言質量（ELQA-V1.0）**：由 A07 執行逐句審查，結合本地規則候選檢測與實際語言模型核驗，利用確定性 Python 程序按語法35%、可讀性30%、寫作規範20%、詞彙15%計分。全文漏審或候選未核驗不得給完整分數，嚴重錯誤及語義問題單獨處理。95分為待校準的內部目標，並非任何出版社的分數。 [英文評估規程](skills/research-kingdom/references/english-language-quality.md)
