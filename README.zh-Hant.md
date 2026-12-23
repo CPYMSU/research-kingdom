@@ -16,6 +16,8 @@
 
 **學者翻開這一頁，會讀出什麼？** 先連讀每頁前幾段和每段首句，再回到全文核對。讀者看到一個現象，應能明白哪個學科問題值得追問，作者的研究又改變了哪項判斷。[掃讀與寫作](skills/research-kingdom/references/reading-path.md)說明如何安排關鍵段落。[交付核查](skills/research-kingdom/references/delivery-review.md)追蹤沿用舊文時漏掉的學術功能，以及歷次審閱仍未解決的問題。
 
+**可以少說，說出來的每一句都要讓人看懂。** 為了字數上限刪字，往往事實都還在，讀者卻讀不懂了。先[規劃篇幅](skills/research-kingdom/references/sentence-check.md)，整條刪去次要內容，留下的句子寫完整。[句子檢查](skills/research-kingdom/scripts/sentence_check.py)會列出沒有解釋的代號、沒有比較對象的比較和連串短句，也會指出每次修改丟失了什麼。由沒有參與修改的人在最終稿中確認問題已經消失，這條意見才算解決。寫給作者的報告也用同一標準。
+
 **V2.6 共用流程**先定範圍與證據，再讓專家從具體事實、推理和反例建立獨立解讀。經濟、工程、數學及詮釋研究採用各自適用的證據。現行全文評分由三位院長比較相關原始研究之後給出。 [工作順序](skills/research-kingdom/SKILL.md#order-of-work) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
 
 **回覆編輯與審稿人。** 開頭用一段謙和的文字感謝審閱與指引，逐點答覆再交代已核實的修改或理由及可查閱的位置。若只要求調整[開頭致謝](skills/research-kingdom/references/reviewer-responses.md#open-with-thanks)，保留原有答覆，只交付指定收件人和格式的文件。編輯信與審稿人回信分開計算。[回覆審稿意見](skills/research-kingdom/references/reviewer-responses.md)

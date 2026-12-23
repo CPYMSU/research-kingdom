@@ -26,6 +26,8 @@ The **V2.6 workflow** starts with scope and evidence, locks the relevant records
 
 **How a scholar reads the page.** Read page openings and paragraph leads together, then test that first impression against the full argument. A reader who sees a striking fact should be able to tell which decision or explanation turns on it. The [reading pass](skills/research-kingdom/references/reading-path.md) guides writing and review. The [delivery check](skills/research-kingdom/references/delivery-review.md) keeps missed functions and unresolved findings visible across drafts.
 
+**Every sentence on the page has to work.** A text cut to its length limit often keeps every fact and loses its reader. [Plan the space](skills/research-kingdom/references/sentence-check.md) first, remove whole points and finish the sentences that stay. The [sentence check](skills/research-kingdom/scripts/sentence_check.py) lists unexplained codes, comparisons without a baseline and runs of clipped sentences, and shows what each edit dropped. A finding closes only when someone who did not edit the text confirms that the problem is gone.
+
 ## Start a study before drafting
 
 Use [Research Protocol](skills/research-protocol/SKILL.md) for a new project or a replication. Choose the [general plan](skills/research-protocol/plans/general.md) or the [logic-map pilot](skills/research-protocol/plans/logic-map.md). Keep data and results in a private workspace. The first deliverable is an evidence report.

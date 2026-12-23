@@ -36,7 +36,7 @@ For each substantive point, answer the question first, give the change or reason
 - **Method or interpretation.** Give the requested comparison, the result and the qualification that changes its interpretation. Put the full table or derivation in an accessible source and cite it precisely. Explain the inference in the reply even when the table is elsewhere.
 - **Partial change or disagreement.** Identify the specific request, explain the evidence or constraint and state what the authors did instead. If offered alternatives, say which one was taken. A planned or unverified change stays open. Never invent an analysis, a locator or a claim of completion.
 
-Cut repeated literature reviews, method recitals, defensive verdicts and duplicate tables when they add nothing to the answer. Keep the reasoning needed to resolve the objection. Shorten the authors’ prose before compressing the layout. Choose the length from the issues and recipient's instructions.
+Cut repeated literature reviews, method recitals, defensive verdicts and duplicate tables when they add nothing to the answer. Keep the reasoning needed to resolve the objection. Shorten the authors’ prose before compressing the layout. Remove whole points and [finish every sentence that stays](sentence-check.md). Choose the length from the issues and recipient's instructions.
 
 ## Keep the evidence intact
 

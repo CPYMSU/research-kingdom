@@ -61,7 +61,8 @@ class DeliveryTests(unittest.TestCase):
         self.dump(name, dict(packet_id=packet["packet_id"],
                              answers=[dict(answer=f"Synthetic reading {n} addresses {q}",
                                            recoverable=True, **self.anchor(1))
-                                      for n, q in enumerate(packet["questions"])]))
+                                      for n, q in enumerate(packet["questions"])],
+                             **({"unclear": []} if "unclear" in packet else {})))
         row.update(reply=name, reply_sha256=records.file_hash(self.p / name), fresh=True,
                    packet_only=True, run_id=f"reader-{stage}-{self.counter}", comparison="Reconcile the seasonal timing.")
 
@@ -316,7 +317,7 @@ class DeliveryTests(unittest.TestCase):
         self.spec.update(reviews=["prior.txt"])
         r = self.review()
         a = self.fill(r)
-        a["decisions"]["D"].update(decision="refuted", evidence=self.anchor(6),
+        a["decisions"]["D"].update(decision="refuted", evidence=self.anchor(6), checked_by="coordinator",
                   support=dict(source="data.txt", line=1, quote="downstream farm has the earlier deadline"),
                   basis="The release log identifies the downstream crop as the earlier one.")
         self.assertEqual(r.seal(a)["delivery"], "SCOPED_ONLY")
@@ -348,7 +349,7 @@ class DeliveryTests(unittest.TestCase):
         del b["decisions"]["legacy"]
         with self.assertRaisesRegex(ValueError, "ledger"):
             r.verify(b)
-        a["decisions"]["legacy"].update(decision="refuted", evidence=self.anchor(6),
+        a["decisions"]["legacy"].update(decision="refuted", evidence=self.anchor(6), checked_by="coordinator",
                                          basis="The earlier deadline is explicit in the last line.")
         r.seal(a)
         self.save("note.txt", ["The farms have distinct deadlines.", "Revised evidence."])
@@ -366,7 +367,7 @@ class DeliveryTests(unittest.TestCase):
         r = self.review()
         a = self.fill(r)
         self.assertEqual(set(a["decisions"]), {"W"})
-        a["decisions"]["W"].update(decision="resolved", evidence=self.anchor(2))
+        a["decisions"]["W"].update(decision="resolved", evidence=self.anchor(2), checked_by="coordinator")
         with self.assertRaisesRegex(ValueError, "unchanged"):
             r.verify(a)
         self.lines[1] = "A late release preserves upstream options but can end the downstream crop."
@@ -374,7 +375,8 @@ class DeliveryTests(unittest.TestCase):
         self.spec.update(final="fixed.txt", artifact="fixed.txt")
         r = self.review()
         a = self.fill(r)
-        a["decisions"]["W"].update(decision="resolved", basis="Outside scope.", evidence=self.anchor(2))
+        a["decisions"]["W"].update(decision="resolved", basis="Outside scope.", evidence=self.anchor(2),
+                                    checked_by="coordinator")
         with self.assertRaisesRegex(ValueError, "Scope"):
             r.verify(a)
         a["decisions"]["W"].update(basis="The two farms' timing conflict is explicit in the revised line.")
@@ -386,6 +388,151 @@ class DeliveryTests(unittest.TestCase):
         self.save("new.txt", ["Historical draft edited."])
         with self.assertRaisesRegex(ValueError, "baseline"):
             self.review()
+
+    def test_an_edit_closes_nothing_until_someone_else_checks_it(self):
+        self.save("log.txt", ["[RK:W] Readers cannot tell what the release rule decides."])
+        self.spec.update(reviews=["log.txt"])
+        r = self.review()
+        a = self.fill(r)
+        r.seal(a)
+        self.lines[1] = "Rain falls in winter, so the date of each release decides which farm can plant."
+        self.save("fixed.txt", self.lines)
+        self.spec.update(source="new.txt", final="fixed.txt", artifact="fixed.txt", reviews=[],
+                         editor_runs=["second editor"], coordinator_run="coordinator2")
+        r = self.review()
+        a = self.fill(r)
+        a["decisions"]["W"].update(decision="resolved", evidence=self.anchor(2),
+                                    basis="The revised line says the release date decides who can plant.")
+        for run in ("", None, "Second Editor ", "writer"):  # 'writer' edited the first round
+            a["decisions"]["W"]["checked_by"] = run
+            with self.subTest(run=run), self.assertRaisesRegex(ValueError, "checked_by"):
+                r.verify(a)
+        a["decisions"]["W"]["checked_by"] = "checker"
+        self.assertEqual(r.verify(a)["delivery"], "SCOPED_ONLY")
+
+    def test_wording_only_the_author_can_change_stays_open_until_they_answer(self):
+        self.save("log.txt", ["[RK:A] The approved title hides which farm decides."])
+        self.save("author.txt", ["Keep the title as it is.", "Change the second line if you like."])
+        self.spec["reviews"] = ["log.txt"]
+        r = self.review()
+        a = self.fill(r)
+        row = a["decisions"]["A"]
+        row.update(decision="ask_author", owner="the author", basis="The title is approved wording.",
+                   next_step="Ask whether 'Senior farms and the timing of water' may replace the title.")
+        with self.assertRaisesRegex(ValueError, "exact line"):
+            r.verify(a)
+        row["evidence"] = self.anchor(1)
+        result = r.verify(a)
+        self.assertEqual((result["delivery"], set(result["open"])), ("CANDIDATE", {"A"}))
+        row.update(decision="kept_by_author", basis="The author read the proposed title and kept the original.")
+        with self.assertRaisesRegex(ValueError, "author's own words"):
+            r.verify(a)
+        row["support"] = dict(source="author.txt", line=1, quote="Keep the title as it is.")
+        self.assertEqual(r.seal(a)["delivery"], "SCOPED_ONLY")
+        self.save("author.txt", ["Keep the title as it is.", "Change nothing."])
+        with self.assertRaisesRegex(ValueError, "Changed evidence"):
+            dr.current(self.history, self.scope)
+
+    def test_flagged_sentences_are_repaired_explained_or_left_open(self):
+        self.lines[4] = "The test required six farms."
+        self.save("old.txt", self.lines)
+        self.save("new.txt", self.lines)
+        self.assertEqual(self.review().plan["sentences"], {}, "a scoped round covers changed paragraphs")
+        self.save("old.txt", [*self.lines[:4], "Six farms were needed.", self.lines[5]])
+        r = self.review()
+        a = self.fill(r)
+        key, = a["sentences"]
+        self.assertEqual(a["sentences"][key]["line"], 5)
+        for answer in ("", "已核對", "checked"):
+            a["sentences"][key]["reason"] = answer
+            with self.subTest(answer=answer), self.assertRaisesRegex(ValueError, "line 5"):
+                r.verify(a)
+        a["sentences"][key]["gaps"] = ["test"]
+        with self.assertRaisesRegex(ValueError, "open finding"):
+            r.verify(a)
+        a["new_findings"]["test"] = dict(impact="Readers cannot tell which test needed six farms.", **self.anchor(5))
+        a["decisions"]["test"] = dict(decision="open", owner="editor", basis="No earlier line mentions a test.",
+                                      next_step="Name the comparison that needs six farms.")
+        self.assertEqual(r.verify(a)["delivery"], "CANDIDATE")
+        del a["new_findings"]["test"], a["decisions"]["test"]
+        a["sentences"][key].update(gaps=[], reason="The table heading above this line names the storage test.")
+        self.assertEqual(r.seal(a)["delivery"], "SCOPED_ONLY")
+        self.spec.update(source="new.txt", version="2")
+        self.whole()
+        again = self.review().plan["sentences"][key]
+        self.assertIn("storage test", again["reason"], "an unchanged sentence keeps its explanation")
+
+    def test_sentences_the_independent_reader_could_not_use(self):
+        self.whole()
+        r = self.review()
+        self.assertIn("without asking the author", r.packets["whole"]["unclear"])
+        self.assertNotIn("unclear", r.packets["opening"])
+        a = self.fill(r)
+        row = a["readers"]["whole"]
+        reply = dr.read(self.p / row["reply"])
+
+        def answer(**changes):
+            data = {**reply, **changes}
+            self.dump(row["reply"], data)
+            row["reply_sha256"] = records.file_hash(self.p / row["reply"])
+
+        without = {k: v for k, v in reply.items() if k != "unclear"}
+        reply = without
+        answer()
+        with self.assertRaisesRegex(ValueError, "needs the list"):
+            r.verify(a)
+        crops = dict(self.anchor(3), missing="Whose crops, and what depends on them?")
+        answer(unclear=[crops])
+        with self.assertRaisesRegex(ValueError, "each of the 1 sentences"):
+            r.verify(a)
+        row["unclear"] = [dict(gaps=[], evidence=self.anchor(3))]
+        with self.assertRaisesRegex(ValueError, "supplies what was missing"):
+            r.verify(a)
+        row["unclear"][0]["evidence"] = self.anchor(4)  # this document does say it, one line later
+        self.assertEqual(r.verify(a)["delivery"], "FOR_CHAIR_REVIEW")
+        row["unclear"][0] = dict(gaps=["crops"], evidence={"line": None, "quote": ""})
+        with self.assertRaisesRegex(ValueError, "open finding IDs"):
+            r.verify(a)
+        a["new_findings"]["crops"] = dict(self.anchor(3), impact="A reader cannot tell whose crops are meant.")
+        a["decisions"]["crops"] = dict(dr.new_action(), decision="open", basis="The reader asked whose crops are meant.",
+                                       next_step="Name the farm in line 3.", owner="writer")
+        result = r.verify(a)
+        self.assertEqual((result["delivery"], list(result["open"])), ("CANDIDATE", ["crops"]))
+        answer(unclear=[dict(crops, quote="Which boats sail?")])
+        with self.assertRaisesRegex(ValueError, "quote missing"):
+            r.verify(a)
+
+    def test_known_terms_and_slides(self):
+        self.lines[4] = "Under PXR the senior farm can delay a release. Rain stops. Crops wait. Farms lose."
+        self.save("new.txt", self.lines)
+        kinds = lambda: sorted(k.partition(":")[0] for k in self.review().plan["sentences"])
+        self.assertEqual(kinds(), ["clipped-run", "undefined-code"])
+        self.spec["known_terms"] = ["PXR"]
+        self.assertEqual(kinds(), ["clipped-run"])
+        self.spec["kind"] = "presentation"
+        self.assertEqual(kinds(), [])
+        self.spec["known_terms"] = "PXR"
+        with self.assertRaisesRegex(ValueError, "known terms"):
+            self.review()
+
+    def test_what_an_edit_dropped_needs_an_answer(self):
+        self.save("old.txt", [*self.lines[:4],
+                  "Under priority rights the senior farm can delay a release longer than a junior farm because it draws first.",
+                  self.lines[5]])
+        r = self.review()
+        items = r.plan["comparisons"]["source"]["items"]
+        key, = [k for k in items if k.startswith("lost ")]
+        self.assertIn("comparator", key)
+        self.assertIn("link", key)
+        self.assertTrue(any("junior farm" in words for words in items[key]["words"]))
+        a = self.fill(r)
+        a["comparisons"]["source"]["items"][key]["basis"] = "ok"
+        with self.assertRaisesRegex(ValueError, "Missing basis"):
+            r.verify(a)
+        a["comparisons"]["source"]["items"][key].update(decision="stated-nearby", basis="Line 4 names the junior farm.")
+        r.verify(a)
+        self.save("old.txt", self.lines)
+        self.assertFalse(any(k.startswith("lost ") for k in self.review().plan["comparisons"]["source"]["items"]))
 
     def test_changed_sources_or_reader_reply_invalidate_handoff(self):
         r = self.review()

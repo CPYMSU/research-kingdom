@@ -4,6 +4,8 @@
 
 **Test the assembled work.** Apply the [academic function and delivery review](delivery-review.md) to current research artifacts, including unchanged text. Check relevance and problem before showing the aim. Reconcile findings from prior rounds even when outside the edit. A file match, language pass or authorization to write leaves delivery unassessed. A scoped check stays scoped. Use the corresponding checks within a read-only diagnosis without acquiring writing authority.
 
+**Say less, and say it completely.** Before writing to a length limit, [plan the space](sentence-check.md#plan-the-space-before-writing). Subtract fixed wording from the limit, and report only as many findings as fit into the rest at their natural length. Remove whole points and keep the words that make a sentence clear. After an edit, compare each new sentence with the old one. Run the [sentence check](sentence-check.md) on the final file.
+
 Before drafting or editing, pin the author’s claims and filter objections through the [author review](author-review.md). Before delivering any final prose, apply its two-way comparison and coverage check to the assembled version. Keep reviewer replies and model limitations separate from the manuscript. Unresolved changes to the author’s reasoning stay in a candidate. Apply the diagnostic only in read-only work.
 
 - **Collective interpretation, a revision plan or manuscript writing.** Use the [Scholarly Taste Committee](creative-committee.md) with the Chair, seven experts and Author Requirements Liaison. Record the isolated first reading before the joint handoff. The verifier checks the authorized new-file path when manuscript writing was requested.

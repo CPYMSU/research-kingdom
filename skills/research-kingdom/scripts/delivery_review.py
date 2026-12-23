@@ -12,10 +12,13 @@ import re
 import academic_records as records
 import author_review as coverage
 import reading_path
+import sentence_check
 
 
 SCHEMA = "research-kingdom/delivery/1"
 OPENING = ("TITLE", "RELEVANCE", "RESEARCH_PROBLEM")
+UNFINISHED = ("open", "deferred", "out_of_scope", "ask_author")
+CLOSED = ("resolved", "refuted", "kept_by_author")
 QUESTIONS = {
     "opening": [
         "What phenomenon is under study, and at what level?",
@@ -34,6 +37,9 @@ QUESTIONS = {
         "What can the reader now judge, and where does the argument leave a gap?",
     ],
 }
+UNCLEAR = ("List every sentence, heading, caption or note that you cannot use without asking the author. Give its line, quote it "
+           "and say what is missing, such as who acts, what a comparison is made with, what a number counts, what a code stands "
+           "for or how the sentence follows from the one before. Return an empty list only if you found none.")
 
 
 def require(condition, message):
@@ -223,18 +229,32 @@ def packet(stage, fields, lines, lock):
         require(not hidden.intersection(ids), "Separate opening units from the aim and later fields")
     else:
         ids = range(1, len(lines) + 1)
-    return {"packet_id": digest([lock, stage]), "questions": QUESTIONS[stage],
-            "text": [{"line": n, "text": lines[n-1]} for n in ids]}
+    result = {"packet_id": digest([lock, stage]), "questions": QUESTIONS[stage],
+              "text": [{"line": n, "text": lines[n-1]} for n in ids]}
+    if stage == "whole":
+        result["unclear"] = UNCLEAR
+    return result
 
 
 def new_action():
-    return {"decision": "", "basis": "", "next_step": "", "owner": "",
+    return {"decision": "", "basis": "", "next_step": "", "owner": "", "checked_by": "",
             "evidence": {"line": None, "quote": ""}}
 
 
-def comparison(source, final):
+def run_ids(names):
+    return {name.strip().casefold() for name in names}
+
+
+def comparison(source, final, losses=False):
     # A diagnostic needs to be able to record a lost claim without approving it.
     result = coverage.plan(source, final)
+    if losses:
+        # An edit can keep the claim and still drop what makes its sentence usable.
+        for pair in sentence_check.compare(*(coverage.inventory(path)[1] for path in (source, final))):
+            if pair["losses"]:
+                key = f"lost {', '.join(pair['losses'])} S{pair['old_unit']} F{pair['new_unit'] or '-'}"
+                result["items"][key] = {"allowed": ["stated-nearby", "not-needed"], "decision": "", "basis": "",
+                                        "words": pair["phrases"] + pair["undefined"] + pair["terms"]}
     for row in result["items"].values():
         row["allowed"].append("gap")
     return result
@@ -255,10 +275,11 @@ class Review:
         require(s["scope"] in ("scoped", "whole"), "Select scoped or whole")
         require(s["kind"] in records.ARTIFACT_KINDS, "Unknown artifact kind")
         prior = list(history(private_dir))
-        self.exposed = set()
+        self.exposed, self.editors = set(), run_ids(s["editor_runs"])
         for envelope in prior:
             past = envelope["record"]
             self.exposed.update(past.get("exposed", []))
+            self.editors.update(run_ids(past["spec"]["editor_runs"]))
             self.exposed.update(row["run_id"].strip().casefold()
                                 for row in past["report"]["readers"].values() if row.get("run_id"))
         last = prior[-1] if prior else {}
@@ -306,11 +327,11 @@ class Review:
             raise ValueError("Reconcile the rendered page map for whole paginated work")
         self.pins = pins
         self.issues, pins["reviews"] = register(s, self.folder, previous)
-        self.exposed.update(r.strip().casefold() for r in [s["coordinator_run"], *s["editor_runs"]])
+        self.exposed.update(run_ids([s["coordinator_run"], *s["editor_runs"]]))
         if self.initial:
             self.exposed.add(self.initial["reader"].strip().casefold())
-        self.lock = digest([SCHEMA, s, pins, self.parent, self.issues, prompts, QUESTIONS])
-        comparisons = {"source": comparison(paths["source"], paths["final"])}
+        self.lock = digest([SCHEMA, s, pins, self.parent, self.issues, prompts, QUESTIONS, UNCLEAR])
+        comparisons = {"source": comparison(paths["source"], paths["final"], losses=True)}
         if pins["baseline"] != pins["source"]:
             comparisons["baseline"] = comparison(paths["baseline"], paths["final"])
         self.packets = {}
@@ -324,11 +345,13 @@ class Review:
                              "answers": dict.fromkeys(prompts[key], ""),
                              "effect_on_argument": "", "verdict": "", "gaps": []} for key in fields},
             "readers": {stage: {"run_id": "", "fresh": False, "packet_only": False, "unavailable": "",
-                                "reply": "", "reply_sha256": "", "comparison": "", "gaps": []}
+                                "reply": "", "reply_sha256": "", "comparison": "", "gaps": [],
+                                **({"unclear": []} if stage == "whole" else {})}
                         for stage in self.packets},
             "decisions": {key: new_action() for key in self.issues},
             "unmarked": unmarked_reports(pins["reviews"], self.issues, self.folder),
             "new_findings": {},
+            "sentences": self.sentences(coverage.inventory(paths["source"])[1]),
             "pages": {p: {"leads": {str(n): "" for n in reading_path.prose_lines(units)},
                           "after_reading": "", "gaps": []}
                       for p, units in self.skims.items() if reading_path.prose_lines(units)},
@@ -345,6 +368,17 @@ class Review:
                 "payoff": {"line": None, "quote": ""},
                 "disciplinary_relationship": "", "what_the_work_adds": "",
                 "editorial_choice": "", "gaps": []}
+
+    def sentences(self, before):
+        """List the sentences to repair or explain. A scoped round covers the paragraphs it changed."""
+        known = self.spec.get("known_terms", [])
+        require(isinstance(known, list) and all(records.has_text(term) for term in known), "List known terms")
+        answered = self.previous.get("report", {}).get("sentences", {})
+        return {item["id"]: {"line": item["unit"], "quote": item["quote"], "look_at": item["detail"],
+                             "reason": answered.get(item["id"], {}).get("reason", ""), "gaps": []}
+                for item in sentence_check.scan(self.lines, known)
+                if (self.spec["scope"] == "whole" or self.lines[item["unit"] - 1] not in before)
+                and not (self.spec["kind"] == "presentation" and item["kind"] == "clipped-run")}
 
     def craft(self, row, gaps):
         exact_keys(row, self.plan["craft"], "Reading and writing judgment")
@@ -398,14 +432,22 @@ class Review:
             row = mapping(choices[key], key)
             status = row["decision"]
             text(row["basis"], key)
-            if status in ("open", "deferred", "out_of_scope"):
+            if status in UNFINISHED:
                 text(row["owner"], key)
                 text(row["next_step"], key)
+                if status == "ask_author":  # show the author the sentence as it now stands
+                    anchor(self.lines, row["evidence"], key)
                 open_items[key] = issue
             else:
-                require(status in ("resolved", "refuted"), f"Unresolved decision: {key}")
+                require(status in CLOSED, f"Unresolved decision: {key}")
                 require(key not in added, f"Recheck new gap {key} on the corrected version")
                 anchor(self.lines, row["evidence"], key)
+                if status == "kept_by_author":
+                    require("support" in row, f"Cite the author's own words for keeping {key}")
+                else:
+                    checker = row.get("checked_by")
+                    require(records.has_text(checker) and not run_ids([checker]) & self.editors,
+                            f"Name in checked_by a reader who edited no version of the text before closing {key}")
                 if "support" in row:
                     evidence_files[key] = cited_file(self.folder, row["support"], key)
                 if key in self.previous.get("open", {}) and status == "resolved":
@@ -451,8 +493,26 @@ class Review:
                     require(row["gaps"], f"Unreported gap from {stage} reader")
                 if answer["recoverable"] or answer.get("line") is not None or answer.get("quote"):
                     anchor(self.lines, answer, stage, allowed)
+            if stage == "whole":
+                self.unclear(result.get("unclear"), row.get("unclear"), gaps)
             pending.pop(stage, None)
         return pending
+
+    def unclear(self, listed, answers, gaps):
+        """Route each sentence the independent reader could not use."""
+        require(isinstance(listed, list), "The reader's reply needs the list `unclear`, even when it is empty")
+        require(isinstance(answers, list) and len(answers) == len(listed),
+                f"Answer in `unclear` each of the {len(listed)} sentences the reader could not use")
+        for item, answer in zip(listed, answers):
+            anchor(self.lines, mapping(item, "Unclear sentence"), "Unclear sentence")
+            text(item["missing"], "What the reader was missing")
+            label = f"Unclear sentence at line {item['line']}"
+            gaps(mapping(answer, label), label)
+            if not answer["gaps"]:
+                shown = mapping(answer.get("evidence"), label)
+                anchor(self.lines, shown, label)
+                require(coverage.normal(shown["quote"]) != coverage.normal(item["quote"]),
+                        f"{label}: link an open finding or quote where this document supplies what was missing")
 
     def verify(self, report):
         exact_keys(report, self.plan, "Review")
@@ -467,6 +527,13 @@ class Review:
             links = row["gaps"]
             require(isinstance(links, list) and all(isinstance(k, str) and k in outstanding for k in links),
                     f"Link {label} to open finding IDs")
+
+        exact_keys(report["sentences"], self.plan["sentences"], "Sentences")
+        for key, row in report["sentences"].items():
+            gaps(row, key)
+            line = self.plan["sentences"][key]["line"]
+            require(row["gaps"] or coverage.specific(row.get("reason")),
+                    f"Repair the sentence at line {line}, link it to an open finding or say why a reader can use it: {key}")
 
         for group in report["comparisons"].values():
             for item, row in group["items"].items():
@@ -569,7 +636,7 @@ def current(directory, spec_path):
 def template():
     return {
         "work_id": "", "artifact_id": "", "kind": "autoreferat", "version": "",
-        "scope": "whole", "assignment": "", "coordinator_run": "", "editor_runs": [],
+        "scope": "whole", "assignment": "", "coordinator_run": "", "editor_runs": [], "known_terms": [],
         "baseline": "", "source": "", "final": "", "artifact": "",
         "layout": "", "render": "", "impressions": "", "index": "",
         "reviews": [], "findings": {}, "fields": {k: [] for k in standard_questions()}, "excluded": {},

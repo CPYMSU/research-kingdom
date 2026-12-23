@@ -4,7 +4,7 @@ description: Evaluate evidence and arguments in research, trace the support for 
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "2.6.0"
+  version: "2.7.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -20,6 +20,8 @@ metadata:
 
 **Before any internal manuscript clearance**, use the [strict six-question review](references/readiness.md). Every assigned reviewer must independently give Yes or Can be improved on all six questions with located evidence. One Must be improved, a missing judgment or an unsupported necessary inference prevents clearance. No averaging. Preserve other scientific holds. A scoped comment or score alone cannot grant passage.
 
+**Every delivered sentence has to work for a reader who has only that document.** Leave a point out rather than clip a sentence. Under a length limit, plan the space first. Compare each change with what it replaced. A finding closes when someone who did not edit the text confirms that the problem is gone. Reports to the author meet the same standard. Use the [sentence check](references/sentence-check.md).
+
 ## Choose the mode
 
 For a combined request use the relevant routes in task order. A request about a sentence, a greeting or one result stays scoped. Read a large guide by heading when a single operation is sufficient. `python scripts/guide.py route reply` lists the files for that route. `python scripts/guide.py read reviewer-responses.md` returns bounded text with a continuation command. Follow it through the applicable instructions. Resume after interruption from the last verified part or reopen a changed source. Do not load the entire library.
@@ -27,10 +29,10 @@ For a combined request use the relevant routes in task order. A request about a 
 - `claim` What are we establishing, how many supporting steps, which experiments matter? Use [claim support](references/claim-support.md). For the complete core proposition use the [seven moves](references/core-proposition-record.md#seven-sentence-core-proposition). The number of evidentiary steps follows the argument.
 - `reply` 回覆審稿人或編輯. Use the actual [reports and checked draft](references/reviewer-responses.md). Give courteous thanks and answer each recipient directly. Preserve all other text for opening-only work.
 - `revision` External comments or minimal changes. Bind the [revision decisions and four questions](references/revision-opinions.md#check-each-highlight). Check [earlier decisions across versions](references/revision-scope.md) when an analysis might reappear or disappear. Also use `writing` for composition and `reply` for letters. When available, use [surgical-revision](https://github.com/CPYMSU/research-kingdom/tree/main/skills/surgical-revision) for minimal Word edits.
-- `writing` Joint interpretation, revision plans or authorized writing. Use the [Chair, seven experts and liaison](references/writing-work.md). Keep the confirmed brief separate from the proposition. Save edits in a new file. Use authorial **we** in English manuscripts. Check the [assembled work](references/delivery-review.md).
+- `writing` Joint interpretation, revision plans or authorized writing. Use the [Chair, seven experts and liaison](references/writing-work.md). Keep the confirmed brief separate from the proposition. Save edits in a new file. Use authorial **we** in English manuscripts. Check [every sentence](references/sentence-check.md) and the [assembled work](references/delivery-review.md).
 - `readiness` 逐人六項審核. Lock the roster, claim maps, rendering and evidence for the [six decisions](references/readiness.md). Check every cell on the exact version and recheck after changes.
 - `assessment` 評估論文. Default to read-only [assessment](references/assessment-work.md) by [three independent institutes](references/three-institutes.md) on one locked source. Use the [economics capacity rules](references/comprehensive-research-score.md) for full economics scores and [governance](references/governance.md) for portfolios. Use [scoped assignments](references/agent-reviews.md) for a named section, institute or unscored question.
-- `language` Readability, argument or closeout. Inspect [openings](references/reading-path.md) and use the [paragraph pass](references/paragraph-review.md) and [L/Q/W guidance](references/language.md). Give locations, reader consequences and minimal repairs. Omit separate L01 and L07 scores. Apply L04 to the paragraph in context and Q-T2 only to material ambiguity. Keep historical scoring separate.
+- `language` Readability, argument or closeout. Inspect [openings](references/reading-path.md) and use the [paragraph pass](references/paragraph-review.md), [sentence check](references/sentence-check.md) and [L/Q/W guidance](references/language.md). Give locations, reader consequences and minimal repairs. Omit separate L01 and L07 scores. Apply L04 to the paragraph in context and Q-T2 only to material ambiguity. Keep historical scoring separate.
 - `english` Full English quality audit or full English submission preparation. Use [ELQA](references/english-language-quality.md) with A07 for the inventory, offline scan, contextual adjudication and score. Audit the final version again. Keep coverage and language findings separate from scientific scores.
 - `fields` Aim, object, subject, tasks, hypotheses, results or novelty. Check [academic records](references/academic-records.md) and the [relevant standards](references/academic-fields/INDEX.md). For a candidate field use the introduction specialist for aims and tasks or the data specialist for empirical results. For disciplinary calibration use [field profiles](references/discipline-calibration.md).
 - `journal` Target-journal fit or simulated screening. Use [JOM](references/journal-submission-strategy.md) with the journal specialist and review [referee objections](references/referee-objections.md). Verify official rules and fit, then test an authorized new version with fresh screening. Keep venue input out of independent scoring.
