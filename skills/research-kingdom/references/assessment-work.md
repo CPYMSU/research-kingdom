@@ -6,6 +6,8 @@ The [three institutes](three-institutes.md) answer distinct questions. The Insti
 
 **Assign and verify.** Use the host's native delegation as described in the [three-institute workflow](three-institutes.md#record-and-verify-a-run). Start each lead in a fresh manuscript-only context. Preserve the actual inputs, host run and first reply. Seal the handoff of the original specialist readings, evidence and proposition status to the same lead. Record actual execution separately from the academic score and scientific status.
 
+After independent readings, [trace the explanation](mechanism.md) each version actually gives. Check the comparison, the intermediate response and the conditions behind the final judgment. Retain competing accounts and the evidence that distinguishes them.
+
 - **Complete-paper evaluation (評估論文、審稿、打分).** Default to read-only [Three-Institute Review](three-institutes.md), with Scholarly Interpretation for the Taste Institute. Lock the [comparison basis](score-comparability.md). Each lead compares the original specialist readings and primary studies before giving a holistic judgment or NE. Show the three available judgments, scope, execution, scientific state and any eligible mean. Reserve a separate peer score for an explicit request.
 
 - **Explicitly scoped review.** Use the read-only [Agent review profiles](agent-reviews.md) when the author specifies a section, question, single institute or an assessment without scores. Current specialists give independent interpretations. A requested institute score belongs to its lead. Replay pinned weighted reviews with their own recorded rules.

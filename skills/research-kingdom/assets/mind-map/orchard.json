@@ -1,0 +1,138 @@
+{
+  "mind_map": {
+    "language": "en",
+    "source": "Irrigation choices · Fictional orchard study, teaching example",
+    "branches": [
+      {
+        "title": "Water per hectare",
+        "claims": [
+          "meter",
+          "use"
+        ],
+        "bridge": {
+          "to": "land",
+          "reason": "A saving on the original plot changes the return to farming another hectare."
+        }
+      },
+      {
+        "title": "Total withdrawals",
+        "claims": [
+          "land",
+          "demand"
+        ]
+      }
+    ],
+    "lead": "A farmer who spends less on pumping can afford to irrigate more land. Both choices affect the same meter."
+  },
+  "root": "decision",
+  "claims": [
+    {
+      "id": "decision",
+      "question": "When will more efficient irrigation reduce total water withdrawals?",
+      "kind": "inference",
+      "text": "Lower pumping costs can bring new land into production. The farm withdraws less water only if this expansion stays below the point that offsets the saving per hectare.",
+      "status": "conditional",
+      "requires": [
+        [
+          "demand"
+        ]
+      ],
+      "reason": "Seasonal withdrawals equal irrigated area times average withdrawals per irrigated hectare.",
+      "challenge": "A farm meter records withdrawals. To judge net basin savings we also need to know how much water returns downstream.",
+      "evidence": [
+        {
+          "family": "Water balance",
+          "locator": "Identity 1"
+        }
+      ],
+      "assumption": "The farmer can choose how much land to irrigate."
+    },
+    {
+      "id": "meter",
+      "kind": "observation",
+      "question": "What changed on the original plot?",
+      "text": "The meter recorded less water per hectare on the plot with drip lines.",
+      "status": "supported",
+      "reason": "The comparison holds the crop, weather and plot size fixed in a paired trial.",
+      "evidence": [
+        {
+          "family": "Trial ledger",
+          "locator": "Table 1, paired plots"
+        }
+      ]
+    },
+    {
+      "id": "use",
+      "kind": "mechanism",
+      "question": "Why can a given plot use less water?",
+      "text": "Delivering the same water to the roots requires smaller withdrawals per hectare.",
+      "status": "conditional",
+      "assumption": "The farmer maintains the same target moisture on each irrigated hectare.",
+      "mechanism": {
+        "comparison": "The same trees irrigated by open channels.",
+        "change": "Drip lines reduce evaporation before the water reaches the trees.",
+        "response": "The farmer can run the pump for fewer hours at its usual flow."
+      },
+      "reason": "Less water is lost per litre delivered to the roots.",
+      "requires": [
+        [
+          "meter"
+        ]
+      ],
+      "challenge": "The plot comparison holds land use fixed. The owner can make a different choice next season.",
+      "evidence": [
+        {
+          "family": "Agronomic model",
+          "locator": "Section 2, delivery losses"
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "kind": "mechanism",
+      "question": "Why might the irrigated area grow?",
+      "text": "A lower pumping bill can make it profitable to irrigate a second plot.",
+      "status": "conditional",
+      "assumption": "The farmer has an unused plot and can draw additional water.",
+      "mechanism": {
+        "comparison": "Leaving the second plot dry.",
+        "change": "Less pumping per hectare lowers the cost of growing fruit.",
+        "response": "The farmer irrigates the second plot if its added receipts exceed the added costs."
+      },
+      "reason": "Profits on the additional land depend on its yield and the cost of installing new lines.",
+      "evidence": [
+        {
+          "family": "Farm budget",
+          "locator": "Section 3, land choice"
+        }
+      ],
+      "challenge": "A water quota can prevent expansion even when a second plot would pay.",
+      "requires": [
+        [
+          "use"
+        ]
+      ]
+    },
+    {
+      "id": "demand",
+      "kind": "scenario",
+      "question": "How large an expansion offsets the saving?",
+      "text": "Using one fifth less water per hectare on one quarter more land leaves total withdrawals unchanged.",
+      "status": "conditional",
+      "requires": [
+        [
+          "land"
+        ]
+      ],
+      "assumption": "Both plots achieve the same saving relative to the original per-hectare rate.",
+      "reason": "The area factor of 1.25 exactly offsets the water factor of 0.80.",
+      "challenge": "A larger expansion raises withdrawals at that rate. The experiment covers only the original plot.",
+      "evidence": [
+        {
+          "family": "Farm budget",
+          "locator": "Illustration 1"
+        }
+      ]
+    }
+  ]
+}

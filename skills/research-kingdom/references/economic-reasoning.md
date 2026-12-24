@@ -20,6 +20,8 @@ Four contrasts can expose a mechanism. In the **same setting, different choices*
 
 ## Develop one argument across roles
 
+After independent readings, [trace each mechanism](mechanism.md) from the problem to the final judgment. Where the argument branches, show how different decisions bear on the same question in a [private mind map](mind-map.md).
+
 In the joint reading, the theory specialist traces the actors' decisions and competing mechanisms. The model specialist checks which comparisons and responses follow from the stated assumptions, including equilibrium feedback where the model provides it. The data specialist checks who and what is observed, which mechanisms the measurements can distinguish, and which counterevidence changes the judgment. The conclusion specialist explains what follows for decisions and for other affected actors. The core proposition specialist locates the strongest further inference. The introduction and abstract specialists test whether a reader can understand the problem and follow that inference. The Chair adjudicates what the combined reasoning establishes and preserves consequential disagreement.
 
 Distinguish a measured finding, a deduction under named model conditions and an untested explanation. Observed actions can be consistent with several beliefs or constraints. Attribute a subjective motive or perception as a finding only when the evidence supports that attribution. Use an illustrative comparison to explain a possible mechanism and identify it as such. Preserve original test designations, contrary evidence and unresolved alternatives. Additional research is warranted for a consequential unresolved inference when it is separately in scope.

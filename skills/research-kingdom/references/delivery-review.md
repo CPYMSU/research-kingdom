@@ -4,6 +4,8 @@ For an internal manuscript clearance decision, also apply the [strict six-questi
 
 A statement can be true, unchanged, clear in two languages and still fail to do the work of its heading. The Chair owns the assembled work. The scoped reviewer or editor owns only the requested passage and affected joins. Use the checks below for current manuscript, dissertation, autoreferat and presentation work. Preserve the recorded workflow for historical replay. This process supplies no new score or writing authority.
 
+For an explanatory aim, compare the [mechanism](mechanism.md) a reader can reconstruct from the opening and conclusion with the one developed in the work. Follow the same comparison through any companion documents. When the result or its conditions change, update the private map and recheck the affected branches.
+
 ## What to look for
 
 Read the [standards](academic-fields/INDEX.md) for the functions actually performed by the text, including implicit functions. Use every applicable review question. Record the actual passage, what the reader can infer, and which judgment would change if it failed. Identify the exact lost connection, including in unchanged or locally fluent passages.

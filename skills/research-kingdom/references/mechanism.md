@@ -1,0 +1,32 @@
+# What explains the result?
+
+If the aim asks *how* or *why*, the explanation belongs at the centre of the work. A pattern, a surprising consequence and a recommendation do different jobs. For a question about the mechanism, name the change, who or what responds, why, and how that response produces the outcome. Use the author's language. If asked where the argument appears, check the actual version in reading order and cite the pages or slides. Distinguish explicit text from your synthesis. A short question can have a short answer.
+
+## Start from the research problem
+
+1. Read the title, problem, aim and conclusion in the assigned source. What needs explaining, for whom, compared with what and over what period? Find the sentence that promises an explanation. If the work promises several, identify their common question and preserve the distinct answers. Keep manuscript-only readings independent. Compare records, slides and other readers' maps **after** those readings are retained.
+2. Follow the explanation **forward**. In economics, identify the change in costs, information, constraints or feasible options, the alternatives each actor compares, the resulting choice, its effect on others and the outcome at the scale in the aim. Give the step from a person's decision to the aggregate. If a stock, commitment or institution carries one period into the next, explain how. Use the [economic questions](economic-reasoning.md) selectively.
+3. Work **backwards** from each conclusion. Locate the [support](claim-support.md) for each consequential link. Which step follows from a model, which was measured, and which is a proposed explanation or scenario? A result can support an outcome while leaving its cause open. Keep negative tests, timing, units and counterexamples where they alter the answer. Preserve parallel mechanisms, competing accounts and feedback over time. One question can have several answers.
+4. Hold the headline observation fixed and change a premise. What choice, prediction or decision would differ? Locate the comparison that distinguishes the accounts. If the evidence cannot choose between them, state what each implies under its own conditions. Never invent a reversal, motive, link or causal finding to finish a diagram.
+
+For a descriptive paper, explain what the comparison measures. For a proof, follow the decisive deduction. For interpretive work, explain how the sources discriminate between readings. Use the work's own form of reasoning. A descriptive aim or an identified effect can stand without a causal mechanism.
+
+## Carry the explanation through the paper
+
+For a multi-part explanation, use a private [mind map](mind-map.md) as the common working record after independent readings. Reuse stable claim IDs and source locations. Keep the author's approved text, the reader's interpretation and any replacement candidate separate. A map gives no authority to edit or to change the core proposition.
+
+| Passage | What the reader needs to learn |
+| --- | --- |
+| Opening, aim and question | Which outcome calls for explanation and which difference could explain it? |
+| Task and hypothesis | Which missing link does this task address? What would differ under a rival account? |
+| Theory, data and results | Why should the response follow, and which link does the comparison actually test? |
+| Novelty and defence | What can the reader now explain that the previous account could not distinguish? |
+| Synthesis and conclusion | How do the separate answers resolve the opening problem? Under which conditions does the decision change? |
+
+Read the opening sentences and final inference of each part in sequence. If a chapter could disappear without changing the explanation, locate its missing contribution or its proper supporting role. Across a paper, formal summary and slides, match actor, comparator, direction, period, outcome and strength of evidence by meaning. A change from a **share** to a **count**, or from a conditional result to an observed effect, needs its own support. Report the first broken link, its location and the judgment it changes. Under a length limit drop a secondary point before cutting its subject, comparison or condition.
+
+For the [full seven moves](core-proposition-record.md#seven-sentence-core-proposition), let the opening name the explanatory idea, the finding supply its decisive comparison, the fifth sentence explain how it works, the sixth vary a consequential condition and the last return to the opening question. The mechanism should be recognisable even when readers skim the opening and conclusion. Preserve exact approved wording when quoted.
+
+## Fictional example
+
+More people passing through a station gate may reflect a shorter connection that attracts new travellers, or a transfer rule that makes existing travellers pass twice. The gate counts entries. A comparison of distinct travellers over the same period can distinguish those accounts. Capacity planning at the gate uses entries, while an estimate of the population served needs distinct travellers. The same observation informs two decisions differently.

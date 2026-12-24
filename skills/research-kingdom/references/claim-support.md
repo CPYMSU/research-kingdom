@@ -8,6 +8,8 @@ Write the narrowest useful conclusion in one sentence. Name the object, unit, co
 
 Work backwards. Ask **what would have to be true for this sentence to follow?** For each premise, record its locator, evidence or assumption, why it supports the next step, the strongest credible alternative and what would distinguish them. Continue only until every branch ends in checked observations, a derivation, an explicit maintained assumption, or a named gap. Count the longest chain of necessary inferences along a sufficient route. Count parallel prerequisites separately. A shared premise is checked once. Extra estimates on the same observations are dependent checks.
 
+For a [mechanism](mechanism.md), trace events and decisions forward as well. A premise can support an explanation without causing the event. Use separate links for these purposes in a [mind map](mind-map.md).
+
 ## How much evidence is enough?
 
 There is no fixed number of layers or regressions. A table lookup may require no intermediate inference. A conditional result needs the assumptions and the steps connecting them to the conclusion. For empirical arguments, test these common transitions where applicable.

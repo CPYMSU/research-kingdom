@@ -4,6 +4,8 @@ Use each field to answer its own scholarly question. Consult the current work's 
 
 Begin with the declared discipline, contribution type, form of evidence and status of any applicable [discipline profile](../discipline-profiles.md). The examples follow one fictional procurement study and illustrate other methods where what counts as support changes. A discipline may use different formal labels or omit a heading. Mark a field inapplicable where its scholarly or formal function does not arise, and use the applicable institutional template for a dissertation, autoreferat or presentation.
 
+For explanatory work, [follow the mechanism](../mechanism.md) across the fields. Check how each task answers part of the aim and how the findings together change the final judgment.
+
 | Standard | Field | Academic function |
 | --- | --- | --- |
 | [Research Title](01_TITLE.md) | 研究題目 | Set the reader's expectation of the phenomenon, question and scope the work actually addresses. |

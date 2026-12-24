@@ -1,10 +1,10 @@
 ---
 name: research-kingdom
-description: Evaluate research, trace claims to evidence, plan or verify revisions, analyse public peer review, reply to reviewers and assess journal fit. Use for articles, theses, presentations and portfolios.
+description: Evaluate research, explain mechanisms, build mind maps, trace claims to evidence, plan or verify revisions, analyse public peer review, reply to reviewers and assess journal fit. Use for articles, theses, presentations and portfolios.
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "2.8.0"
+  version: "2.9.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -13,7 +13,7 @@ metadata:
 ## Order of work
 
 1. Identify the requested deliverable, discipline, audience and version. Lock the relevant inputs. Distinguish a read-only question from an authorized edit. Keep private material in the authorized workspace. Editing, new research, sending and publication have separate authority.
-2. State the exact claim under review and trace its necessary premises to the evidence. Ask what would change the conclusion. Preserve uncertainty, counterexamples, excluded cases and inconclusive results. Separate a measured association, an explanation and an intervention. Use the [support check](references/claim-support.md) when this distinction affects the work.
+2. For explanatory work, follow the [mechanism](references/mechanism.md) from the aim through the argument to the conclusion. Trace the [claim and premises](references/claim-support.md) back to evidence. Ask what could change the answer. Preserve uncertainty, counterexamples, excluded cases and inconclusive results. Distinguish observation, explanation and intervention.
 3. Preserve the original research classification and comparison basis. Record the [proposition](references/core-proposition-record.md) as approved, candidate or absent. Review the actual work even without approval. Only the author can activate exact initial or replacement wording. Settle the abstract before rewriting the body around it. Keep a new proposal separate from the current claim.
 4. Use only the matching route below and the specific records it calls for. With independent reviewers, protect manuscript-only first readings before sharing expected answers or other opinions. See [assignments](references/agent-handoff.md). Apply the relevant [authority rules](references/review-rules.md) and preserve pinned historical reviews under their original versions and scope.
 5. State what was checked, where it appears and which inference it changes. Verify the assembled version, including retained evidence and affected joins. Keep scientific support, approval and delivery status separate. Avoid defensive prose.
@@ -24,9 +24,11 @@ metadata:
 
 ## Choose the mode
 
-Combine routes in task order. Keep a sentence, greeting or single result scoped. Use `python scripts/guide.py route reply` to list files and `python scripts/guide.py read reviewer-responses.md` for bounded text. Follow the continuation through the relevant instructions. Resume from the last verified part or reopen changed sources. For a contested claim or a repeated objection, see [reviewer-acceptance](https://github.com/CPYMSU/research-kingdom/tree/main/skills/reviewer-acceptance).
+Combine routes in task order. Keep small requests scoped. Use `python scripts/guide.py route reply` to list files and `python scripts/guide.py read reviewer-responses.md` for bounded text. Follow continuations. Resume from the last verified part or reopen changed sources. For a contested claim or a repeated objection, see [reviewer-acceptance](https://github.com/CPYMSU/research-kingdom/tree/main/skills/reviewer-acceptance).
 
-- `claim` What are we establishing, how many supporting steps, which experiments matter? Use [claim support](references/claim-support.md). For the complete core proposition use the [seven moves](references/core-proposition-record.md#seven-sentence-core-proposition). The number of evidentiary steps follows the argument.
+- `claim` Trace [premises and evidence](references/claim-support.md). Explain the full core proposition in [seven moves](references/core-proposition-record.md#seven-sentence-core-proposition) with the [reasoning](references/mechanism.md) that connects them.
+- `mechanism` 機制與全文主線. [Explain why](references/mechanism.md) the outcome follows and when it changes.
+- `mind-map` 思維導圖 / 思维导图. [Map the argument](references/mechanism.md) and [render a private, editable map](references/mind-map.md).
 - `public-reviews` 公開審稿與多輪修回. [Trace a review history](references/public-peer-review.md) through replies, later decisions and the paper. Transfer only applicable checks.
 - `reply` 回覆審稿人或編輯. Use the actual [reports and checked draft](references/reviewer-responses.md). Give courteous thanks and answer each recipient directly. Preserve all other text for opening-only work.
 - `revision` External comments or minimal changes. Bind the [revision decisions and four questions](references/revision-opinions.md#check-each-highlight). Check [earlier decisions across versions](references/revision-scope.md) when an analysis might reappear or disappear. Also use `writing` for composition and `reply` for letters. When available, use [surgical-revision](https://github.com/CPYMSU/research-kingdom/tree/main/skills/surgical-revision) for minimal Word edits.

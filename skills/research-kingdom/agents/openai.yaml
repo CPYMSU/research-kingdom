@@ -1,4 +1,4 @@
 interface:
   display_name: "Research Kingdom"
-  short_description: "Review research, revise papers and reply to peer reviewers"
-  default_prompt: "Use $research-kingdom to review my manuscript, report separate AQS and CRS-V1.0 for full economics assessments, check statement validity and argumentation, audit English with ELQA when requested, and assess its readiness for submission. For a requested response to existing reviews, answer each point and cite verified changes. For a requested journal strategy, check the venue’s requirements and recent articles."
+  short_description: "Explain mechanisms, map research arguments and review papers"
+  default_prompt: "Use $research-kingdom to trace my paper’s explanation, build a mind map when requested, review my manuscript, report separate AQS and CRS-V1.0 for full economics assessments, check statement validity and argumentation, audit English with ELQA when requested, and assess its readiness for submission. For a requested response to existing reviews, answer each point and cite verified changes. For a requested journal strategy, check the venue’s requirements and recent articles."

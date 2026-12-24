@@ -19,6 +19,8 @@ Apply this screen before reporting that a current manuscript has passed internal
 | D5 | Are the conclusions supported by the results? | Test the strongest claim in the title, abstract, body and implications against its necessary premises. Locate a plausible counterexample, the unresolved step and the strongest warranted conclusion. |
 | D6 | Are all figures and tables clear and well-presented? | Inspect each rendered item at reading size, including panels, graphical abstract and in-scope supplements. Check labels, scales, denominators, units, legends, notes, precision, accessibility and agreement with the text. |
 
+For an explanatory claim, check the [mechanism](mechanism.md) in D2, D4 and D5. Locate the step from a finding to its proposed explanation and test whether the conclusion keeps its conditions. Include a delivered mind map in D6 when in scope. Retain the same six decisions and historical replay rules.
+
 ## Decision rule
 
 For each cell give a specific locator, finding and consequence, the adverse check actually performed and the smallest repair or feature to preserve. Distinguish a limited refinement from a defect a reader cannot resolve.
