@@ -4,7 +4,7 @@ description: Evaluate research, explain mechanisms, draw Mermaid mind maps, trac
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "2.10.0"
+  version: "3.0.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
