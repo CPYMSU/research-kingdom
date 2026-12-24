@@ -24,6 +24,8 @@ The **V2.6 workflow** starts with scope and evidence, locks the relevant records
 
 **When a reviewer returns to a point.** [Reviewer acceptance](skills/reviewer-acceptance/SKILL.md) separates the editor's requirement from suggested remedies and tracks each open question. Check the evidence behind the claim, [compare a reply to specific table cells](skills/reviewer-acceptance/references/claim-and-evidence.md#check-the-cited-cell) and decide what to concede, qualify, show or decline. [Surgical revision](skills/surgical-revision/SKILL.md) applies authorized edits in Word.
 
+**Is a surprising pattern real?** [Research exploration](skills/research-exploration/SKILL.md) searches data before the question is fixed. Each line of the search writes down a mechanism and a rule for giving it up, then computes, records every attempt and tries to explain its own findings away. Two scripts keep the record and look for common artefacts. The [fictional harbours](skills/research-exploration/references/worked-example.md) begin with four striking patterns and end with one.
+
 **Target-journal submission strategy (JOM-V1.0).** Name a journal and article type to obtain a dated journal profile, separate fit diagnosis, audience-oriented revision advice and fresh simulated editorial screening. JFS-V1.0 measures fit, not scientific rank or acceptance probability; author approvals and evidence remain binding. [Submission strategy](skills/research-kingdom/references/journal-submission-strategy.md)
 
 **English language quality (ELQA-V1.0).** A07 combines an offline rule candidate scan with actual contextual language-model review. A deterministic Python calculator validates sentence coverage and confirmed error records, then computes grammar (35%), readability (30%), mechanics/style (20%) and vocabulary (15%) scores. Serious errors and meaning checks stay separate; the provisional internal target is 95, not a publisher-equivalent score. [English quality protocol](skills/research-kingdom/references/english-language-quality.md)
@@ -36,9 +38,12 @@ The **V2.6 workflow** starts with scope and evidence, locks the relevant records
 
 ## Start a study before drafting
 
+While the question is still open, start with [Research Exploration](skills/research-exploration/SKILL.md). It returns a ranked short list and the test that each candidate still has to pass.
+
 Use [Research Protocol](skills/research-protocol/SKILL.md) for a new project or a replication. Choose the [general plan](skills/research-protocol/plans/general.md) or the [logic-map pilot](skills/research-protocol/plans/logic-map.md). Keep data and results in a private workspace. The first deliverable is an evidence report.
 
 ```sh
+npx skills add CPYMSU/research-kingdom --skill research-exploration --agent codex
 npx skills add CPYMSU/research-kingdom --skill research-protocol --agent codex
 ```
 
@@ -103,6 +108,7 @@ What is one claim your field sees too often, and what evidence would settle it? 
 
 | Research task | What to provide | What you get |
 | --- | --- | --- |
+| Search data for a research topic | Tables, a description of their columns and what is already known | A ranked short list, a record of every attempt and the test each candidate still has to pass |
 | Peer-review a manuscript or assess thesis defense readiness | Draft with figures and tables, plus the abstract or slides when relevant | An independently reconstructed contribution, evidence locations, material weaknesses and readiness findings |
 | Compare all three institutes' judgments | One locked draft and available evidence, with proposition status recorded | Three lead-owned scores and reports, the available equal-weight average, and material disagreements |
 | Review academic language and statement validity | An exact manuscript version and its core proposition | Located issues and their concrete effects on the reader |

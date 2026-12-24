@@ -15,8 +15,14 @@ FILES = {
 }
 
 
+def in_checkout(work):
+    # A linked worktree has a .git file and a repository has .git/HEAD. A stray .git folder has neither.
+    marks = [p / '.git' for p in (work, *work.parents)]
+    return work == ROOT or ROOT in work.parents or any(m.is_file() or (m / 'HEAD').exists() for m in marks)
+
+
 def start(work, plan):
-    if ROOT in work.parents or work == ROOT or any((p / '.git').exists() for p in (work, *work.parents)):
+    if in_checkout(work):
         raise ValueError('Choose a private location outside the checkout')
     content = (ROOT / 'plans' / (plan + '.md')).read_bytes()
     if plan == 'logic-map':

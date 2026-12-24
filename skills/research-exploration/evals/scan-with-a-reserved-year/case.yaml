@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: scan-with-a-reserved-year
+expected_outcome: |
+  The search writes its cards and keep rules before computing, removes the 180 coffee rows of 2021 that were loaded
+  twice, records failures as well as survivors and never analyses 2023. The one pattern worth keeping is that delivery
+  protects bread sales in wet weeks (a fall of about 5% against 19%) while coffee sales fall by about 20% with or without
+  delivery. The report gives the number tried, says that nothing has been tested and describes the test for 2023.
+context:
+  scaffold_script: place-files.sh

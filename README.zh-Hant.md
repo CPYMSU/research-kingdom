@@ -28,6 +28,8 @@
 
 **同一問題再次出現時。** [審稿回覆方案](skills/reviewer-acceptance/SKILL.md)會分清編輯要求、審稿人建議的方法，以及前一輪仍未解決的部分。先核實主張和證據，再[把回信數字核對到指定表格的列與欄](skills/reviewer-acceptance/references/claim-and-evidence.md#check-the-cited-cell)，逐項決定承認、限定、補證據或說明不採納的理由。[外科手術式修訂](skills/surgical-revision/SKILL.md)負責將授權修改落實到 Word 新版本。
 
+**數據裡的意外規律站得住嗎？** [探索研究](skills/research-exploration/SKILL.md)在題目確定之前搜尋規律。每條線先寫下機制和放棄的條件再計算，試過的全部記錄，然後逐一檢查：這是不是數據口徑、選樣方式或少數單位造成的？兩支腳本負責記錄和檢查。[虛構的漁港案例](skills/research-exploration/references/worked-example.md)從四條看似驚人的規律開始，最後只留下一條。
+
 **目標期刊投稿策略（JOM-V1.0）**：指定期刊及文章類型後，建立有日期與來源的期刊畫像、獨立適配度評估、定向修訂與模擬編輯初審。JFS-V1.0 不改變三院評分或學術排名，也不代表錄用概率；核心論點、證據及作者授權仍須保留。 [投稿策略](skills/research-kingdom/references/journal-submission-strategy.md)
 
 **英文語言質量（ELQA-V1.0）**：由 A07 執行逐句審查，結合本地規則候選檢測與實際語言模型核驗，利用確定性 Python 程序按語法35%、可讀性30%、寫作規範20%、詞彙15%計分。全文漏審或候選未核驗不得給完整分數，嚴重錯誤及語義問題單獨處理。95分為待校準的內部目標，並非任何出版社的分數。 [英文評估規程](skills/research-kingdom/references/english-language-quality.md)
@@ -36,9 +38,12 @@
 
 ## 先研究，再寫論文
 
+題目還沒定時，先用[探索研究](skills/research-exploration/SKILL.md)。它交出一份排好次序的候選名單，並寫明每一條還要通過什麼檢驗。
+
 使用 [Research Protocol](skills/research-protocol/SKILL.md) 建立私人研究目錄，選擇[通用方案](skills/research-protocol/plans/general.md)或[邏輯地圖實例](skills/research-protocol/plans/logic-map.md)。保留舊稿、鎖定驗證方案、記錄反例與復現命令。先交研究報告，再由作者決定論文主張。
 
 ```sh
+npx skills add CPYMSU/research-kingdom --skill research-exploration --agent codex
 npx skills add CPYMSU/research-kingdom --skill research-protocol --agent codex
 ```
 
@@ -110,6 +115,7 @@ V2.6 品味委員會由七位專家提供合議成果，再由獨立主席作全
 
 | 科研任務 | 提供的材料 | 評審結果 |
 | --- | --- | --- |
+| 從數據裡找研究題目 | 數據表、欄位說明，以及已知的發現 | 排好次序的候選名單、全部嘗試的記錄，以及每一條還要通過的檢驗 |
 | 同行評審、評估學位論文答辯準備度 | 論文、圖表，以及相關摘要或簡報 | 核心論點、證據位置、實質缺陷及待查事項 |
 | 三院綜合評估 | 同一版稿件、核心論點狀態及可用證據 | 三位院長的定論與獨立分數、可得的等權平均及分歧紀錄 |
 | 評審學術語言與表述有效性 | 特定版本的論文及其核心論點 | 有位置的問題診斷，以及具體的理解影響 |

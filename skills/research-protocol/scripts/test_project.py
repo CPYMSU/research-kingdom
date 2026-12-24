@@ -32,5 +32,17 @@ class Protocol(unittest.TestCase):
         with self.assertRaises(ValueError):
             project.start(project.ROOT / 'scratch', 'general')
 
+    def test_only_a_real_checkout_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder).resolve()
+            (base / 'stray' / '.git' / 'info').mkdir(parents=True)
+            project.start(base / 'stray' / 'study', 'general')
+            (base / 'stray' / '.git' / 'HEAD').write_text('ref: refs/heads/main', encoding='utf8')
+            (base / 'linked').mkdir()
+            (base / 'linked' / '.git').write_text('gitdir: elsewhere', encoding='utf8')
+            for name in ('stray', 'linked'):
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    project.start(base / name / 'deeper' / 'study', 'general')
+
     def test_math(self):
         logic_check.check()

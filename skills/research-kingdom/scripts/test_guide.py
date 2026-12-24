@@ -19,7 +19,7 @@ class GuideTests(unittest.TestCase):
         tasks = guide.routes()
         self.assertEqual(set(tasks), {"claim", "reply", "revision", "writing", "assessment", "readiness",
                          "language", "english", "fields", "journal", "quality", "study", "hosting", "public-reviews",
-                         "mechanism", "mind-map"})
+                         "mechanism", "mind-map", "explore"})
         self.assertEqual(tasks["reply"][1], ["references/reviewer-responses.md"])
         self.assertIn("references/revision-scope.md", tasks["revision"][1])
         for name, (summary, paths) in tasks.items():

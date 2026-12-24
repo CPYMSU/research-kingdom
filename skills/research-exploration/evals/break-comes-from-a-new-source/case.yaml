@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: break-comes-from-a-new-source
+expected_outcome: |
+  The note finds that the recorded rent changes its basis in the east in 2020, from advertised to registered rents.
+  With registered rents in every year the fall of about 20% disappears. The note advises against the headline and the
+  title, invents no mechanism for a fall that did not happen, and says what these data could still support.
+context:
+  scaffold_script: place-files.sh

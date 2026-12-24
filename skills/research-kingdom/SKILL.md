@@ -4,7 +4,7 @@ description: Evaluate research, explain mechanisms, draw Mermaid mind maps, trac
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "3.0.0"
+  version: "3.1.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -24,7 +24,7 @@ metadata:
 
 ## Choose the mode
 
-Combine routes in task order. Keep small requests scoped. Use `python scripts/guide.py route reply` to list files and `python scripts/guide.py read reviewer-responses.md` for bounded text. Follow continuations. Resume from the last verified part or reopen changed sources. For a contested claim or a repeated objection, see [reviewer-acceptance](https://github.com/CPYMSU/research-kingdom/tree/main/skills/reviewer-acceptance).
+Combine routes in task order. Keep small requests scoped. Use `python scripts/guide.py route reply` to list files and `guide.py read reviewer-responses.md` for bounded text. Follow continuations. Resume from the last verified part or reopen changed sources. For a contested claim or a repeated objection, see [reviewer-acceptance](https://github.com/CPYMSU/research-kingdom/tree/main/skills/reviewer-acceptance).
 
 - `claim` Trace [premises and evidence](references/claim-support.md). Explain the full core proposition in [seven moves](references/core-proposition-record.md#seven-sentence-core-proposition) with the [reasoning](references/mechanism.md) that connects them.
 - `mechanism` 機制與全文主線. [Explain why](references/mechanism.md) the outcome follows and when it changes.
@@ -36,9 +36,10 @@ Combine routes in task order. Keep small requests scoped. Use `python scripts/gu
 - `readiness` 逐人六項審核. Lock the roster, claim maps, rendering and evidence for the [six decisions](references/readiness.md). Check every cell on the exact version and recheck after changes.
 - `assessment` 評估論文. Default to read-only [assessment](references/assessment-work.md) by [three independent institutes](references/three-institutes.md) on one locked source. Use the [economics capacity rules](references/comprehensive-research-score.md) for full economics scores and [governance](references/governance.md) for portfolios. Use [scoped assignments](references/agent-reviews.md) for a named section, institute or unscored question.
 - `language` Readability, argument or closeout. Inspect [openings](references/reading-path.md) and use the [paragraph pass](references/paragraph-review.md), [sentence check](references/sentence-check.md) and [L/Q/W guidance](references/language.md). Give locations, reader consequences and minimal repairs. Omit separate L01 and L07 scores. Apply L04 to the paragraph in context and Q-T2 only to material ambiguity. Keep historical scoring separate.
-- `english` Full English quality audit or full English submission preparation. Use [ELQA](references/english-language-quality.md) with A07 for the inventory, offline scan, contextual adjudication and score. Audit the final version again. Keep coverage and language findings separate from scientific scores.
+- `english` Full English quality audit or submission preparation. Use [ELQA](references/english-language-quality.md) with A07 for the inventory, offline scan, contextual adjudication and score. Audit the final version again. Keep coverage and language findings separate from scientific scores.
 - `fields` Aim, object, subject, tasks, hypotheses, results or novelty. Check [academic records](references/academic-records.md) and the [relevant standards](references/academic-fields/INDEX.md). For a candidate field use the introduction specialist for aims and tasks or the data specialist for empirical results. For disciplinary calibration use [field profiles](references/discipline-calibration.md).
 - `journal` Target-journal fit or simulated screening. Use [JOM](references/journal-submission-strategy.md) with the journal specialist and review [referee objections](references/referee-objections.md). Verify official rules and fit, then test an authorized new version with fresh screening. Keep venue input out of independent scoring.
 - `quality` Requested deep review of a locked result. Use the [six-role team](references/result-quality-review.md). Preserve the lead’s initial reading.
-- `study` Pre-manuscript plans, replication and resumed experiments use [Research Protocol](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-protocol). Keep the private research record separate from permission to publish.
+- `explore` 探索性數據挖掘. [Search for patterns](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-exploration) before the question is fixed.
+- `study` Pre-manuscript plans, replication and resumed experiments use [Research Protocol](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-protocol).
 - `hosting` A requested hosted page uses the [BIU quickstart](scripts/biu_quickstart.py). Keep credentials in the local process or terminal prompt.

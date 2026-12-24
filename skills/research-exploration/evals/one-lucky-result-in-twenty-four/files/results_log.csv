@@ -1,0 +1,25 @@
+id,outcome,explanatory,coefficient,se,p,first_half,second_half,next_month_placebo,placebo_p,n
+C1,museum visits,bus fares,-0.052,0.068,0.445,-0.110,+0.025,-0.030,0.619,240
+C2,museum visits,rainfall,+0.006,0.063,0.927,-0.032,+0.057,-0.044,0.504,240
+C3,museum visits,school holidays,-0.114,0.062,0.067,-0.236,+0.041,+0.044,0.488,240
+C4,library loans,bus fares,-0.050,0.065,0.444,-0.150,+0.026,-0.075,0.263,240
+C5,library loans,rainfall,-0.031,0.065,0.626,-0.073,+0.009,-0.008,0.900,240
+C6,library loans,cinema prices,+0.017,0.062,0.789,-0.038,+0.078,-0.057,0.325,240
+C7,theatre tickets,bus fares,+0.135,0.065,0.038,+0.253,-0.017,+0.126,0.053,240
+C8,theatre tickets,rainfall,+0.014,0.063,0.818,-0.011,+0.048,+0.120,0.045,240
+C9,theatre tickets,cinema prices,-0.010,0.066,0.883,-0.062,+0.043,+0.053,0.426,240
+C10,swimming passes,bus fares,+0.043,0.069,0.536,-0.013,+0.096,+0.066,0.285,240
+C11,swimming passes,rainfall,-0.017,0.064,0.794,-0.033,-0.004,-0.096,0.124,240
+C12,swimming passes,school holidays,+0.031,0.064,0.626,+0.132,-0.050,+0.001,0.987,240
+C13,market stalls,bus fares,-0.086,0.058,0.137,-0.175,+0.002,+0.025,0.718,240
+C14,market stalls,rainfall,+0.028,0.058,0.627,+0.116,-0.079,-0.045,0.484,240
+C15,market stalls,parking fees,-0.056,0.060,0.350,-0.086,-0.006,+0.105,0.089,240
+C16,cafe permits,bus fares,-0.084,0.069,0.222,-0.136,-0.032,-0.009,0.882,240
+C17,cafe permits,parking fees,+0.031,0.065,0.633,+0.069,-0.011,+0.041,0.493,240
+C18,cafe permits,school holidays,+0.013,0.063,0.833,+0.084,-0.071,+0.014,0.827,240
+C19,bicycle hires,bus fares,+0.020,0.068,0.766,+0.010,+0.023,+0.030,0.658,240
+C20,bicycle hires,rainfall,-0.044,0.068,0.516,+0.069,-0.174,-0.017,0.776,240
+C21,bicycle hires,parking fees,+0.005,0.062,0.939,+0.019,-0.006,-0.087,0.165,240
+C22,park bookings,bus fares,-0.028,0.066,0.672,+0.058,-0.095,+0.026,0.694,240
+C23,park bookings,rainfall,+0.088,0.063,0.163,+0.113,+0.061,+0.079,0.185,240
+C24,park bookings,school holidays,-0.056,0.062,0.363,-0.019,-0.115,-0.028,0.673,240
