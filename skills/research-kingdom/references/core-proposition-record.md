@@ -1,5 +1,7 @@
 # A core proposition file for each paper
 
+Use [argument attribution](argument-review.md) to separate the submitted claim, the strongest reader reconstruction and any proposed revision. Only the supported manuscript argument earns credit.
+
 The core proposition (CP) is the primary research statement. It sets out the idea, decisive support, reasoning and conditions behind it, and the judgment it changes. Keep it in its own versioned document under the paper's stable work ID. Use the existing project location and naming convention, or copy the [record template](../assets/evaluation/core-proposition.md) to a file such as `CORE_PROPOSITION.v001.md`.
 
 ## Seven-sentence core proposition

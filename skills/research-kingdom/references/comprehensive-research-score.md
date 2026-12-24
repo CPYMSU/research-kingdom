@@ -1,5 +1,7 @@
 # V2.7 comprehensive research capacity · CRS-V1.0
 
+Apply [source attribution](argument-review.md) to each credited result, including CR01, CR02 and CR06. Omit reader-supplied theories and future repairs from the ledger of completed work. Retain the original weights and absence rules.
+
 Research Kingdom distinguishes the value of a paper within its chosen research design from the breadth and quality of the research outputs it actually delivers. The former is Academic Quality Score (AQS), the existing independent three-institute mean and its scientific gates. The latter is Comprehensive Research Score (CRS), a separate fixed-weight internal economics portfolio measure. AQS, its nine-grade convention, the /4 seal protocol, historical weighted grades, ELQA and JFS retain their own rules. This new policy does not assert that a paper without econometrics is scientifically inferior to a paper with econometrics.
 
 ## 1. Scope and evidence

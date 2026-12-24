@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 
 import agent_review
 import audit
+import argument_review
 import committee_review
 import personnel
 
@@ -41,7 +42,14 @@ def retained(item, folder):
 
 
 def first_card(joint, institute):
-    return personnel.first_read_card(institute, joint["source"], discipline=joint.get("discipline"))
+    card = personnel.first_read_card(institute, joint["source"], discipline=joint.get("discipline"))
+    if "argument_policy" in joint:
+        card["task"]["deliverable"] = argument_review.FIRST
+    return card
+
+
+def review_instruction(joint):
+    return PROPOSITION_REVIEW_INSTRUCTION + (argument_review.SECOND if "argument_policy" in joint else "")
 
 
 def receipt(item, folder):
@@ -149,7 +157,7 @@ def prepare_handoff(joint, institute, plan_hash, first_path, specialists, folder
         "core_proposition": joint["core_proposition"],
         "comparison_basis": joint["comparison_basis"],
         "specialists": list(observed.values()),
-        "review_instruction": PROPOSITION_REVIEW_INSTRUCTION,
+        "review_instruction": review_instruction(joint),
         "prepared_at": timestamp(),
     }
     verify_handoff(joint, institute, plan_hash, handoff, folder)
@@ -172,7 +180,7 @@ def verify_handoff(joint, institute, plan_hash, handoff, folder):
     }
     if any(handoff.get(key) != value for key, value in binding.items()):
         raise ValueError("The Turn 2 handoff must match the exact work, scope and evidence in the joint plan.")
-    if handoff.get("review_instruction", PROPOSITION_REVIEW_INSTRUCTION) != PROPOSITION_REVIEW_INSTRUCTION:
+    if handoff.get("review_instruction", PROPOSITION_REVIEW_INSTRUCTION) != review_instruction(joint):
         raise ValueError("The read-only handoff must preserve the proposition review instruction.")
     path = retained(handoff.get("first_read"), folder)
     first = audit.read_json(path)

@@ -1,5 +1,7 @@
 # V2.7 research authority
 
+Apply the [argument and attribution review](argument-review.md) to current work. Trace why each paragraph belongs and what each chapter establishes. Credit only supported reasoning the manuscript supplies. Keep reader deductions and proposed improvements separate. Lead abstracts with the scientific subject, problem, innovation, contribution, logic and qualitative interpretation. Numerical density carries no credit.
+
 V2.7 adds fixed-weight economics research capacity and governance while retaining the V2.6 independent three-institute academic workflow and its historical records. AQS is the holistic academic mean; CRS is a separate measure of actual completed research capacity. Reproduce historical weighted assessments only under their original pinned rules.
 
 ## Three institutes

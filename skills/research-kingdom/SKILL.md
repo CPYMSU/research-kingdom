@@ -4,13 +4,15 @@ description: Evaluate research, explain mechanisms, draw Mermaid mind maps, trac
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "3.3.0"
+  version: "3.4.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
 # Research Kingdom
 
 ## Order of work
+
+Use [argument attribution](references/argument-review.md) in assessment, writing and clearance. Credit only supported author reasoning. Check why every paragraph belongs. Use `plan --thesis` for dissertations. Abstracts foreground subject, problem, innovation, contribution, logic and qualitative analysis.
 
 1. Identify the requested deliverable, discipline, audience and version. Lock the relevant inputs. Separate read-only questions from authorized edits. Keep private material in the authorized workspace. Editing, new research, sending and publication have separate authority.
 2. When explaining, follow the [mechanism](references/mechanism.md) from aim to conclusion. Trace [claims and premises](references/claim-support.md) to evidence. Ask what could change the answer. Keep uncertainty, counterexamples, excluded cases and inconclusive results that bear on it. Separate observation, explanation and intervention.
@@ -26,6 +28,7 @@ metadata:
 
 Combine routes in task order. Keep small requests scoped. `python scripts/guide.py route reply` lists files and `guide.py read reviewer-responses.md` gives bounded text. Resume at the last verified part or reopen changed sources. To defend a contested claim, see [reviewer-acceptance](https://github.com/CPYMSU/research-kingdom/tree/main/skills/reviewer-acceptance).
 
+- `argument` 核心論點、逐段理由與跨章推理. [Check authorship, reasoning and abstract content](references/argument-review.md).
 - `claim` Trace [premises and evidence](references/claim-support.md). Explain the core proposition in [seven moves](references/core-proposition-record.md#seven-sentence-core-proposition) with the [reasoning](references/mechanism.md) that connects them.
 - `mechanism` 機制與全文主線. [Explain why](references/mechanism.md) the outcome follows and when it changes.
 - `mind-map` 思維導圖 / 思维导图. Draw the [mechanism](references/mechanism.md) from the [record](references/mind-map.md) in [Mermaid](references/mermaid.md).

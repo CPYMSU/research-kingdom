@@ -1,5 +1,7 @@
 # 科研王國 Research Kingdom
 
+**論文的每一段為什麼存在？** [逐段檢查論證](skills/research-kingdom/references/argument-review.md)，再核對各章如何共同支持核心論點。評審補出的解釋與未來研究不能替作者加分。摘要優先交代科學主體、科學問題、科學創新、科學貢獻、科學邏輯與定性分析。
+
 [English](README.md) · [完整架構與設計理由](ARCHITECTURE.zh-Hant.md) · [試審第一案](#科研議會第一案) · [開始試用](#開始試用) · [加入討論](https://github.com/CPYMSU/research-kingdom/discussions)
 
 **為博士研究、同行評審與稿件修訂設計的開源流程。**
