@@ -13,7 +13,7 @@ For a descriptive paper, explain what the comparison measures. For a proof, foll
 
 ## Carry the explanation through the paper
 
-For a multi-part explanation, use a private [mind map](mind-map.md) as the common working record after independent readings. Reuse stable claim IDs and source locations. Keep the author's approved text, the reader's interpretation and any replacement candidate separate. A map gives no authority to edit or to change the core proposition.
+For a multi-part explanation, use a private [mind map](mind-map.md) as the common working record after independent readings. Reuse stable claim IDs and source locations. Draw [Mermaid diagrams](mermaid.md) with one term or one sentence per node. Link each premise to the step it governs. Keep the author's approved text, the reader's interpretation and any replacement candidate separate. A map gives no authority to edit or to change the core proposition.
 
 | Passage | What the reader needs to learn |
 | --- | --- |

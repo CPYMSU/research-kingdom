@@ -1,0 +1,108 @@
+{
+  "branches": ["Efficiency", "Expansion"],
+  "pages": {
+    "decision": {
+      "term": "Irrigation",
+      "question": "When does efficient irrigation reduce total withdrawals?",
+      "nodes": {
+        "per": ["topic", "Water use per hectare falls."],
+        "same": ["condition", "The irrigated area stays fixed."],
+        "large": ["condition", "The farmer expands irrigation."],
+        "reduce": ["result", "The farm withdraws less water."],
+        "offset": ["counter", "Expansion can offset the saving."],
+        "basin": ["counter", "Basin savings depend on return flows."]
+      },
+      "links": [
+        ["per", "compare", "same"],
+        ["same", "then", "reduce"],
+        ["per", "compare", "large"],
+        ["large", "then", "offset"],
+        ["reduce", "note", "basin"]
+      ],
+      "direction": "TB"
+    },
+    "meter": {
+      "term": "Measurements",
+      "question": "What changed in the paired trial?",
+      "nodes": {
+        "crop": ["topic", "The paired plots have the same crop."],
+        "pump": ["step", "The plots use different irrigation methods."],
+        "read": ["evidence", "Meters record withdrawals per hectare."],
+        "diff": ["result", "The drip plot used less water per hectare."],
+        "all": ["counter", "The trial leaves the irrigated area unchanged."]
+      },
+      "links": [
+        ["crop", "compare", "pump"],
+        ["pump", "note", "read"],
+        ["read", "note", "diff"],
+        ["diff", "note", "all"]
+      ],
+      "direction": "TB"
+    },
+    "use": {
+      "term": "Watering",
+      "question": "Why does the pump run for less time?",
+      "nodes": {
+        "loss": ["topic", "Drip lines reduce evaporation."],
+        "wet": ["condition", "The moisture target stays fixed."],
+        "water": ["step", "Less water is needed at the pump."],
+        "flow": ["condition", "The flow rate stays fixed."],
+        "time": ["result", "The farmer runs the pump for fewer hours."],
+        "limit": ["counter", "The farmer can irrigate more land next season."]
+      },
+      "links": [
+        ["loss", "then", "water"],
+        ["water", "then", "time"],
+        ["wet", "note", "water"],
+        ["flow", "note", "time"],
+        ["time", "note", "limit"]
+      ],
+      "direction": "TB"
+    },
+    "land": {
+      "term": "Land",
+      "question": "Why might the grower irrigate another plot?",
+      "nodes": {
+        "power": ["topic", "The cost of pumping falls."],
+        "plot": ["condition", "The farm has unused land."],
+        "cost": ["step", "The grower can irrigate a second plot more cheaply."],
+        "test": ["condition", "Extra revenue exceeds the additional costs."],
+        "use": ["result", "The farmer may irrigate the new plot."],
+        "q": ["counter", "A binding water quota can prevent expansion."]
+      },
+      "links": [
+        ["power", "then", "cost"],
+        ["plot", "note", "cost"],
+        ["cost", "then", "use"],
+        ["test", "note", "use"],
+        ["use", "note", "q"]
+      ],
+      "direction": "TB"
+    },
+    "demand": {
+      "term": "Withdrawals",
+      "question": "How much expansion would cancel the saving?",
+      "nodes": {
+        "per": ["condition", "Both plots use 20% less water per hectare than the original plot did."],
+        "total": ["topic", "The farmer changes the area under irrigation."],
+        "less": ["condition", "The area increases by less than 25%."],
+        "at": ["condition", "The area increases by 25%."],
+        "more": ["condition", "The area increases by more than 25%."],
+        "down": ["result", "Total withdrawals fall."],
+        "fixed": ["result", "Total withdrawals stay the same."],
+        "up": ["counter", "Total withdrawals rise."]
+      },
+      "links": [
+        ["per", "note", "total"],
+        ["total", "compare", "less"],
+        ["less", "then", "down"],
+        ["total", "compare", "at"],
+        ["at", "then", "fixed"],
+        ["total", "compare", "more"],
+        ["more", "then", "up"]
+      ],
+      "direction": "TB",
+      "caption": "At the same saving per hectare, total withdrawals rise if the irrigated area grows by more than a quarter."
+    }
+  }
+}

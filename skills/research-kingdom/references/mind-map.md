@@ -1,19 +1,19 @@
 # A mind map a reader can check
 
-Use this for 思維導圖, 思维导图, 心智圖, карты аргументации or a request to see how a work fits together. Use the researcher's language. Build the map from the actual material. Keep inputs, maps and outputs in the authorized private workspace. A diagram is a reading aid. It changes neither the text nor any approval, grade or research classification.
+Use this for 思維導圖, 思维导图, 心智圖, карты аргументации or a request to see how a work fits together. Use the researcher's language. Build the map from the actual material. Keep inputs, maps and outputs in the authorized private workspace. A map leaves text, approvals, grades and research classifications intact.
 
 ## Plan the reading
 
-Start with [the explanation](mechanism.md). For a branching work, retain one editable map with the working record after any independent first readings. For a brief question, answer directly. When the user asks for a map, deliver the rendered map and editable source unless a specific format is requested. Do the assembly yourself.
+Start with [the explanation](mechanism.md). For a branching work, retain one editable map with the working record after any independent first readings. For a brief question, answer directly. Default to a [Mermaid overview and connected detail diagrams](mermaid.md). Give the reader the rendered map and editable sources. Respect requests for a different format. Do the assembly yourself.
 
-- Put the research question at the centre. Give each branch a short title that says what part of the question it resolves. Group related tasks by their reasoning. A table of contents tells the reader where to look but leaves the connections for them to discover.
-- Use short, complete statements on the overview. Give the reason for each response, how the responses interact, what the evidence covers and what changes the conclusion in the linked detail. End with a judgment that answers the central question. Keep every consequential contrary case visible. A proposed channel and a rival can sit side by side.
+- Put the main question above the diagram and a single term for its subject at the centre. Give each branch one term that identifies its part of the question. Group related tasks by their reasoning. A table of contents tells the reader where to look but leaves the connections for them to discover.
+- Give each box one term or one complete sentence. Separate each actor’s response, the reason for it, its consequences, the evidence and any counterexample. Give competing paths distinct branches. End with a judgment that answers the central question. Keep every consequential contrary case visible. A proposed channel and a rival can sit side by side.
 - Draw a branch for a part of the explanation. Use the separate prerequisite links for logical support. A measured fact can support multiple claims. Refer to the same record each time. Describe feedback using distinct times or states to avoid circular proof. Never treat branch order as causation.
 - Check the map in both directions. From the aim, can a reader follow why each choice or deduction matters? From the conclusion, can the reader find the evidence and the first condition that could change the answer? Compare related page, slide and equation locations. State any mismatch explicitly.
 
-## Create the files
+## Detailed reading record and optional FreeMind export
 
-Use the [fictional orchard example](../assets/mind-map/orchard.json) for the layout. Work from the Skill directory and supply paths in the user's workspace. The renderer uses the Python standard library and refuses to replace files.
+Start with the [fictional orchard record](../assets/mind-map/orchard.json) for the schema. Keep longer explanations in the optional reading record below. The command uses standard Python from the Skill directory and refuses to replace files.
 
 ```sh
 python scripts/mind_map.py /work/argument.json /work/argument.html --mm /work/argument.mm

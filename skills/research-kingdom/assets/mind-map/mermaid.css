@@ -1,0 +1,66 @@
+* { box-sizing: border-box }
+body {
+  color: #15374a;
+  background: #edf2f5;
+  font: 17px/1.55 "Microsoft JhengHei","Microsoft YaHei","Noto Sans CJK TC",Arial,sans-serif;
+  margin: 0;
+}
+main { max-width: 1540px; margin: auto; padding: 0 2vw 1.5em }
+section {
+  margin-top: 1.5em; padding: 30px clamp(24px,4vw,72px);
+  background: white; border-top: 5px solid #196d71;
+  box-shadow: 0 4px 20px #22465e12;
+}
+header, nav, footer, .legend, .legend span { display: flex; align-items: center; flex-wrap: wrap }
+header { gap: 14px; font-size: 18px; font-weight: 700 }
+header strong { color: #196d71; font: bold 25px/1.25 Arial,sans-serif; font-variant-numeric: tabular-nums }
+header small { color: #576b7a; font-size: 15px; font-weight: normal }
+nav { margin-left: auto; gap: 1.4em; font-size: 16px }
+a, summary { color: #116462; text-decoration: none; font-weight: bold; cursor: pointer }
+a:hover, summary:hover { text-decoration: underline }
+svg a:hover rect, svg a:focus rect { stroke-width: 3.2px !important }
+h1 { margin: 14px 0 12px; font-size: clamp(24px,2.7vw,40px); line-height: 1.36; text-wrap: balance }
+.legend { gap: .4em 1.3em; color: #3a576a; font-size: 16px }
+.legend b { width: 14px; height: 14px; border: 1.4px solid; border-radius: 3px; margin-right: 7px }
+.legend i { color: #31566e; margin-right: 6px; font: bold 19px/1 system-ui,sans-serif }
+figure { overflow: auto; margin: 1em 0; text-align: center }
+@media screen {
+  .viewer { margin-top: 10px }
+  .viewer input { accent-color: #196d71; margin: 0 .4em 0 0; width: 16px; height: 16px; vertical-align: middle }
+  .viewer label { cursor: pointer; font-size: 16px; font-weight: bold; color: #196d71 }
+  .viewer small { display: none; margin-left: 1em }
+  .viewer input:checked ~ small { display: inline }
+  section[id] .viewer input:checked ~ figure svg {
+    width: auto; min-width: max(135%, 830px); max-width: none; max-height: none;
+  }
+}
+figure svg { display: block; width: 100%; min-width: 0; max-height: max(680px,76vh); height: auto; margin: auto }
+#sheet0 svg { max-width: 1190px }
+p { margin: 0 0 1em; font-size: 19px; color: #214f5d; text-wrap: pretty }
+footer { border-top: 1px solid #c7d5da; padding: 14px 0; gap: 6px 2em; color: #526679; font-size: 15px }
+details { font-size: 15px }
+details[open] > a { display: inline-block; margin-top: .8em }
+pre { overflow: auto; padding: 1em; color: #15374a; background: #f5f8fa; line-height: 1.7 }
+@media (max-width: 780px) {
+  main { padding: 0 }
+  section { padding: 17px; margin-top: .8em }
+  h1 { font-size: 24px }
+  nav { gap: .9em }
+  .legend, header, p { font-size: 15px }
+}
+@page { size: A3 landscape; margin: 0 }
+@media print {
+  body, main { margin: 0; padding: 0; background: white; max-width: none; print-color-adjust: exact }
+  section {
+    display: flex; flex-direction: column; width: 420mm; height: 296mm;
+    padding: 11mm 16mm 7mm; margin: 0; break-after: page; box-shadow: none;
+  }
+  section:last-child { break-after: auto }
+  h1 { font-size: 34px; margin: 10px 0 }
+  .viewer { display: contents }
+  .viewer > :not(figure) { display: none }
+  figure { flex: 1 1 0; min-height: 0; position: relative; overflow: visible }
+  figure svg, #sheet0 svg { position: absolute; inset: 0; min-width: 0; width: 100%; height: 100%; max-width: none; max-height: none }
+  details { display: none }
+  footer { padding-bottom: 0 }
+}

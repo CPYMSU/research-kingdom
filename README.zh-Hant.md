@@ -10,7 +10,7 @@
 
 **內審採用[逐人六項門檻](skills/research-kingdom/references/readiness.md)。** 每位參評者都必須獨立核對六個問題，逐項提供依據並給出 Yes 或 Can be improved。任何一項 Must be improved 或主張缺少必要證據都不能通過。缺評列為未完成，學術分數另計。
 
-**研究揭示了什麼機制？** 從研究目的出發，沿著[條件變化、當事人的選擇及其後果](skills/research-kingdom/references/mechanism.md)，檢查各章如何回答同一個問題。用[思維導圖](skills/research-kingdom/references/mind-map.md)查看總圖、分支和出處，另存可編輯的 FreeMind 檔。[虛構的果園案例](skills/research-kingdom/assets/mind-map/orchard.json)說明每公頃用水量下降，為何可能促使農戶擴大灌溉面積。在專案根目錄執行 `python skills/research-kingdom/scripts/guide.py route mind-map` 即可查看指南。
+**研究揭示了什麼機制？** 從研究目的出發，沿著[條件變化、當事人的選擇及其後果](skills/research-kingdom/references/mechanism.md)，檢查各章如何回答同一個問題。用[思維導圖](skills/research-kingdom/references/mind-map.md)整理論證，再用 [Mermaid](skills/research-kingdom/references/mermaid.md) 繪圖。每格只放一個詞或一句完整的話。從總圖點進各題，就能看到條件如何影響選擇、哪些證據支持推論，以及什麼情況下結論會改變。可在本機輸出互動網頁、PDF 與 SVG，另保留 FreeMind 匯出功能。[虛構的果園案例](skills/research-kingdom/assets/mind-map/orchard.json)說明每公頃用水量下降，為何可能促使農戶擴大灌溉面積。在專案根目錄執行 `python skills/research-kingdom/scripts/guide.py route mind-map` 即可查看指南。
 
 **一個主張需要幾層證明？** 先[沿著推論找必要前提](skills/research-kingdom/references/claim-support.md)，分清哪些必須同時成立、哪些可以互相替代。[虛構的客運案例](skills/research-kingdom/assets/evaluation/claim-support.json)說明上車人次增加為何未必表示乘客人數增加。多輪修訂時，依[前次決定逐檔核對](skills/research-kingdom/references/revision-scope.md)正文、圖說、附錄和回信。[精簡入口](skills/research-kingdom/SKILL.md#choose-the-mode)讓每次任務只讀相應指南。
 
