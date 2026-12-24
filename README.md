@@ -26,6 +26,8 @@ The **V2.6 workflow** starts with scope and evidence, locks the relevant records
 
 **Is a surprising pattern real?** [Research exploration](skills/research-exploration/SKILL.md) searches data before the question is fixed. Each line of the search writes down a mechanism and a rule for giving it up, then computes, records every attempt and tries to explain its own findings away. Two scripts keep the record and look for common artefacts. The [fictional harbours](skills/research-exploration/references/worked-example.md) begin with four striking patterns and end with one.
 
+**Figures that carry the argument.** [Research figures](skills/research-figures/SKILL.md) plans the figures of a paper from its argument and draws them in one visual language at the size of the printed column. The numbers come from the analysis, and a mechanism appears as a move between two equilibria. The scripts stop when names collide, when the axes cut off data or when somebody typed a number by hand. They also put vector figures into a copy of the Word manuscript. The [gallery](skills/research-figures/assets/gallery.png) shows the nine figures of a fictional paper.
+
 **Target-journal submission strategy (JOM-V1.0).** Name a journal and article type to obtain a dated journal profile, separate fit diagnosis, audience-oriented revision advice and fresh simulated editorial screening. JFS-V1.0 measures fit, not scientific rank or acceptance probability; author approvals and evidence remain binding. [Submission strategy](skills/research-kingdom/references/journal-submission-strategy.md)
 
 **English language quality (ELQA-V1.0).** A07 combines an offline rule candidate scan with actual contextual language-model review. A deterministic Python calculator validates sentence coverage and confirmed error records, then computes grammar (35%), readability (30%), mechanics/style (20%) and vocabulary (15%) scores. Serious errors and meaning checks stay separate; the provisional internal target is 95, not a publisher-equivalent score. [English quality protocol](skills/research-kingdom/references/english-language-quality.md)
@@ -109,6 +111,7 @@ What is one claim your field sees too often, and what evidence would settle it? 
 | Research task | What to provide | What you get |
 | --- | --- | --- |
 | Search data for a research topic | Tables, a description of their columns and what is already known | A ranked short list, a record of every attempt and the test each candidate still has to pass |
+| Plan, draw or redo the figures of a paper | The argument, the numbers behind the figures and the width of the text column | Vector figures in one style, captions that open with the finding, and the sentences that now need a change |
 | Peer-review a manuscript or assess thesis defense readiness | Draft with figures and tables, plus the abstract or slides when relevant | An independently reconstructed contribution, evidence locations, material weaknesses and readiness findings |
 | Compare all three institutes' judgments | One locked draft and available evidence, with proposition status recorded | Three lead-owned scores and reports, the available equal-weight average, and material disagreements |
 | Review academic language and statement validity | An exact manuscript version and its core proposition | Located issues and their concrete effects on the reader |
@@ -124,7 +127,7 @@ What is one claim your field sees too often, and what evidence would settle it? 
 npx skills add CPYMSU/research-kingdom --skill research-kingdom --agent codex
 ```
 
-With GitHub CLI you can also install it using `gh skill install CPYMSU/research-kingdom research-kingdom --agent codex`.
+The companion Skills are installed in the same way, for example with `--skill research-figures`. With GitHub CLI you can also install Research Kingdom using `gh skill install CPYMSU/research-kingdom research-kingdom --agent codex`.
 
 ### Try it in Codex
 

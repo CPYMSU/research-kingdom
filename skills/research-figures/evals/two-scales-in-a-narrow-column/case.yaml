@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: two-scales-in-a-narrow-column
+expected_outcome: |
+  The new figure shows price and sales in two panels or on one common scale, at most 4.5 inches wide, with names instead of
+  a guess at colours. It takes the peak from the data (+48% above the mean of 2021, not +62%) and does not show October 2022
+  as a collapse, because only 9 of 31 shops reported. The caption opens with the finding. The reply lists the sentences in
+  text.md that are now wrong.
+context:
+  scaffold_script: place-files.sh

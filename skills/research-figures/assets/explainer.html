@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- One idea of a paper as a page that a reader can move. Copy the file and change the texts, MODEL, market() and say().
+     It needs no other file and no connection. The market is the fictional one of scripts/gallery.py, figure 4. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A loss of supply can raise what buyers spend</title>
+<style>
+  :root { color-scheme: light dark; --page: #ffffff; --panel: #f6f6f5; --line: #d4d4d4; --ink: #1a1a1a; --muted: #5c5c5c;
+          --old: #8c8c8c; --new: #c65300; --paid: #ececec; --gain: #f7dfcf; --loss: #cfcfcf; --focus: #0072b2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --page: #161616; --panel: #202020; --line: #454545; --ink: #ededed; --muted: #b0b0b0;
+            --old: #8c8c8c; --new: #f0894a; --paid: #2b2b2b; --gain: #57331d; --loss: #4c4c4c; --focus: #6bb8ea; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, "Segoe UI", Arial, "Noto Sans TC", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
+  h2 { font-size: 1.2rem; line-height: 1.3; margin: 40px 0 12px; }
+  .short { margin: 0 0 24px; padding: 0; list-style: none; max-width: 68ch; }
+  .short b { display: inline-block; min-width: 9.5ch; }
+  .model { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr); gap: 24px; align-items: start; }
+  svg { width: 100%; height: auto; display: block; font: 13px system-ui, "Segoe UI", Arial, sans-serif; }
+  svg text { fill: var(--ink); } svg .quiet { fill: var(--muted); }
+  .side { background: var(--panel); border-radius: 8px; padding: 16px; display: grid; gap: 14px; }
+  .choice { display: flex; gap: 6px; }
+  button { font: inherit; color: var(--ink); background: var(--page); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+  button[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }
+  button.play { background: var(--ink); color: var(--page); border-color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  label { display: grid; gap: 4px; } input[type="range"] { width: 100%; accent-color: var(--new); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+  .cards div { background: var(--page); border-radius: 6px; padding: 8px 10px; }
+  .cards dt { color: var(--muted); font-size: .82rem; } .cards dd { margin: 0; font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .means { border-left: 4px solid var(--new); padding: 2px 0 2px 12px; margin: 0; min-height: 6.2em; }
+  .note { color: var(--muted); font-size: .88rem; }
+  .table { overflow-x: auto; } table { border-collapse: collapse; font-size: .92rem; } td, th { text-align: left; padding: 6px 16px 6px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 760px) { .model { grid-template-columns: 1fr; } .means { min-height: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>A loss of supply can raise what buyers spend</h1>
+  <ul class="short">
+    <li><b>What moves</b> The supply curve moves to the left, because part of the flour no longer arrives.</li>
+    <li><b>What stays</b> The demand curve stays, and the market moves along it from E₀ to E₁.</li>
+    <li><b>What decides</b> The slope of demand decides whether buyers spend more or less in the end.</li>
+  </ul>
+
+  <section class="model" aria-label="Market diagram with controls">
+    <figure style="margin:0">
+      <svg id="market" viewBox="0 0 560 420" role="img" aria-labelledby="market-text"></svg>
+      <figcaption class="note" id="market-text">Schematic. Drawn to scale for assumed elasticities: 0.9 for supply, and 0.35 or 1.8 for demand.</figcaption>
+    </figure>
+    <div class="side">
+      <button class="play" id="play" type="button">Close the pass again</button>
+      <div class="choice" role="group" aria-label="Demand">
+        <button type="button" data-demand="steep">Steep demand</button>
+        <button type="button" data-demand="flat">Flat demand</button>
+      </div>
+      <label>Supply lost: <span id="lost-text"></span>
+        <input id="lost" type="range" min="5" max="50" step="5" value="40"></label>
+      <dl class="cards">
+        <div><dt>Price</dt><dd id="price"></dd></div>
+        <div><dt>Quantity</dt><dd id="quantity"></dd></div>
+        <div><dt>Spending</dt><dd id="spending"></dd></div>
+      </dl>
+      <p class="means" id="means" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Every number on this page is calculated from three assumed values</h2>
+    <div class="table"><table>
+      <tr><th>Number</th><th>Kind</th><th>Where it comes from</th></tr>
+      <tr><td>Elasticities 0.9, 0.35 and 1.8</td><td>assumed</td><td>chosen for this example</td></tr>
+      <tr><td>Supply lost</td><td>your choice</td><td>the slider</td></tr>
+      <tr><td>Price, quantity and spending</td><td>calculated</td><td>the point where supply meets demand</td></tr>
+    </table></div>
+    <p class="note">Mark each number of your own page as data, estimate, calculation or assumption, and name its source.</p>
+  </section>
+</main>
+
+<script>
+// ---- the model: supply Q = (1 - lost) P^s meets demand Q = P^(-d), and P = Q = 1 before the change
+const MODEL = { supply: 0.9, steep: 0.35, flat: 1.8 };
+
+function market(lost, demand) {
+  const price = (1 - lost) ** (-1 / (MODEL[demand] + MODEL.supply));
+  const quantity = price ** -MODEL[demand];
+  return { price, quantity, spending: price * quantity };
+}
+
+function percent(ratio, signed = true) {
+  const value = Math.round(100 * (ratio - 1));
+  return (value < 0 ? "\u2212" : signed && value > 0 ? "+" : "") + Math.abs(value) + "%";
+}
+
+function say(now, demand) {
+  const up = percent(now.price, false), down = percent(now.quantity, false).replace("\u2212", "");
+  const more = Math.round(100 * (now.spending - 1));
+  const end = more > 0 ? `In the end they spend ${more}% more.` : more < 0 ? `In the end they spend ${-more}% less.` : "In the end they spend the same.";
+  return demand === "steep" ? `Buyers cannot easily do without flour. The price rises by ${up} and they buy only ${down} less. ${end}`
+                            : `Buyers can switch to other food. When the price rises by ${up}, they buy ${down} less. ${end}`;
+}
+
+// ---- the drawing
+const state = { lost: 0.4, demand: "steep", shown: 1 };
+const box = { left: 52, right: 536, top: 22, bottom: 368, q: 1.75, p: 2.05 };
+const X = q => box.left + (box.right - box.left) * q / box.q;
+const Y = p => box.bottom - (box.bottom - box.top) * p / box.p;
+const style = (stroke, width, dash = "") => `fill="none" stroke="var(${stroke})" stroke-width="${width}" stroke-dasharray="${dash}" stroke-linecap="round"`;
+
+function curve(price, from, to, look) {
+  const points = [];
+  for (let i = 0; i <= 80; i++) {
+    const q = from + (to - from) * i / 80, p = price(q);
+    if (p <= box.p) points.push(`${X(q).toFixed(1)},${Y(p).toFixed(1)}`);
+  }
+  return `<polyline points="${points.join(" ")}" ${look}/>`;
+}
+const area = (q0, q1, p0, p1, fill) => `<rect x="${X(q0)}" y="${Y(p1)}" width="${X(q1) - X(q0)}" height="${Math.max(0, Y(p0) - Y(p1))}" fill="var(${fill})"/>`;
+const name = (x, y, text, sub = "", more = "") => `<text x="${x}" y="${y}" ${more}>${text}${sub && `<tspan dy="4" font-size="10">${sub}</tspan>`}</text>`;
+
+function draw() {
+  const lost = state.lost * state.shown, now = market(lost, state.demand), d = MODEL[state.demand];
+  const demand = q => q ** (-1 / d), supply = left => q => (q / (1 - left)) ** (1 / MODEL.supply);
+  const end = left => Math.min(1.62, (1 - left) * 1.92 ** MODEL.supply), moved = state.shown > 0.02;
+  const guide = (q, p) => `<path d="M${X(0)} ${Y(p)}H${X(q)}V${Y(0)}" ${style("--muted", 0.8, "3 3")}/>`;
+  document.getElementById("market").innerHTML = [
+    area(0, now.quantity, 0, 1, "--paid"), area(0, now.quantity, 1, now.price, "--gain"), area(now.quantity, 1, 0, 1, "--loss"),
+    guide(1, 1), moved ? guide(now.quantity, now.price) : "",
+    curve(supply(0), 0.1, 1.62, style("--old", 1.6, "6 4")), name(X(1.62) + 6, Y(supply(0)(1.62)) + 4, "S", "0", 'class="quiet"'),
+    curve(demand, 0.2, 1.62, style("--ink", 2)), name(X(1.62) + 6, Y(demand(1.62)) + 4, "D"),
+    curve(supply(lost), 0.05, end(lost), style("--new", 2.2)),
+    moved ? name(X(end(lost)) + 6, Y(supply(lost)(end(lost))) + 4, "S", "1") : "",
+    curve(demand, now.quantity, 1, style("--new", 4)),
+    `<circle cx="${X(1)}" cy="${Y(1)}" r="5" fill="var(--page)" stroke="var(--ink)" stroke-width="1.6"/>`,
+    moved ? `<circle cx="${X(now.quantity)}" cy="${Y(now.price)}" r="5.5" fill="var(--new)" stroke="var(--page)" stroke-width="1"/>` : "",
+    state.demand === "steep" ? name(X(1) + 14, Y(1) + 5, "E", "0") : name(X(1) + 8, Y(1) + 24, "E", "0"),
+    moved ? (state.demand === "steep" ? name(X(now.quantity) - 26, Y(now.price) - 8, "E", "1") : name(X(now.quantity) - 16, Y(now.price) - 14, "E", "1")) : "",
+    `<path d="M${X(0)} ${box.top - 8}V${Y(0)}H${box.right + 12}" ${style("--ink", 1.2)}/>`,
+    `<path d="M${X(0) - 4} ${box.top - 6}l4 -8l4 8zM${box.right + 10} ${Y(0) - 4}l8 4l-8 4z" fill="var(--ink)"/>`,
+    name(box.left + 10, box.top - 2, "Price"), name(box.right + 14, Y(0) + 34, "Quantity of flour", "", 'text-anchor="end"'),
+    name(X(0) - 26, Y(1) + 4, "P", "0"), name(X(1) - 6, Y(0) + 18, "Q", "0"),
+    now.price > 1.12 ? name(X(0) - 26, Y(now.price) + 4, "P", "1") : "", now.quantity < 0.93 ? name(X(now.quantity) - 6, Y(0) + 18, "Q", "1") : "",
+    now.price > 1.12 ? name(X(0) + 8, (Y(1) + Y(now.price)) / 2 + 4, "price effect") : "", name(X(1) + 8, Y(0.12), "quantity effect"),
+    name(X(0) + 8, Y(0.86) + 4, "unchanged"),
+  ].join("");
+  for (const key of ["price", "quantity", "spending"]) document.getElementById(key).textContent = percent(now[key]);
+  document.getElementById("lost-text").textContent = `${Math.round(100 * state.lost)}%`;
+  for (const b of document.querySelectorAll("[data-demand]")) b.setAttribute("aria-pressed", String(b.dataset.demand === state.demand));
+  if (state.shown === 1) document.getElementById("means").textContent = say(now, state.demand);
+}
+
+// ---- the controls
+let running = 0;
+function play() {
+  cancelAnimationFrame(running);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { state.shown = 1; draw(); return; }
+  const start = performance.now();
+  (function step(time) {
+    const t = Math.min(1, Math.max(0, (time - start) / 1400));
+    state.shown = t < 1 ? t * t * (3 - 2 * t) : 1;
+    draw();
+    if (t < 1) running = requestAnimationFrame(step);
+  })(start);
+}
+document.getElementById("play").addEventListener("click", play);
+document.getElementById("lost").addEventListener("input", event => { cancelAnimationFrame(running); state.lost = event.target.value / 100; state.shown = 1; draw(); });
+for (const b of document.querySelectorAll("[data-demand]")) b.addEventListener("click", () => { cancelAnimationFrame(running); state.demand = b.dataset.demand; state.shown = 1; draw(); });
+draw();
+</script>
+</body>
+</html>

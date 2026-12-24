@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: figures-for-a-short-paper
+expected_outcome: |
+  plan.md plans at most five figures for the text. They follow the argument: what happened, who travelled how, the comparison
+  or the estimate beside the predicted range, and where it holds, including the long routes where it does not. The first stage
+  and the placebo dates go to the appendix. Each colour has one meaning. The plan names two or three figures to draw first.
+  The author learns that the abstract says 31% where Table 2 gives 13%. Nothing is drawn.
+context:
+  scaffold_script: place-files.sh
