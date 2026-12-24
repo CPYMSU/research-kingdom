@@ -1,5 +1,7 @@
 # Research Kingdom
 
+**Why does each paragraph belong?** [Trace the argument](skills/research-kingdom/references/argument-review.md) across paragraphs and chapters. Reviewers separate author findings from their own ideas before scoring. Abstracts lead with scientific reasoning and qualitative meaning. Run `python skills/research-kingdom/scripts/guide.py route argument`.
+
 [Traditional Chinese](README.zh-Hant.md) · [Architecture](ARCHITECTURE.md) · [Try a case](#the-first-case) · [Install](#install-the-skill) · [Author and research](#author-and-research) · [Discussions](https://github.com/CPYMSU/research-kingdom/discussions)
 
 **An open-source workflow for doctoral research, peer review and revision.**

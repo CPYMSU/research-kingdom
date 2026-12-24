@@ -1,5 +1,7 @@
 # How a scholar reads a page
 
+Preserve the reader’s unaided answer for [independent comparison](argument-review.md). Locate the first premise the reader had to invent and the conclusion that depends on it.
+
 A reader looking for the argument may pause at a striking opening, follow the first sentences down a page, turn to a table, then read the passage on which the result turns. Use this as an editorial simulation. It makes no claim about every reader's behaviour. The purpose is to write passages worth returning to, especially where a reader first encounters the author's idea.
 
 ## Make two readings

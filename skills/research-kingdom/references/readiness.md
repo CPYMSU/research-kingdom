@@ -1,5 +1,7 @@
 # Strict six-question manuscript review
 
+Apply [argument review](argument-review.md) alongside D1–D6. Trace unsupported central steps to the affected design, evidence or conclusion. A missing reader record stays open. Examine the scientific content of an abstract without rewarding numerical density.
+
 Apply this screen before reporting that a current manuscript has passed internal review or is ready to submit. Use it when the author asks for the six decisions. An excerpt, an isolated response letter, a score calculation or an unfinished revision remains scoped to that task. Historical replays retain their recorded rules. This gate adds no points and overrides no hold.
 
 ## Set the scope before judgments

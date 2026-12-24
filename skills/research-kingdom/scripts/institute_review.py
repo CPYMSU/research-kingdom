@@ -9,6 +9,8 @@ from pathlib import Path
 
 import agent_review
 import audit
+import argument_review
+import paragraph_logic
 import committee_review
 import institute_dispatch
 from personnel import PERSONNEL_VERSION, identity_card
@@ -119,7 +121,7 @@ def verify_inputs(record, folder):
 
 
 def plan(source, version, scope, cp=None, approval=None, evidence=(), *, protocol=PROTOCOL, comparison=None,
-         work_id=None, candidate_cp=None, discipline=None):
+         work_id=None, candidate_cp=None, discipline=None, thesis=False):
     record = {
         "protocol": protocol,
         "framework_version": agent_review.FRAMEWORK_VERSION,
@@ -135,6 +137,9 @@ def plan(source, version, scope, cp=None, approval=None, evidence=(), *, protoco
         },
     }
     if protocol == PROTOCOL:
+        record["argument_policy"] = argument_review.POLICY
+        if thesis:
+            record["thesis"] = True
         state, proposition = agent_review.review_proposition(cp, approval, candidate_cp)
         record.update(work_id=evidence_label(work_id, "work_id"), core_proposition_status=state,
                       core_proposition=proposition, version=evidence_label(version, "version"),
@@ -356,6 +361,23 @@ def lead_judgment(joint, institute, entry, folder, lead, report_hash, original_f
                                        reading_scope=current),
         "scientific_check": scientific,
     }
+    argument_review.attach(joint, record, result, evidence_label, first_hash)
+    if joint.get("thesis") and institute == "taste":
+        review = record.get("paragraph_logic")
+        if review is None:
+            if state == "ASSESSED":
+                raise ValueError("A final thesis judgment requires paragraph_logic")
+            result["paragraph_logic"] = {"status": "PENDING"}
+        else:
+            ledger, digest = agent_review.quality_file(review, path.parent)
+            source, expected = agent_review.quality_file(joint["source"], folder)
+            summary = paragraph_logic.check(read(ledger), source, evidence_label, expected)
+            result["paragraph_logic"] = dict(summary, sha256=digest)
+        if review is None or summary["issues"]:
+            prior = result.get("scientific_check")
+            if not prior or prior["status"] == "PASS":
+                result["scientific_check"] = dict(status="HOLD", location="paragraph_logic",
+                                                  reason="Unresolved paragraph or chapter review")
     if scoped and institute == "academic":
         result["evidence_checks"] = evidence_checks(
             record, joint["comparison_basis"]["required_evidence"], state, scientific["status"],
@@ -517,6 +539,7 @@ def role_perspectives(joint_path, views_path):
                 entry, joint["comparison_basis"]["required_evidence"], result["status"],
                 result["scientific_check"]["status"], full_scope=result["assessed_scope"] == joint["scope"],
             )
+        argument_review.attach(joint, entry, result, evidence_label)
         results[institute] = result
     missing = [institute for institute in INSTITUTES if institute not in results]
     return {
@@ -607,6 +630,7 @@ def main():
     proposition.add_argument("--confirmed-cp", type=Path)
     proposition.add_argument("--candidate-cp", type=Path)
     prepare.add_argument("--cp-approval")
+    prepare.add_argument("--thesis", action="store_true", help="require a paragraph and chapter audit from Taste")
     prepare.add_argument("--work-id", required=True)
     prepare.add_argument("--discipline", help="neutral disciplinary background for the manuscript-only first reading")
     prepare.add_argument("--version", required=True)
@@ -663,7 +687,7 @@ def main():
         if args.action == "plan":
             result = plan(args.source, args.version, args.scope, args.confirmed_cp, args.cp_approval,
                           args.evidence, comparison=read(args.comparison_basis), work_id=args.work_id,
-                          candidate_cp=args.candidate_cp, discipline=args.discipline)
+                          candidate_cp=args.candidate_cp, discipline=args.discipline, thesis=args.thesis)
         elif args.action in ("first-read-card", "seal-first-read", "prepare-turn-2"):
             joint = read(args.review)
             verify_inputs(joint, args.review.parent)

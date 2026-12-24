@@ -12,6 +12,7 @@ import agent_review as academic
 import committee_review as taste
 import institute_dispatch as dispatch
 import institute_review as joint
+from test_argument_review import sample
 
 
 class InstituteReviewTests(unittest.TestCase):
@@ -499,6 +500,8 @@ class InstituteReviewTests(unittest.TestCase):
                  "reason": "The fixture records the design and the relevant borrowing sample."}
                 for row in record["comparison_basis"]["required_evidence"]
             ]
+        if "argument_policy" in record:
+            judgments["argument_review"] = sample(academic.digest(initial))
         return handoff, second, report, self.file(f"{institute}-judgment.json", judgments)
 
     def native_seal(self, institute, value, *, scope=None, provisional=False, inputs=None, **kwargs):
@@ -508,6 +511,36 @@ class InstituteReviewTests(unittest.TestCase):
             "Entire paper and the registered companion material.", None, value, provisional, value is None,
             judgment=judgment, turn_2_receipt=receipt, assessed_scope=scope or self.scope,
         ))
+
+    def test_argument_is_required_and_verified_on_native_seals(self):
+        self.native_plan()
+        inputs = self.native_inputs("taste", 85)
+        data = joint.read(inputs[-1])
+        row = data.pop("argument_review")
+        for value in (None, {**row, "first_sha256": "f" * 64}, {**row, "credit": [1]}):
+            self.file(inputs[-1].name, dict(data, argument_review=value))
+            with self.assertRaisesRegex(ValueError, "argument_review"):
+                self.native_seal("taste", 85, inputs=inputs)
+
+    def test_thesis_taste_needs_paragraph_review(self):
+        self.native_plan(thesis=True)
+        with self.assertRaisesRegex(ValueError, "paragraph_logic"):
+            self.native_seal("taste", 82)
+        inputs = self.native_inputs("taste", 80)
+        record = joint.read(inputs[-1])
+        ledger = joint.paragraph_logic.inventory(self.source)
+        for p in ledger["paragraphs"]:
+            p.update(role="METHOD", chapter="One", why="Which terms?", answer=p["opening"],
+                     basis="Original terms", use="Identify borrowers", verdict="WORKS")
+        record["paragraph_logic"] = academic.descriptor(self.file("ledger.json", ledger))
+        self.file(inputs[-1].name, record)
+        self.native_seal("taste", 80, inputs=inputs)
+
+    def test_prior_plan_retains_seal_behavior(self):
+        plan = self.native_plan()
+        del plan["argument_policy"]
+        self.file(self.joint.name, plan)
+        self.native_seal("taste", 85)
 
     def test_native_no_proposition_or_author_brief_can_complete(self):
         plan = self.native_plan()
@@ -598,6 +631,8 @@ class InstituteReviewTests(unittest.TestCase):
              "basis": "Evidence-based synthetic judgment.", "coverage": "Complete rule fixture."}
             for institute, value in zip(joint.INSTITUTES, (86, 90, 83))
         ]
+        for perspective in perspectives:
+            perspective["argument_review"] = sample()
         perspectives[0]["scientific_check"] = {"status": "PASS", "location": "Paragraph 1",
                                                "reason": "The stated repayment claim is supported."}
         checks = [{"id": row["id"], "status": "SUPPORTED", "location": "Paragraph 1",

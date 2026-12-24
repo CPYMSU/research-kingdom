@@ -1,5 +1,7 @@
 # Paragraph review in context
 
+For [paragraph logic](argument-review.md), name the question, the author’s answer, the warrant and the next use of every paragraph. Check the section joins and the chapter handoff again after a move or deletion.
+
 Use this pass for language diagnosis and requested manuscript revision. Judge a paragraph or coherent argument unit by what it lets the intended reader understand about the [approved argument](core-proposition-record.md). Read the surrounding text before deciding whether a short sentence, term, transition or qualification needs attention. Use the applicable [academic field records](academic-records.md) and the proof, evidence or source argument that governs the passage.
 
 ## Assign scope and integrate the result
