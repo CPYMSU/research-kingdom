@@ -68,7 +68,7 @@ Write the strongest honest answer in this order. State the claim. Give the evide
 | The point is true and leaves the claim standing | It changes the size, the reach or nothing | “Some schools began to serve breakfast in the middle of the term. That lowers our estimate, so a full term would raise attendance by at least this much.” |
 | The comment is right about one part | A verified fault | “Table 2 covers 41 districts and the text said 40. We corrected the count. The estimate was always computed on 41.” |
 
-Now change sides and try to break the answer. Drop any argument that rests on authority, on an explanation nobody tested or on what the reviewer may have wanted. If the answer breaks and the claim breaks with it, change the claim. The corrected claim is then the strongest position the authors have.
+Now change sides and try to break the answer. Drop any argument that rests on authority, on an explanation nobody tested or on what the reviewer may have wanted. An answer that sets a group with an effect against a group without one needs the difference between them, with its interval. Two estimates can look different and still overlap, and the next report will say so. If the answer breaks and the claim breaks with it, change the claim. The corrected claim is then the strongest position the authors have.
 
 ## 5. Sort the counterevidence
 
