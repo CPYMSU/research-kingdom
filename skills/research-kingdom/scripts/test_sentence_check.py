@@ -122,6 +122,36 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(kinds(["Keeping the late weeks changes the count to 41/67."]), ["bare-count"])
         self.assertEqual(kinds(["The 2021/22 season and one third (1/3) of the calls."]), [])
 
+    def test_a_doubt_needs_its_explanation(self):
+        empty = ["The change in night traffic should be interpreted with some caution.",
+                 "We acknowledge that the sample of 30 piers is small.",
+                 "The records cannot show whether passengers changed their habits.",
+                 "Due to data limitations, we leave out the harbour line.",
+                 "We now describe the estimate more cautiously.",
+                 "We agree that the estimate for the night boats is uncertain.",
+                 "The reviewer is right that the evidence is not strong.",
+                 "In 30 lines observed from 2014 to 2019, we find no clear evidence that fares matter.",
+                 "The records do not establish a relation between fares and night traffic [12,13].",
+                 "進口額無法判斷乘客是否改變了習慣。", "該結果應謹慎解讀。"]
+        for text in empty:
+            self.assertIn("unexplained-doubt", kinds([text]), text)
+        told = ["We agree, and we can now say why.", "We agree that the estimate is uncertain because one pier produces most of it.",
+                "One more boat changes night traffic by between −5% and +12%.", "The results do not support the second hypothesis.",
+                "The estimate falls from 21% to 6% without Pier 17.",
+                "The records cannot separate the two causes because nobody noted when the depot closed.",
+                "The interval runs from −3% to +9%, so the direction remains uncertain.",
+                "The night boats adopted more cautious timetables.", "We thank the reviewers and acknowledge their support.",
+                "兩種方法的權重不同。", "去掉第17號碼頭後，估計值從21%降到6%。"]
+        for text in told:
+            self.assertNotIn("unexplained-doubt", kinds([text]), text)
+
+    def test_both_skills_carry_the_same_search(self):
+        here = Path(sc.__file__).parent / "defensive.py"
+        other = here.parents[2] / "reviewer-acceptance" / "scripts" / "defensive.py"
+        if not other.exists():
+            self.skipTest("reviewer-acceptance is not installed beside this Skill")
+        self.assertEqual(*(path.read_text(encoding="utf-8") for path in (here, other)))
+
     def test_reports_to_the_author(self):
         report = ["第 3 頁已改寫。", "《碼頭研究》第 3 頁已改寫，把夜班船與日班船分開說明。"]
         self.assertEqual(quotes(report, "bare-page", report=True), ["第 3 頁已改寫。"])

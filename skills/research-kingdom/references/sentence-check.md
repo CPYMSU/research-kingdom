@@ -57,6 +57,7 @@ python scripts/sentence_check.py scan final.docx --decisions kept.json
 | `no-comparator` | Relative to what, or higher than when? |
 | `no-antecedent` | Which test, whose threshold, the top ten of what? |
 | `bare-count` | What does 41/67 count? |
+| `unexplained-doubt` | What makes the authors cautious, how large is it and what still holds? [Replace the doubt with its analysis](paragraph-review.md#remove-defensive-prose). |
 | `clipped-run` | How do these three short sentences belong together? |
 | `bare-page`, `mixed-terms` | Page 3 of which file? Why do two regional vocabularies alternate? |
 

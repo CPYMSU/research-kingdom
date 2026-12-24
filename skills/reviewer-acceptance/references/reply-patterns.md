@@ -4,20 +4,20 @@ All examples are invented. Adapt the wording to the case and to the author's own
 
 ## Contents
 1. The shape of a reply
-2. Four answers with examples
+2. Five answers with examples
 3. When the comment is a repeat
 4. Bad news you found yourself
 5. The reply as a document
 6. The editor letter
-7. Phrases that cost trust
+7. Defensive phrases and what replaces them
 
 ## 1. The shape of a reply
 
-Give the answer and the change or reason early. Point to evidence the reader can inspect. A short exact quotation can help for a wording dispute. Quote only a checked version.
+Give the answer first, then the reason and the change. Point to evidence the reader can inspect. A short exact quotation can help for a wording dispute. Quote only a checked version.
 
 Open courteously. Follow any explicit request for a short acknowledgment per item. Keep the substantive answer easy to find.
 
-## 2. Four answers with examples
+## 2. Five answers with examples
 
 **Concede**
 
@@ -25,9 +25,19 @@ Open courteously. Follow any explicit request for a short acknowledgment per ite
 
 Check the abstract and conclusion for any surviving implication of the old claim.
 
+**Explain**
+
+Use this when results disagree or an estimate is weak, and the evidence shows why.
+
+> *Defensive.* We agree that the estimate depends on the method, and we now describe it more cautiously.
+
+> *Explained.* The two methods count different things. The log regression counts every district equally, while the Poisson regression in effect counts every visit equally. District 17, where visits rose from almost nothing, produces most of the gap. In the other districts the two methods agree once the weights are the same, at +6% when districts count equally and +2% when visits do (Table 3). The abstract now says that an extra opening hour goes with 2% more visits in total, with an interval from −3% to +7%, and that most of the +21% came from District 17.
+
+Lead with the reason, show the check behind it and end with the conclusion it permits. [Test the explanation](claim-and-evidence.md#explain-a-discrepancy) first. Skip any derivation the reviewer already knows. A long one belongs in the appendix.
+
 **Qualify**
 
-> The reviewer is right about the size of the effect and we have changed that sentence. The direction holds in all three samples, including the one without District 17 (Table 3). The revised abstract gives the direction and says that the size is uncertain.
+> The reviewer is right about the size of the effect and we have changed that sentence. The direction holds in all three samples, but the size falls from 14% to 3% without District 17 (Table 3). The revised abstract gives the direction and both sizes.
 
 **Show**
 
@@ -35,7 +45,7 @@ Check the abstract and conclusion for any surviving implication of the old claim
 
 **Decline**
 
-> Standard errors in Table 2 are clustered by district, as the table note says, so the intervals already allow for dependence within a district. A randomised trial would answer the question better. The programme ended in 2019, so we cannot run one. Section 5 now says what the records cannot show for this reason.
+> Standard errors in Table 2 are clustered by district, as the table note says, so the intervals already allow for dependence within a district. A randomised trial would answer the question better. The programme ended in 2019, so we cannot run one. Section 5 now separates what the records establish, a rise in attendance in the districts with the programme, from what a trial would add.
 
 Declining needs a fact or a constraint that the reviewer can check, and usually something you did instead. Disagreeing about a matter of judgement calls for the evidence that led you there, not for a firmer tone.
 
@@ -72,13 +82,20 @@ Let the editor see how the paper answers the decision. Follow the journal's leng
 4. The main changes, by topic.
 5. What could not be done, and where the paper says so.
 
-## 7. Phrases that cost trust
+## 7. Defensive phrases and what replaces them
+
+Each phrase on the left states a doubt or a reassurance and leaves out the analysis. `check_reply.py` lists the common ones.
 
 | Instead of | Write |
 |---|---|
-| "We have toned down the language" | What the paper claimed and what it claims now |
+| "We have toned down the language" | What the paper claimed, what it claims now and which result moved it |
+| "We agree that the estimate is uncertain", "we acknowledge this limitation" | What makes it uncertain, its range and what still holds |
+| "The results should be interpreted with caution" | What could change them, by how much, and what stays the same |
+| "The data cannot show whether..." | What the data do show, and which record would settle the rest |
+| "The data do not establish a relation", "we find no clear evidence" | The range of effects the data allow, and what made a larger estimate appear |
+| "This is beyond the scope of the paper" | Why the claim stands without it, or which evidence would answer it |
 | "We respectfully note that..." before a refusal | The fact, with its location |
-| "Results are broadly robust" | Which ones hold, which do not |
+| "Results are broadly robust" | Which ones hold, which do not and what separates them |
 | "Data limitations prevent..." | Which field is missing from which file |
 | "We have added extensive analyses" | The one that answers the comment |
 | "All estimates remain negative" | The intervals, and how much the samples overlap |

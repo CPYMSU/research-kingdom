@@ -4,7 +4,7 @@ description: Surgical (外科手術級) manuscript revision in response to edito
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.0.1"
+  version: "1.1.0"
   companion: research-kingdom
 ---
 
@@ -26,6 +26,7 @@ This skill supplies the discipline and the tools. Judgments about what each requ
 8. **Say where it was already reported.** When a reviewer says a result is missing and it was in the supplement or data files, the reply gives the exact location; move or state it in the main text or abstract only when the item asks for that. Never apologise for an omission that did not happen, and never deny a real one.
 9. **Replies claim only what was done.** Answer first, then the change, then its location (section, page and line of the final highlighted PDF). Attribute a change only to the reviewer who asked for it. Acknowledge praise briefly; a rating alone needs no change. Keep internal deliberation, review-system terms and private notes out of all letters.
 10. **Author authority.** The author decides the core claim, the abstract's meaning, the title, which requested analyses to run, declarations, and whether anything is sent. This skill prepares; it never uploads or sends.
+11. **Explain a questioned result.** When an item doubts a result, the new sentence says what the result measures, what produces it and what still holds. A caveat without its reason leaves the item open and brings the same question back in the next round. Take the [analysis behind the doubt](../research-kingdom/references/paragraph-review.md#remove-defensive-prose) from the authors' files, check it under rule 7 and keep the number that prompted the caution. Sentences that no item concerns stay as submitted, even when they sound defensive. To find such sentences in the new text only, run the [reply check](../reviewer-acceptance/scripts/check_reply.py) with `--previous` and the version the reviewers read.
 
 ## Workflow
 

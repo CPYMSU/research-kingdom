@@ -6,7 +6,9 @@
         [--abstract-max 200] [--cells cells.csv]
 
 Text or Markdown files (convert Word first, e.g. `pandoc in.docx -t markdown --wrap=none -o out.md`).
-FIX includes unresolved explicit cell checks. LOOK flags possible issues for inspection.
+FIX includes unresolved explicit cell checks. LOOK flags possible issues for inspection, among them
+sentences that state a doubt without its reason. With --previous, such sentences that the reviewer
+has already read in the paper are counted and not listed.
 Exit 1 on FIX, 2 on invalid input. A broad scan does not verify a particular row or inference.
 """
 import argparse
@@ -16,6 +18,7 @@ import pathlib
 import re
 import sys
 
+from defensive import scan as doubts
 from table_checks import check_cells, known, numbers, table_warnings
 
 THANKS = re.compile(r"^(thank|thanks|we (?:sincerely |greatly |very much )?(?:thank|appreciate)|we are (?:very |deeply )?grateful|i (?:thank|appreciate))", re.I)
@@ -175,19 +178,32 @@ def main():
                 miss.append(w)
         if miss:
             look.append(f"{name}: numbers not found in the paper or appendix: {', '.join(miss[:12])}")
+        # 6 a doubt without its explanation
+        for sentence, _, _, question in doubts(s):
+            look.append(f"{name} states a doubt without explaining it: “{sentence[:200]}” {question}")
         for warning in table_warnings(own, paper, app):
             look.append(f"{name}: {warning}")
-        # 6 'new table' that is not new
+        # 7 'new table' that is not new
         for kind, num in re.findall(r"\bnew (Table|Figure) ([A-Z]?\d+)", s, re.I):
             if prev and re.search(rf"(?im)^\W*{kind} {num}\b", prev):
                 look.append(f"{name} calls {kind} {num} new. The previous version used that number. Check any renumbering.")
             if not re.search(rf"(?im)^\W*{kind} {num}\b", paper + "\n" + app):
                 fix.append(f"{name} refers to {kind} {num}, which has no caption in the paper or appendix.")
-    # 7 internal talk
+    # 8 the same search in the paper, leaving out what the reviewer has already read
+    seen, passed = flat(prev), 0
+    for line in (paper + "\n" + app).splitlines():
+        for sentence, _, _, question in doubts(flat(line)):
+            if seen and sentence in seen:
+                passed += 1
+            else:
+                look.append(f"The paper states a doubt without explaining it: “{sentence[:200]}” {question}")
+    if passed:
+        print(f"{passed} sentences of the previous version also state a doubt without explaining it. Change one only if a comment concerns it.")
+    # 9 internal talk
     for nm, t in (("reply", reply), ("manuscript", paper), ("appendix", app)):
         for m in INTERNAL.finditer(t):
             look.append(f"The {nm} mentions “{m.group(0)}”. Check for internal deliberations. Keep any required disclosure.")
-    # 8 contested terms
+    # 10 contested terms
     for term in [x.strip() for x in a.terms.split(";") if x.strip()]:
         for where, s in places(paper, term):
             look.append(f"Contested term “{term}” still stands in the {where}: “{s[:140]}”")

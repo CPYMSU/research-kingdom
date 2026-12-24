@@ -10,7 +10,7 @@ PAPER = """# Vouchers as a Driver of Attendance
 
 Abstract
 
-Vouchers go with higher attendance in 40 districts. The estimate is imprecise and most of its size comes from one district. District records alone cannot show whether vouchers raise attendance, and we say what further records would be needed for that.
+Vouchers go with higher attendance in 40 districts. Most of the size of the estimate comes from District 17, which changed its records in the year when the vouchers began. A comparison of districts that changed their records in the same year would separate the two causes.
 
 4.1. Results
 
@@ -29,7 +29,7 @@ Response 1
 
 We agree. The abstract now gives a narrower claim, and the estimate falls from +12.0% to +1.3% without one district (Table 3).
 
-> "District records alone cannot show whether vouchers raise attendance"
+> "Most of the size of the estimate comes from District 17, which changed its records"
 
 Response 2
 
@@ -62,18 +62,34 @@ We agree. Section 4.1 has changed, and our simulated reviewers were satisfied wi
 """, ["The report numbers 2 comments and the reply has 1 responses", "simulated reviewers"], []),
     ("contested term", "Response 1\n\nWe agree. The abstract has changed.\n\nResponse 2\n\nWe agree. Section 5 has changed.\n",
      ["Contested term “driver” still stands in the title"], []),
+    ("doubts without an explanation", """Response 1
+
+We agree. We acknowledge that the estimate is uncertain and now describe it more cautiously in Section 4.1.
+
+Response 2
+
+We agree. The estimate falls from +12.0% to +1.3% without District 17, so Section 4.1 now gives both values.
+""", ["Response 1 states a doubt without explaining it", "1 sentences of the previous version also state a doubt", "The paper states a doubt without explaining it: “The records cannot show who used a voucher.”"],
+     ["Response 2 states a doubt", "“Our data cannot show whether"]),
 ]
+OLD = "# Vouchers\n\nOur data cannot show whether parents knew about the vouchers.\n"
 
 
 def main():
     bad = 0
     with tempfile.TemporaryDirectory() as d:
-        d = pathlib.Path(d); (d / "paper.md").write_text(PAPER, encoding="utf-8"); (d / "report.md").write_text(REPORT, encoding="utf-8")
+        d = pathlib.Path(d); (d / "report.md").write_text(REPORT, encoding="utf-8")
         for name, reply, want, avoid in CASES:
             (d / "reply.md").write_text(reply, encoding="utf-8")
             terms = "driver" if name == "contested term" else ""
+            earlier = []
+            (d / "paper.md").write_text(PAPER, encoding="utf-8")
+            if name.startswith("doubts"):  # one sentence the reviewer has read, one new
+                (d / "old.md").write_text(OLD, encoding="utf-8")
+                (d / "paper.md").write_text(PAPER + "\n" + OLD + "\nThe records cannot show who used a voucher.\n", encoding="utf-8")
+                earlier = ["--previous", str(d / "old.md")]
             r = subprocess.run([sys.executable, "-X", "utf8", str(HERE / "check_reply.py"), "--report", str(d / "report.md"), "--reply", str(d / "reply.md"),
-                                "--manuscript", str(d / "paper.md"), "--terms", terms], capture_output=True, text=True, encoding="utf-8")
+                                "--manuscript", str(d / "paper.md"), "--terms", terms, *earlier], capture_output=True, text=True, encoding="utf-8")
             miss = [w for w in want if w not in r.stdout] + [f"unexpected: {w}" for w in avoid if w in r.stdout]
             bad += bool(miss); print("ok  " if not miss else "FAIL", name, miss or "")
             if miss:

@@ -1,7 +1,7 @@
 """Locate sentences a reader may be unable to use. Every hit needs a judgment in context. No model calls.
 
 scan     finds codes that were never introduced, comparisons without a baseline, references to nothing
-         earlier in the text, bare counts and runs of clipped sentences.
+         earlier in the text, bare counts, doubts stated without their explanation and runs of clipped sentences.
 compare  shows what each changed paragraph lost between two versions.
 """
 import argparse
@@ -16,6 +16,7 @@ from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile, ZipFile
 
 from author_review import specific
+from defensive import find as doubt
 from reading_path import ABBREVIATION, END, LABEL
 from revision_scope import word_blocks
 
@@ -283,6 +284,9 @@ def scan(rows, known=(), report=False):
                 found.append(item("no-antecedent", n, part, " · ".join(hits)))
             if any(not re.fullmatch(YEAR, a) for a, _ in FRACTION.findall(part)):
                 found.append(item("bare-count", n, part, "say what is counted"))
+            hit = doubt(part)
+            if hit:
+                found.append(item("unexplained-doubt", n, part, hit[2]))
             if report and PAGE.search(part) and not NAMED.search(part):
                 found.append(item("bare-page", n, part, "name the document"))
             before = part + " "

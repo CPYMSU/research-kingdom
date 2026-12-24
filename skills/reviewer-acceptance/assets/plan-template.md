@@ -25,6 +25,9 @@ State the editor's actual conditions. Keep separate rows for different questions
 
 Results found during the audit that the reviewer has not seen yet, and what the paper will say about each.
 
+| Doubt or disagreement | What each result measures | What produces it, and the check that shows this | What the reader can conclude |
+|---|---|---|---|
+
 ## Edits
 
 | No. | Place | Old text | New text | Comment it answers |

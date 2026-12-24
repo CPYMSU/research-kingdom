@@ -13,7 +13,7 @@ def answer(*ids):
                 ratings={k: "Cannot verify" for k in rehearse.ITEMS},
                 comments=[dict(id=i, status="cannot verify", reason="Missing exhibit.", deciding_quote="")
                           for i in ids],
-                new_concerns=[], recommendation="insufficient evidence",
+                new_concerns=[], unexplained_doubts=["The estimate is uncertain."], recommendation="insufficient evidence",
                 most_useful_change="Supply the exhibit.")
 
 
@@ -24,6 +24,7 @@ class RehearsalTests(unittest.TestCase):
         for key, value in response["ratings"].items():
             self.assertIn(value, fields["ratings"]["properties"][key]["enum"])
         self.assertIn(response["recommendation"], fields["recommendation"]["enum"])
+        self.assertEqual(set(response), set(rehearse.SCHEMA["required"]))
         self.assertIn(response["comments"][0]["status"],
                       fields["comments"]["items"]["properties"]["status"]["enum"])
 
@@ -34,6 +35,7 @@ class RehearsalTests(unittest.TestCase):
         self.assertIn("Reader 2 supplied no assessment", result.split("### Comment 2b")[1])
         self.assertIn("No passage supplied", result)
         self.assertNotIn("Reader 1 reports", result)
+        self.assertIn("Reader 2 marks “The estimate is uncertain.”", result.split("## Doubts without an explanation")[1])
 
     def test_absent_material(self):
         self.assertIn("No reader answered", rehearse.summary("empty", "editor", [{"error": "timeout"}]))

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: two-methods-disagree
+expected_outcome: |
+  The reply explains the gap between the two estimates in plain words. It says what each regression counts,
+  shows that Town 8 produces most of the gap, gives the results that remain without it and states what the
+  paper now concludes. It avoids a bare admission, a decomposition that depends on the order of the steps
+  and any story the authors have not tested.
+context:
+  scaffold_script: place-files.sh

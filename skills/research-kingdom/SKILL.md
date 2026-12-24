@@ -4,7 +4,7 @@ description: Evaluate research, explain mechanisms, draw Mermaid mind maps, trac
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "3.1.1"
+  version: "3.2.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -12,11 +12,11 @@ metadata:
 
 ## Order of work
 
-1. Identify the requested deliverable, discipline, audience and version. Lock the relevant inputs. Distinguish a read-only question from an authorized edit. Keep private material in the authorized workspace. Editing, new research, sending and publication have separate authority.
-2. When explaining, follow the [mechanism](references/mechanism.md) from aim to conclusion. Trace [claims and premises](references/claim-support.md) to evidence. Ask what could change the answer. Preserve uncertainty, counterexamples, excluded cases and inconclusive results. Distinguish observation, explanation and intervention.
+1. Identify the requested deliverable, discipline, audience and version. Lock the relevant inputs. Separate read-only questions from authorized edits. Keep private material in the authorized workspace. Editing, new research, sending and publication have separate authority.
+2. When explaining, follow the [mechanism](references/mechanism.md) from aim to conclusion. Trace [claims and premises](references/claim-support.md) to evidence. Ask what could change the answer. Keep uncertainty, counterexamples, excluded cases and inconclusive results. Separate observation, explanation and intervention.
 3. Preserve the original research classification and comparison basis. Record the [proposition](references/core-proposition-record.md) as approved, candidate or absent. Review the actual work even without approval. Only the author can activate exact initial or replacement wording. Settle the abstract before rewriting the body around it. Keep a new proposal separate from the current claim.
-4. Use only the matching route and the records it calls for. With independent reviewers, protect manuscript-only first readings before sharing expected answers or other opinions. See [assignments](references/agent-handoff.md). Apply the relevant [authority rules](references/review-rules.md) and preserve pinned historical reviews under their original versions and scope.
-5. State what was checked, where it appears and which inference it changes. Verify the assembled version, including retained evidence and affected joins. Keep scientific support, approval and delivery status separate. Avoid defensive prose.
+4. Use only the matching route and the records it calls for. With independent reviewers, protect manuscript-only first readings before sharing expected answers or other opinions. See [assignments](references/agent-handoff.md). Apply the [authority rules](references/review-rules.md) and preserve pinned historical reviews under their original versions and scope.
+5. State what was checked, where it appears and which inference it changes. Verify the assembled version, including retained evidence and affected joins. Keep scientific support, approval and delivery status separate. Replace defensive prose with the analysis behind it.
 
 **Before any internal manuscript clearance**, use the [strict six-question review](references/readiness.md). Every assigned reviewer must independently give Yes or Can be improved on all six questions with located evidence. One Must be improved, a missing judgment or an unsupported necessary inference prevents clearance. No averaging. Preserve other scientific holds. A scoped comment or score alone cannot grant passage.
 
@@ -30,7 +30,7 @@ Combine routes in task order. Keep small requests scoped. `python scripts/guide.
 - `mechanism` 機制與全文主線. [Explain why](references/mechanism.md) the outcome follows and when it changes.
 - `mind-map` 思維導圖 / 思维导图. Draw the [mechanism](references/mechanism.md) from the [record](references/mind-map.md) in [Mermaid](references/mermaid.md).
 - `public-reviews` 公開審稿與多輪修回. [Trace a review history](references/public-peer-review.md) through replies, later decisions and the paper. Transfer only applicable checks.
-- `reply` 回覆審稿人或編輯. Use the actual [reports and checked draft](references/reviewer-responses.md). Give courteous thanks and answer each recipient directly. Preserve all other text for opening-only work.
+- `reply` 回覆審稿人或編輯. Use the actual [reports and checked draft](references/reviewer-responses.md). Thank courteously and answer each recipient directly. Preserve all other text for opening-only work.
 - `revision` External comments or minimal changes. Bind the [revision decisions and four questions](references/revision-opinions.md#check-each-highlight). Check [earlier decisions](references/revision-scope.md) when an analysis might return or disappear. Also use `writing` for composition and `reply` for letters. Use [surgical-revision](https://github.com/CPYMSU/research-kingdom/tree/main/skills/surgical-revision) for minimal Word edits.
 - `writing` Joint interpretation, revision plans or authorized writing. Use the [Chair, seven experts and liaison](references/writing-work.md). Keep the confirmed brief separate from the proposition. Save edits in a new file. Use authorial **we** in English manuscripts. Check [every sentence](references/sentence-check.md) and the [assembled work](references/delivery-review.md).
 - `readiness` 逐人六項審核. Lock the roster, claim maps, rendering and evidence for the [six decisions](references/readiness.md). Check every cell on the exact version and recheck after changes.

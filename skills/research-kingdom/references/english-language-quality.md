@@ -61,7 +61,7 @@ Each underlying defect is charged once, under its primary code. Link secondary o
 | RD07 | Unclear attachment or modification |
 | RD08 | Word order impeding comprehension |
 | RD09 | Formulaic or empty wording that harms comprehension |
-| RD10 | Defensive prose that adds no meaning (preserve real limits) |
+| RD10 | Defensive prose in place of an explanation (preserve real limits) |
 
 | Code | Mechanics and Style (MS, 20%) |
 | --- | --- |

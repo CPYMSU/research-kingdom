@@ -45,10 +45,11 @@ SCHEMA = {
             "deciding_quote": {"type": "string", "description": "Exact decisive passage from the reply, manuscript or appendix. Leave empty for missing evidence."}},
             "required": ["id", "status", "reason", "deciding_quote"]}},
         "new_concerns": {"type": "array", "items": {"type": "string"}},
+        "unexplained_doubts": {"type": "array", "items": {"type": "string"}, "description": "Exact sentences of the reply or manuscript that state a doubt or a limitation without saying what causes it, how large it is or what still holds. Empty if there are none."},
         "recommendation": {"type": "string", "enum": DECISION},
         "most_useful_change": {"type": "string", "description": "The one change that would most improve your recommendation"},
     },
-    "required": ["claim_as_read", "ratings", "comments", "new_concerns", "recommendation", "most_useful_change"],
+    "required": ["claim_as_read", "ratings", "comments", "new_concerns", "unexplained_doubts", "recommendation", "most_useful_change"],
 }
 SYSTEM = {
     "reviewer": "Simulate an independent economics reviewer. Assess the available evidence on its merits.",
@@ -119,6 +120,7 @@ def summary(label, role, answers):
         L.append("")
     L += ["", "## Claim as read", ""] + [f"- Reader {n} reports {a['claim_as_read']}" for n, a in ok.items()]
     L += ["", "## New concerns", ""] + [f"- Reader {n} reports {x}" for n, a in ok.items() for x in a["new_concerns"]]
+    L += ["", "## Doubts without an explanation", ""] + [f"- Reader {n} marks “{x}”" for n, a in ok.items() for x in a.get("unexplained_doubts", [])]
     L += ["", "## Most useful change", ""] + [f"- Reader {n} suggests {a['most_useful_change']}" for n, a in ok.items()]
     return "\n".join(L) + "\n"
 

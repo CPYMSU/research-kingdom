@@ -17,6 +17,30 @@ Choose inference from the design. Check the null, direction, uncertainty, depend
 
 Follow sample construction from eligibility through missingness, transformations and estimation. If an influential unit is plausible, inspect existing diagnostics first. When authorized and informative, omit units at the relevant level in turn and compare the estimate, interval, weight and variation. Keep the original sample. Verify suspect entries with the raw file and provider documentation. Distinguish a genuine exceptional event from a reporting change. Explain where the pattern holds if the reason remains unknown.
 
+## Explain a discrepancy
+
+A reviewer who sees two results disagree wants to know why. Work towards three sentences: what each result measures, what produces the gap and what the reader can conclude. The usual sources are the weights, the observations included, the scale of the outcome, one influential unit, a change in the records and chance. Test the explanation as strictly as any other claim.
+
+1. **Say what each method counts.** One plain sentence often does most of the work. “The log regression counts every district equally, while the Poisson regression in effect counts every visit equally.”
+2. **Change one thing at a time.** Keep the sample and the weights, and change the method. Keep the method, and change the weights. Repeat without the influential unit.
+3. **Reverse the order.** The part of a gap credited to a step can depend on which step comes first. Report such a share only if it stays similar in the other order.
+4. **Attach the uncertainty.** Give the interval for the difference itself. If it includes zero, leave out any story about why two groups behave differently.
+5. **Separate the pattern from its reason.** The estimates can show that one district produces most of the gap. Why that district differs needs a source of its own or the word “may”.
+6. **End with a finding.** “The data do not establish a relation” reports only what is missing. The same estimates say what was learned. “One more opening hour goes with a change in total visits of between −3% and +7%. Most of the +21% came from District 17, where a new library opened.” If the range is too wide to be useful, give both ends once and name the data that would narrow it.
+
+A synthetic table shows why the order matters.
+
+| Effect on library visits, % | Each district counts equally | Each visit counts equally |
+|---|---:|---:|
+| Log regression, all districts | +21 | +2 |
+| Poisson regression, all districts | +12 | +2 |
+| Log regression, without District 17 | +6 | +2 |
+| Poisson regression, without District 17 | +6 | +2 |
+
+Starting from +21, a change of weights closes the whole gap of 19 points, yet a change of method closes 9 of them on its own. “The weights explain everything” would be wrong. Two other statements hold. District 17 produces 15 of the 19 points. In the remaining districts the method makes no difference, and the answer depends on whether districts or visits count equally.
+
+If no check separates the possible causes, say which ones remain and what would tell them apart. A good explanation can also confirm the reviewer's doubt. The paper then reports the smaller result and says what made the larger one appear.
+
 Before declaring data unavailable, distinguish what the authors used, what the provider collects, what can be linked and what can be accessed for this population and period. If a respondent's motive matters, specify what evidence could distinguish it from another explanation.
 
 ## Check the cited cell

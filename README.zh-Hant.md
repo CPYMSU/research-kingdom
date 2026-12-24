@@ -20,13 +20,15 @@
 
 **可以少說，說出來的每一句都要讓人看懂。** 為了字數上限刪字，往往事實都還在，讀者卻讀不懂了。先[規劃篇幅](skills/research-kingdom/references/sentence-check.md)，整條刪去次要內容，留下的句子寫完整。[句子檢查](skills/research-kingdom/scripts/sentence_check.py)會列出沒有解釋的代號、沒有比較對象的比較和連串短句，也會指出每次修改丟失了什麼。由沒有參與修改的人在最終稿中確認問題已經消失，這條意見才算解決。寫給作者的報告也用同一標準。
 
+**有疑慮，就把原因分析清楚。** 「結果應謹慎解讀」只讓讀者知道作者不放心，沒有說為什麼。[用分析換掉這句話](skills/research-kingdom/references/paragraph-review.md#remove-defensive-prose)，寫明結果衡量什麼、由什麼造成、差別多大，以及哪些結論仍然成立。兩種方法得出不同結果時，先[檢驗解釋](skills/reviewer-acceptance/references/claim-and-evidence.md#explain-a-discrepancy)，再寫進論文。句子檢查和回信檢查會列出常見的防禦性說法，並附上每句話還沒有回答的問題。
+
 **V2.6 共用流程**先定範圍與證據，再讓專家從具體事實、推理和反例建立獨立解讀。經濟、工程、數學及詮釋研究採用各自適用的證據。現行全文評分由三位院長比較相關原始研究之後給出。 [工作順序](skills/research-kingdom/SKILL.md#order-of-work) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
 
 **回覆編輯與審稿人。** 開頭用一段謙和的文字感謝審閱與指引，逐點答覆再交代已核實的修改或理由及可查閱的位置。若只要求調整[開頭致謝](skills/research-kingdom/references/reviewer-responses.md#open-with-thanks)，保留原有答覆，只交付指定收件人和格式的文件。編輯信與審稿人回信分開計算。[回覆審稿意見](skills/research-kingdom/references/reviewer-responses.md)
 
 **從公開審稿學習。** [八篇公開案例](skills/research-kingdom/references/public-peer-review.md)把審稿問題、作者回覆、可查的後續決定與刊出版對照起來。從面板改成年度平均、比較兩組估計、修正整批表格時，哪些結論需要重看？執行 `python skills/research-kingdom/scripts/guide.py route public-reviews` 即可找到指南。
 
-**同一問題再次出現時。** [審稿回覆方案](skills/reviewer-acceptance/SKILL.md)會分清編輯要求、審稿人建議的方法，以及前一輪仍未解決的部分。先核實主張和證據，再[把回信數字核對到指定表格的列與欄](skills/reviewer-acceptance/references/claim-and-evidence.md#check-the-cited-cell)，逐項決定承認、限定、補證據或說明不採納的理由。[外科手術式修訂](skills/surgical-revision/SKILL.md)負責將授權修改落實到 Word 新版本。
+**同一問題再次出現時。** [審稿回覆方案](skills/reviewer-acceptance/SKILL.md)會分清編輯要求、審稿人建議的方法，以及前一輪仍未解決的部分。先核實主張和證據，再[把回信數字核對到指定表格的列與欄](skills/reviewer-acceptance/references/claim-and-evidence.md#check-the-cited-cell)，逐項決定承認、解釋、限定、補證據或說明不採納的理由。[外科手術式修訂](skills/surgical-revision/SKILL.md)負責將授權修改落實到 Word 新版本。
 
 **數據裡的意外規律站得住嗎？** [探索研究](skills/research-exploration/SKILL.md)在題目確定之前搜尋規律。每條線先寫下機制和放棄的條件再計算，試過的全部記錄，然後逐一檢查：這是不是數據口徑、選樣方式或少數單位造成的？兩支腳本負責記錄和檢查。[虛構的漁港案例](skills/research-exploration/references/worked-example.md)從四條看似驚人的規律開始，最後只留下一條。
 

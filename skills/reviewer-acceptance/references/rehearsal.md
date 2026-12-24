@@ -16,7 +16,7 @@ Use a fresh output directory. For a simulated editor use `--role editor` and sup
 
 ## Give a fair reading
 
-Start a fresh session with only the relevant prior report or decision, reply, corresponding revision and necessary supporting material. Keep the intended answer, private planning and later judgments out of the first pass. State any limits on isolation. Ask each reader what the revised claim means, which comparison they found, what remains unanswered and which passage led them there. Keep each part of a compound objection separate.
+Start a fresh session with only the relevant prior report or decision, reply, corresponding revision and necessary supporting material. Keep the intended answer, private planning and later judgments out of the first pass. State any limits on isolation. Ask each reader what the revised claim means, which comparison they found, which sentences state a doubt without explaining it, what remains unanswered and which passage led them there. Keep each part of a compound objection separate.
 
 When a matched earlier version is available, give a fresh reader the inputs that preceded the known decision. Compare the reading with the withheld report afterward. Did the reader find the same substantive issue or miss a specific objection? A matching overall recommendation can hide different reasons. A reader who has seen the answer can help diagnose the discrepancy but no longer supplies a blind assessment of it.
 

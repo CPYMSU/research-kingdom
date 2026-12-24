@@ -3,7 +3,7 @@
 ## Author check
 
 - [ ] Match each changed claim, premise, mechanism, uncertainty and implication to the original and approved item. Locate every deletion and justify every new limitation. Preserve contrary results. Separate conditional theory from empirical identification.
-- [ ] Remove assistant replies, imagined objections, unsupported denials and access disclaimers from manuscript prose. Preserve quotations, disclosures and designated reviewer annotations. Keep replies separate. A real limit conveys its concrete consequence in context.
+- [ ] Remove assistant replies, imagined objections, unsupported denials and access disclaimers from manuscript prose. Preserve quotations, disclosures and designated reviewer annotations. Keep replies separate. A real limit conveys its concrete consequence in context. Each new sentence that states a doubt also gives its cause and its size.
 - [ ] Compare clean and highlighted body text and inspect both renderings. Check joins, captions, notes and hidden revisions. Apply the Research Kingdom author review and coverage check when installed. Otherwise record equivalent decisions in the private ledger. Flag inherited issues outside scope privately. Keep unresolved material defects at candidate status.
 
 ## Scope
