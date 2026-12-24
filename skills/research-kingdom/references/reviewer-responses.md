@@ -16,6 +16,8 @@ Keep the reviewer's wording when quoting. Label a summary as such. Distinguish e
 
 For a repeated round, [reconcile earlier decisions](revision-scope.md). Distinguish a previously reported analysis from a new interpretation or check. If the author delegates the choice, include only what answers the objection or materially limits the claim. Preserve the complete private record.
 
+Use the [history of each issue](public-peer-review.md#follow-one-issue-through-the-record) when responses span rounds. Separate what the authors reported, what the current files show and what a particular reader explicitly accepted. If the editor requests a comparison and a reviewer proposes a method, show how the chosen method answers the comparison. Surface any unresolved conflict with a binding instruction. A public precedent or an absent report cannot speak for this reviewer.
+
 ## Open with thanks
 
 Use one warm, modest paragraph. A typical English opening runs to about 45–65 words across three or four sentences. Adapt the length to the report and the author’s preference. Thank the reviewer for the time spent reading the paper, acknowledge the care taken in raising questions, and express appreciation for the guidance offered. Choose only sentiments the report supports. A critical report can receive sincere thanks without implying agreement or endorsement.
@@ -45,6 +47,8 @@ Name the outcome and comparison when switching between a composite and a compone
 A request for a more positive tone can move a supported contribution forward and remove repeated cautions. Keep findings that materially qualify it. Preserve the sample rule and disclose material outcome-driven searches as exploratory. Never present the subset with the largest or most significant estimate as independent confirmation.
 
 **Synthetic example.** A reviewer asks whether a training result survives adjustment for course difficulty. A reply could read, “We added course fixed effects. The estimated difference in completion rates fell from 6 to 2 percentage points. The adjusted 95% interval spans −1 to 5 points, so the size and direction remain uncertain (Table 3, columns 1–2).” The point estimates share a sign. A claim of a confirmed improvement would exceed this evidence.
+
+For a contested number, locate the final table, panel, row and column for that claim. Check the sign, units, sample, uncertainty and test against the same output. A matching number elsewhere leaves this item open. If an error arose in a shared calculation, inspect the other affected cells, figures, notes and letters. See [check 8](referee-objections.md#8-numerical-and-external-claims-reproduce).
 
 ## Deliver to the right reader
 

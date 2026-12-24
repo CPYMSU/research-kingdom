@@ -4,20 +4,23 @@ Write this in the author's language. Keep the letters and the manuscript text in
 
 ## Recommendation
 
-Two or three sentences: what the paper should claim now, what has to change for that, and whether to ask for more time.
+Explain the supported claim, the needed changes and any decision about timing.
 
 ## Decisions for the author
 
 1. The claim. [recommended wording, and the wording it replaces]
 2. [title, co-author consent, extension, data to request]
 
-## Why the last round failed
+## What remains open
 
-The deciding objection in one sentence. Which comments came back and why. What the reviewer has already accepted.
+State the editor's actual conditions. Keep separate rows for different questions within a single comment. Leave a silent or absent reader's judgment unknown. Use this as a private working record when needed.
+
+| Round, recipient and item | Question and proposed remedy | Previous answer | What the inspected version shows and where | Later explicit judgment | Remaining action or reason |
+|---|---|---|---|---|---|
 
 ## What the evidence supports
 
-| Statement | Finding, hypothesis or dropped | The row that decides |
+| Statement | Supported inference or hypothesis | Comparable evidence, uncertainty and material limits |
 |---|---|---|
 
 Results found during the audit that the reviewer has not seen yet, and what the paper will say about each.
@@ -29,7 +32,7 @@ Results found during the audit that the reviewer has not seen yet, and what the 
 
 ## Replies
 
-Full text, one per comment.
+One answer per item and recipient. Separate proposed wording from verified changes.
 
 ## Letter to the editor
 
@@ -41,7 +44,7 @@ What will be computed, fixed in advance, and the sentence for each outcome. What
 
 ## Checks and rehearsal
 
-What was verified against files or sources. What was not. How the simulated readers did in calibration, what changed between versions, what they still object to.
+Record the evidence checked and outstanding gaps. For a disputed number, note its precise table location, test and source output. Include rehearsal findings only when performed.
 
 ## Ready answers
 

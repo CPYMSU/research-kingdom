@@ -18,7 +18,7 @@ class GuideTests(unittest.TestCase):
         self.assertLess(len((root/"SKILL.md").read_bytes()), 8000)
         tasks = guide.routes()
         self.assertEqual(set(tasks), {"claim", "reply", "revision", "writing", "assessment", "readiness",
-                         "language", "english", "fields", "journal", "quality", "study", "hosting"})
+                         "language", "english", "fields", "journal", "quality", "study", "hosting", "public-reviews"})
         self.assertEqual(tasks["reply"][1], ["references/reviewer-responses.md"])
         self.assertIn("references/revision-scope.md", tasks["revision"][1])
         for name, (summary, paths) in tasks.items():
@@ -27,7 +27,8 @@ class GuideTests(unittest.TestCase):
                 if "://" not in link:
                     self.assertTrue((root/link.split("#")[0]).is_file(), link)
         for name in ["assessment-work", "writing-work", "agent-handoff", "claim-support",
-                     "revision-scope", "reviewer-responses", "revision-opinions", "readiness"]:
+                     "revision-scope", "reviewer-responses", "revision-opinions", "readiness",
+                     "public-peer-review", "referee-objections"]:
             path = guide.guide_path(name+".md")
             for ref in re.findall(r"\]\(([^)#]+)", path.read_text(encoding="utf8")):
                 if "://" not in ref:

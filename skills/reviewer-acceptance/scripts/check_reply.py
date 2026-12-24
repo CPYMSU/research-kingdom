@@ -3,19 +3,23 @@
 
     python check_reply.py --report report.md --reply reply.md --manuscript paper.md \
         [--appendix appendix.md] [--previous previous_paper.md] [--terms "term one; term two"]
-        [--abstract-max 200]
+        [--abstract-max 200] [--cells cells.csv]
 
 Text or Markdown files (convert Word first, e.g. `pandoc in.docx -t markdown --wrap=none -o out.md`).
-FIX lines are errors a reviewer can catch. LOOK lines need a human eye. Exit code 1 if any FIX.
-The script finds mismatches. It cannot tell whether an answer is good.
+FIX includes unresolved explicit cell checks. LOOK flags possible issues for inspection.
+Exit 1 on FIX, 2 on invalid input. A broad scan does not verify a particular row or inference.
 """
 import argparse
+import csv
+from collections import Counter
 import pathlib
 import re
 import sys
 
+from table_checks import check_cells, known, numbers, table_warnings
+
 THANKS = re.compile(r"^(thank|thanks|we (?:sincerely |greatly |very much )?(?:thank|appreciate)|we are (?:very |deeply )?grateful|i (?:thank|appreciate))", re.I)
-ANSWER = re.compile(r"\b(agree|disagree|yes|no|correct|right|mistaken|partly|cannot|can not|does not|do not|did not|no longer|have (?:now )?(?:added|removed|changed|corrected|replaced|moved|rewritten)|now (?:says?|reports?|gives?|states?|shows?)|is clustered|are clustered|already)\b", re.I)
+ANSWER = re.compile(r"\b(agree|disagree|yes|no|correct|right|mistaken|partly|cannot|can not|does not|do not|did not|no longer|have (?:now )?(?:added|removed|changed|corrected|replaced|moved|rewritten)|now (?:says?|reports?|gives?|states?|shows?)|(?:Table|Figure)\s+[A-Z]?\d+[a-z]?\s+(?:reports|shows|gives)|is clustered|are clustered|already)\b", re.I)
 INTERNAL = re.compile(r"\b(rehears\w*|simulated re(?:ader|viewer)s?|Claude|ChatGPT|LLM|AI reviewer|reviewer-acceptance|committee score)\b", re.I)
 HEAD = re.compile(r"^\W*(?:response|reply|answer)\s*(?:to\s+(?:comment|point)\s*)?([A-Z]{0,2}\.?\d+(?:\.\d+)*)?\W*$", re.I)
 COMMENT = re.compile(r"^\W*(?:(?:reviewer|referee)\s*#?\d*\W+)?(?:[a-z ]{0,30}\s)?(?:comment|point|remark)s?\s+([A-Z]{0,2}\.?\d+(?:\.\d+)*)(?:\s*(?:and|,|-|–|--)\s*\d+)*\W*$", re.I)
@@ -70,21 +74,6 @@ def responses(reply):
     return out
 
 
-def numbers(s):
-    """Numbers that carry a result: decimals and percentages. Returns (as written, value, decimals)."""
-    s = flat(s)
-    s = re.sub(r"https?://\S+", " ", s)
-    s = re.sub(r"\b(?:Sections?|Tables?|Figures?|Fig\.|Equations?|Appendix|Models?|Chapter|HS|Response|Comment)\s*[A-Z]?\.?[\d.]+[a-z]?(?:\s*(?:-|,|and|to)\s*[A-Z]?\d[\d.]*[a-z]?)*", " ", s)
-    for m in re.finditer(r"(?<![\w.])([+-]?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(\s?%)?(?![\w])", s):
-        if m.group(3) or m.group(4):
-            v = float(m.group(2).replace(",", "") + (m.group(3) or ""))
-            yield m.group(0).strip(), v, len(m.group(3) or ".") - 1
-
-
-def known(value, dec, pool):
-    return any(round(p, dec) == value or abs(p - value) <= 0.5 * 10 ** -dec + 1e-9 for p in pool)
-
-
 def places(paper, term):
     """Where a contested term still stands: title, abstract, keywords, headings, captions."""
     lines = [l.strip() for l in paper.splitlines()]
@@ -126,30 +115,49 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--report"); p.add_argument("--reply", required=True); p.add_argument("--manuscript", required=True)
     p.add_argument("--appendix"); p.add_argument("--previous"); p.add_argument("--terms", default=""); p.add_argument("--abstract-max", type=int)
+    p.add_argument("--cells", help="CSV mapping literal response excerpts to single Markdown table cells")
     a = p.parse_args()
     report, reply, paper, app, prev = (read(x) for x in (a.report, a.reply, a.manuscript, a.appendix, a.previous))
     fix, look = [], []
-    R = responses(reply); body = flat(paper + "\n" + app); pool = {v for _, v, _ in numbers(paper + "\n" + app)}
+    R = responses(reply); body = flat(paper + "\n" + app); pool = {v for _, v in numbers(paper + "\n" + app)}
     # 1 every comment answered
     if not R:
         fix.append("No response blocks found. Use a line such as 'Response 1' before each answer.")
+    ids = Counter(label for label, _ in R if label)
+    for label, count in ids.items():
+        if count > 1:
+            look.append(f"Response {label} occurs {count} times. Check numbering and recipient.")
     if report:
         n = [int(x) for x in re.findall(r"(?m)^\s*(\d{1,2})\\?[.)]\s+\S", report)]
         n = [x for i, x in enumerate(n) if x == 1 + max(n[:i], default=0)]
         if n and len(n) != len(R):
             look.append(f"The report numbers {len(n)} comments and the reply has {len(R)} responses.")
+        if n and ids and all(x.isdigit() for x in ids):
+            missing = [str(i) for i in n if str(i) not in ids]
+            if missing:
+                look.append(f"Check coverage of comment labels {', '.join(missing)}. Inspect any combined answers.")
+    if a.cells:
+        try:
+            matched, issues = check_cells(a.cells, R, paper, app)
+        except (OSError, ValueError, csv.Error) as exc:
+            p.error(f"Cannot check the cell list: {exc}")
+        print(f"Explicit cell comparisons: {matched} matched, {len(issues)} unresolved.")
+        fix.extend(issues)
     for label, t in R:
         name = f"Response {label}" if label else "A response"
         own = "\n".join(l for l in t.splitlines() if not l.lstrip().startswith((">", "|"))); s = flat(own)
+        if not s:
+            fix.append(f"{name} has no answer outside quotations or tables.")
+            continue
         if len(s.split()) < 8:
-            fix.append(f"{name} is empty or nearly empty."); continue
+            look.append(f"{name} is short. Check the requested change and location.")
         sent = re.split(r"(?<=[.!?])\s+", s)
         # 2 answer first
         k = 0
         while k < len(sent) and THANKS.match(sent[k]):
             k += 1
         if k:
-            look.append(f"{name} opens with thanks. Put the answer first: “{' '.join(sent[k:k+1])[:140]}”")
+            look.append(f"{name} opens with thanks. Check the requested format and the next sentence. “{' '.join(sent[k:k+1])[:140]}”")
         if not ANSWER.search(" ".join(sent[k:k + 2])):
             look.append(f"{name}: the first two sentences do not say whether you agree or what changed: “{' '.join(sent[k:k+2])[:180]}”")
         # 3 location
@@ -162,21 +170,23 @@ def main():
                     fix.append(f"{name} quotes text that is not in the paper: “{piece[:150]}”")
         # 5 numbers
         miss = []
-        for w, v, d in numbers("\n".join(l for l in t.splitlines() if not l.lstrip().startswith(">"))):
-            if not known(v, d, pool) and w not in miss:
+        for w, v in numbers("\n".join(l for l in t.splitlines() if not l.lstrip().startswith(">"))):
+            if not known(v, pool) and w not in miss:
                 miss.append(w)
         if miss:
             look.append(f"{name}: numbers not found in the paper or appendix: {', '.join(miss[:12])}")
+        for warning in table_warnings(own, paper, app):
+            look.append(f"{name}: {warning}")
         # 6 'new table' that is not new
         for kind, num in re.findall(r"\bnew (Table|Figure) ([A-Z]?\d+)", s, re.I):
             if prev and re.search(rf"(?im)^\W*{kind} {num}\b", prev):
-                fix.append(f"{name} calls {kind} {num} new, but the previous version already had one with that number.")
+                look.append(f"{name} calls {kind} {num} new. The previous version used that number. Check any renumbering.")
             if not re.search(rf"(?im)^\W*{kind} {num}\b", paper + "\n" + app):
                 fix.append(f"{name} refers to {kind} {num}, which has no caption in the paper or appendix.")
     # 7 internal talk
     for nm, t in (("reply", reply), ("manuscript", paper), ("appendix", app)):
         for m in INTERNAL.finditer(t):
-            look.append(f"The {nm} mentions “{m.group(0)}”. Internal checks do not belong in it.")
+            look.append(f"The {nm} mentions “{m.group(0)}”. Check for internal deliberations. Keep any required disclosure.")
     # 8 contested terms
     for term in [x.strip() for x in a.terms.split(";") if x.strip()]:
         for where, s in places(paper, term):
@@ -189,6 +199,7 @@ def main():
     for x in look:
         print("LOOK", x)
     print(f"\n{len(R)} responses" + "".join(f", {l or '?'}: {len(re.findall(r'[A-Za-z][A-Za-z]+', t))} words" for l, t in R) + f". {len(fix)} to fix, {len(look)} to look at.")
+    print("Only entries supplied via --cells are compared to specific cells. Review the underlying analysis separately.")
     return 1 if fix else 0
 
 

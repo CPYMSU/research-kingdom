@@ -1,108 +1,75 @@
 ---
 name: reviewer-acceptance
-description: Plan how to get a revised paper accepted on its merits after a major or minor revision, an R&R or a repeated review round. Finds the objection that decides the outcome, picks the strongest claim the authors' own tables support, gives each comment one answer (concede, qualify, show or decline), stops tests that only invite new objections, writes answer-first replies and the editor letter, and rehearses them with blind simulated reviewers calibrated on the last real decision. Use it whenever someone asks how to convince a reviewer, what to do with a second-round report, why a reviewer repeats a comment, whether to add another robustness check, or how to make a claim or reply acceptable, even if they only paste a report and ask "what now?". Also for 審稿人不接受、第二輪意見、怎麼回覆審稿人、讓審稿人接受論點、修回方案、要不要再加檢驗、模擬審稿. For applying edits in Word, highlights and change ledgers, use surgical-revision.
+description: Plan an evidence-based response to an editorial decision, an R&R or a repeated peer review. Trace each objection across rounds, distinguish the editor's requirement from a proposed method, test the claim against the paper's evidence and draft replies. Use for questions about convincing a reviewer, conflicting reports, a disputed estimate, whether to add a check, or rehearsing a revision. Also for 審稿人不接受、第二輪意見、怎麼回覆審稿人、修回方案、要不要再加檢驗、模擬審稿. For applying approved edits in Word, use surgical-revision.
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.0.0"
+  version: "1.1.0"
   companion: surgical-revision
 ---
 
 # Reviewer acceptance
 
-A reviewer accepts a paper when its claim and its evidence match and they can see that in a few minutes of reading. This skill works on those two things: what the paper claims, and how quickly the reviewer finds the answer to each comment. It ends in a plan the author can approve, with the replies, the edits and the editor letter written out. [surgical-revision](../surgical-revision/SKILL.md), if installed, then applies the approved edits in Word.
+Help the author answer the decision on the merits. The editor decides. Work at the requested scope, from a single reply to a revision plan. Keep private files in the authorized workspace. A planning request leaves the manuscript, analysis and submission untouched. Actual changes, new research and external transmission require their own authority.
 
-It gets papers accepted by making them right. It does not hide a result, promise an analysis nobody ran, or present the authors' simulated readers as evidence. That is a practical rule as well as an ethical one: the reviewer has your tables, and one buried number found on their own costs more trust than any reply can win back.
+## 1. Find what remains open
 
-No plan guarantees acceptance. The editor decides and can disagree with every reviewer. Say so to the author.
+Read the available decisions, reports, replies and corresponding versions. Follow each substantive question separately. Preserve the numbering and recipient. For multiple rounds use the [plan template](assets/plan-template.md) or the author's existing record.
 
-## 1. Find the objection that decides
+- What judgment does the editor require? Which concerns come from individual reviewers? Separate the underlying question, the factual premise and the proposed remedy. Keep a form rating without an explanation as a rating.
+- What changed between rounds? Match by claim and comparison when tables or comment numbers move. Separate what the authors say they did, what a reader can locate in the revision and what each reviewer explicitly accepted. If a report is absent or silent, that person's view on the point is unknown.
+- What came back? Look for a remaining subquestion, a different affected row, an unchanged implication, a hard-to-find answer or a concern created by the last repair. A previously satisfactory explanation can coexist with a new objection. Credit progress and identify the remaining decision.
+- Which issues depend on each other? Resolve the definition or comparison that governs later claims first. If requests conflict, meet the editor's stated requirement where supportable, explain the trade-off and answer each reviewer. Flag any genuinely incompatible instruction for the author.
 
-Read every round of reports and replies before writing anything. Then answer three questions.
+[Public exchanges](https://github.com/CPYMSU/research-kingdom/blob/main/skills/research-kingdom/references/public-peer-review.md) can suggest a check. Use the current decision and the present design to choose it.
 
-- **What came back?** Match each comment to the previous round. A repeated comment means the last reply failed, however long it was. The usual reason is that the authors added caveats and tests while the title, abstract and conclusion kept the claim the reviewer objected to. Do something different in kind this time: change the claim, bring new data, or show with evidence that the reviewer is mistaken.
-- **What went away?** Whatever settled those comments works with this reviewer. Do the same again.
-- **Which comment holds up the rest?** If every form item is "must be improved" but there are three comments, one objection usually sits under all of them. Write it in one sentence in the reviewer's terms. The plan is organised around it.
+## 2. Check the evidence
 
-Record what the reviewer has already granted. Those are the points the next version can stand on.
+Use [claim and evidence](references/claim-and-evidence.md) when a finding is contested. Locate the cited result and all material counterevidence, including relevant unreported work available to you. Check for newer outputs before handover. Match the outcome, comparison, population, units, horizon and estimand before treating estimates as substitutes. Check the reason for a change in sample size.
 
-## 2. Audit your own evidence first
+For a numerical objection, trace the exact row and column to the output and check any other cells that share the calculation. Match the test, uncertainty, rounding and legend. For a group difference, inspect the contrast. Check claims about data availability against the provider and the actual files. Explain any uncertainty that changes what the author can say.
 
-List every estimate that bears on the claim, including the appendix and anything the authors ran but did not report. Look for results newer than the draft as well, once now and once before you hand over: a co-author or another session may have answered the open question in the meantime. For each estimate, note its interval under the inference the reviewer accepts and the unit that drives it: drop one region, firm, year or product at a time and see what moves. Read [claim and evidence](references/claim-and-evidence.md) for how to do this and what to look for.
+## 3. Choose the supported claim
 
-This step changes the plan more than any other. A result that rests on one unit is the first thing a careful reviewer finds on rereading your tables. If you find it first, you can report it, explain what happened in that unit, and often turn the weakness into the most informative part of the paper.
+Compare candidate wording with the most serious evidence bearing on that exact claim. Preserve the primary analysis and explain how credible alternatives affect its sign, size, precision or scope. Evidence for a different population or outcome can answer a separate question. State which result depends on a particular unit or method. Keep adverse evidence visible. Distinguish an estimated pattern, a hypothesis about its mechanism and an identified effect.
 
-Check every sentence that says data are "not available" against the source's own documentation. Reviewers know the standard sources, and a wrong excuse sinks the reply around it.
+If the stronger claim fails, explain what the narrower finding teaches the reader. Put relevant bounds on the scale of an observed change. An imprecise estimate may still allow economically important effects. Preserve the approved proposition. Present a material replacement separately for the author's exact approval.
 
-## 3. Choose the claim
+## 4. Answer each part
 
-Write three versions of the central claim, from the one the authors want to the most cautious one. Hold each against the worst row of the paper's own tables. Keep the strongest version that no row contradicts. Then sort the paper's statements into three groups:
-
-| Group | What it means | Where it may appear |
+| Response | Basis | What to show |
 |---|---|---|
-| Finding | The evidence supports it in every defensible specification | Title, abstract, conclusion |
-| Hypothesis | Plausible, not tested by these data | Theory and discussion, labelled, with the data that would test it |
-| Dropped | Contradicted, or resting on one unit or one method | Nowhere as a claim. The result itself stays reported |
+| Concede | The objection holds | Correct the specific error and trace its consequences. |
+| Qualify | Parts of the objection hold | Explain each part and preserve the supported claim. |
+| Show | The requested evidence exists | Give the result, its precise location and what it establishes. |
+| Decline | The premise fails, the method answers another question or the request is infeasible | Give a checkable reason, address the underlying concern and identify any remaining limit. |
 
-Most authors can keep their question and their framework. What moves is the sentence that says what was found. "These data cannot show X, for these three reasons" is a real finding when others use the same data to claim X. State it positively and say who should care. Do not let it slide into "there is no effect": give the range the estimates still allow over the change that actually occurred.
+A single numbered comment can require several of these responses. An editor's binding condition that the authors cannot meet stays open.
 
-If the authors want a stronger claim than the evidence allows, show them the row that contradicts it and what the reviewer would write next. Then let them decide.
+## 5. Decide what to compute
 
-## 4. Give each comment one answer
+Identify what a check would resolve before proposing it. A data audit, a required comparison or a validation of an assumption can matter even if the headline stays the same. When work is authorized, specify inputs, comparison, interpretation of possible outcomes and reporting before running it. Distinguish a revision-stage analysis from the original plan. Preserve adverse results. Reject searches for a favourable specification and explain when an existing contrast already answers the question.
 
-| Answer | When | What it commits you to |
-|---|---|---|
-| **Concede** | The reviewer is right | The claim or method changes in the paper, starting with the abstract |
-| **Qualify** | Right in part | Name the part that holds and the part that does not, each with its evidence |
-| **Show** | The evidence exists or can be produced | Put it in the main text, not only in the appendix |
-| **Decline** | Wrong, impossible, or outside the paper | Give the location or the reason, and what you did instead |
+## 6. Place the change
 
-Check facts before conceding: reviewers miscount and overlook tables. Check facts before declining too. A comment that mixes a valid point with a mistake needs both halves answered.
-
-## 5. Decide whether to compute anything new
-
-Before running a new test, write the sentence you would put in the paper for each possible outcome. If the claim is the same either way, do not run it. More specifications give the reviewer more places to push, and they look like a search.
-
-What does help is information that answers the question itself: a field that separates the mixed categories, a direct measure in place of a proxy, a longer series. If such data can be had, get them before replying and ask for an extension if needed. Fix the one calculation in advance, and report it whatever it shows.
-
-Anything already computed that changes how a claim reads belongs in the paper, helpful or not. Results that do not change the reading can stay in the authors' files. Tell the author which is which.
-
-## 6. Put the change where the reviewer will look
-
-Reviewers check the title, abstract, headings, the table they quoted and the conclusion. A concession that lives only in the reply or the appendix counts as no change.
-
-- Use the narrower claim in the abstract, the introduction and the first paragraph of the conclusion.
-- Remove the contested term from the title, headings, captions, figures and keywords, not only from the text.
-- Put the comparison the reviewer asked about in one main-text table or figure, with the inference they accept.
-- Move untested explanations out of the results.
-- Match every "must be improved" on the form to one visible change.
-
-Leave settled text alone. New sections open new questions.
+State a consequential limitation where it changes the reader's interpretation. Link from the main text to the detailed calculation or appendix. Follow any explicit placement request. Change only the title, summary, captions or discussion that still imply the disputed claim. Respect an author's requirement for numerical detail to stay in the body and tables. Recheck definitions, references and conclusions after edits. A mistaken premise may need a precise answer with no edit.
 
 ## 7. Write the replies
 
-Read [reply patterns](references/reply-patterns.md) before drafting. In short: the first sentence answers the comment, the next ones say what changed in the paper and where, and one quotation shows it. Write relative to the version this reviewer read, not to your internal drafts. Put your own bad news in the reply before the reviewer finds it. That includes any weakness you were about to mention only to the author, such as a rule fixed after the programme had already started: if the author should know, the text should say it. Keep each reply shorter than the comment it answers when you can.
+Read [reply patterns](references/reply-patterns.md). Acknowledge the reader courteously, then lead each substantive answer with the result or decision, followed by the evidence and location. Use the version this person reviewed as the baseline. Distinguish a proposed change from a verified one, and point to revised text only after checking it. A letter to the editor should answer the decision, identify what readers can now conclude and disclose any unmet condition.
 
-The editor letter is for the person who decides. Say what the reviewers' comments had in common, what the paper now concludes, why that still matters to the journal's readers, and what you could not do.
+## 8. Check, then rehearse if useful
 
-## 8. Check, then rehearse
-
-Run the mechanical check first. It compares the reply with the manuscript: missing answers, quotations that are not in the text, numbers the paper does not contain, contested terms that survive in headings, openings that only say thank you.
+For text or Markdown files, run the local check on one recipient at a time.
 
 ```
-python scripts/check_reply.py --report report.md --reply reply.md --manuscript paper.md --appendix appendix.md --terms "term one; term two"
+python scripts/check_reply.py --report report.md --reply reply.md --manuscript paper.md --appendix appendix.md
 ```
 
-Then let strangers read it. Each simulated reader is a fresh session that sees only the report, the reply and the paper.
+For disputed results use [a cell comparison](references/claim-and-evidence.md#check-the-cited-cell) with `--cells cells.csv` or check the exact cells manually. Review every flag. A clean scan cannot verify that a method is valid, that a reviewer agrees or that a letter answers every subquestion.
 
-```
-python scripts/rehearse.py --report report.md --reply reply.md --manuscript paper.md --appendix appendix.md --out rehearsal/new
-```
+If the author requests a rehearsal or it would inform an authorized assessment, read [rehearsal](references/rehearsal.md) first. The optional script sends inputs to an external service. Only use it when that transmission is authorized. Check each simulated concern against the evidence. Keep internal deliberations out of correspondence.
 
-Calibrate before trusting them: run the same command on the last version the real reviewer judged and compare the answers with the real decision. Read [rehearsal](references/rehearsal.md) for how to interpret the result and when to stop. Two rounds of changes are enough, followed by one last run on the final text to catch errors that the changes brought in. If the command cannot run here, say that no rehearsal took place.
+## 9. Hand over
 
-## 9. Hand over a plan the author can approve
-
-Write the plan in the author's language with [the template](assets/plan-template.md), and the letters in the journal's language. Lead with the recommendation and the decisions only the author can make: the claim, the title, co-author consent, whether to ask for more time. Show each edit as old text, new text and the comment it answers. Say what you verified, what you could not, and what the rehearsal did and did not show. Describe each check by what it did; script names mean nothing to the author.
-
-Do not edit the submitted files, send anything or contact the journal. Never mention simulated readers, scores or this skill in the paper or the letters.
+Use the author's language for the plan and the journal's language for correspondence. Show proposed wording, the issue it answers and any remaining decision. Report actual verification depth and missing evidence. Omit unrequested records. [Surgical revision](https://github.com/CPYMSU/research-kingdom/tree/main/skills/surgical-revision) can apply authorized edits in a new version. Never submit or contact the journal as part of this plan.

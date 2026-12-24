@@ -13,17 +13,17 @@ All examples are invented. Adapt the wording to the case and to the author's own
 
 ## 1. The shape of a reply
 
-First sentence: the answer. Second: what changed in the paper. Then the evidence, one quotation of the revised text, and the location. A reviewer who reads only the first two sentences of each reply should know where the paper now stands.
+Give the answer and the change or reason early. Point to evidence the reader can inspect. A short exact quotation can help for a wording dispute. Quote only a checked version.
 
-Thanks belong in the opening paragraph of the letter. Inside the point-by-point replies they delay the answer.
+Open courteously. Follow any explicit request for a short acknowledgment per item. Keep the substantive answer easy to find.
 
 ## 2. Four answers with examples
 
 **Concede**
 
-> We agree. District records that are dominated by one reporting change cannot measure attendance, and the paper now says so as its first finding. Section 5 begins: "District attendance records do not show whether vouchers raise attendance."
+> We agree that the reporting change affects the comparison. Section 5 now shows the estimates on either side of that change and explains why the observed increase could reflect recording practices.
 
-Conceding in the letter while the abstract keeps the claim is the most common way to receive the same comment twice.
+Check the abstract and conclusion for any surviving implication of the old claim.
 
 **Qualify**
 
@@ -41,9 +41,9 @@ Declining needs a fact or a constraint that the reviewer can check, and usually 
 
 ## 3. When the comment is a repeat
 
-Do not defend the last reply or repeat it at greater length. Say what is different now.
+Identify the exact issue that remains. Acknowledge the previous answer when it affects the current comparison. Use the new location and report the remaining consequence.
 
-> The previous version kept the word "effect" in the title and the conclusion after the results no longer supported it. The new title names the outcome, and the conclusion no longer claims an effect.
+> The editor asked whether the response differed between groups. The previous reply gave two estimates separately. Table 2 now reports the difference directly. Its wide interval leaves open which group gained more.
 
 ## 4. Bad news you found yourself
 
@@ -51,22 +51,22 @@ Put it in the reply to the comment it bears on, with the number.
 
 > When we checked the other tables in the same way, we found that the estimate for rural schools (+9%) falls to +1% without District 17. The paper now reports both.
 
-This is often the paragraph that restores a sceptical reviewer's confidence.
+Check whether that result changes the conclusion. State the consequence in the paper as well.
 
 ## 5. The reply as a document
 
-- Quote each comment in full, in order, with the journal's numbering. Answer every sub-question.
-- If the journal's form rates items, add a short table that gives one visible change for each low rating.
+- Preserve order and numbering. Distinguish quotations from summaries. Answer each subquestion, including points that need no edit.
+- Follow the journal's form. Relate a rating to the accompanying comments when supported. Never invent a concern or claim a change solely from a rating.
 - Describe changes relative to the version this reviewer read. Internal drafts in between do not exist for them. Check each "we removed", "new table" and "no longer" against that version.
-- Copy quotations from the final manuscript by script or by paste, and add page and line numbers last.
+- For a pending edit, give the author proposed wording separately. Verify quotations, evidence, table coordinates and any page or line numbers in the final version before describing the edit as complete.
 - A small table is easier to check than a paragraph of numbers.
 - Do not describe internal checks, simulated readers or who suggested what.
 
 ## 6. The editor letter
 
-One page. The editor may read only this.
+Let the editor see how the paper answers the decision. Follow the journal's length and format.
 
-1. What the reviewers' comments have in common, in one or two sentences.
+1. Which editorial conditions govern the revision and where requests differ.
 2. What the paper now concludes.
 3. Why that is useful to the journal's readers. This matters most when the claim became narrower.
 4. The main changes, by topic.

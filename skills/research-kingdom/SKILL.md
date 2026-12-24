@@ -1,10 +1,10 @@
 ---
 name: research-kingdom
-description: Evaluate evidence and arguments in research, trace the support for a claim, plan or verify manuscript revisions, respond to peer review, and assess journal fit. Use for scholarly articles, theses, presentations and research portfolios.
+description: Evaluate research, trace claims to evidence, plan or verify revisions, analyse public peer review, reply to reviewers and assess journal fit. Use for articles, theses, presentations and portfolios.
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "2.7.1"
+  version: "2.8.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -24,9 +24,10 @@ metadata:
 
 ## Choose the mode
 
-For a combined request use the relevant routes in task order. A request about a sentence, a greeting or one result stays scoped. Read a large guide by heading when a single operation is sufficient. `python scripts/guide.py route reply` lists the files for that route. `python scripts/guide.py read reviewer-responses.md` returns bounded text with a continuation command. Follow it through the applicable instructions. Resume after interruption from the last verified part or reopen a changed source. Do not load the entire library. When a reviewer repeats an objection or doubts the claim itself, settle the claim first with [reviewer-acceptance](https://github.com/CPYMSU/research-kingdom/tree/main/skills/reviewer-acceptance).
+Combine routes in task order. Keep a sentence, greeting or single result scoped. Use `python scripts/guide.py route reply` to list files and `python scripts/guide.py read reviewer-responses.md` for bounded text. Follow the continuation through the relevant instructions. Resume from the last verified part or reopen changed sources. For a contested claim or a repeated objection, see [reviewer-acceptance](https://github.com/CPYMSU/research-kingdom/tree/main/skills/reviewer-acceptance).
 
 - `claim` What are we establishing, how many supporting steps, which experiments matter? Use [claim support](references/claim-support.md). For the complete core proposition use the [seven moves](references/core-proposition-record.md#seven-sentence-core-proposition). The number of evidentiary steps follows the argument.
+- `public-reviews` 公開審稿與多輪修回. [Trace a review history](references/public-peer-review.md) through replies, later decisions and the paper. Transfer only applicable checks.
 - `reply` 回覆審稿人或編輯. Use the actual [reports and checked draft](references/reviewer-responses.md). Give courteous thanks and answer each recipient directly. Preserve all other text for opening-only work.
 - `revision` External comments or minimal changes. Bind the [revision decisions and four questions](references/revision-opinions.md#check-each-highlight). Check [earlier decisions across versions](references/revision-scope.md) when an analysis might reappear or disappear. Also use `writing` for composition and `reply` for letters. When available, use [surgical-revision](https://github.com/CPYMSU/research-kingdom/tree/main/skills/surgical-revision) for minimal Word edits.
 - `writing` Joint interpretation, revision plans or authorized writing. Use the [Chair, seven experts and liaison](references/writing-work.md). Keep the confirmed brief separate from the proposition. Save edits in a new file. Use authorial **we** in English manuscripts. Check [every sentence](references/sentence-check.md) and the [assembled work](references/delivery-review.md).

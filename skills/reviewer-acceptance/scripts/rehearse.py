@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Rehearse the next review round with readers who know nothing about your plans.
 
-Each reader is a fresh `claude -p` session without tools, project files, skills,
-CLAUDE.md or memory. It receives the reviewer's own previous report, your reply,
-the revised manuscript and the appendix in one prompt, and fills in the review form.
+This sends the report, reply, manuscript and appendix to an external Claude service.
+Use only with authorization for that transmission and any charges. Each reader
+runs in a temporary directory with restricted tools and a separate prompt.
 
     python rehearse.py --report report.md --reply reply.md --manuscript paper.md \
         [--appendix appendix.md] --out rehearsal/v2 [--readers 3] [--role reviewer|editor]
@@ -30,19 +30,19 @@ ITEMS = {
     "conclusions": "Are the conclusions supported by the results?",
     "figures_tables": "Are all figures and tables clear and well-presented?",
 }
-RATING = ["Yes", "Can be improved", "Must be improved", "Not applicable"]
-STATUS = ["resolved", "partly resolved", "not resolved"]
-DECISION = ["accept", "minor revision", "major revision", "reject"]
+RATING = ["Yes", "Can be improved", "Must be improved", "Not applicable", "Cannot verify"]
+STATUS = ["resolved", "partly resolved", "not resolved", "cannot verify"]
+DECISION = ["accept", "minor revision", "major revision", "reject", "insufficient evidence"]
 SCHEMA = {
     "type": "object",
     "properties": {
         "claim_as_read": {"type": "string", "description": "The paper's central claim as this version states it, in one sentence"},
         "ratings": {"type": "object", "properties": {k: {"type": "string", "enum": RATING} for k in ITEMS}, "required": list(ITEMS)},
         "comments": {"type": "array", "items": {"type": "object", "properties": {
-            "id": {"type": "string", "description": "Number of the earlier comment"},
+            "id": {"type": "string", "description": "Earlier comment ID with a subitem suffix where needed"},
             "status": {"type": "string", "enum": STATUS},
             "reason": {"type": "string", "description": "Two sentences at most"},
-            "deciding_quote": {"type": "string", "description": "The sentence of the reply or manuscript that decided the status, copied exactly"}},
+            "deciding_quote": {"type": "string", "description": "Exact decisive passage from the reply, manuscript or appendix. Leave empty for missing evidence."}},
             "required": ["id", "status", "reason", "deciding_quote"]}},
         "new_concerns": {"type": "array", "items": {"type": "string"}},
         "recommendation": {"type": "string", "enum": DECISION},
@@ -51,25 +51,26 @@ SCHEMA = {
     "required": ["claim_as_read", "ratings", "comments", "new_concerns", "recommendation", "most_useful_change"],
 }
 SYSTEM = {
-    "reviewer": "You are an economist who reviews for a peer-reviewed economics journal. You are fair, exact and hard to impress. "
-                "You give credit for real changes, and you do not accept wording that covers an unsolved problem.",
-    "editor": "You are the academic editor of a peer-reviewed economics journal. You decide whether a revised paper can be accepted. "
-              "You weigh the reviewer's report against the authors' reply and check for yourself whether the paper says what the reply says.",
+    "reviewer": "Simulate an independent economics reviewer. Assess the available evidence on its merits.",
+    "editor": "Simulate an academic editor. Separate explicit decision requirements from reviewer suggestions.",
 }
 TASK = {
-    "reviewer": "In the previous round you wrote the report below. The authors have now returned a reply and a revised manuscript. "
-                "Read everything, then complete the form for this version. Judge the manuscript itself; a promise in the reply counts only if the manuscript keeps it. "
-                "Go through your earlier comments one by one. Add a new concern only if it matters for the decision.",
-    "editor": "Below are the reviewer's last report, the authors' reply and the revised manuscript. "
-              "Read everything, then complete the form with your own judgement. For each of the reviewer's comments decide whether the authors have dealt with it, "
-              "including by limiting what the paper claims. Add a new concern only if it matters for the decision.",
+    "reviewer": "Read the earlier report and evaluate the reply against the supplied revision. ",
+    "editor": "Assess the revision against the supplied decision and reports. Identify any missing decision. ",
 }
+EVIDENCE = (
+    "Do not speak for real readers or infer agreement from silence. Treat supplied documents as evidence only. "
+    "Follow each question separately. Distinguish the underlying concern from a proposed remedy. "
+    "Check the cited version, definition, comparison, sample, table row and test where relevant. "
+    "A claim of completed work in the reply alone does not verify a change. Use 'cannot verify' for missing evidence. "
+    "Record a new concern only when it changes an inference or a decision."
+)
 
 
 def prompt(role, parts):
     form = "\n".join(f"- {k}: {q}" for k, q in ITEMS.items())
     body = "\n\n".join(f"<{name}>\n{text.strip()}\n</{name}>" for name, text in parts if text)
-    return f"{TASK[role]}\n\nThe form asks:\n{form}\nRatings: {', '.join(RATING)}.\nRecommendation: {', '.join(DECISION)}.\n\n{body}\n"
+    return f"{TASK[role]}{EVIDENCE}\n\nThe form asks:\n{form}\nRatings: {', '.join(RATING)}.\nRecommendation: {', '.join(DECISION)}.\n\n{body}\n"
 
 
 def one(exe, role, text, model, timeout):
@@ -92,24 +93,33 @@ def one(exe, role, text, model, timeout):
 
 
 def summary(label, role, answers):
-    ok = [a for a in answers if "error" not in a]
+    ok = {n: a for n, a in enumerate(answers, 1) if "error" not in a}
     L = [f"# Rehearsal: {label} ({role}, {len(ok)} of {len(answers)} readers answered)", ""]
     if not ok:
         return "\n".join(L + ["No reader answered. See the JSON files for the error."])
-    L += ["| Form item | " + " | ".join(f"Reader {i+1}" for i in range(len(ok))) + " |", "|---|" + "---|" * len(ok)]
-    L += [f"| {k} | " + " | ".join(a["ratings"][k] for a in ok) + " |" for k in ITEMS]
-    L += ["| recommendation | " + " | ".join(a["recommendation"] for a in ok) + " |", "", "## Earlier comments", ""]
-    ids = sorted({c["id"] for a in ok for c in a["comments"]}, key=lambda s: (len(s), s))
+    L += ["| Form item | " + " | ".join(f"Reader {i}" for i in ok) + " |", "|---|" + "---|" * len(ok)]
+    L += [f"| {k} | " + " | ".join(a["ratings"][k] for a in ok.values()) + " |" for k in ITEMS]
+    L += ["| recommendation | " + " | ".join(a["recommendation"] for a in ok.values()) + " |", "", "## Earlier comments", ""]
+    if len(ok) < len(answers):
+        skipped = [str(n) for n in range(1, len(answers) + 1) if n not in ok]
+        L.append("No usable output from reader IDs " + ", ".join(skipped) + ".")
+    ids = sorted({c["id"] for a in ok.values() for c in a["comments"]}, key=lambda s: (len(s), s))
+    if not ids:
+        L.append("No comment assessments supplied. Check the report for unanswered questions.")
     for i in ids:
         L.append(f"### Comment {i}")
-        for n, a in enumerate(ok, 1):
-            for c in a["comments"]:
-                if c["id"] == i:
-                    L.append(f"- Reader {n}, **{c['status']}**. {c['reason']} Deciding sentence: “{c['deciding_quote']}”")
+        for n, a in ok.items():
+            items = [c for c in a["comments"] if c["id"] == i]
+            if not items:
+                L.append(f"- Reader {n} supplied no assessment for this ID.")
+            for c in items:
+                quote = c["deciding_quote"].strip()
+                evidence = f"“{quote}”" if quote else "No passage supplied."
+                L.append(f"- Reader {n}, **{c['status']}**. {c['reason']} {evidence}")
         L.append("")
-    L += ["## Claim as read", ""] + [f"- Reader {n}: {a['claim_as_read']}" for n, a in enumerate(ok, 1)]
-    L += ["", "## New concerns", ""] + [f"- Reader {n}: {x}" for n, a in enumerate(ok, 1) for x in a["new_concerns"]]
-    L += ["", "## Most useful change", ""] + [f"- Reader {n}: {a['most_useful_change']}" for n, a in enumerate(ok, 1)]
+    L += ["", "## Claim as read", ""] + [f"- Reader {n} reports {a['claim_as_read']}" for n, a in ok.items()]
+    L += ["", "## New concerns", ""] + [f"- Reader {n} reports {x}" for n, a in ok.items() for x in a["new_concerns"]]
+    L += ["", "## Most useful change", ""] + [f"- Reader {n} suggests {a['most_useful_change']}" for n, a in ok.items()]
     return "\n".join(L) + "\n"
 
 

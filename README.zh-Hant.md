@@ -22,7 +22,9 @@
 
 **回覆編輯與審稿人。** 開頭用一段謙和的文字感謝審閱與指引，逐點答覆再交代已核實的修改或理由及可查閱的位置。若只要求調整[開頭致謝](skills/research-kingdom/references/reviewer-responses.md#open-with-thanks)，保留原有答覆，只交付指定收件人和格式的文件。編輯信與審稿人回信分開計算。[回覆審稿意見](skills/research-kingdom/references/reviewer-responses.md)
 
-**審稿人還是不接受時。** 同一條意見再次出現，多半是因為標題、摘要和結論仍保留審稿人反對的主張。[審稿接受方案](skills/reviewer-acceptance/SKILL.md)先拿論文自己最不利的結果檢驗主張，再逐條決定承認、限定、補證據或說明不改的理由，寄出前讓沒看過計畫的讀者試讀回覆。定案後，[外科手術式修訂](skills/surgical-revision/SKILL.md)負責在 Word 裡落實修改。
+**從公開審稿學習。** [八篇公開案例](skills/research-kingdom/references/public-peer-review.md)把審稿問題、作者回覆、可查的後續決定與刊出版對照起來。從面板改成年度平均、比較兩組估計、修正整批表格時，哪些結論需要重看？執行 `python skills/research-kingdom/scripts/guide.py route public-reviews` 即可找到指南。
+
+**同一問題再次出現時。** [審稿回覆方案](skills/reviewer-acceptance/SKILL.md)會分清編輯要求、審稿人建議的方法，以及前一輪仍未解決的部分。先核實主張和證據，再[把回信數字核對到指定表格的列與欄](skills/reviewer-acceptance/references/claim-and-evidence.md#check-the-cited-cell)，逐項決定承認、限定、補證據或說明不採納的理由。[外科手術式修訂](skills/surgical-revision/SKILL.md)負責將授權修改落實到 Word 新版本。
 
 **目標期刊投稿策略（JOM-V1.0）**：指定期刊及文章類型後，建立有日期與來源的期刊畫像、獨立適配度評估、定向修訂與模擬編輯初審。JFS-V1.0 不改變三院評分或學術排名，也不代表錄用概率；核心論點、證據及作者授權仍須保留。 [投稿策略](skills/research-kingdom/references/journal-submission-strategy.md)
 

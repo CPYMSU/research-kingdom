@@ -1,67 +1,58 @@
 # Claim and evidence
 
-How to find out what a paper can hold before the reviewer does. All examples are invented.
+For a disputed inference, trace the decision the reader is trying to make back to the comparison that could answer it. Examples below are synthetic.
 
-## List the evidence
+## Establish comparability
 
-Make one table with a row for every estimate that bears on the central claim. Take the rows from the main text, the appendix, the reply letters and the authors' own unreported runs.
+Record the population, outcome, units, comparison, horizon and source of variation for each relevant estimate. Identify the planned result, later checks and any remaining alternatives. Use the same question to sort evidence.
 
-| Estimate | Where | Method and sample | Size | Interval the reviewer accepts | Driven by |
-|---|---|---|---|---|---|
-| Vouchers on attendance | Table 2 | log, 40 districts | +12% | −2% to +28% | District 17 |
-| Same | Table A3 | count model | +1% | −1% to +3% | none |
+- **Same target.** Compare changes in magnitude, sign and uncertainty separately. An estimate can lose precision while its size stays similar. If the sample and method both change, identify what can still be attributed to either.
+- **Changed target.** A conditional coefficient after controlling for a channel, an average over a different population or an annual series of pooled observations can answer another question. Explain the difference. Check how much the samples overlap before treating agreement as independent evidence.
+- **Comparison between groups.** Define both groups and use the contrast with its own uncertainty. One significant coefficient and one imprecise coefficient can be close. Check whether an interaction, joint test or appropriate paired comparison addresses the request. Inspect the dependence assumed by the test.
+- **Model or mechanism.** Identify what is imposed, what follows under which conditions and which observation would discriminate among explanations. Compare predictive claims with an appropriate simple benchmark on the same observations.
 
-Use the most conservative inference that the reviewer has endorsed. If the paper shows two kinds of standard errors, the reviewer reads the wider ones.
+Choose inference from the design. Check the null, direction, uncertainty, dependence, small-sample limits and the number of independent units the design permits. If a reviewer requests another method, evaluate its assumptions and explain what would change. The widest interval need not be the most credible one.
 
-## Look for the unit that drives the result
+## Diagnose a change
 
-Re-estimate without each region, firm, year or product in turn. Do this for every estimate whose interval excludes zero, and for the headline estimate even if it does not. Then ask:
+Follow sample construction from eligibility through missingness, transformations and estimation. If an influential unit is plausible, inspect existing diagnostics first. When authorized and informative, omit units at the relevant level in turn and compare the estimate, interval, weight and variation. Keep the original sample. Verify suspect entries with the raw file and provider documentation. Distinguish a genuine exceptional event from a reporting change. Explain where the pattern holds if the reason remains unknown.
 
-- How much of the estimate goes when one unit goes? Look at the size and at the interval separately. An estimate can keep its size and still lose its precision, and the paper should say which of the two depends on the unit.
-- How large is that unit in the outcome the paper talks about? A unit with a tiny share of the value and most of the variation is a warning that a log model is following a small case.
-- Could it be a mistake in the data? The reviewer will ask this next. Compare the unit's figures with the raw export and with a published total, and leave out its years one at a time to see whether a single odd year is responsible.
-- What happened in that unit? Look for a policy, a plant, a coding change or a data error. Public records often settle it. If they only fit the story, write "consistent with" and say what would confirm it.
-- Do two methods disagree because of this unit? If so, you have an explanation for the gap, which is worth more than another method.
+Before declaring data unavailable, distinguish what the authors used, what the provider collects, what can be linked and what can be accessed for this population and period. If a respondent's motive matters, specify what evidence could distinguish it from another explanation.
 
-Reporting this in the main text usually helps the paper. It explains the pattern, and it shows the reviewer that the authors looked.
+## Check the cited cell
 
-## Read stability claims sceptically
+Match each contested number in the final reply to its outcome, table, panel, row, column and sample in the rendered version. Trace estimates, errors, intervals, p-values and stars to the same analysis output. Verify the legend and rounding. The ratio of a coefficient to its standard error can flag an anomaly in a conventional test of zero. A resampling test may use a different reference distribution. Inspect the actual procedure. If a source formula is wrong, recheck every result it feeds, including other tables, graphs and discussion.
 
-- Samples that differ by one unit overlap almost completely. An unchanged sign across them says little.
-- A smaller standard error with the same point estimate, after adding controls, is not new support. Check the estimate without the driving unit.
-- Testing many specifications and reporting the significant one is a search. Give the number tried.
-- A sub-group result needs the same single-unit check as the main result, and a test of whether the groups differ.
+The broad local scan compares signed decimals and percentages and warns about missing values in simple, singly cited tables. Other values in the document can mask a mismatch. For exact displayed values use a UTF-8 checklist with one row per comparison. Here is a synthetic excerpt.
 
-## Choose among candidate claims
+```markdown
+Table 2. School-clustered estimates
+| Outcome | Estimate | SE | p | Schools |
+| --- | ---: | ---: | ---: | ---: |
+| Rural minus urban | +0.30 | 0.74 | 0.690 | 54 |
+```
 
-Write the candidates from strong to weak and put the worst row beside each one.
+For a reply headed `Response 1` with the sentence “Table 2 reports a difference of +0.30 days (SE 0.74, p = 0.690) across 54 schools.” use this file.
 
-> 1. "Vouchers raise attendance." Contradicted by Table A3 and by the estimate without District 17.
-> 2. "Vouchers go with higher attendance, but the estimate is imprecise." Not contradicted, but it invites the question why the paper should be published.
-> 3. "Attendance records at district level cannot show whether vouchers work, because one district with a new reporting system supplies most of the variation." Supported by every row, and it tells users of these records something they need to know.
+```csv
+response,source,table,row,column,claim
+1,paper,Table 2,Rural minus urban,Estimate,difference of +0.30 days
+1,paper,Table 2,Rural minus urban,SE,SE 0.74
+1,paper,Table 2,Rural minus urban,p,p = 0.690
+1,paper,Table 2,Rural minus urban,Schools,54 schools
+```
 
-The third is the strongest claim that survives. It is narrower than the first and more useful than the second. The authors keep their theory of why vouchers might work and label it as a hypothesis.
+```
+python scripts/check_reply.py --report report.md --reply reply.md --manuscript paper.md --appendix appendix.md --cells cells.csv
+```
 
-Avoid the middle position when a sharper one is available. "Negative but uncertain" keeps the old claim alive and gives the reviewer the same objection again.
+- Use `paper` or `appendix`. A unique caption such as `Table 2` or `Table S1` must precede a single rectangular Markdown pipe table with one header. Match the first column's row label and the named data column exactly. Use one plain number per cell.
+- Copy a unique excerpt of the author's answer containing one number, including any sign, inequality or percent symbol. Its paragraph must cite just that table. Keep the table identifier outside the excerpt. Quote CSV fields containing commas.
+- The comparison permits equivalent decimal formats. It flags further rounding, changes in sign or percent unit, and inequality changes. It cannot infer units expressed in words, the meaning of a row or the validity of a test. Inspect these manually. A match covers only the selected entry.
+- FIX includes unresolved cell checks. Inspect the cited evidence before changing any value. Missing or duplicate labels, combined panels, embedded images, formatted coefficients with stars and complex cells need manual verification. Do not alter the manuscript to accommodate the parser.
 
-## When the claim becomes "no clear association"
+## Decide what the reader can infer
 
-A withdrawn effect easily turns into a new overclaim: that there is no effect. Before writing "close to zero", put the estimate on the scale of the change that actually occurred in the data. An estimate of −1.4% per point looks like nothing, yet over a rise of eight points it is −11%, perhaps with an interval from −26% to +7%. Report that range and say what it still allows.
+Compute economically meaningful magnitudes and bounds using the correct transformation, baseline and range. Distinguish a percentage change from a difference in percentage points. Preserve meaningful uncertainty. For example, if an estimate shrinks from +12% to +1% without one district, both the full-sample result and its concentration matter. Verify a suspected reporting change before attributing the difference to it.
 
-Check also whether a few large units carry most of the weight. If so, conventional intervals may be too narrow, and one sentence should say it.
-
-If the estimates hold a variable fixed that is itself a channel (wages, prices, income), the conclusion must carry that condition too.
-
-## Check "not available"
-
-Before the paper says that data do not exist or lack a field, open the provider's own guide or query page and look. Record the page. If the data exist, the honest sentence is that the files you used do not contain the field, and the better answer is to get it.
-
-## Keep, move, drop
-
-Sort every sentence that states or implies the old claim:
-
-- keep it if it describes a result and gives its interval,
-- move it to the discussion if it explains a result that the data do not test, and name the data that would test it,
-- drop it if it treats the hypothesis as established.
-
-Search the title, abstract, headings, captions, figure labels, highlights, graphical abstract and keywords as well as the paragraphs.
+Retain facts that change the inference, wherever they were first found. Keep an untested explanation conditional. Trace the narrowed claim through the title, abstract, figures, highlights and conclusion. State what a decision-maker can learn without upgrading the design.
