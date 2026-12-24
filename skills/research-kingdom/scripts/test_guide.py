@@ -15,7 +15,9 @@ class GuideTests(unittest.TestCase):
     def test_compact_entry_and_resolvable_routes(self):
         # Keep the common entry small enough to use without loading specialist manuals.
         root = guide.ROOT
-        self.assertLess(len((root/"SKILL.md").read_bytes()), 8000)
+        # Count Windows line endings, so that every checkout gives the same answer.
+        entry = (root/"SKILL.md").read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        self.assertLess(len(entry), 8000)
         tasks = guide.routes()
         self.assertEqual(set(tasks), {"claim", "reply", "revision", "writing", "assessment", "readiness",
                          "language", "english", "fields", "journal", "quality", "study", "hosting", "public-reviews",
