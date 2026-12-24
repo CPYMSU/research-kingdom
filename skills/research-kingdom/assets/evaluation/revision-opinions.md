@@ -6,6 +6,7 @@
 | Work and locked source version, path and SHA-256 | |
 | Affected companion artifacts, if applicable | |
 | Confirmed core proposition and author brief references | |
+| The paper's claim, the results that carry it, its reach and the finding that would break it | |
 | Author's writing authorization and authorized scope | |
 | Intended new draft destination | |
 | Chair and source review references | |
@@ -16,7 +17,7 @@
 
 ## Decisions before editing
 
-| Item ID | Source opinion and exact manuscript location | What the issue changes | Chair decision and reason | Planned change, owner and check |
+| Item ID | Source opinion and exact manuscript location | Sentence that would be wrong if the opinion is right, and the evidence | Chair decision and reason | Planned change, owner and check |
 | --- | --- | --- | --- | --- |
 | R01 | | | Adopt / Adapt / Decline / Defer | |
 

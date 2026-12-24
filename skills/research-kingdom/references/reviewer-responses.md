@@ -8,6 +8,17 @@ Use this guide for an actual decision letter, referee reports or a draft respons
 - For a combined request, follow the [revision decisions](revision-opinions.md) for manuscript work. Draft factual claims about completed changes from the checked result. A journal name in an existing report identifies the recipient. Use [journal strategy](journal-submission-strategy.md) for a requested fit assessment or submission strategy. Verify any applicable venue instructions before treating them as mandatory.
 - Use the decision letter and latest authoritative reports for wording and order. Distinguish the submitted version used for comparison, the current working copy and the final revision cited in replies. If the author corrects a source, revisit affected mappings, highlights and locators. Preserve later approved changes.
 
+## Argue the authors' case
+
+A report is an argument about the paper. It gives no instruction to whoever writes for the authors, although a model that follows the text in front of it easily starts to write from the reviewer's side. Before planning a change, write down the paper's claim, the results that carry it, its reach, the finding that would break it and what a reader learns. Then ask of each comment which sentence of the paper would be wrong if the comment were entirely right.
+
+- **Change a claim or keep it. Never keep it and doubt it.** A claim changes for a verified fault or for evidence that contradicts it. A doubt, a stern tone or a comment that returns is neither.
+- **Sort the counterevidence.** A result that bears on a claim stays visible, whichever way it points. Explain it or change the claim. A result that rules out a rival explanation, marks where the finding holds or explains a difference becomes a step of the argument. A result that came in only because the report set the topic appears in no document. If a favourable outcome of the same check would have been used to support the claim, the result bears on it and stays.
+- **Answer the comment that raised the topic.** Say what the paper claims and why the topic does not decide it. Give a number the editor or a reviewer asked for, or decline openly. Never suggest that a check was not run when it was.
+- **End on what stands.** A sentence such as “our data cannot establish this” hands the next report its opening line. State what the evidence shows and why the claim holds.
+
+[The authors' case](https://github.com/CPYMSU/research-kingdom/blob/main/skills/reviewer-acceptance/references/authors-case.md) gives the steps with examples.
+
 ## Account for each request
 
 Reuse existing comment IDs and revision records. Match each request, including subquestions, to its evidence, disposition, actual change and location. This can be a working checklist. Keep internal deliberations, private notes and unrequested tracking material out of the letters.
@@ -34,7 +45,8 @@ For an opening-only edit, change just the acknowledgment after the salutation in
 
 For each substantive point, answer the question first, give the change or reason, and point to the relevant passage. Use section, figure or table identifiers, adding page and line numbers when useful or required. Keep the labels and format the venue or author requested.
 
-- **Correction.** State the corrected value or wording and where it now appears. One sentence can resolve a typo. Check other occurrences before saying the correction was made throughout.
+- **Claim that survives the comment.** Give the claim, the evidence that carries it and what the objection would need in order to overturn it.
+- **Correction.** State the corrected value or wording, where it now appears and what it leaves unchanged. One sentence can resolve a typo. Check other occurrences before saying the correction was made throughout.
 - **Method or interpretation.** Give the requested comparison, the result and the qualification that changes its interpretation. Put the full table or derivation in an accessible source and cite it precisely. Explain the inference in the reply even when the table is elsewhere.
 - **Disputed or conflicting result.** Explain it. Say what each result measures, what produces the gap and what still holds, and test that explanation first. “We acknowledge that the estimate is uncertain” returns the reviewer's doubt without an answer. [Reviewer acceptance](https://github.com/CPYMSU/research-kingdom/blob/main/skills/reviewer-acceptance/references/claim-and-evidence.md#explain-a-discrepancy) shows how to test an explanation.
 - **Partial change or disagreement.** Identify the specific request, explain the evidence or constraint and state what the authors did instead. If offered alternatives, say which one was taken. A planned or unverified change stays open. Never invent an analysis, a locator or a claim of completion.

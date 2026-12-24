@@ -24,11 +24,13 @@
 
 **V2.6 共用流程**先定範圍與證據，再讓專家從具體事實、推理和反例建立獨立解讀。經濟、工程、數學及詮釋研究採用各自適用的證據。現行全文評分由三位院長比較相關原始研究之後給出。 [工作順序](skills/research-kingdom/SKILL.md#order-of-work) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
 
+**審稿意見是一份論證，修回是為論文辯護的機會。** 語言模型習慣順著眼前的文字走，面前放一份批評報告，它就容易替審稿人說話，連證據支持的結論也開始自我懷疑。[為作者的論文辯護](skills/reviewer-acceptance/references/authors-case.md)先寫下論文自己的立場，再把每條意見拆開，問一句：如果這條意見完全正確，論文裡哪一句話會錯？核實有錯，或者有相反的證據，才改主張，否則就站穩。與主張有關的反證留在明處，並解釋清楚。只因審稿人提起話題才冒出來的結果，任何文件都不放。檢查腳本會列出變弱的主張、以自我否定收尾的回覆，以及本該拿掉卻仍留在文件裡的內容。
+
 **回覆編輯與審稿人。** 開頭用一段謙和的文字感謝審閱與指引，逐點答覆再交代已核實的修改或理由及可查閱的位置。若只要求調整[開頭致謝](skills/research-kingdom/references/reviewer-responses.md#open-with-thanks)，保留原有答覆，只交付指定收件人和格式的文件。編輯信與審稿人回信分開計算。[回覆審稿意見](skills/research-kingdom/references/reviewer-responses.md)
 
 **從公開審稿學習。** [八篇公開案例](skills/research-kingdom/references/public-peer-review.md)把審稿問題、作者回覆、可查的後續決定與刊出版對照起來。從面板改成年度平均、比較兩組估計、修正整批表格時，哪些結論需要重看？執行 `python skills/research-kingdom/scripts/guide.py route public-reviews` 即可找到指南。
 
-**同一問題再次出現時。** [審稿回覆方案](skills/reviewer-acceptance/SKILL.md)會分清編輯要求、審稿人建議的方法，以及前一輪仍未解決的部分。先核實主張和證據，再[把回信數字核對到指定表格的列與欄](skills/reviewer-acceptance/references/claim-and-evidence.md#check-the-cited-cell)，逐項決定承認、解釋、限定、補證據或說明不採納的理由。[外科手術式修訂](skills/surgical-revision/SKILL.md)負責將授權修改落實到 Word 新版本。
+**同一問題再次出現時。** [審稿回覆方案](skills/reviewer-acceptance/SKILL.md)會分清編輯要求、審稿人建議的方法，以及前一輪仍未解決的部分。先核實主張和證據，再[把回信數字核對到指定表格的列與欄](skills/reviewer-acceptance/references/claim-and-evidence.md#check-the-cited-cell)，逐項決定站穩、補證據、解釋、限定、更正或說明不採納的理由。[外科手術式修訂](skills/surgical-revision/SKILL.md)負責將授權修改落實到 Word 新版本。
 
 **數據裡的意外規律站得住嗎？** [探索研究](skills/research-exploration/SKILL.md)在題目確定之前搜尋規律。每條線先寫下機制和放棄的條件再計算，試過的全部記錄，然後逐一檢查：這是不是數據口徑、選樣方式或少數單位造成的？兩支腳本負責記錄和檢查。[虛構的漁港案例](skills/research-exploration/references/worked-example.md)從四條看似驚人的規律開始，最後只留下一條。
 

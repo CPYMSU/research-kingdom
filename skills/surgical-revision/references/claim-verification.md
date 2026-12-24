@@ -1,10 +1,10 @@
 # Verifying reviewer claims
 
-A reviewer's number is a claim about the authors' own work. Check it before answering it.
+A reviewer's number is a claim about the authors' own work. So is every sentence that begins “the authors claim”. Check both before answering them.
 
 ## What to check
 
-For each item, extract every checkable statement: a value, a count, a p-value, a sample size, a direction, "the paper omits X", "the main text does not report Y", "the test treats Z as independent". For each, record:
+For each item, extract every checkable statement: a value, a count, a p-value, a sample size, a direction, "the paper claims W", "the paper omits X", "the main text does not report Y", "the test treats Z as independent". For each, record:
 
 | Field | Content |
 | --- | --- |
@@ -30,5 +30,6 @@ For each item, extract every checkable statement: a value, a count, a p-value, a
 - **Partly correct** — answer the correct part; explain the rest with evidence, briefly and without contesting tone.
 - **Incorrect** — give the correct value and its source; a change is needed only if the paper's wording invited the misreading.
 - **Cannot verify** — say what would be needed; do not concede or deny.
+- **No checkable statement** — “overstated”, “not convincing” or a low rating is an opinion. Look for the reason behind it and check that. An opinion alone changes no sentence of the paper.
 
 Conflations are common: two different tests with the same p-value, a count from one sample attributed to another, a supplement table read as a main result. Name the two quantities and what each measures.

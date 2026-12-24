@@ -6,6 +6,13 @@
 - [ ] Remove assistant replies, imagined objections, unsupported denials and access disclaimers from manuscript prose. Preserve quotations, disclosures and designated reviewer annotations. Keep replies separate. A real limit conveys its concrete consequence in context. Each new sentence that states a doubt also gives its cause and its size.
 - [ ] Compare clean and highlighted body text and inspect both renderings. Check joins, captions, notes and hidden revisions. Apply the Research Kingdom author review and coverage check when installed. Otherwise record equivalent decisions in the private ledger. Flag inherited issues outside scope privately. Keep unresolved material defects at candidate status.
 
+## The authors' claim
+
+- [ ] The claim, title and abstract still say what the authors' position says, or a verified finding changed them. `check_revision.py` names every edit that made a sentence weaker without one.
+- [ ] No new sentence, in the paper or the letters, argues against the paper's own claim. No reply closes on what the paper cannot do.
+- [ ] Every piece of counterevidence in the documents bears on a claim or does work for the argument. A result that came in only because the letter set the topic appears nowhere, and the author has been told.
+- [ ] Results that do bear on a claim are there, whichever way they point.
+
 ## Scope
 - [ ] Every item in `REVIEW_ITEMS.md` has a disposition in the opinions file and an answer in a reply.
 - [ ] Every changed span names its items; `check_revision.py` passes (restore test, structure, title, highlights, comments).

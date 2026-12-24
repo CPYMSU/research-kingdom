@@ -13,7 +13,8 @@ def answer(*ids):
                 ratings={k: "Cannot verify" for k in rehearse.ITEMS},
                 comments=[dict(id=i, status="cannot verify", reason="Missing exhibit.", deciding_quote="")
                           for i in ids],
-                new_concerns=[], unexplained_doubts=["The estimate is uncertain."], recommendation="insufficient evidence",
+                new_concerns=[], unexplained_doubts=["The estimate is uncertain."],
+                quotable_against_authors=["We acknowledge that our design is weak."], recommendation="insufficient evidence",
                 most_useful_change="Supply the exhibit.")
 
 
@@ -36,6 +37,8 @@ class RehearsalTests(unittest.TestCase):
         self.assertIn("No passage supplied", result)
         self.assertNotIn("Reader 1 reports", result)
         self.assertIn("Reader 2 marks “The estimate is uncertain.”", result.split("## Doubts without an explanation")[1])
+        self.assertIn("Reader 3 would quote “We acknowledge that our design is weak.”",
+                      result.split("## Sentences a reviewer could quote against the authors")[1])
 
     def test_absent_material(self):
         self.assertIn("No reader answered", rehearse.summary("empty", "editor", [{"error": "timeout"}]))

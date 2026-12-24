@@ -10,9 +10,10 @@
   "highlight": "yellow",
   "edits": [
     {"id": "E01", "items": ["R1.1", "R3.1"], "op": "sub",
-     "para": "Deferring equipment replacement can magnify",
-     "old": "can magnify", "new": "may magnify",
-     "comment": "Causal wording moderated; the evidence is an association."},
+     "para": "Deferring equipment replacement always magnifies",
+     "old": "always magnifies", "new": "can magnify",
+     "comment": "Two of the 95 episodes show no magnification (Table S3).",
+     "finding": "C04. Episodes 31 and 77 in Table S3."},
     {"id": "E02", "items": ["ED.3"], "op": "ins_after",
      "para": "in 58 of 95 episodes", "anchor": "in 58 of 95 episodes",
      "new": " (54 of 95 without trimming extreme unit values)",
@@ -30,6 +31,7 @@
 - Operations: `sub`, `sub_between`, `sub_to_end`, `ins_after`, `ins_before`, `delete`, `rewrite`, `new_paragraph_after`, `new_paragraph_before`, `mark`.
 - Every text change names at least one item. `mark` changes no text, needs a `comment`, and is the only operation allowed without an item.
 - `title_change_approved: true` is allowed only with the author's recorded approval.
+- `finding` names the verified finding that made a sentence weaker, usually an entry of the claims ledger. `check_revision.py` fails an edit that adds words of doubt such as “may”, “is associated with” or “cannot establish” without it. If the words carry no doubt about the claim, say so in this field. It stays in the ledger and never reaches the reviewer.
 - Comments read `[R1.1, R3.1] …`. Write them for the reviewer: what changed and why, in one or two sentences.
 
 Several items answered by one sentence share one edit with several IDs. One item needing changes in several places gets several edits with the same ID.

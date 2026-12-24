@@ -9,6 +9,7 @@ import unittest
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import defensive
 import sentence_check as sc
 
 
@@ -132,6 +133,10 @@ class ScanTests(unittest.TestCase):
                  "The reviewer is right that the evidence is not strong.",
                  "In 30 lines observed from 2014 to 2019, we find no clear evidence that fares matter.",
                  "The records do not establish a relation between fares and night traffic [12,13].",
+                 "The common period indicator cannot isolate the new timetable.", "This scenario cannot identify who switched.",
+                 "The index does not measure waiting time.", "These two counts and the survey do not tell us why it fell.", "The interaction with rainfall is inconclusive.",
+                 "The estimates change sign across specifications.", "Night traffic fell, although the magnitude is uncertain.",
+                 "We treat the two channels as hypotheses.",
                  "進口額無法判斷乘客是否改變了習慣。", "該結果應謹慎解讀。"]
         for text in empty:
             self.assertIn("unexplained-doubt", kinds([text]), text)
@@ -140,17 +145,31 @@ class ScanTests(unittest.TestCase):
                 "The estimate falls from 21% to 6% without Pier 17.",
                 "The records cannot separate the two causes because nobody noted when the depot closed.",
                 "The interval runs from −3% to +9%, so the direction remains uncertain.",
+                "The estimates change sign because the first method counts every pier equally.", "The ferry changed its signs in May.",
+                "Existing models cannot explain the queue at the pier.", "We treat the first pier as the base.",
                 "The night boats adopted more cautious timetables.", "We thank the reviewers and acknowledge their support.",
                 "兩種方法的權重不同。", "去掉第17號碼頭後，估計值從21%降到6%。"]
         for text in told:
             self.assertNotIn("unexplained-doubt", kinds([text]), text)
 
-    def test_both_skills_carry_the_same_search(self):
+    def test_an_edit_that_adds_doubt(self):
+        for old, new, words in (("Night boats cut waiting time.", "Night boats may cut waiting time.", ["may"]),
+                                ("Night boats cut waiting time.", "Night boats are associated with shorter waits.", ["are associated with"]),
+                                ("Night boats may cut waiting time.", "Night boats might cut waiting time.", []),
+                                ("Night boats cut waiting time at 40 piers.", "Night boats cut waiting time at 41 piers.", []),
+                                ("", "A second boat may run in May.", []), ("", "Our finding is preliminary.", ["preliminary"])):
+            self.assertEqual(defensive.weaker(old, new), words, new)
+        self.assertIsNone(defensive.closing_limit("The records cannot isolate the new boat. Waits fell by 4 minutes on all 40 piers."))
+        self.assertEqual(defensive.closing_limit("Waits fell by 4 minutes. The records cannot isolate the new boat because it sailed in May."),
+                         "The records cannot isolate the new boat because it sailed in May.")
+
+    def test_the_skills_carry_the_same_search(self):
         here = Path(sc.__file__).parent / "defensive.py"
-        other = here.parents[2] / "reviewer-acceptance" / "scripts" / "defensive.py"
-        if not other.exists():
-            self.skipTest("reviewer-acceptance is not installed beside this Skill")
-        self.assertEqual(*(path.read_text(encoding="utf-8") for path in (here, other)))
+        others = [here.parents[2] / name / "scripts" / "defensive.py" for name in ("reviewer-acceptance", "surgical-revision")]
+        if not all(path.exists() for path in others):
+            self.skipTest("the companion Skills are not installed beside this Skill")
+        for path in others:
+            self.assertEqual(here.read_text(encoding="utf-8"), path.read_text(encoding="utf-8"), path)
 
     def test_reports_to_the_author(self):
         report = ["第 3 頁已改寫。", "《碼頭研究》第 3 頁已改寫，把夜班船與日班船分開說明。"]

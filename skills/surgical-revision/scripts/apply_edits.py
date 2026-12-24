@@ -11,7 +11,8 @@ The plan (JSON, UTF-8) names the locked baseline and lists edits in the order th
   "highlight": "yellow",                        # colour of text changed in this round
   "edits": [
     {"id": "E01", "items": ["R1.2"], "op": "sub", "para": "unique text of the paragraph",
-     "old": "exact old words", "new": "new words", "comment": "why, for the reviewer"},
+     "old": "exact old words", "new": "new words", "comment": "why, for the reviewer",
+     "finding": "C03, the verified finding that required it"},    # needed when the new text is weaker
     {"id": "E02", "items": ["R2.1"], "op": "ins_after", "para": "...", "anchor": "...", "new": " Added words."},
     {"id": "E03", "items": ["R3.4"], "op": "new_paragraph_after", "para": "...", "new": "A new paragraph."},
     {"id": "N01", "items": [], "op": "mark", "para": "...", "old": "text around", "part": "0.21",
@@ -26,7 +27,8 @@ table; the comment anchors on its caption), mark (old[, part], color). New text 
 equation from the replaced span (see docx_edit.py).
 
 Rules enforced here: every edit except "mark" names at least one review item; a "mark" never changes text and
-must say why; edit IDs are unique; outputs are never overwritten without --force.
+must say why; edit IDs are unique; outputs are never overwritten without --force. check_revision.py lists every edit
+that adds words of doubt and has no "finding". That field stays in the ledger and is never shown to the reviewer.
 """
 import argparse
 import copy
@@ -255,7 +257,7 @@ def build(plan, baseline, out, highlight, author, color, date):
             "old": e.get("old") or e.get("start") or e.get("anchor") or "",
             "new": de.plain(e.get("new", "")),
             "part": e.get("part"), "color": e.get("color") if e["op"] == "mark" else color,
-            "comment": e.get("comment", ""),
+            "comment": e.get("comment", ""), "finding": e.get("finding", ""),
             "paragraph_index": index.get(id(p)),
             "paragraph_before": original.get(id(p)),
             "paragraph_after": de.text(p),

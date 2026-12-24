@@ -10,11 +10,16 @@
 | Destination of the new draft | |
 | Chair and committee records | |
 
+## The authors' position
+
+| Claim, quoted | Results that carry it (table, row) | Reach, and what the paper never claimed | Finding that would break it | What a reader learns |
+| --- | --- | --- | --- | --- |
+
 ## Item decisions
 
-| Item | Request (short) | Claim check | Already reported where | Disposition and reason | Smallest change: location and content | New analysis (spec, approval) | Reply gist |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| ED.1 | | CORRECT / PARTLY / INCORRECT / CANNOT VERIFY | | Adopt / Adapt / Decline / Defer | | none / spec + awaiting approval | |
+| Item | Request (short) | Sentence that would be wrong if the comment is right | Claim check | Already reported where | Disposition and reason | Smallest change: location and content | New analysis (spec, approval) | Reply gist |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ED.1 | | | CORRECT / PARTLY / INCORRECT / CANNOT VERIFY | | Adopt / Adapt / Decline / Defer | | none / spec + awaiting approval | |
 
 ## Shared repairs
 One verified change that answers several items: change ID → items → location.

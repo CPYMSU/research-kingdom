@@ -49,7 +49,8 @@ def main():
             "edits": [
                 {"id": "E01", "items": ["R1.1"], "op": "sub", "para": "These results establish",
                  "old": "establish the mechanism beyond doubt", "new": "are consistent with the mechanism",
-                 "comment": "Causal wording toned down."},
+                 "comment": "The test compares group means. It fits the mechanism and one rival.",
+                 "finding": "C01. The rival predicts the same difference in means."},
                 {"id": "E02", "items": ["R3.5"], "op": "ins_after", "para": "volume of imports fell",
                  "anchor": "fell by 4.7%.", "new": " Unit values per tonne also reflect product mix.",
                  "comment": "Measurement limit stated."},
@@ -85,6 +86,23 @@ def main():
         (tmp / "bad.json").write_text(json.dumps(bad), encoding="utf-8")
         code, out = run(HERE / "apply_edits.py", tmp / "bad.json", "--out-dir", tmp / "out2")
         assert code != 0 and "must name the review item" in out, out
+        # a claim that becomes weaker needs the finding that required it; a ledger without the field gets a note
+        led_old = json.loads(led.read_text(encoding="utf-8"))
+        weak = json.loads(json.dumps(plan))
+        del weak["edits"][0]["finding"]
+        weak["edits"][2]["new"] = "Our records cannot show whether exporters noticed."
+        weak["edits"][5]["para"] = "Our records cannot show"
+        (tmp / "weak.json").write_text(json.dumps(weak), encoding="utf-8")
+        code, out = run(HERE / "apply_edits.py", tmp / "weak.json", "--out-dir", tmp / "out3")
+        assert code == 0, out
+        code, out = run(HERE / "check_revision.py", tmp / "out3" / "paper_revision_ledger.json")
+        assert code == 1 and "E01: the text became weaker (are consistent with)" in out, out
+        assert "E03: the text became weaker (records cannot show)" in out, out
+        for e in led_old["edits"]:
+            del e["finding"]
+        (tmp / "out" / "old_ledger.json").write_text(json.dumps(led_old), encoding="utf-8")
+        code, out = run(HERE / "check_revision.py", tmp / "out" / "old_ledger.json")
+        assert code == 0 and "E01: the text became weaker" in out, out
         # sabotage: an unlogged edit in the clean copy must fail the check (after re-recording its digest)
         clean = tmp / "out" / "paper_revised_clean.docx"
         with zipfile.ZipFile(clean) as z:

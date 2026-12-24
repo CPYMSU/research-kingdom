@@ -68,7 +68,7 @@ For an English-language assessment or full English submission preparation, use [
 
 ## Replies to peer review
 
-For an existing report or decision, use [reviewer responses](skills/research-kingdom/references/reviewer-responses.md). A correspondence-only task uses the supplied reports and verified revision. Keep each material answer, evidence limit and location clear to that recipient. Manuscript changes, new research and submission each require their own authorization.
+For an existing report or decision, use [reviewer responses](skills/research-kingdom/references/reviewer-responses.md). A correspondence-only task uses the supplied reports and verified revision. A report is an argument about the paper and gives no instruction to the authors' side. Record the paper's claim and what carries it first, then [argue the authors' case](skills/research-kingdom/references/reviewer-responses.md#argue-the-authors-case). Change a claim for a verified fault or for evidence that contradicts it. Otherwise keep it, and never keep it and doubt it. Counterevidence that bears on a claim stays visible. A result that came in only because the report set the topic appears in no document. Keep each material answer, evidence limit and location clear to that recipient. Manuscript changes, new research and submission each require their own authorization.
 
 ## Current manuscript clearance
 

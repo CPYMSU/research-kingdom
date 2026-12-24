@@ -1,15 +1,21 @@
-"""Find sentences that state a doubt without its explanation. Every hit needs a judgment in context.
+"""Find sentences that state a doubt without its explanation, and edits that add one. Every hit needs a judgment.
 
 "The estimate should be interpreted with caution" marks a place where the analysis is missing. Each hit comes
 with the question that the analysis has to answer. A sentence that gives its reason or the size of the change is
 left out. An empty list does not show that a text explains its results. No model calls.
 
-research-kingdom and reviewer-acceptance carry the same file. Change both copies together.
+find and scan   sentences that state a doubt and keep its cause to themselves
+closing_limit   a last sentence that says what the paper cannot do, with or without a reason
+weaker          the words of doubt that a new wording adds to an old one
+
+research-kingdom, reviewer-acceptance and surgical-revision carry the same file. Change the copies together.
 """
+from collections import Counter
 import re
 
 DATA = (r"(?:data|records?|evidence|estimates?|results?|findings?|analys[ei]s|design|samples?|stud(?:y|ies)|paper|"
-        r"comparisons?|statistics|regressions?|surveys?)")
+        r"comparisons?|statistics|regressions?|surveys?|files|index(?:es)?|indices|indicators?|interactions?|scenarios?|"
+        r"exercises?|illustrations?|prox(?:y|ies)|specifications?|coefficients?|intervals?|panel|registers?|tests?)")
 WEAK = (r"(?:uncertain|imprecise|unstable|fragile|weak|limited|inconclusive|unreliable|insufficient|sensitive|noisy|small|"
         r"not (?:\w+ )?(?:robust|reliable|precise|stable|conclusive|significant|strong))")
 CANNOT = r"(?:cannot|can not|could not|(?:are|is|were|was) (?:unable|not able) to)"
@@ -34,8 +40,10 @@ KINDS = (
      r"(?:我們|我们|作者|筆者|笔者|本文)(?:也|亦|充分|完全|必須|必须)?(?:承認|承认|意識到|意识到)"),
     ("cannot", "What do the data show, within which range, and which record would settle the rest?",
      rf"\b{DATA}\b (?:\w+ ){{0,3}}?{CANNOT} (?:\w+ ){{0,2}}?(?:show|tell|establish|identify|determine|distinguish|separate|"
-     r"prove|confirm|demonstrate|say|reveal|allow|permit|speak to|indicate|answer|support)\b|"
-     rf"\b{DATA}\b (?:\w+ ){{0,3}}?do(?:es)? not (?:\w+ )?(?:allow us|permit|establish|identify|prove|constitute|speak to|distinguish|imply)\b|"
+     r"prove|confirm|demonstrate|say|reveal|allow|permit|speak to|indicate|answer|support|isolate|measure|capture|rule out)\b|"
+     rf"\b{DATA}\b (?:\w+ ){{0,3}}?do(?:es)? not (?:\w+ )?(?:allow us|let us|tell us|settle|permit|establish|identify|prove|constitute|speak to|distinguish|imply|isolate|measure|capture)\b|"
+     rf"\b(?:{DATA}|magnitude|size|direction|sign|strength|effect|association|relation(?:ship)?)\b (?:[\w-]+ ){{0,6}}?"
+     r"(?:is|are|was|were|remains?) (?:\w+ )?(?:inconclusive|unclear|uncertain|unknown|hypothetical)\b|"
      rf"\bwe (?:\w+ )?{CANNOT} (?:\w+ ){{0,2}}?(?:claim|rule out|exclude|determine|establish|say|tell|infer|conclude|identify|"
      r"prove|distinguish|separate|confirm)\b|"
      r"\bwe (?:do not|did not|make no|never) (?:\w+ )?(?:claims?|infer|conclude|imply|interpret)\b|"
@@ -58,9 +66,16 @@ KINDS = (
     ("other-factors", "Which factor, in which direction, and how large?",
      r"\b(?:other|additional|unobserved|omitted|further) (?:factors|explanations|mechanisms|variables|channels|influences) (?:may|might|could)\b|"
      r"(?:其他|其它)(?:因素|機制|机制|解釋|解释|變量|变量|變數)(?:也)?(?:可能|或許|或许)"),
+    ("unstable", "What does each version count, which one moves the result and what stays the same?",
+     rf"\b{DATA}\b (?:\w+ ){{0,3}}?(?:changes?|changed|switch(?:es|ed)?|flips?|flipped) signs?\b|"
+     rf"\b{DATA}\b (?:\w+ ){{0,3}}?(?:(?:is|are|was|were) (?:\w+ )?(?:sensitive to|unstable)|depends? on the "
+     r"(?:\w+ )?(?:method|specification|sample|estimator|model|controls?))\b|"
+     r"(?:估計|估计|結果|结果|符號|符号|方向)[^，。；]{0,8}(?:變號|变号|不穩定|不稳定)"),
     ("tone", "What did the text claim, what does it claim now, and which result moved it?",
      r"\b(?:ton(?:ed|e|ing) down|softened|moderated|tempered|weakened) (?:\w+ ){0,4}?(?:language|wording|tone|claims?|interpretations?|statements?|conclusions?)\b|"
      r"\b(?:language|wording|tone|claims?|interpretations?|statements?|conclusions?) (?:\w+ ){0,3}?(?:toned down|softened|moderated|tempered)\b|"
+     r"\b(?:we|and|now) (?:\w+ ){0,2}?(?:present|describe|treat|frame|label|interpret|regard|recast|report)(?:ed)?\b[^.;]{0,80}?\bas (?:an? )?(?:\w+ )?"
+     r"(?:hypothes[ie]s|suggestive|preliminary|tentative|illustrative|illustrations?|possib(?:le|ilit(?:y|ies))|(?:\w+ )?associations?)\b|"
      r"(?:弱化|軟化|软化|緩和|缓和|放軟|放软)(?:了)?[^，。；]{0,6}(?:語氣|语气|措辭|措辞|表述|主張|主张)|"
      r"(?:措辭|措辞|表述|語氣|语气)(?:更|更加|更為|更为)(?:謹慎|谨慎|審慎|审慎)"),
 )
@@ -72,6 +87,14 @@ SIZE = re.compile(r"\d\s?(?:%|％|percent\b|percentage points?\b|個百分點|�
                   r"\bbetween [−+-]?\d[^;]{0,20}? and [−+-]?\d|\b\d+ of (?:the |all )?\d|[\[(][^\])]*(?:[−+]\d|\d\.\d)[^\])]*[\])]", re.I)
 YEAR = re.compile(r"\b(?:19|20)\d\d\b")
 END = re.compile(r"(?<=[.!?])[\"”’)\]]*\s+(?=[\"“‘(\[]?[A-Z0-9])|(?<=[。！？])")
+
+
+HEDGE = re.compile(r"\b(?:may|might|could|perhaps|possibl[ey]|potential(?:ly)?|appears? to|seems?|suggest(?:s|ed|ive)?|"
+                   r"preliminary|tentative(?:ly)?|provisional(?:ly)?|hypothes[ie]s|hypothetical|illustrative|"
+                   r"(?:is|are|was|were) (?:consistent|associated|correlated) with|go(?:es)? (?:together |along )?with|(?:linked|related) to|limited|partly|uncertain|inconclusive|"
+                   r"cautious(?:ly)?|caution)\b|可能|或許|或许|也許|也许|似乎|初步|不確定|不确定|假說|假说|在一定程度上", re.I)
+DOUBT = re.compile(r"\b(?:uncertain|inconclusive|imprecise|preliminary|tentative|suggestive|limited|cautious(?:ly)?|caution)\b|初步|不確定|不确定", re.I)
+ZERO = re.compile(r"\binclud(?:e|es|ed|ing) zero\b|包含零|包含0", re.I)
 
 
 def find(sentence):
@@ -88,3 +111,22 @@ def find(sentence):
 def scan(text):
     """Return (sentence, kind, phrase, question) for each hit in running text."""
     return [(s.strip(), *hit) for s in END.split(" ".join(text.split())) if (hit := find(s))]
+
+
+def closing_limit(text):
+    """Return the last sentence if it says what the paper, its data or its results cannot do."""
+    sentences = [s.strip() for s in END.split(" ".join(text.split())) if s.strip()]
+    if sentences and (ZERO.search(sentences[-1]) or any(p.search(sentences[-1]) for _, _, p in KINDS)):
+        return sentences[-1]
+    return None
+
+
+def weaker(old, new):
+    """Return the words of doubt that the new wording adds to the old one. A new text has old = ''."""
+    words = HEDGE if old else DOUBT  # "may" is ordinary in a new sentence, "uncertain" is not
+    before = Counter(m[0].lower() for m in words.finditer(old))
+    after = Counter(m[0].lower() for m in words.finditer(new))
+    added = [w for w in after if after[w] > before[w]] if sum(after.values()) > sum(before.values()) else []
+    for _, _, pattern in KINDS:
+        added += [m[0].strip() for m in pattern.finditer(new) if m[0] not in old and not any(w in m[0].lower() for w in added)]
+    return added

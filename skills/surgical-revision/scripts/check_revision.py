@@ -18,6 +18,8 @@ Checks
  7. Comments: one comment per ledger edit in the highlighted copy, each naming its items; none added to the clean copy.
  8. Items: with --items, list review items that no edit answers (a reply without a manuscript change is allowed,
     so this is reported, not failed).
+ 9. Claims: an edit that adds words of doubt ("may", "is uncertain", "cannot establish") names in "finding" the
+    verified finding that required it. Ledgers written before this field existed get a note.
 """
 import argparse
 import hashlib
@@ -31,6 +33,7 @@ from lxml import etree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import docx_edit as de  # noqa: E402
+from defensive import weaker  # noqa: E402
 
 W, M = de.W, de.M
 
@@ -210,6 +213,17 @@ def main(argv=None):
         unanswered = [i for i in a.items if i not in used]
         if unanswered:
             notes.append("items with no manuscript change (need a reply-only disposition): " + ", ".join(unanswered))
+
+    # 9
+    touched = {}
+    for e in text_edits:
+        touched.setdefault(e["paragraph_after"], []).append(e)
+    for now, group in touched.items():
+        words = weaker(group[0]["paragraph_before"] or "", now)
+        if words and not any(e.get("finding") for e in group):
+            (fails if all("finding" in e for e in group) else notes).append(
+                f"{', '.join(e['id'] for e in group)}: the text became weaker ({', '.join(words[:4])}) and no finding "
+                "required it. Restore the claim, or name the finding in the plan")
 
     report = {
         "ledger": str(lp), "pass": not fails, "failures": fails, "notes": notes,
