@@ -2,14 +2,26 @@
 
 [Stable work ID, locked manuscript and version, proposition status and approval when available, discipline, shared evidence and requested scope]
 
+**What the work means for the future and the world** [One paragraph drawn from the three sealed answers. Name what people believe or do today, who will judge or do what differently, where else it should hold and what can be asked or built from now on. Say so when the work changes little. [Five questions](../../references/future-and-world.md)]
+
 **Where the scores apply** [Field and substantive question, research design, level of claim, indispensable evidence, actual verification depth and scoring protocol. Use numeric comparisons only for reviews with materially matching bases and coverage.]
 
 | Lead | Score and assessed scope | Decisive evidence, primary comparisons and original judgment |
 | --- | --- | --- |
-| Prof. Dr. Edmund Lu · Scientific Assessment | [Holistic integer 0–100, provisional, pending or NE] | [What the evidence establishes, actual verification depth and material scientific check] |
-| Prof. Dr. Alexander Gu · Economic Thought & Scholarly Taste | [Holistic integer 0–100, provisional, pending or NE] | [Meaning recovered from the argument, deepest supported inference, reader consequence and T01–T06] |
-| Prof. Dr. Benjamin Meng · Research Advancement | [Holistic integer 0–100, provisional, pending or NE] | [Established discovery, nearest prior result and knowledge added] |
+| Prof. Dr. Edmund Lu · Scientific Assessment | [Whole number 0–100, provisional, pending or NE] | [How sure a careful reader can be of the central claim, what the lead calculated again, actual verification depth and material scientific check] |
+| Prof. Dr. Alexander Gu · Economic Thought & Scholarly Taste | [Whole number 0–100, provisional, pending or NE] | [What an informed reader judges differently after reading, meaning recovered from the argument, deepest supported inference, reader consequence and T01–T06] |
+| Prof. Dr. Benjamin Meng · Research Advancement | [Whole number 0–100, provisional, pending or NE] | [What is known or possible now that was not before, nearest prior result and knowledge added] |
 | **Three-Institute average** | [Equal-weight mean of three supported same-scope scores, with status, or unavailable] | [Reason for grade, provisional or diagnostic status, or withheld mean] |
+
+| Expected influence after ten years | Place among 100 comparable works | Step, from 0 to 5 | Sign and year, what lifts the work and what stands in its way |
+| --- | --- | --- | --- |
+| Scientific Assessment · will others stand on it? | [0–100, with both readers' places] | [0–5] | [What anybody can look up in that year, and the two main reasons] |
+| Scholarly Taste · will people think differently? | [0–100] | [0–5] | [Same] |
+| Research Advancement · will people use it? | [0–100] | [0–5] | [Same] |
+
+[Keep the three numbers apart and say which kind of influence is most likely and why. [Expected influence](../../references/expected-influence.md)]
+
+**Why each number** [For each institute show how many of the four statements in each of its five tests were proved, and name the most important one that was not. Say what the lead did itself and where the work stands beside the three works chosen for comparison. From 70 upwards give the second reader's attack and the passage that answers it. [Institute scores](../../references/institute-scores.md)]
 
 **Execution** [Independent recorded, partial, unverified or shared-runtime perspectives. Name the actual inputs and missing assignments.]
 

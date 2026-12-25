@@ -158,6 +158,23 @@ class CapacityTests(unittest.TestCase):
         self.assertEqual(result["CR01"]["all_work_lower_bound"], 47.5)
         self.assertEqual(result["CR01"]["verified_works"], 1)
 
+    def test_two_score_scales_are_never_ranked_together(self):
+        record = {"works": [{"work_id": "W"}, {"work_id": "X"}], "governance_protocol": cr.PROTOCOL,
+                  "capacity_records": [{"record": "W", "manuscript": "paper.txt"},
+                                       {"record": "X", "manuscript": "paper.txt"}]}
+        reviews = {}
+        for work, policy, score in (("W", None, 95), ("X", "earned-score/1", 55)):
+            dimensions = [row(key, score) for key in cr.WEIGHTS]
+            review = cr.assess(dict(self.record, work_id=work, dimensions=dimensions), self.source)
+            reviews[work] = dict(review, status="ASSESSED", score_policy=policy)
+        legacy = {"audit": SimpleNamespace(portfolio=lambda r: {"appointments": []})}
+        with patch.dict(sys.modules, legacy), patch.object(cr, "read", lambda path: Path(path).name), \
+                patch.object(cr, "assess", lambda work, *args, **options: reviews[work]):
+            with self.assertRaisesRegex(ValueError, "different score scales"):
+                cr.portfolio(record, self.root)
+            reviews["W"]["score_policy"] = "earned-score/1"
+            self.assertEqual(cr.portfolio(record, self.root)["capacity_ranking"], ["W", "X"])
+
     def test_governance_does_not_trust_old_numeric_score(self):
         # The adapter must withhold eligibility even if the submitted legacy assessment claims 100.
         old = {"works": [{"work_id": "W"}], "appointments": [{"name": "Lead", "work_id": "W", "manuscript_id": "W-v1", "assessment": {"overall_score": 100}, "qualification": {"seat_profile": "comprehensive", "overall_minimum": 90}}], "governance_protocol": cr.PROTOCOL}

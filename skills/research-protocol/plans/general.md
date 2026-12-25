@@ -4,6 +4,7 @@
 
 | 项目 | 需要作出的具体决定 |
 |---|---|
+| 对未来与世界的意义 | TODO 写明如果主要结论成立，谁会改变哪一项判断或做法，还应当在哪些国家、领域或时期成立，五年内可以查到什么迹象。参见[五个问题](https://github.com/CPYMSU/research-kingdom/blob/main/skills/research-kingdom/references/future-and-world.md)。 |
 | 研究问题 | TODO 写出一个可被不同答案改变判断的问题、研究对象、学科和范围。 |
 | 现实矛盾 | TODO 给出可核对的事实及其来源，说明谁的哪一种判断受到影响。 |
 | 已有研究 | TODO 对照最接近的原始论文，逐项写清其已解释的现象、关键假设和仍待识别的差异。 |

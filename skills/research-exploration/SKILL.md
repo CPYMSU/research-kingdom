@@ -4,7 +4,7 @@ description: Search data for new, explainable patterns before a research questio
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.0.0"
+  version: "1.1.0"
   companion: research-protocol
 ---
 
@@ -28,9 +28,10 @@ Settle these points with the author, or infer them from their material and say w
 - the author's own bar, for example surprising to specialists, explained by a mechanism with a prediction of its own, and useful for a decision;
 - what is already known, published or rejected;
 - what anyone has already seen in these data;
+- what would be different in the world if such a pattern were true, answered with [five questions](https://github.com/CPYMSU/research-kingdom/blob/main/skills/research-kingdom/references/future-and-world.md);
 - what stays reserved, such as later years, other places or other events. If nothing can be reserved, say so, because the search can then only suggest.
 
-Choose a start. **Story first** lists possible mechanisms and computes what each one predicts. **Data first** describes the data, lists anomalies and attacks each one before explaining it. Change to data first when the stories keep leading to familiar findings.
+Choose a start. **Story first** lists possible mechanisms and computes what each one predicts. **Data first** describes the data, lists anomalies and attacks each one before explaining it. **Dispute first** looks for something that people can only argue about and asks which observation would decide it. Such a question can [open a field](https://github.com/CPYMSU/research-kingdom/blob/main/skills/research-kingdom/references/future-and-world.md#works-that-open-a-field). Change to data first when the stories keep leading to familiar findings.
 
 ```sh
 python scripts/explore.py init WORK --lines prices,products --title "TITLE" --hold-out "all 2025 values"
@@ -100,7 +101,7 @@ The verifier took no part in the search. They recompute the main numbers from th
 
 ## 8. Rank and report
 
-Rank by novelty, robustness and practical meaning. Between equals, prefer a claim that can be tested on many units and periods that nobody has read. Write each line's results from the [findings](assets/findings.md) and [verification](assets/verification.md) templates. Fill SUMMARY.md in the author's language: what was searched, how many patterns were tried, the short list, what the failures taught, defects in the data and one recommended next step. Label every statement as found by searching, seen in two sources, description only or mechanism untested.
+Rank by what would be different if the pattern holds, by novelty and by robustness. A small step towards settling an open dispute comes before a large topic without one. Between equals, prefer a claim that can be tested on many units and periods that nobody has read. Write each line's results from the [findings](assets/findings.md) and [verification](assets/verification.md) templates. Fill SUMMARY.md in the author's language: what was searched, how many patterns were tried, the short list, what the failures taught, defects in the data and one recommended next step. Label every statement as found by searching, seen in two sources, description only or mechanism untested.
 
 ```sh
 python scripts/explore.py check WORK

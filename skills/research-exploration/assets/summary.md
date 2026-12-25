@@ -10,7 +10,7 @@ TODO Give the number of patterns computed, kept, narrowed, parked, dropped and u
 
 ## Short list
 
-TODO Repeat this block for each candidate in order of novelty, robustness and practical meaning. If nothing was kept, say so and delete the block.
+TODO Repeat this block for each candidate in order of what would be different if it holds, novelty and robustness. If nothing was kept, say so and delete the block.
 
 ### 1. State the pattern in one sentence. (line/ID)
 
@@ -18,7 +18,7 @@ TODO Repeat this block for each candidate in order of novelty, robustness and pr
 - **Why it might happen.** TODO
 - **What was tried against it.** TODO
 - **What could still explain it.** TODO
-- **Why it matters.** TODO
+- **What it means for the future and the world.** TODO
 - **The test that could refute it.** TODO
 
 ## What the failures taught us

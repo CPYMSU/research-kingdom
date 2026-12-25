@@ -10,6 +10,7 @@ from pathlib import Path
 import agent_review
 import audit
 import argument_review
+import institute_scores
 import paragraph_logic
 import committee_review
 import institute_dispatch
@@ -138,6 +139,7 @@ def plan(source, version, scope, cp=None, approval=None, evidence=(), *, protoco
     }
     if protocol == PROTOCOL:
         record["argument_policy"] = argument_review.POLICY
+        record["score_policy"] = institute_scores.POLICY
         if thesis:
             record["thesis"] = True
         state, proposition = agent_review.review_proposition(cp, approval, candidate_cp)
@@ -383,6 +385,8 @@ def lead_judgment(joint, institute, entry, folder, lead, report_hash, original_f
             record, joint["comparison_basis"]["required_evidence"], state, scientific["status"],
             full_scope=current and entry["assessed_scope"] == joint["scope"],
         )
+    institute_scores.attach(joint, institute, record, result, evidence_label,
+                            agent_review.quality_file(joint["source"], folder)[0])
     return result
 
 
@@ -501,6 +505,12 @@ def scoped_composite(results, missing, *, grade_eligible=True):
     return result
 
 
+def influence_view(results):
+    """Place the three estimates of influence side by side. They are never averaged."""
+    return {INSTITUTES[institute][1]: judgment["score_review"]["influence"]
+            for institute, judgment in results.items() if "score_review" in judgment}
+
+
 def role_perspectives(joint_path, views_path):
     """Display a shared-runtime assessment under an explicit non-independent result."""
     joint = read(joint_path)
@@ -518,7 +528,7 @@ def role_perspectives(joint_path, views_path):
             raise ValueError("Record one score or NE for each assessed role perspective.")
         score = entry["score"]
         if score is not None and (type(score) is not int or not 0 <= score <= 100):
-            raise ValueError("Use an anchored score from 0 to 100 or null for NE.")
+            raise ValueError("Use a whole-number score from 0 to 100 or null for NE.")
         result = {
             "lead_name": identity_card(INSTITUTES[institute][0])["display_name"],
             "status": "NE" if score is None else "PROVISIONAL",
@@ -540,6 +550,8 @@ def role_perspectives(joint_path, views_path):
                 result["scientific_check"]["status"], full_scope=result["assessed_scope"] == joint["scope"],
             )
         argument_review.attach(joint, entry, result, evidence_label)
+        institute_scores.attach(joint, institute, entry, result, evidence_label,
+                                agent_review.quality_file(joint["source"], joint_path.parent)[0])
         results[institute] = result
     missing = [institute for institute in INSTITUTES if institute not in results]
     return {
@@ -556,6 +568,7 @@ def role_perspectives(joint_path, views_path):
         "scores": {score_key: results.get(institute, {"status": "PENDING", "value": None})
                    for institute, (_, score_key) in INSTITUTES.items()},
         "composite": scoped_composite(results, missing, grade_eligible=False),
+        **({"expected_influence": influence_view(results)} if "score_policy" in joint else {}),
     }
 
 
@@ -614,6 +627,8 @@ def check(joint_path, seal_paths):
             work_id=joint["work_id"], version=joint["version"], requested_scope=joint["scope"],
             core_proposition_status=joint["core_proposition_status"],
         )
+        if "score_policy" in joint:
+            result["expected_influence"] = influence_view(results)
     elif not historical:
         result["composite"] = combined_judgment(results, missing)
     if joint["protocol"] in (SCOPED_PROTOCOL, PROTOCOL):

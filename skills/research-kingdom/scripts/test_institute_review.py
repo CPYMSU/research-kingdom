@@ -13,6 +13,9 @@ import committee_review as taste
 import institute_dispatch as dispatch
 import institute_review as joint
 from test_argument_review import sample
+from test_institute_scores import sample as earned
+
+QUOTE = "compares borrowers with distinct credit terms"
 
 
 class InstituteReviewTests(unittest.TestCase):
@@ -502,6 +505,8 @@ class InstituteReviewTests(unittest.TestCase):
             ]
         if "argument_policy" in record:
             judgments["argument_review"] = sample(academic.digest(initial))
+        if "score_policy" in record and value is not None:
+            judgments["score_review"] = earned(institute, value, QUOTE, science)
         return handoff, second, report, self.file(f"{institute}-judgment.json", judgments)
 
     def native_seal(self, institute, value, *, scope=None, provisional=False, inputs=None, **kwargs):
@@ -522,6 +527,22 @@ class InstituteReviewTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "argument_review"):
                 self.native_seal("taste", 85, inputs=inputs)
 
+    def test_scores_are_earned_on_native_seals(self):
+        self.native_plan()
+        inputs = self.native_inputs("taste", 80)
+        data = joint.read(inputs[-1])
+        row = data["score_review"]
+        reader = dict(row["own_check"], sure=True, matches=True)
+        swapped = dict(row["tests"], question=row["tests"]["idea"], idea=row["tests"]["question"])
+        for value, message in ((None, "supply the record"), (dict(row, challenge=None), "supply challenge"),
+                               (dict(row, own_check=reader, tests=swapped), "idea 3 is a no"),
+                               (earned("taste", 80), "not in the locked manuscript"),
+                               (earned("taste", 45, QUOTE), "add up to 44")):
+            self.file(inputs[-1].name, dict(data, score_review=value))
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, "score_review.*" + message):
+                self.native_seal("taste", 80, inputs=inputs)
+        self.native_seal("taste", 80)
+
     def test_thesis_taste_needs_paragraph_review(self):
         self.native_plan(thesis=True)
         with self.assertRaisesRegex(ValueError, "paragraph_logic"):
@@ -538,7 +559,7 @@ class InstituteReviewTests(unittest.TestCase):
 
     def test_prior_plan_retains_seal_behavior(self):
         plan = self.native_plan()
-        del plan["argument_policy"]
+        del plan["argument_policy"], plan["score_policy"]
         self.file(self.joint.name, plan)
         self.native_seal("taste", 85)
 
@@ -617,12 +638,16 @@ class InstituteReviewTests(unittest.TestCase):
                 self.assertEqual(result["composite"]["status"], state)
                 self.assertIsNone(result["composite"]["grade"])
                 self.assertEqual(result["composite"]["value"], 86.33 if state == "PROVISIONAL" else None)
-        output = self.native_seal("output", 83, science="FAIL")
+        with self.assertRaisesRegex(ValueError, "add up to 25"):
+            self.native_seal("output", 83, science="FAIL")
+        output = self.native_seal("output", 25, science="FAIL")
         diagnosis = joint.check(self.joint, [academic_seal, taste_seal, output])
         self.assertEqual(diagnosis["review_execution"]["status"], "INDEPENDENT_RECORDED")
         self.assertEqual(diagnosis["composite"]["status"], "DIAGNOSTIC")
-        self.assertEqual(diagnosis["composite"]["value"], 86.33)
+        self.assertEqual(diagnosis["composite"]["value"], 67.0)
         self.assertIsNone(diagnosis["composite"]["grade"])
+        self.assertEqual(set(diagnosis["expected_influence"]), {key for _, key in joint.INSTITUTES.values()})
+        self.assertEqual(sorted(row["number"] for row in diagnosis["expected_influence"].values()), [0, 62, 62])
 
     def test_native_role_perspectives_have_a_temporary_mean_and_no_formal_grade(self):
         self.native_plan()
@@ -633,6 +658,7 @@ class InstituteReviewTests(unittest.TestCase):
         ]
         for perspective in perspectives:
             perspective["argument_review"] = sample()
+            perspective["score_review"] = earned(perspective["institute"], perspective["score"], QUOTE)
         perspectives[0]["scientific_check"] = {"status": "PASS", "location": "Paragraph 1",
                                                "reason": "The stated repayment claim is supported."}
         checks = [{"id": row["id"], "status": "SUPPORTED", "location": "Paragraph 1",
@@ -646,6 +672,7 @@ class InstituteReviewTests(unittest.TestCase):
         self.assertEqual(result["composite"]["status"], "PROVISIONAL")
         self.assertEqual(result["composite"]["value"], 86.33)
         self.assertIsNone(result["composite"]["grade"])
+        self.assertTrue(all(row["meaning"] and row["sign"] for row in result["expected_influence"].values()))
 
 
 if __name__ == "__main__":

@@ -36,4 +36,4 @@ Record the strongest further inference or competing account tested, the evidence
 
 ## Version disposition
 
-[For consultation, deliver the joint report. In a requested scored institute review, compare the closest and field-leading primary work before giving the Chair’s own holistic 0–100 or NE. State the reason and actual coverage, keep the six findings distinct and seal the first reading, report and score before exchange. For authorized writing, identify the new output and scope of permission.]
+[For consultation, deliver the joint report. In a requested scored institute review, compare the closest and field-leading primary work before giving the Chair’s own number from 0 to 100 or NE by the [institute scores](../../references/institute-scores.md). State the reason and actual coverage, keep the six findings distinct and seal the first reading, report and score before exchange. For authorized writing, identify the new output and scope of permission.]

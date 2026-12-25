@@ -1,0 +1,271 @@
+"""Count a score from decided statements and check the expected influence. Readers judge the reasons."""
+
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+from chair_quotes import manuscript_paragraphs
+
+POLICY = "earned-score/1"
+QUESTIONS = {
+    "academic": "How sure can a careful reader be that the central claim is true?",
+    "taste": "Does an informed reader see the subject differently after reading, and did the author bring that about?",
+    "output": "What does the field know, or what can people do, that was not possible before?",
+}
+TESTS = {
+    "academic": ("claim", "measure", "contrast", "recalculation", "endurance"),
+    "taste": ("question", "idea", "explanation", "economy", "consequence"),
+    "output": ("increment", "support", "reach", "use", "handover"),
+}
+FUTURE = {
+    "academic": "Will others stand on it?",
+    "taste": "Will people think differently because of it?",
+    "output": "Will people use it?",
+}
+OWN_WORK = {
+    "academic": "Redo at least one decisive number, step or quotation yourself.",
+    "taste": "Record the answer that a reader would have expected before the findings were shown.",
+    "output": "Look for the closest earlier result yourself and record where you searched.",
+}
+
+
+def instruction(institute):
+    return (
+        " Count the number with references/institute-scores.md and references/ruler.md. Answer only this question: "
+        f"{QUESTIONS[institute]} {OWN_WORK[institute]} Decide the four statements in each of the rows "
+        f"{', '.join(TESTS[institute])} with yes or no and prove every yes with a quoted passage. "
+        "Use the whole range from 0 to 100. Say what the work means for the future and the world, and estimate with "
+        f"references/expected-influence.md where it will stand among 100 comparable works: {FUTURE[institute]} "
+        "Include score_review in the judgment."
+    )
+
+
+def plain(text):
+    """Compare wording only. Layout, dashes and the style of quotation marks do not count."""
+    text = unicodedata.normalize("NFKC", text)
+    text = text.translate(str.maketrans({"“": '"', "”": '"', "„": '"', "’": "'", "‘": "'"}))
+    return "".join(sign for sign in text if not sign.isspace() and unicodedata.category(sign) not in ("Pd", "Cf"))
+
+
+def quoted(quote, manuscript):
+    """Every part of the quotation must stand in the manuscript. An ellipsis marks an omission."""
+    parts = [plain(part) for part in re.split(r"\[?(?:\.\.\.|…)\]?", quote)]
+    parts = [part for part in parts if part]
+    return bool(parts) and sum(map(len, parts)) >= 8 and all(part in manuscript for part in parts)
+
+
+def points(answers):
+    """The four statements of a row run from common to rare and earn 2, 4, 6 and 8 points."""
+    return sum(2 * place for place, met in enumerate(answers, 1) if met)
+
+
+def count(institute, row, science=None):
+    """Add up the points of the five rows and apply the rules for errors."""
+    total = sum(points(answer["met"] for answer in row["tests"][name]) for name in TESTS[institute])
+    if institute == "academic" and any(item["central"] and not item["agrees"] for item in row["own_check"]["redone"]):
+        total //= 2
+    if institute != "taste":
+        total = total // 4 if science == "FAIL" else min(total, 68) if science == "HOLD" else total
+    return total
+
+
+def expected_place(future, second=None, science=None):
+    """Average the places that the lead and the second reader expect. The spread of an error counts for nothing."""
+    if science == "FAIL":
+        return 0
+    places = [future["place"]] + ([second["place"]] if second else [])
+    return (2 * sum(places) + len(places)) // (2 * len(places))
+
+
+def check(institute, row, score, label, manuscript=None, science=None):
+    """Verify one institute's record and return the summary that is sealed with the score."""
+    def require(ok, message):
+        if not ok:
+            raise ValueError("score_review: " + message)
+
+    def text(record, name, *fields):
+        require(isinstance(record, dict), f"supply {name}")
+        for field in fields:
+            label(record.get(field), f"score_review.{name}.{field}")
+
+    def flags(record, name, *fields):
+        require(all(type(record.get(field)) is bool for field in fields), f"{name} needs true or false for {fields}")
+
+    require(isinstance(row, dict), "supply the record described in references/institute-scores.md")
+    label(row.get("answer"), "score_review.answer")
+
+    tests = row.get("tests")
+    require(isinstance(tests, dict) and set(tests) == set(TESTS[institute]),
+            "decide exactly these tests: " + ", ".join(TESTS[institute]))
+    for name, answers in tests.items():
+        require(isinstance(answers, list) and len(answers) == 4, f"{name} needs its four answers in order")
+        for number, answer in enumerate(answers, 1):
+            place = f"{name} {number}"
+            text(answer, place, "location", "reason")
+            flags(answer, place, "met")
+            if answer["met"]:
+                label(answer.get("quote"), f"score_review.{place}.quote")
+                require(manuscript is None or quoted(answer["quote"], manuscript),
+                        f"the quotation for {place} is not in the locked manuscript. "
+                        "Quote word for word and mark omissions")
+
+    own = row.get("own_check")
+    require(isinstance(own, dict), "record the piece of work that the institute did itself")
+    if institute == "academic":
+        redone = own.get("redone")
+        require(isinstance(redone, list) and redone, "redo at least one number, step or quotation")
+        for item in redone:
+            text(item, "redone", "what", "source", "result")
+            flags(item, "redone", "agrees", "central")
+            if item["central"] and not item["agrees"]:
+                require(item.get("corrected"), "an error is central only when `corrected` holds the sentence on the "
+                        "main finding as it has to read after the correction")
+                label(item["corrected"], "score_review.redone.corrected")
+        central = [item["agrees"] for item in redone if item["central"]]
+        require(not tests["recalculation"][1]["met"] or central and all(central),
+                "recalculation 2 needs a decisive result that holds when redone")
+    elif institute == "taste":
+        text(own, "own_check", "answer", "reason")
+        flags(own, "own_check", "sure", "matches")
+        require(own.get("by") in ("FRESH_READER", "LEAD"), "say who wrote the expected answer")
+        require(not (own["sure"] and own["matches"] and tests["idea"][2]["met"]),
+                "idea 3 is a no when a reader expected the answer with certainty")
+    else:
+        text(own, "own_check", "where", "closest", "difference")
+        flags(own, "own_check", "same")
+        rest = [tests["increment"][2], *tests["support"], *tests["reach"], *tests["use"]]
+        require(not (own["same"] and any(answer["met"] for answer in rest)),
+                "increment 3 and every answer on support, reach and use are a no when an earlier source says the same")
+
+    beside = row.get("beside")
+    require(isinstance(beside, list), "put three works beside this one")
+    for item in beside:
+        text(item, "beside", "work", "distance")
+        require(item.get("kind") in ("closest", "ruler"), "name each work beside this one as closest or ruler")
+    kinds = [item["kind"] for item in beside]
+    require(kinds.count("closest") >= 1 and kinds.count("ruler") >= 2,
+            "compare with the closest earlier work and two works of the ruler")
+
+    future = row.get("influence")
+    text(future, "influence", "meaning", "group", "lifts", "obstacle", "sign")
+    require(type(future.get("place")) is int and 0 <= future["place"] <= 100,
+            "influence needs the expected place among 100 comparable works, from 0 to 100")
+    require(type(future.get("year")) is int, "influence needs the year in which the sign can be looked up")
+    steps = future.get("steps")
+    require(isinstance(steps, list) and len(steps) == 5 and all(isinstance(step, dict) for step in steps),
+            "influence needs its five steps in order")
+    for number, step in enumerate(steps, 1):
+        for side in ("offered", "needed"):
+            text(step.get(side), f"influence {number} {side}", "reason")
+            flags(step[side], f"influence {number} {side}", "met")
+        if step["offered"]["met"]:
+            text(step["offered"], f"influence {number} offered", "quote", "location")
+            require(manuscript is None or quoted(step["offered"]["quote"], manuscript),
+                    f"the quotation for influence {number} is not in the locked manuscript")
+        if step["needed"]["met"]:
+            text(step["needed"], f"influence {number} needed", "who", "source")
+    highest = max((number for number, step in enumerate(steps, 1)
+                   if step["offered"]["met"] and step["needed"]["met"]), default=0)
+    require(type(future.get("ten_years")) is int and 0 <= future["ten_years"] <= highest,
+            f"the step expected after ten years lies between 0 and {highest}, the highest with both answers yes")
+
+    second = row.get("second_reading")
+    if second is not None:
+        text(second, "second_reading", "by", "settled")
+        require(type(second.get("same")) is int and 0 <= second["same"] <= 30,
+                "second_reading needs the number of the thirty statements that both readers answered alike")
+        require(type(second.get("place")) is int and 0 <= second["place"] <= 100,
+                "second_reading needs the place that this reader expected alone, from 0 to 100")
+
+    total = count(institute, row, science)
+    require(abs(score - total) <= 1, f"the answers add up to {total}. Stay within one point of it")
+    if score >= 70:
+        text(row.get("challenge"), "challenge", "by", "attack", "answer", "location")
+        flags(row["challenge"], "challenge", "survived")
+        require(row["challenge"]["survived"], "a score of 70 or more has to survive the second reader")
+    if score >= 85:
+        text(row.get("standing"), "standing", "work", "reason", "confirmed_by")
+    return {
+        "policy": POLICY,
+        "count": total,
+        "tests": {name: [answer["met"] for answer in tests[name]] for name in TESTS[institute]},
+        "quotations": "UNVERIFIED" if manuscript is None else "FOUND_IN_MANUSCRIPT",
+        "second_reading": second and {name: second[name] for name in ("by", "same", "settled", "place")},
+        "influence": {
+            "number": expected_place(future, second, science),
+            "steps": [[step["offered"]["met"], step["needed"]["met"]] for step in steps],
+            **{name: future[name] for name in ("meaning", "group", "place", "lifts", "obstacle", "ten_years", "sign", "year")},
+        },
+    }
+
+
+def spread(seals):
+    """Show for each institute how far the scores of different works lie apart and which answers separated nothing."""
+    result = {}
+    for institute, names in TESTS.items():
+        rows = [seal["judgment"] for seal in seals if seal["institute"] == institute]
+        rows = [row for row in rows if row.get("score_review", {}).get("policy") == POLICY]
+        if not rows:
+            continue
+        values = sorted(row["value"] for row in rows)
+        answers = {f"{name} {place + 1}": [row["score_review"]["tests"][name][place] for row in rows]
+                   for name in names for place in range(4)}
+        result[institute] = {
+            "works": len(values), "lowest": values[0], "highest": values[-1],
+            "influence": sorted(row["score_review"]["influence"]["number"] for row in rows),
+            "in_fullest_ten_points": max(sum(low <= value <= low + 10 for value in values) for low in values),
+            "met_by_all": [name for name, met in answers.items() if all(met)],
+            "met_by_none": [name for name, met in answers.items() if not any(met)],
+        }
+    return result
+
+
+def answers(record):
+    """Name every yes and no of one reader. The judgment may be sealed or not."""
+    review = record.get("judgment", record)["score_review"]
+    found = {f"{name} {place}": answer for name, row in review["tests"].items() for place, answer in enumerate(row, 1)}
+    for place, step in enumerate(review["influence"]["steps"], 1):
+        sides = (step["offered"], step["needed"]) if isinstance(step, dict) else step
+        found.update({f"influence {place} {side}": answer for side, answer in zip(("offered", "needed"), sides)})
+    return {name: answer["met"] if isinstance(answer, dict) else answer for name, answer in found.items()}
+
+
+def compare(records):
+    """Show how far several readers of the same work agree and on which statements they differ."""
+    readers = [answers(record) for record in records]
+    if len(readers) < 2 or len({frozenset(reader) for reader in readers}) != 1:
+        raise ValueError("Compare at least two readers of the same institute")
+    different = [name for name in readers[0] if len({reader[name] for reader in readers}) > 1]
+    places = [record.get("judgment", record)["score_review"]["influence"]["place"] for record in records]
+    return {"readers": len(readers), "statements": len(readers[0]), "same": len(readers[0]) - len(different),
+            "different": different, "expected_places": places}
+
+
+def attach(joint, institute, record, result, label, source):
+    """Add the checked record to a current judgment. A plan without the policy keeps its earlier scale."""
+    if "score_policy" not in joint:
+        return
+    if joint["score_policy"] != POLICY:
+        raise ValueError("Unknown score policy")
+    if result["value"] is None:
+        return
+    paragraphs = manuscript_paragraphs(source)
+    science = (record.get("scientific_check") or {}).get("status")
+    summary = check(institute, record.get("score_review"), result["value"], label,
+                    plain("".join(paragraphs)) if paragraphs else None, science)
+    limits = {"CR01": summary["count"] + 1, "CR02": summary["count"] + 1,
+              "CR05": 5 * points(summary["tests"].get("use", []))}
+    for item in record.get("crs_rows") or []:
+        value, limit = item.get("score"), limits.get(item.get("id"))
+        if limit is not None and type(value) in (int, float) and value > limit:
+            raise ValueError(f"score_review: {item['id']} may not exceed {limit}")
+    result["score_review"] = summary
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 3 or sys.argv[1] not in ("spread", "compare"):
+        raise SystemExit("Use: institute_scores.py spread SEAL...  or  institute_scores.py compare JUDGMENT JUDGMENT...")
+    work = spread if sys.argv[1] == "spread" else compare
+    print(json.dumps(work([json.loads(Path(name).read_text(encoding="utf-8")) for name in sys.argv[2:]]), indent=2))

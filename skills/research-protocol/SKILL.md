@@ -3,7 +3,7 @@ name: research-protocol
 description: Plan, run and resume a reproducible research project before manuscript writing. Use for 研究方案、先研究后写论文、BACI、UN Comtrade、中俄貿易、5.2.5、NBER-CES、BLS、双重盲测、逻辑地图构建变量、三法则、离线训练、自建变量地图、AI 语义验证、递归变量折叠、复现旧稿、Codex执行研究 or restarting an unfinished study. Supports empirical, theoretical and interpretive work.
 license: MIT
 metadata:
-  version: "5.0.1"
+  version: "5.1.0"
 ---
 
 # Research before writing
@@ -46,7 +46,7 @@ Distinguish offline fixtures, provisional API screenings and independently adjud
 ## Execution order
 
 1. Inventory the authorized originals, data, code, correspondence and literature. Record exact versions, provenance, access, hashes, units and rights in SOURCES.md. Label inherited numerical claims by locator and reproduction status. A remembered number is a lead. If inputs are missing, continue independent theory, source search and synthetic checks. Identify the specific blocked task.
-2. Fill PROTOCOL.md from the selected plan. Resolve every TODO from evidence or state a justified design choice. Distinguish proposed choices, approved constraints, prior exposure to data and any pilot work. Use a concrete rival explanation and a result that would change the interpretation. Check the closest primary studies before claiming novelty. Never imply external preregistration from a local file.
+2. Fill PROTOCOL.md from the selected plan. State first [what will be different if the main claim holds](https://github.com/CPYMSU/research-kingdom/blob/main/skills/research-kingdom/references/future-and-world.md), for whom and where else in the world. If nothing would be, return to the choice of the question. Resolve every TODO from evidence or state a justified design choice. Distinguish proposed choices, approved constraints, prior exposure to data and any pilot work. Use a concrete rival explanation and a result that would change the interpretation. Check the closest primary studies before claiming novelty. Never imply external preregistration from a local file.
 3. Before examining new evaluation outcomes, run python scripts/project.py lock WORK. Keep the exact version attached to every run. For an amendment record what changed, why, when and which outcomes were already known in DECISIONS.md. Lock again without rewriting history. Treat outcome-informed analyses as exploratory until tested independently.
 4. Execute the plan in order, under the user's actual authorization. Save each attempt in a new runs/ID with exact commands, environment, inputs, seed where relevant, protocol hash, logs, outputs and interpretation. Include failed checks, nulls and rivals. Link each finding in EVIDENCE.md to a run and exact source location. Distinguish proof, simulation, association, identification and interpretation. Never infer a causal mechanism from a prediction gain.
 5. Reproduce key outputs from a clean start, or check a proof independently against its assumptions and counterexamples. Reconcile discrepancies. Write a research report in HANDOFF.md following the template. The report must explain what changed in our understanding, including a negative answer or unresolved competing accounts. Do not force a publishable story.

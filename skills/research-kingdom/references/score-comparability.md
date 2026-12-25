@@ -1,6 +1,6 @@
 # Score comparability by research design
 
-Report an overall score with its applicable comparison basis. A 0–100 score expresses the three leads' judgment of this work in its field, for its declared contribution and evidence requirements. Use numeric comparisons only for work with a materially equivalent basis and assessment coverage.
+Report an overall score with its applicable comparison basis. A 0–100 score expresses the three leads' judgment of this work in its field, for its declared contribution and evidence requirements. Use numeric comparisons only for work with a materially equivalent basis and assessment coverage. The [institute scores](institute-scores.md) that current plans use count what was proved and spread over the whole range. Earlier scores were judged as a whole and lay close together. Never compare or average scores from the two, and never read a lower number on the new scale as a loss of quality.
 
 ## Lock what the work is trying to establish
 

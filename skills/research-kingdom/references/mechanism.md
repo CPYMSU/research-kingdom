@@ -1,6 +1,6 @@
 # What explains the result?
 
-If the aim asks *how* or *why*, the explanation belongs at the centre of the work. A pattern, a surprising consequence and a recommendation do different jobs. For a question about the mechanism, name the change, who or what responds, why, and how that response produces the outcome. Use the author's language. If asked where the argument appears, check the actual version in reading order and cite the pages or slides. Distinguish explicit text from your synthesis. A short question can have a short answer.
+If the aim asks *how* or *why*, the explanation belongs at the centre of the work. A pattern, a surprising consequence and a recommendation do different jobs. Separate observation, explanation and intervention. For a question about the mechanism, name the change, who or what responds, why, and how that response produces the outcome. Use the author's language. If asked where the argument appears, check the actual version in reading order and cite the pages or slides. Distinguish explicit text from your synthesis. A short question can have a short answer.
 
 ## Start from the research problem
 

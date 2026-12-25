@@ -14,7 +14,7 @@ Use the following seven moves in order for a new core proposition, proposed repl
 4. **Decisive finding and support.** Give the result and the observation, test, source comparison or proof that establishes it. For a synthesis, show what the findings establish together.
 5. **Explanatory reasoning.** Show why the result follows. Trace the relevant actors and constraints, system components and interactions, proof steps, or relationships among sources and interpretations. Explain the decisive link in terms the field recognizes.
 6. **Further inference.** Develop what follows from the finding and reasoning. Identify the condition under which the result persists or changes, the distinction the proof establishes, or the interpretation the sources make stronger. Put material assumptions with the inference they govern.
-7. **New understanding and significance.** Show what the intended reader can now understand, judge or decide. Deepen the opening proposition using the reasoning in moves 2–6.
+7. **New understanding and significance.** Show what the intended reader can now understand, judge or decide. Deepen the opening proposition using the reasoning in moves 2–6. Say what this means [for the future and the world](future-and-world.md) in words that would be false for another paper.
 
 When the aim promises an explanation, let the [mechanism](mechanism.md) organise the whole argument. Test whether a reader can tell from moves 1 and 7 what changes and why. If the answer is only a pattern or a recommendation, return to the comparison and reasoning in moves 3–6. Keep any proposed change to approved text separate.
 

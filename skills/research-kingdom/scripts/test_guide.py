@@ -19,7 +19,7 @@ class GuideTests(unittest.TestCase):
         entry = (root/"SKILL.md").read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
         self.assertLess(len(entry), 8000)
         tasks = guide.routes()
-        self.assertEqual(set(tasks), {"claim", "reply", "revision", "writing", "assessment", "readiness",
+        self.assertEqual(set(tasks), {"argument", "claim", "reply", "revision", "writing", "assessment", "readiness",
                          "language", "english", "fields", "journal", "quality", "study", "hosting", "public-reviews",
                          "mechanism", "mind-map", "explore", "figures"})
         self.assertEqual(tasks["reply"][1], ["references/reviewer-responses.md"])

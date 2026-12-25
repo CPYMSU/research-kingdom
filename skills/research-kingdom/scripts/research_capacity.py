@@ -147,7 +147,7 @@ def assess(record, manuscript, *, joint_plan=None, seals=()):
     require(record.get("scope_kind") in ("FULL", "SCOPED"), "Declare FULL or SCOPED")
     rows, scores = dimensions(record)
     total, lower, upper = arithmetic(scores)
-    aqs, science, execution, sealed_rows = None, "HOLD", "ROLE_PERSPECTIVES", {}
+    aqs, science, execution, sealed_rows, policy = None, "HOLD", "ROLE_PERSPECTIVES", {}, None
     if joint_plan is not None:
         import institute_review as joint
         import agent_review
@@ -156,6 +156,7 @@ def assess(record, manuscript, *, joint_plan=None, seals=()):
         for k in ("work_id", "version", "scope"):
             require(plan.get(k) == record[k], f"Joint plan {k} mismatch")
         require(plan["source"]["sha256"] == record["source_sha256"], "Joint plan source mismatch")
+        policy = plan.get("score_policy")
         checked = joint.check(Path(joint_plan), [Path(s) for s in seals])
         science = checked["composite"]["scientific_status"]
         execution = checked["review_execution"]["status"]
@@ -177,7 +178,7 @@ def assess(record, manuscript, *, joint_plan=None, seals=()):
     status = "ASSESSED" if formal else "INCOMPLETE" if total is None else "DIAGNOSTIC" if science != "PASS" else "PROVISIONAL"
     return {"protocol": PROTOCOL, "profile": PROFILE, **{k: record[k] for k in ("work_id", "version", "manuscript_id", "source_sha256", "scope", "scope_kind")},
             "status": status, "scientific_status": science, "review_execution": execution,
-            "aqs": aqs, "crs": display(total), "exact_crs": str(total) if total is not None else None,
+            "score_policy": policy, "aqs": aqs, "crs": display(total), "exact_crs": str(total) if total is not None else None,
             "formal_crs": display(total) if formal else None, "known_points": display(lower), "possible_upper_bound": display(upper),
             "dimensions": {k: {"weight": WEIGHTS[k], "status": rows[k]["status"], "score": display(v), "exact_score": str(v) if v is not None else None, "sealed": k in sealed_rows} for k, v in scores.items()},
             "open": [k for k, v in scores.items() if v is None], "reassign": [k for k, r in rows.items() if r["status"] == "ABSTAIN"]}
@@ -257,6 +258,8 @@ def portfolio(record, folder):
     for app, q in zip(result["appointments"], decisions):
         app["capacity_qualification"] = q
     ranking = sorted((r for r in reviews.values() if r["status"] == "ASSESSED"), key=lambda r: (-Fraction(r["exact_crs"]), r["work_id"]))
+    require(len({r["score_policy"] for r in ranking}) <= 1,
+            "These reviews use different score scales. Keep one portfolio for each scale or assess the earlier works again")
     result.update(governance_protocol=PROTOCOL, capacity_reviews=reviews,
                   capacity_ranking=[r["work_id"] for r in ranking], strength=strength(reviews, work_ids),
                   unresolved_capacity=sorted(work_ids - {r["work_id"] for r in ranking}))
