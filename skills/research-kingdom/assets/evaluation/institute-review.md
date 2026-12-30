@@ -2,7 +2,7 @@
 
 [Stable work ID, locked manuscript and version, proposition status and approval when available, discipline, shared evidence and requested scope]
 
-**Where the work ends** [`SYSTEM`, `HALF` or `PHENOMENON`. Quote the widest claim of the work with its place and say what a stranger still learns from it when the object is taken out. For `HALF` and `PHENOMENON` name the first missing link, the sentence that the present results could already carry and the smallest new evidence that would close the circle, both marked as proposals. [System standard](../../references/system-thinking.md)]
+**Does the work prove a system?** [`SYSTEM`, `HALF` or `PHENOMENON`. Say for the question, the main result, the explanation and the conclusion, each with its place, whether it falls or stands when the object stands alone. Quote the widest claim and say what a stranger still learns from it when the object is taken out. For `HALF` and `PHENOMENON` say where the work touches the system, which proof its analysis lacks, how the argument would have to be rebuilt and which [real paper](../../references/system-papers.md) gives such a proof. Mark proposals as such. [System standard](../../references/system-thinking.md)]
 
 **The bar** [Name, version and status of the benchmark, its SHA-256, who built it and which of its works stand beside this one. A `DRAFT` or the general ruler alone makes every score provisional. [Benchmark](../../references/benchmark.md)]
 

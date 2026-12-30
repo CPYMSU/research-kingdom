@@ -582,17 +582,23 @@ class InstituteReviewTests(unittest.TestCase):
         self.assertNotIn("benchmark", result)
         self.assertIn("economy", result["scores"]["taste_score"]["score_review"]["tests"])
 
-    def test_a_work_that_stops_at_its_phenomenon_receives_no_grade(self):
-        self.native_plan()
-        seals = [self.native_seal(institute, value) for institute, value in zip(joint.INSTITUTES, (88, 48, 83))]
-        result = joint.check(self.joint, seals)
-        self.assertEqual(result["composite"]["status"], "FILTERED")
-        self.assertEqual(result["composite"]["value"], 73.0)
-        self.assertIsNone(result["composite"]["grade"])
-        self.assertEqual(result["system_standard"]["verdict"], "PHENOMENON")
-        self.assertIn("stops at its phenomenon", result["system_standard"]["meaning"])
-        self.assertEqual(result["system_standard"]["ends_at"], QUOTE)
-        self.assertNotIn("say_with_it", result["system_standard"])
+    def test_a_work_that_proves_no_system_receives_no_grade(self):
+        for policy, value, mean, meaning in ((scores.POLICY, 45, 72.0, "even if it touches one"),
+                                             (scores.ENDING, 48, 73.0, "stops at its phenomenon")):
+            with self.subTest(policy=policy):
+                plan = self.native_plan()
+                plan["score_policy"] = policy
+                self.file(self.joint.name, plan)
+                seals = [self.native_seal(institute, number) for institute, number in zip(joint.INSTITUTES, (88, value, 83))]
+                result = joint.check(self.joint, seals)
+                self.assertEqual(result["composite"]["status"], "FILTERED")
+                self.assertEqual(result["composite"]["value"], mean)
+                self.assertIsNone(result["composite"]["grade"])
+                self.assertEqual(result["system_standard"]["verdict"], "PHENOMENON")
+                self.assertIn(meaning, result["system_standard"]["meaning"])
+                self.assertEqual(result["system_standard"]["ends_at"], QUOTE)
+                self.assertNotIn("say_with_it", result["system_standard"])
+                self.assertEqual("stands" in result["system_standard"], policy == scores.POLICY)
 
     def test_a_founding_method_is_filtered_and_its_influence_is_said_with_it(self):
         def results(verdict, step):

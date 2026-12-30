@@ -39,7 +39,7 @@ You are `{role}`. Somebody will later judge a new work of this field. You do not
 1. **The system of this field.** Which parts act on each other, what do they make together, how does the whole act back on the parts, and which question about this is still open?
 2. **Eight to twelve great works**, in at least three different forms. A work enters only if both hold.
    - It changed what the field knows or does. A source that is independent of its authors has to say so.
-   - It began with a particular case or problem and showed how the system behind it runs. A work that only solved its own case does not enter, however famous it is.
+   - It began with a particular case or problem and showed how the system behind it runs. Name the step of the work that shows this. A work that only solved its own case does not enter, however famous it is.
    Leave a place empty rather than fill it with a good work. If the field has too few works of this rank, take the wider field and say so.
 3. **Five or more demands on proof** that the strictest people of this field make. Name a case that went wrong because the demand was ignored.
 4. **One or two good, ordinary, published works** and the step that separates them from the great ones.
@@ -53,7 +53,7 @@ Return one JSON object and nothing else. Write plain English and complete senten
 {skeleton}
 ```
 
-`form` is one of: {forms}. `before` says what people believed. `saw` gives the idea in one sentence without the method. `settled` says what decided the matter. `followed` says what people did differently. `system` tells in one or two sentences how the parts make the whole and how the whole acts back. `link` leads to the work and `shown_by` to the independent source.
+`form` is one of: {forms}. `before` says what people believed. `saw` gives the idea in one sentence without the method. `settled` says what decided the matter. `followed` says what people did differently. `system` tells in one or two sentences how the parts make the whole and how the whole acts back, as the work itself shows it. `link` leads to the work and `shown_by` to the independent source.
 """
 CHALLENGER = """# Benchmark of a field · challenger
 
@@ -63,7 +63,7 @@ Attack every work on the list with these questions, and open the sources.
 
 1. Did it really change what the field knows or does, and does the independent source say so?
 2. Is the story true? Check dates, names, numbers and who found it first.
-3. Does the work itself show how a system runs, or does only the entry say so?
+3. Which step of the work itself shows how a system runs, or does only the entry say so?
 4. Is a greater work missing, or a form of work?
 
 Then attack the demands on proof, the ordinary works and the traps in the same way. Is a demand too weak for the strictest people of the field?

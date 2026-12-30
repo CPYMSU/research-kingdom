@@ -9,7 +9,8 @@ from pathlib import Path
 import benchmark
 from chair_quotes import manuscript_paragraphs
 
-POLICY = "earned-score/2"
+POLICY = "earned-score/3"
+ENDING = "earned-score/2"
 EARLIER = "earned-score/1"
 QUESTIONS = {
     "academic": "How sure can a careful reader be that the central claim is true?",
@@ -33,9 +34,10 @@ OWN_WORK = {
 }
 
 
-# A review that was planned under the earlier policy keeps its question, its rows and its sums.
+# A review that was planned under an earlier policy keeps its question, its rows and its sums.
 RULES = {
     POLICY: (QUESTIONS, TESTS),
+    ENDING: (QUESTIONS, TESTS),
     EARLIER: (
         {**QUESTIONS, "taste": "Does an informed reader see the subject differently after reading, and did the author "
                                "bring that about?"},
@@ -43,23 +45,40 @@ RULES = {
     ),
 }
 VERDICTS = {
-    "SYSTEM": "The work shows how the parts make the whole and how the whole acts back, and it ends at the system.",
-    "HALF": "The work ends at the system and shows one direction only.",
-    "PHENOMENON": "The work stops at its phenomenon. It is filtered out and receives no formal grade.",
+    POLICY: {
+        "SYSTEM": "The analysis proves what the parts do to the whole and how it acts back, and every step of the argument "
+                  "rests on this proof.",
+        "HALF": "The whole argument rests on the system, and the analysis proves one direction only.",
+        "PHENOMENON": "The work does not prove a system, even if it touches one. It is filtered out and receives no formal "
+                      "grade.",
+    },
+    ENDING: {
+        "SYSTEM": "The work shows how the parts make the whole and how the whole acts back, and it ends at the system.",
+        "HALF": "The work ends at the system and shows one direction only.",
+        "PHENOMENON": "The work stops at its phenomenon. It is filtered out and receives no formal grade.",
+    },
 }
 LIMITS = {"SYSTEM": 100, "HALF": 68, "PHENOMENON": 48}
+# These places of the argument have to fall when the object stands alone.
+PLACES = ("question", "result", "explanation", "conclusion")
 
 
 def instruction(institute, policy=POLICY):
     questions, tests = RULES[policy]
     standard, field, end = "", "", ""
     if policy != EARLIER:
-        standard = (" Apply references/system-thinking.md. A work that ends at its own small phenomenon and a remedy is "
-                    "filtered out, however carefully it was done.")
         field = (" The benchmark in this handoff names the great works and the proof of the field. If it belongs to "
                  "another field, say so and return NE.")
-        end = (" Copy the widest claim of the work, take the object out of it and record system_check."
-               if institute == "taste" else "")
+    if policy == ENDING:
+        standard = (" Apply references/system-thinking.md. A work that ends at its own small phenomenon and a remedy is "
+                    "filtered out, however carefully it was done.")
+        end = " Copy the widest claim of the work, take the object out of it and record system_check."
+    elif policy == POLICY:
+        standard = (" Apply references/system-thinking.md. The analysis and every step of the argument have to prove a system "
+                    "on which many people depend or in which they live. A single device, team, firm or programme is none. "
+                    "A work that only touches a system is filtered out, however carefully it was done.")
+        end = (" Let the object stand alone, then take it out of the widest claim, and record both tests in system_check.")
+    end = end if institute == "taste" else ""
     return (
         f"{standard} Count the number with references/institute-scores.md and references/ruler.md.{field} "
         f"Answer only this question: {questions[institute]} {OWN_WORK[institute]}{end} "
@@ -69,6 +88,11 @@ def instruction(institute, policy=POLICY):
         f"references/expected-influence.md where it will stand among 100 comparable works: {FUTURE[institute]} "
         "Include score_review in the judgment."
     )
+
+
+def has_gate(joint):
+    """Plans since earned-score/2 filter by the system and need the benchmark of the field."""
+    return joint.get("score_policy") in (POLICY, ENDING)
 
 
 def plain(text):
@@ -91,16 +115,17 @@ def points(answers):
 
 
 def verdict(met):
-    """Read the four answers on the system. The last one says whether the work ends there or at its own object."""
+    """Read the four answers on the system. The last one says whether the whole argument rests on it."""
     _, whole, back, meaning = met
     return "PHENOMENON" if not meaning else "SYSTEM" if whole and back else "HALF"
 
 
-def count(institute, row, science=None):
-    """Add up the points of the five rows and apply the rules for errors and for works without a system."""
+def count(institute, row, science=None, policy=POLICY):
+    """Add up the points of the five rows and apply the rules for errors and for works that prove no system."""
     total = sum(points(answer["met"] for answer in answers) for answers in row["tests"].values())
     if "system" in row["tests"]:
-        total = min(total, LIMITS[verdict(answer["met"] for answer in row["tests"]["system"])])
+        found = verdict(answer["met"] for answer in row["tests"]["system"])
+        total = total // 2 if policy == POLICY and found == "PHENOMENON" else min(total, LIMITS[found])
     if institute == "academic" and any(item["central"] and not item["agrees"] for item in row["own_check"]["redone"]):
         total //= 2
     if institute != "taste":
@@ -178,11 +203,34 @@ def check(institute, row, score, label, manuscript=None, science=None, policy=PO
                     "system_check.without_object holds the widest claim after the object has been taken out, or stays empty")
             require(manuscript is None or quoted(end["ends_at"], manuscript),
                     "the widest claim in system_check is not in the locked manuscript. Quote it word for word")
-            whole, back, meaning = (answer["met"] for answer in tests["system"][1:])
+            named, whole, back, meaning = (answer["met"] for answer in tests["system"])
+            if policy == POLICY:
+                phenomena, alone = end.get("phenomena"), end.get("alone")
+                require(isinstance(phenomena, list), "system_check.phenomena lists what the work traces to one mechanism")
+                for item in phenomena:
+                    label(item, "score_review.system_check.phenomena")
+                require(not named or len(set(phenomena)) >= 2,
+                        "system 1 needs two phenomena that take part in one mechanism")
+                require(isinstance(end.get("whole"), str),
+                        "system_check.whole names the whole that the analysis treats, or stays empty")
+                require(end["whole"].strip() or not (whole or back or meaning),
+                        "system 2 to 4 are a no without a whole on which many people depend")
+                require(isinstance(alone, dict) and set(alone) == set(PLACES),
+                        "system_check.alone decides these places: " + ", ".join(PLACES))
+                for name, item in alone.items():
+                    text(item, f"alone {name}", "reason")
+                    flags(item, f"alone {name}", "falls")
+                    if item["falls"] or item.get("quote"):
+                        text(item, f"alone {name}", "quote", "location")
+                        require(manuscript is None or quoted(item["quote"], manuscript),
+                                f"the quotation for alone {name} is not in the locked manuscript")
+                stands = [name for name in PLACES if not alone[name]["falls"]]
+                require(not meaning or not stands, "system 4 is a no while this still stands when the object stands alone: "
+                        + ", ".join(stands))
             require(not meaning or end["without_object"].strip(),
                     "system 4 is a no when nothing is left of the widest claim without its object")
             require(not meaning or whole or back,
-                    "system 4 needs a mechanism that the work shows, so system 2 or 3 has to be a yes")
+                    "system 4 needs a mechanism that the work proves, so system 2 or 3 has to be a yes")
     else:
         text(own, "own_check", "where", "closest", "difference")
         flags(own, "own_check", "same")
@@ -234,7 +282,7 @@ def check(institute, row, score, label, manuscript=None, science=None, policy=PO
         require(type(second.get("place")) is int and 0 <= second["place"] <= 100,
                 "second_reading needs the place that this reader expected alone, from 0 to 100")
 
-    total = count(institute, row, science)
+    total = count(institute, row, science, policy)
     require(abs(score - total) <= 1, f"the answers add up to {total}. Stay within one point of it")
     if score >= 70:
         text(row.get("challenge"), "challenge", "by", "attack", "answer", "location")
@@ -247,7 +295,9 @@ def check(institute, row, score, label, manuscript=None, science=None, policy=PO
         "count": total,
         "tests": {name: [answer["met"] for answer in tests[name]] for name in names},
         **({"system": {"verdict": verdict(answer["met"] for answer in tests["system"]),
-                       **{name: row["system_check"][name] for name in ("object", "ends_at", "location", "without_object")}}}
+                       **{name: row["system_check"][name] for name in ("object", "ends_at", "location", "without_object")},
+                       **({"whole": row["system_check"]["whole"], "phenomena": row["system_check"]["phenomena"],
+                           "stands": stands} if policy == POLICY else {})}}
            if "system" in tests else {}),
         "quotations": "UNVERIFIED" if manuscript is None else "FOUND_IN_MANUSCRIPT",
         "second_reading": second and {name: second[name] for name in ("by", "same", "settled", "place")},
@@ -279,7 +329,7 @@ def spread(seals):
         }
         if "system" in names:
             ends = [row["score_review"]["system"]["verdict"] for row in rows]
-            result[institute]["verdicts"] = {name: ends.count(name) for name in VERDICTS}
+            result[institute]["verdicts"] = {name: ends.count(name) for name in LIMITS}
     return result
 
 

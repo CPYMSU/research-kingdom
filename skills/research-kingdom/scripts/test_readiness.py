@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import institute_scores
 import readiness as gate
 
 
@@ -22,7 +23,8 @@ class ReadinessTests(unittest.TestCase):
             evidence=[dict(family="demo", locator="Table 1")])])
         self.spec = dict(version="fictional revision", scope="Six questions", proposition="candidate",
                          agents=["one","two","three"], visuals=["T1"], files={}, arguments={"map":"supported"},
-                         system=dict(claim="A helper that people trust replaces a habit.", where="paper p. 9"))
+                         system=dict(object="Reminders of a clinic", claim="A helper that people trust replaces a habit.",
+                                     where="paper p. 9"))
         self.source = self.base/"paper.txt"
         self.source.write_text("Fictional candidate", encoding="utf8")
         self.lock()
@@ -44,7 +46,8 @@ class ReadinessTests(unittest.TestCase):
                                     visuals=["T1"], judgments=scores)
             if "system" in self.spec:
                 self.rows[agent]["system"] = dict(verdict="SYSTEM", without_object="Help removes the habit that it replaces.",
-                                                  reason="Table 1 shows both directions.")
+                                                  reason="Table 1 compares regions with and without the helper.",
+                                                  **({"stands": []} if "object" in self.spec["system"] else {}))
         self.save()
 
     def save(self):
@@ -72,22 +75,35 @@ class ReadinessTests(unittest.TestCase):
         row = self.rows["two"]["system"]
         row["verdict"] = "HALF"
         self.assertEqual(self.result()["status"], "PASS")
-        row.update(verdict="PHENOMENON", without_object="")
+        row.update(verdict="PHENOMENON", without_object="", stands=["question", "conclusion"])
         found = self.result()
         self.assertEqual((found["status"], found["system"]["two"]), ("HOLD", "PHENOMENON"))
-        self.assertIn("stops at its phenomenon", found["holds"][0])
-        for change in (dict(verdict="SYSTEM", without_object=""), dict(verdict="GREAT", without_object="A rule."),
-                       dict(verdict="SYSTEM", without_object="A rule.", reason=" ")):
-            row.update(change)
-            self.assertEqual(self.result()["status"], "INCOMPLETE")
+        self.assertIn("proves no system, and this stands when the object stands alone: question, conclusion",
+                      found["holds"][0])
+        whole = dict(verdict="SYSTEM", without_object="A rule.", reason="Table 1.", stands=[])
+        for change in (dict(without_object=""), dict(verdict="GREAT"), dict(reason=" "), dict(stands=["question"]),
+                       dict(verdict="HALF", stands=["result"]), dict(verdict="PHENOMENON", stands=["title"]),
+                       dict(verdict="PHENOMENON", stands=[{}]), dict(stands=None)):
+            row.update({**whole, **change})
+            self.assertEqual(self.result()["status"], "INCOMPLETE", change)
+        row.update(whole)
+        self.assertEqual(self.result()["status"], "PASS")
         del self.rows["two"]["system"]
         self.assertEqual(self.result()["status"], "INCOMPLETE")
 
     def test_new_plans_name_the_widest_claim_and_earlier_ones_can_still_be_checked(self):
         gate.manifest(self.plan, new=True)
+        self.assertEqual(gate.PLACES, institute_scores.PLACES)
         self.spec["system"]["where"] = "map T"
         with self.assertRaisesRegex(ValueError, "locked source"):
             self.lock()
+        self.spec["system"] = dict(claim="A helper that people trust replaces a habit.", where="paper p. 9")
+        self.lock()
+        self.assertEqual(self.result()["status"], "PASS")
+        self.rows["one"]["system"].update(verdict="PHENOMENON", without_object="")
+        self.assertIn("proves no system. Table 1", self.result()["holds"][0])
+        with self.assertRaisesRegex(ValueError, "names the object"):
+            gate.manifest(self.plan, new=True)
         del self.spec["system"]
         self.lock()
         self.assertEqual(self.result()["status"], "PASS")

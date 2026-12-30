@@ -4,7 +4,7 @@ description: Search data for new, explainable patterns before a research questio
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.2.0"
+  version: "1.3.0"
   companion: research-protocol
 ---
 
@@ -15,7 +15,7 @@ Find patterns that deserve a proper test. The result is a short ranked list. Eac
 - **The search uses up its data.** A pattern chosen because it stood out in a table cannot be confirmed by the same table. Reserve some data before you begin.
 - **Doubt the most striking result first.** A change in how the data were collected or chosen can look larger than anything people did.
 - **A survivor is still untested.** Many fail or become narrower in the next study. Say so in the report.
-- **A pattern is a window.** It may be tiny, and it has to open onto a [system](https://github.com/CPYMSU/research-kingdom/blob/main/skills/research-kingdom/references/system-thinking.md). A candidate that can only ever explain its own object is set aside, however certain it is.
+- **A pattern is a window.** It may be tiny, and it has to open onto a [system](https://github.com/CPYMSU/research-kingdom/blob/main/skills/research-kingdom/references/system-thinking.md) that a later study could prove. Look for other patterns that may come from the same mechanism, because several phenomena reveal a system better than one. A candidate that can only ever explain its own object is set aside, however certain it is.
 
 Fit the work to the request. If someone already has a pattern and asks whether it is real, begin with section 5 and note that no plan came before it. A quick look needs one line, a few cards and a ledger. To resume earlier work, read its rules, ledgers and list of deviations, then run `check`.
 
@@ -49,7 +49,7 @@ Lines do not need several agents. Work through them in turn by default. Start ag
 
 ## 3. Write the card before the number
 
-Complete a card in PLAN.md for each candidate: the pattern in one sentence, the everyday answer it contradicts, the mechanism, the system behind it, a prediction that the strongest rival does not make, the exact computation, a placebo, the main robustness check and the rule for keeping it. The rule names the smallest size that would matter.
+Complete a card in PLAN.md for each candidate: the pattern in one sentence, the everyday answer it contradicts, the mechanism, the larger whole that it changes, a prediction that the strongest rival does not make, the exact computation, a placebo, the main robustness check and the rule for keeping it. The rule names the smallest size that would matter.
 
 Until the plan is frozen, look only at columns, units, coverage and gaps. Run the decision rule on invented data with an effect, without one, with the opposite sign and with too few observations. Repair a rule that cannot return each verdict.
 

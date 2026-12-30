@@ -8,7 +8,7 @@ Ask this before everything else: **what will be different if this work is right?
 | --- | --- | --- |
 | **Before.** What do people believe, do or argue about today? | the people and what they say or do | "This topic has attracted growing attention." |
 | **After.** What will somebody judge or do differently? | who it is, the decision and its direction | "The findings offer insights for policy makers." |
-| **World.** Which [system](system-thinking.md) does the case reveal, and where else does it run? | how parts and whole act on each other, another country, field or time where the same should appear, and one where it should not | "The results can be generalised." |
+| **World.** Which [system](system-thinking.md) does the work prove, and where else does it run? | how parts and whole act on each other, the passage that proves it, another country, field or time where the same should appear, and one where it should not | "The results can be generalised." |
 | **Opening.** What can be asked, measured, proved or built from now on? | a question that was out of reach | "Future research can use more data." |
 | **Sign.** What should be visible in five years, and what stands in the way? | something that can be looked up | "The field will develop further." |
 
@@ -16,17 +16,17 @@ Ask this before everything else: **what will be different if this work is right?
 
 An answer can be small. "The health office of one region now knows where beds are missing" is a good answer, and claiming more would make it worse. If there is no answer, say so. Another question is then worth more than a better text.
 
-A useful answer about one object is not enough for the World question. The office that now knows where beds are missing has learned something about beds. The study passes the [filter](system-thinking.md#the-filter) when it also shows how such shortages come about, for example because each hospital waits for the others to act.
+A useful answer about one object is not enough for the World question. The office that now knows where beds are missing has learned something about beds. A study of beds passes the [filter](system-thinking.md#the-filter) only when its analysis proves how such shortages come about and act back, and when its whole argument rests on this proof.
 
-### An invented example
+### A real example
 
-A clinic began to send reminders, and more appointments were missed. Patients who trusted the reminder had stopped writing the date down, so they missed the visits for which the message failed.
+Dobson, Carreras, Lynch and Newman studied [series of blackouts](system-papers.md#from-a-failed-line-to-the-risk-of-a-grid) in 2007. We answer the five questions for their paper and can already see what became of the last one.
 
-- **Before.** Health services send reminders because they expect fewer missed visits.
-- **After.** A service that sends reminders also asks for a confirmation, because a message that fails now does harm.
-- **World.** A helper that works well removes the habit that used to make its failures harmless, and the answer to a failure is more help. The same circle should run wherever people hand over a task and stop doing it themselves, for example with navigation. It should not run where they keep their own note.
-- **Opening.** We can ask which abilities people give up when a helper takes over, and what a failure of the helper then costs.
-- **Sign.** Within five years a health service reports missed visits separately for messages that arrived and messages that failed. The obstacle is that most services do not record failed messages.
+- **Before.** Engineers examined each blackout for itself and strengthened what had failed. The usual calculation of risk took failures to be independent, so very large blackouts seemed negligible.
+- **After.** Whoever plans a measure against small outages also asks what it does to the large ones, some years later.
+- **World.** Growing demand uses up the reserve that each repair creates, and the grid returns to the edge at which failures spread. Sections V and VII prove it in models. The same should appear in forests where every small fire is put out. It should not appear where demand stops growing.
+- **Opening.** One can ask how close a grid is to its critical load, and estimate it from the record of its failures.
+- **Sign.** Such an estimate from real records should appear. [It did in 2012](http://iandobson.ece.iastate.edu/PAPERS/dobsonPS12trips.pdf), with more than twelve years of data. The obstacle had been the data, which a power company first had to publish.
 
 ## Works that open a field
 

@@ -24,7 +24,7 @@ This ruler serves every field and settles none. A formal score also needs the [b
 
 ## How each of them reaches the system
 
-Each work began with one case. The table tells in our own words how the parts make the whole and how the whole acts back. This is the [standard](system-thinking.md) for every new work.
+Each work began with one case. The table tells in our own words how the parts make the whole and how the whole acts back. Some of these works proved the whole circle themselves. Others opened it, and later works supplied a part of the proof. A new work has to [prove its circle itself](system-thinking.md), and [these papers](system-papers.md) show how.
 
 | Work | The circle behind the case |
 | --- | --- |

@@ -40,7 +40,7 @@ Tell the user before you start how many agents this needs. If the user wants non
 **A work enters only when all three answers are a yes.**
 
 - Did it change what the field knows or does, and does somebody other than its authors say so?
-- Did it begin with a particular case and show how the [system](system-thinking.md) behind it runs?
+- Did it begin with a particular case and show how the [system](system-thinking.md) behind it runs? The builder opens the work, or a source that quotes it, and notes the step that shows this.
 - Did it survive the challenger?
 
 Further rules keep the bar where it belongs.

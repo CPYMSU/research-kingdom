@@ -1,10 +1,10 @@
 ---
 name: research-kingdom
-description: Evaluate research against the greatest works of its field and filter out work without system thinking. Explain mechanisms, draw Mermaid mind maps, trace claims to evidence, plan or verify revisions, analyse public peer review, reply to reviewers and assess journal fit. Use for articles, theses, presentations and portfolios.
+description: Evaluate research against the greatest works of its field and filter out work that proves no system. Explain mechanisms, draw Mermaid mind maps, trace claims to evidence, plan or verify revisions, analyse public peer review, reply to reviewers and assess journal fit. Use for articles, theses, presentations and portfolios.
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "3.6.0"
+  version: "3.7.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -12,7 +12,7 @@ metadata:
 
 ## Order of work
 
-**First ask what the work teaches about how the world runs**, in every task. It may begin with a tiny phenomenon and must end with the [system](references/system-thinking.md) behind it. A phenomenon with a remedy is filtered out. Then ask what it means [for the future and the world](references/future-and-world.md). Encourage most the work that turns a dispute into something evidence can decide.
+**First ask what the work teaches about how the world runs**, in every task. It may begin with a tiny phenomenon and has to prove the [system](references/system-thinking.md) behind it, as [real papers](references/system-papers.md) do. A work that only touches it is filtered out. Then ask what it means [for the future and the world](references/future-and-world.md). Encourage most the work that lets evidence decide a dispute.
 
 Use [argument attribution](references/argument-review.md) in assessment, writing and clearance. Credit only supported author reasoning. Check why every paragraph belongs.
 
@@ -22,7 +22,7 @@ Use [argument attribution](references/argument-review.md) in assessment, writing
 4. Use only the matching route and the records it calls for. With independent reviewers, protect manuscript-only first readings before sharing expected answers or other opinions. See [assignments](references/agent-handoff.md). Apply the [authority rules](references/review-rules.md) and preserve pinned historical reviews under their original versions and scope.
 5. State what was checked, where it appears and which inference it changes. Verify the assembled version. Keep scientific support, approval and delivery status separate. Replace defensive prose with the analysis behind it. Never keep a claim and doubt it.
 
-**Before any internal manuscript clearance**, use the [strict six-question review](references/readiness.md). Every reviewer independently gives Yes or Can be improved on all six questions with located evidence. One Must be improved, a missing judgment, an unsupported necessary inference or a work that stops at its phenomenon prevents clearance. No averaging.
+**Before any internal manuscript clearance**, use the [strict six-question review](references/readiness.md). Every reviewer independently gives Yes or Can be improved on all six questions with located evidence. One Must be improved, a missing judgment, an unsupported necessary inference or a work that proves no system prevents clearance. No averaging.
 
 **Every delivered sentence has to work for a reader who has only that document.** Leave a point out rather than clip a sentence. Under a length limit, plan the space first. A finding closes when someone who did not edit the text confirms that the problem is gone. Reports to the author meet the same standard. Use the [sentence check](references/sentence-check.md).
 

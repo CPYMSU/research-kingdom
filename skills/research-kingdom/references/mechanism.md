@@ -9,15 +9,15 @@ If the aim asks *how* or *why*, the explanation belongs at the centre of the wor
 3. Work **backwards** from each conclusion. Locate the [support](claim-support.md) for each consequential link. Which step follows from a model, which was measured, and which is a proposed explanation or scenario? A result can support an outcome while leaving its cause open. Keep negative tests, timing, units and counterexamples where they alter the answer. Preserve parallel mechanisms, competing accounts and feedback over time. One question can have several answers.
 4. Hold the headline observation fixed and change a premise. What choice, prediction or decision would differ? Locate the comparison that distinguishes the accounts. If the evidence cannot choose between them, state what each implies under its own conditions. Never invent a reversal, motive, link or causal finding to finish a diagram.
 
-For a descriptive paper, explain what the comparison measures. For a proof, follow the decisive deduction. For interpretive work, explain how the sources discriminate between readings. Use the work's own form of reasoning. A descriptive aim or an identified effect can be sound without a causal mechanism. Scientific Assessment then credits it for what it shows. It does not pass the [system standard](system-thinking.md).
+For a descriptive paper, explain what the comparison measures. For a proof, follow the decisive deduction. For interpretive work, explain how the sources discriminate between readings. Use the work's own form of reasoning. A descriptive aim or an identified effect can be sound without a causal mechanism. Scientific Assessment then credits it for what it shows. It does not pass the [system standard](system-thinking.md), which asks for the proof of a mechanism that connects parts and whole.
 
 ## Close the circle
 
-An explanation of the case is half of the way. Go on until you know how the [system](system-thinking.md) runs of which the case is a part.
+An explanation of the case is half of the way. Go on until the analysis proves how the [system](system-thinking.md) runs of which the case is a part. [Real papers](system-papers.md) show how this is done.
 
-5. **From the parts to the whole.** What do the responses come to together? Would somebody who looked at one actor or one component have expected it?
-6. **From the whole back to the parts.** Which price, load, habit, rule or belief has changed by now, and what do the parts do next? A remedy starts such a round as well. Ask who answers it, and whether it still works when everybody uses it.
-7. **From the case to the world.** Take the object out of your conclusion. If a sentence about how parts and whole act on each other remains, and a passage carries it, the work ends at the system. If nothing remains, it ends at its phenomenon.
+5. **From the parts to the whole.** What do the responses come to together, for the network, the market or the hospital? Assess this whole twice, once as if every part stood alone and once with their interaction, and find the rule behind the difference.
+6. **From the whole back to the parts.** Which price, load, habit, rule or belief has changed by now, and what do the parts do next? Show that the result would be another one without this answer. A remedy starts such a round as well. Ask who answers it, and whether it still works when everybody uses it.
+7. **From the case to the world.** Apply the [two decisive tests](system-thinking.md#two-decisive-tests). The question, the main result, the explanation and the advice have to fall when the object stands alone. The conclusion has to teach something about parts and whole when the object is taken out. If one of the four still stands, the work has explained its phenomenon and nothing more.
 
 The numbers and the object stay as particular as they are. Mark each step of the circle as observed, derived or inferred, and name the link that is still open.
 
@@ -37,8 +37,10 @@ Read the opening sentences and final inference of each part in sequence. If a ch
 
 For the [full seven moves](core-proposition-record.md#seven-sentence-core-proposition), let the opening name the explanatory idea, the finding supply its decisive comparison, the fifth sentence explain how it works, the sixth vary a consequential condition and the last return to the opening question. The mechanism should be recognisable even when readers skim the opening and conclusion. Preserve exact approved wording when quoted.
 
-## Fictional example
+## A real example
 
-More people passing through a station gate may reflect a shorter connection that attracts new travellers, or a transfer rule that makes existing travellers pass twice. The gate counts entries. A comparison of distinct travellers over the same period can distinguish those accounts. Capacity planning at the gate uses entries, while an estimate of the population served needs distinct travellers. The same observation informs two decisions differently.
+Patients who were treated with a second drug carry bacteria resistant to the first one more often. One account says that the second drug breeds this resistance. Another says that it clears the patient of sensitive bacteria and leaves room for a resistant strain that already circulates in the hospital. A comparison of patients cannot tell the two apart, because both accounts predict it.
 
-That explains the gate. The circle begins when the operator answers a high count with more trains, the shorter wait draws people from the neighbouring line, and that line loses trains because its own count has fallen. What the study then shows is how a measure that steers supply creates the demand that it was meant to follow.
+[Lipsitch, Bergstrom and Levin](system-papers.md#from-one-patient-to-the-hospital) went from the patient to the whole hospital. They asked how many patients carry the strain when the second drug is used more. Under the second account the number falls, because treated patients carry the strain for a shorter time and pass it on to fewer others. The number of carriers then decides what the next patient is likely to catch, and here the circle closes.
+
+The observation has stayed the same, and the advice has turned round. Whoever stops at the patient would use less of the second drug. Whoever has followed the circle knows that this could spread the resistant strain.

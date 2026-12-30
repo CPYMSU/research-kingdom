@@ -1,8 +1,8 @@
 # Institute scores
 
-Use this page for every new score of the three institutes. New plans carry `score_policy` set to `earned-score/2`. Reviews under `earned-score/1` or an older table keep the scale they were given on, and scores from different scales cannot be compared.
+Use this page for every new score of the three institutes. New plans carry `score_policy` set to `earned-score/3`. Reviews under `earned-score/2`, `earned-score/1` or an older table keep the scale they were given on, and scores from different scales cannot be compared.
 
-**A work has to reach the system.** It may begin with something very small. If it ends with this small thing, Taste stays below 50 and the work receives no formal grade, however well it was done. Read [from the phenomenon to the system](system-thinking.md) before you score anything.
+**A work has to prove a system.** It may begin with something very small. If it explains or repairs only this small thing, or touches a system on the way, its Taste score is divided by two and the work receives no formal grade, however well it was done. Read [from the phenomenon to the system](system-thinking.md) before you score anything.
 
 ## Three questions, three numbers
 
@@ -41,7 +41,7 @@ In a proof, the measure is the definition, the simplest rival is an obvious coun
 | Question | The work asks a question that a reader can repeat. | Informed people could have defended two different answers. | The question is no template. With another cause, outcome or algorithm in it, the reasons for asking would be gone. | The leading view held the question to be settled or beyond any answer, and the work shows that it was not. |
 | Idea | The answer fits in one sentence that names neither the method nor the data nor the place. | The sentence says more than that one thing affects another or that an effect differs between groups. | An informed reader who knew only the question expected something else. | The textbooks and the closest earlier work do not say it. |
 | Explanation | The work gives a reason for its finding. | The reason leads to a further prediction, and the work looks whether it comes true. | The reason tells when the finding would vanish or turn round, and the work shows such a case. | The strongest rival reason is ruled out. |
-| System | The work names the parts that act on one another and says what limits them. | It shows how the parts together make a result of the whole that nobody could read off from one of them. | It shows how the whole then changes what the parts do or can do, through a feedback, an adaptation, a limit or a tipping point. | The work ends with what its case reveals about how such systems run. A reader who will never meet the object still learns from the sentence, and the mechanism that was shown carries it. |
+| System | Several phenomena take part in one mechanism. The work names the parts behind them, how they act on each other and what limits them. | The analysis proves what this does to a whole on which many people depend or in which they live. It assesses this whole with the interaction and without it and gives the rule behind the difference. | The analysis proves how the changed whole alters what the parts do or can do, through a feedback, an adaptation, a limit or a tipping point. | The whole argument rests on this proof. The question, the main result, the explanation and the conclusion would all fall if the object stood alone, and the conclusion says what the case reveals about how such systems run. |
 | Consequence | The work says what a reader should now judge differently. | The finding itself brings the change. The opposite finding would have led to the opposite judgment. | Somebody really held the earlier judgment, and the work shows who. | The thought also explains cases that the work does not treat. |
 
 **The row on the system decides how far the score can go.** The fourth statement needs a yes on the second or the third.
@@ -50,9 +50,9 @@ In a proof, the measure is the definition, the simplest rival is an obvious coun
 | --- | --- | --- |
 | `SYSTEM` | 2, 3 and 4 are a yes | The sum counts in full. |
 | `HALF` | 4 is a yes with only one of 2 and 3 | The sum counts up to 68. |
-| `PHENOMENON` | 4 is a no | The sum counts up to 48. The joint report opens with this finding, and its status is `FILTERED`. |
+| `PHENOMENON` | 4 is a no | The sum is divided by two. The joint report opens with this finding, and its status is `FILTERED`. |
 
-The statements ask what the work shows. A plain means is enough. One comparison that a reader can retell often carries more than an elaborate model.
+The statements ask what the work proves. A plain means is enough, and one comparison that a reader can retell often carries more than an elaborate model. It has to concern this whole, and the rest of the work has to build on it. **An example, a section or a last sentence that touches a system changes nothing.**
 
 A description has an idea when it finds the distinction that makes a pattern visible. An interpretation explains when it makes sense of passages that other readings leave open. A method has an idea when it shows why it works where others fail, and a proof when it shows which premise does the work.
 
@@ -86,7 +86,7 @@ Something that the author provides and the reviewer could not open is a gap in t
 1. **Answer your own question in one sentence.** Do this before you look at the statements.
 2. **Do one piece of the work yourself.**
    - Scientific Assessment redoes at least one decisive number, step or quotation from what the work provides. It also compares the central result as stated in the abstract, the results and the conclusion.
-   - Taste gives a fresh reader the question, the setting and the design without the findings. The reader writes the expected answer, the reason and how sure they are. If they are sure and both match the work, the third statement on the idea is a no. Without a fresh reader the lead does this and says so. Taste also copies the widest claim of the work and [takes the object out](system-thinking.md#the-decisive-test-take-the-object-out).
+   - Taste gives a fresh reader the question, the setting and the design without the findings. The reader writes the expected answer, the reason and how sure they are. If they are sure and both match the work, the third statement on the idea is a no. Without a fresh reader the lead does this and says so. Taste also applies the [two decisive tests](system-thinking.md#two-decisive-tests). It lets the object stand alone, and it takes the object out of the widest claim.
    - Research Advancement looks for the closest earlier result before it reads the work's own account of the literature. It records where it searched. If an earlier source says the same, the third statement on the increment is a no.
 3. **Put three works beside it.** Take the closest earlier work and two great works of a comparable kind. At least one of them comes from the [benchmark of the field](benchmark.md) that the plan has locked. The other may come from the general [ruler](ruler.md). Write the sentences next to each other and say where the distance lies.
 4. **Decide the twenty statements** with quotations, locations and reasons. Use the [guide](statement-guide.md) wherever two answers seem possible. Then add up.
@@ -102,27 +102,27 @@ Afterwards look at how far the scores lie apart. `python scripts/institute_score
 ## What earns nothing
 
 - **In science:** the number of tests or observations, the name of a method, a small probability of chance, a respected data source, and an honest list of limitations. Naming a gap does not close it.
-- **In taste:** an important or fashionable topic, clear prose, a small gain over a standard method, a long list of policy advice, the words system and feedback, a diagram with arrows, coupled equations that lead to a table of settings, and a better idea that the reviewer found in the material.
+- **In taste:** an important or fashionable topic, clear prose, a small gain over a standard method, a long list of policy advice, the words system and feedback, a diagram with arrows, coupled equations that lead to a table of settings, one result in which the others matter, a last sentence about systems, and a better idea that the reviewer found in the material.
 - **In advancement:** being the first to study something, filling a gap, advice that stands without the finding, and plans for later work.
 - **Everywhere:** effort, length, the degree sought, the journal and the name of the author.
 
-## Invented examples
+## Examples
+
+These five works are invented, so that no author has to serve as a warning. None of them proves a system.
 
 | Work | Science | Taste | Advancement |
 | --- | --- | --- | --- |
 | *A model of balanced development is created.* The text contains no question that a reader could repeat. Its main table adds up to two different totals. | 2 | 0 | 2 |
-| *The digital economy raises green innovation in thirty provinces, more strongly in the east.* An index of telephone lines and parcels stands for the digital economy. Richer provinces would show the same pattern without it. | 18 | 8 | 4 |
-| *How long do patients of one region wait for a hospital bed?* Complete records from every hospital give the first reliable figure, and it agrees with the bills. | 68 | 10 | 60 |
-| *Sixty valves decide how warm the rooms of a tall house are.* The study solves the coupled equations, ranks the valves by their influence and predicts every room within half a degree. It ends with a table for setting the valves. | 80 | 26 | 52 |
-| *A town abolished bus fares and its regular passengers left.* Free travel filled the buses with short trips, the buses came late, and those who had to be on time went first. The study ends with the thought that what is free is paid for with time. A new road opened in the same year. | 34 | 80 | 28 |
-| *A clinic began to send reminders and more appointments were missed.* Patients who trusted the reminder had stopped writing the date down. They missed the visits for which the message failed, and patients whose messages always arrived missed no more than before. The study ends with advice for a better reminder. | 84 | 48 | 76 |
-| *The same clinic, followed further.* The clinics answered the missed visits with more reminders, more patients gave up their own note, and each failed message did more harm. The study ends with what this shows. A helper that works well removes the habit that made its failures harmless. | 84 | 92 | 76 |
+| *The digital economy raises green innovation in thirty provinces, more strongly in the east.* An index of telephone lines and parcels stands for the digital economy. Richer provinces would show the same pattern without it. | 18 | 4 | 4 |
+| *How long do patients of one region wait for a hospital bed?* Complete records from every hospital give the first reliable figure, and it agrees with the bills. | 68 | 5 | 60 |
+| *Sixty valves decide how warm the rooms of a tall house are.* The study solves the coupled equations, ranks the valves by their influence and predicts every room within half a degree. One section shows that a valve upstairs cools a room downstairs. It ends with a table for setting the valves and the remark that everything is connected. | 80 | 11 | 52 |
+| *A clinic began to send reminders and more appointments were missed.* Patients who trusted the reminder had stopped writing the date down. They missed the visits for which the message failed, and patients whose messages always arrived missed no more than before. The study ends with advice for a better reminder. | 84 | 37 | 76 |
 
-The first work leaves a reader with nothing to check. The second answers a question that nobody doubted, with a measure that shows something else. The third has no thought behind it, yet the health office can now decide where to add beds. The fourth looks like system science because its equations are coupled, and still nobody learns from it how anything but these valves behaves. The fifth reaches the system, but the new road explains its finding equally well.
+The first work leaves a reader with nothing to check. The second answers a question that nobody doubted, with a measure that shows something else. The third has no thought behind it, yet the health office can now decide where to add beds. The fourth looks like system science because its equations are coupled. It even touches a system, and still nobody learns from it how anything but these valves behaves.
 
-The last two report the same surprising finding. The first of them stops at its remedy. The second follows the answer of the clinics back to the patients and says what anybody can learn from it about helpers. This last step separates 48 from 92.
+The fifth has a surprising finding and explains it well. The Taste institute gives it 20 points each for the question, the idea and the explanation, 12 for the consequence and 2 for the system. Its question, its result and its advice would all stand if this clinic were alone in the world, so the sum of 74 is divided by two. No closing sentence about helpers and habits could change this.
 
-The counts can be followed. For the last work the Taste institute gives 20 points each for the question, the idea, the explanation and the system and 12 for the consequence. The work before it has the same answers apart from the third and the fourth statement on the system. They would add up to 78, and the missing fourth statement holds the sum at 48. [From the phenomenon to the system](system-thinking.md#the-same-study-told-twice) tells both pairs in full.
+**The upper half of the Taste column belongs to works that prove a system, and only real works can show what that means.** [Papers that prove a system](system-papers.md) tells how they do it, and the [statement guide](statement-guide.md#how-well-two-readers-agree) lists the scores that two AI models gave to real works.
 
 ## Record
 
@@ -131,7 +131,11 @@ Each lead adds `score_review` to its judgment. `scripts/test_institute_scores.py
 - `answer` is the sentence from the first step.
 - `own_check` records the second step. Science writes `redone`, a list with `what`, `source`, `result` and the booleans `agrees` and `central`. Where `central` is true and `agrees` is false, `corrected` holds the sentence as it has to read after the correction. Taste writes `by` (`FRESH_READER` or `LEAD`), `answer`, `reason` and the booleans `sure` and `matches`. Advancement writes `where`, `closest`, `difference` and the boolean `same`, which is true when nothing new remains.
 - `beside` lists the three works with `kind` (`closest` or `ruler`), `work` and `distance`. A work of the kind `ruler` also has the `id` under which the benchmark of the plan or the general ruler lists it.
-- `system_check` belongs to Taste. `object` names the thing that the work studied. `ends_at` quotes its widest claim word for word and `location` says where it stands. `without_object` holds this sentence after the object has been taken out. It stays empty when nothing is left that a stranger could learn from, and the fourth statement on the system is then a no.
+- `system_check` belongs to Taste and records both tests.
+  - `object` names the thing that the work studied, and `whole` names the whole that its analysis treats and on which many people depend. The object can itself be this whole, and a single device, team, firm or programme is none. Without such a whole the field stays empty, and the statements 2 to 4 on the system are a no.
+  - `phenomena` lists the phenomena that the work traces to one mechanism. The first statement on the system needs two of them.
+  - `alone` holds the four places `question`, `result`, `explanation` and `conclusion`. Each has `quote`, `location`, `reason` and the boolean `falls`, which is true when the passage would fall if the object stood alone. The fourth statement on the system needs four that fall. A place that the work leaves empty does not fall.
+  - `ends_at` quotes the widest claim word for word and `location` says where it stands. `without_object` holds this sentence after the object has been taken out. It stays empty when nothing is left that a stranger could learn from, and the fourth statement on the system is then a no.
 - `tests` has one entry for each of the five tests, and each entry lists its four answers in order. An answer has the boolean `met`, `quote`, `location` and `reason`. A no may leave `quote` empty.
 - `challenge` is needed from 70 upwards. It has `by`, `attack`, `answer`, `location` and the boolean `survived`.
 - `standing` is needed from 85 upwards. It has `work`, `reason` and `confirmed_by`.

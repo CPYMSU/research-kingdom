@@ -8,7 +8,7 @@ Explain how the findings alter the reach, interpretation or use of an existing t
 
 ## How to write it
 
-Start from a supported result and identify the particular proposition or concept it develops. Explain the new implication and the cases and conditions for which it informs reasoning. Say what it changes in our picture of how the [system](../system-thinking.md) runs. A result may extend the scope of a theorem, delimit a model, reconcile prior findings or separate concepts previously treated together.
+Start from a supported result and identify the particular proposition or concept it develops. Explain the new implication and the cases and conditions for which it informs reasoning. Say what it proves about how the [system](../system-thinking.md) runs, and name the passage that proves it. A result may extend the scope of a theorem, delimit a model, reconcile prior findings or separate concepts previously treated together.
 
 If several findings appear together, give the reasoning that connects them to a shared change in interpretation. Preserve distinct mechanisms when they lead to a common question. A reader should be able to explain how a familiar observation can receive different interpretations and which conditions discriminate between them.
 

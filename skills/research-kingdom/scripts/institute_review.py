@@ -114,7 +114,7 @@ def verify_inputs(record, folder):
             evidence_label(record["discipline"], "discipline")
         agent_review.verify_review_proposition(record.get("core_proposition"), record.get("core_proposition_status"),
                                                folder, files)
-        if record.get("score_policy") == institute_scores.POLICY or "benchmark" in record:
+        if institute_scores.has_gate(record) or "benchmark" in record:
             benchmark.verify(record.get("benchmark"), folder)
     else:
         agent_review.verify_proposition(record.get("core_proposition"), folder, files)
@@ -491,15 +491,17 @@ def combined_judgment(results, missing):
 
 
 def system_view(results):
-    """Say whether the work reaches the system. The joint report opens with this answer."""
-    found = results.get("taste", {}).get("score_review", {}).get("system")
+    """Say whether the work proves a system. The joint report opens with this answer."""
+    review = results.get("taste", {}).get("score_review", {})
+    found = review.get("system")
     if found is None:
         return {"verdict": "OPEN", "meaning": "The Taste institute has not decided the row on the system."}
     steps = [entry["score_review"]["influence"]["ten_years"] for entry in results.values() if "score_review" in entry]
-    view = {**found, "meaning": institute_scores.VERDICTS[found["verdict"]]}
+    policy = review.get("policy", institute_scores.POLICY)
+    view = {**found, "meaning": institute_scores.VERDICTS[policy][found["verdict"]]}
     if found["verdict"] != "SYSTEM" and max(steps, default=0) >= 4:
         view["say_with_it"] = ("An institute expects this work to change how others work or think. Say so in the same "
-                               "opening, and name the missing account of the system as the next step.")
+                               "opening, and name the missing proof of the system as the next step.")
     return view
 
 
@@ -594,7 +596,7 @@ def role_perspectives(joint_path, views_path):
         "composite": scoped_composite(results, missing, grade_eligible=False),
         **({"expected_influence": influence_view(results)} if "score_policy" in joint else {}),
         **({"system_standard": system_view(results), "benchmark": joint["benchmark"]}
-           if joint.get("score_policy") == institute_scores.POLICY else {}),
+           if institute_scores.has_gate(joint) else {}),
     }
 
 
@@ -655,7 +657,7 @@ def check(joint_path, seal_paths):
         )
         if "score_policy" in joint:
             result["expected_influence"] = influence_view(results)
-        if joint.get("score_policy") == institute_scores.POLICY:
+        if institute_scores.has_gate(joint):
             result.update(system_standard=system_view(results), benchmark=joint["benchmark"])
     elif not historical:
         result["composite"] = combined_judgment(results, missing)

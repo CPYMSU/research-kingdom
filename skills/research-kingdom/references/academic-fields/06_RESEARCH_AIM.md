@@ -8,7 +8,7 @@ State the question the completed study seeks to resolve and what understanding i
 
 ## How to write it
 
-State what the work seeks to explain, determine, establish or interpret. Let the aim reach from the case to the [system](../system-thinking.md) to which it belongs. Match the level of the aim to the whole study, the registered discipline where applicable, and the breadth of the object. The aim guides the work before the answers are known. Use the tasks to show how their distinct answers add up to the aim and the conclusion to give the answer actually reached.
+State what the work seeks to explain, determine, establish or interpret. Let the aim promise the proof of the [system](../system-thinking.md) to which the case belongs, and give each step of this proof a task. Match the level of the aim to the whole study, the registered discipline where applicable, and the breadth of the object. The aim guides the work before the answers are known. Use the tasks to show how their distinct answers add up to the aim and the conclusion to give the answer actually reached.
 
 ## Review questions
 

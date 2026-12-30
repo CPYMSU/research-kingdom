@@ -15,7 +15,7 @@ Copy the card for each candidate. Include at least one that may well fail.
 
 - **Everyday answer.** TODO What would most people expect, and why?
 - **Mechanism.** TODO What changes, who responds, which responses offset each other, and where does it settle?
-- **System.** TODO Which parts act on each other, what do they make together, and how does that change what they do next? What would a stranger learn if the object were taken out of the sentence?
+- **System.** TODO Which other phenomena could come from the same mechanism? Which parts act on each other, which larger whole do they change, and how does that change what they do next? What would be seen if every part stood alone? What would a stranger learn if the object were taken out of the sentence?
 - **Own prediction.** TODO Which sign, ranking or absence follows from this mechanism and from no obvious rival?
 - **Rival.** TODO What is the strongest other explanation, and what does it predict differently?
 - **Computation.** TODO Fix the outcome, comparison, sample, period, weights and measure of uncertainty.

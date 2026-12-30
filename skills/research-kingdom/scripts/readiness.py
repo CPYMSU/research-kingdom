@@ -20,8 +20,10 @@ DIMENSIONS = {
 IMPACT = {"YES": "clear", "CAN": "minor", "MUST": "material", "NA": "unknown", "NE": "unknown"}
 FIELDS = {"grade", "impact", "where", "finding", "challenge", "action"}
 PLAN = {"version", "scope", "proposition", "agents", "files", "arguments", "visuals"}
-# See references/system-thinking.md. Plans locked before this standard have no "system" and are checked as before.
+# See references/system-thinking.md. Plans locked before this standard have no "system", and those of version 3.6 name no
+# object. Both are checked as before.
 VERDICTS = ("SYSTEM", "HALF", "PHENOMENON")
+PLACES = ("question", "result", "explanation", "conclusion")
 
 
 def digest(raw):
@@ -51,7 +53,7 @@ def manifest(path, new=False):
     spec = parse(raw)
     require(isinstance(spec, dict) and set(spec) - {"system"} == PLAN, "Invalid plan fields")
     require("system" in spec or not new,
-            "Quote the widest claim of the work under system, as references/readiness.md describes")
+            "Quote the widest claim of the work and name its object under system, as references/readiness.md describes")
     require(real(spec["version"]) and real(spec["scope"]), "Missing version or scope")
     require(spec["proposition"] in ("candidate","approved","absent"), "Record proposition status")
     for key in ("agents", "visuals"):
@@ -73,8 +75,9 @@ def manifest(path, new=False):
         require(digest(file.read_bytes()) == row["sha256"], f"Source changed: {key}")
     if "system" in spec:
         row = spec["system"]
-        require(isinstance(row, dict) and set(row) == {"claim", "where"} and real(row["claim"])
+        require(isinstance(row, dict) and set(row) - {"object"} == {"claim", "where"} and real(row["claim"])
                 and isinstance(row["where"], str), "system needs the quoted claim and where it stands")
+        require(real(row["object"]) if "object" in row else not new, "system names the object that the work examined")
         source, _, locator = row["where"].partition(" ")
         require(source in spec["files"] and source not in spec["arguments"] and real(locator),
                 "system: name a locked source and specific location")
@@ -85,10 +88,15 @@ def check_report(row, agent, spec, seal):
     require(isinstance(row, dict) and set(row) == {"agent", "run", "lock", "visuals", "judgments"} | set(spec) & {"system"},
             "Invalid report keys")
     if "system" in spec:
-        found = row["system"]
-        require(isinstance(found, dict) and set(found) == {"verdict", "without_object", "reason"}
+        found, alone = row["system"], {"stands"} if "object" in spec["system"] else set()
+        require(isinstance(found, dict) and set(found) == {"verdict", "without_object", "reason"} | alone
                 and found["verdict"] in VERDICTS and real(found["reason"]),
-                "system needs a verdict, the claim without its object and a reason")
+                "system needs a verdict, the claim without its object, a reason and what stands when the object stands alone")
+        stands = found.get("stands", [])
+        require(isinstance(stands, list) and all(place in PLACES for place in stands),
+                "system.stands names some of these places: " + ", ".join(PLACES))
+        require(not stands or found["verdict"] == "PHENOMENON",
+                "system: a work proves no system while its argument still stands when the object stands alone")
         require(real(found["without_object"]) or found["verdict"] == "PHENOMENON" and found["without_object"] == "",
                 "system: say what remains when the object is taken out")
     require(row["agent"] == agent and row["lock"] == seal and real(row["run"]),
@@ -149,7 +157,10 @@ def assess(path, votes, expected):
             if "system" in spec:
                 system[agent] = row["system"]["verdict"]
                 if system[agent] == "PHENOMENON":
-                    holds.append(f"{agent}/system: the work stops at its phenomenon. {row['system']['reason']}")
+                    stands = ", ".join(row["system"].get("stands", []))
+                    holds.append(f"{agent}/system: the work proves no system"
+                                 + (f", and this stands when the object stands alone: {stands}" if stands else "")
+                                 + f". {row['system']['reason']}")
             matrix[agent] = {key: scores[key]["grade"] for key in DIMENSIONS}
             for key, grade in matrix[agent].items():
                 if grade == "MUST":

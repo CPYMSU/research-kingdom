@@ -34,7 +34,7 @@ Put the report aside. Write five lines from the paper and its files before you p
 - **Support.** The results that carry it, each with its table and row.
 - **Reach.** What it covers, and what the paper has never claimed.
 - **Breaking point.** The finding that would make it false.
-- **Value.** What a reader learns from it about how such systems run. This is the wider sentence that reports most often ask to remove.
+- **Value.** What the paper proves about how such systems run, with the place of the proof. This is the wider sentence that reports most often ask to remove.
 
 Every later decision is held against these lines. The claim changes when the evidence reaches the breaking point, or when a verified fault shows that a sentence went beyond its support. A doubt, a stern tone, a low rating and a comment that comes back for the third time are not findings.
 

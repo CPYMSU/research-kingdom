@@ -4,7 +4,7 @@ description: Argue the authors' case in response to an editorial decision, an R&
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.4.0"
+  version: "1.5.0"
   companion: surgical-revision
 ---
 
@@ -18,7 +18,7 @@ Help the authors answer the decision and defend what their evidence supports. Th
 
 ## 1. Write the position first
 
-Put the report aside and write five lines from the paper and its files. Quote the claim. Name the results that carry it. Say what it covers and what the paper never claimed. Name the finding that would break it. Say what a reader learns from it about how such [systems](https://github.com/CPYMSU/research-kingdom/blob/main/skills/research-kingdom/references/system-thinking.md) run. Hold every later decision against these lines.
+Put the report aside and write five lines from the paper and its files. Quote the claim. Name the results that carry it. Say what it covers and what the paper never claimed. Name the finding that would break it. Say what it proves about how such [systems](https://github.com/CPYMSU/research-kingdom/blob/main/skills/research-kingdom/references/system-thinking.md) run and where the proof stands. Hold every later decision against these lines.
 
 ## 2. Find what remains open
 

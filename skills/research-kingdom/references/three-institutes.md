@@ -14,7 +14,7 @@ The author decides the work's direction, confirms the exact core proposition and
 
 Every lead gives two main numbers. The [score](institute-scores.md) says what the work has shown. The [expected influence](expected-influence.md) says how far others may carry it, measured with the institute's own standard. Every lead also says what the work means [for the future and the world](future-and-world.md).
 
-**The system standard is a gate.** A study may begin with something very small, and it has to end with how the [system](system-thinking.md) behind it runs. A work that ends with the explanation of its object and a remedy receives the verdict `PHENOMENON`, a Taste score below 50 and no formal grade. The joint report opens with this verdict and the answer about the future.
+**The system standard is a gate.** A study may begin with something very small, and it has to prove the [system](system-thinking.md) behind it, in its analysis and in every step of its argument. A work that explains or repairs its object, or touches a system on the way, receives the verdict `PHENOMENON`. Its Taste sum is divided by two, and it receives no formal grade. [Real papers](system-papers.md) show what the proof takes. The joint report opens with this verdict and the answer about the future.
 
 **The bar stands before the reading.** Every plan names the [benchmark](benchmark.md) of the field, which consists of its greatest works and its strictest demands on proof. Where the Skill has none, agents build one that is just as high before anybody scores.
 
@@ -47,10 +47,10 @@ Composition is a separate [committee workflow](creative-committee.md). Read-only
 | Expected influence | For each institute the place among 100 comparable works that this one should reach after ten years. The three places are never averaged and never change a score |
 | Review execution | Actual native work with recorded isolation, partial execution, unverified isolation, or shared-model role perspectives |
 | Scientific status | PASS, HOLD or FAIL for the evidence checks that govern the claim |
-| System verdict | `SYSTEM`, `HALF` or `PHENOMENON`, with the widest claim of the work and what remains of it without the object |
+| System verdict | `SYSTEM`, `HALF` or `PHENOMENON`, with what still stands when the object stands alone, the widest claim of the work and what remains of it without the object |
 | `FILTERED` | The status of the mean when the verdict is `PHENOMENON`. The three numbers stay visible, and the work receives no formal grade. When an institute expects the fourth or the fifth step of influence, the opening says this as well |
 
-Reserve the formal grade for three final, independently recorded judgments on the requested scope with scientific clearance and a work that ends at the system. A missing or NE number or different assessed scopes leave the mean blank. An indispensable evidence gap leaves the academic score NE or provisional on a genuinely narrower supported scope. If the host can only supply shared-model perspectives, label their results accordingly and keep any same-scope arithmetic provisional or diagnostic. Compare scores across works only when the materially relevant basis and coverage match.
+Reserve the formal grade for three final, independently recorded judgments on the requested scope with scientific clearance and a work that proves a system. A missing or NE number or different assessed scopes leave the mean blank. An indispensable evidence gap leaves the academic score NE or provisional on a genuinely narrower supported scope. If the host can only supply shared-model perspectives, label their results accordingly and keep any same-scope arithmetic provisional or diagnostic. Compare scores across works only when the materially relevant basis and coverage match.
 
 ## V2.7 economics capacity overlay
 

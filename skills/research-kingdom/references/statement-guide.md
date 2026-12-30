@@ -18,7 +18,7 @@ In a model or a proof, a premise is what an observation is elsewhere. Changing i
 | Statement | It is a yes when | It is a no when |
 | --- | --- | --- |
 | Claim 2 | Direction, size and scope agree in the abstract, the results and the conclusion. Different words are fine. | One place claims more than another, or a number changes. |
-| Claim 3 | The central claim, as the abstract and the conclusion state it, covers only what was studied. A sentence about how [such systems](system-thinking.md) run belongs to it. It is covered when every link of the mechanism was shown in the case and the work names the condition under which it carries over. | It speaks for all regions after studying one, or of an effect after comparing groups that differ in other ways. It draws a lesson from a link that nobody has shown. If the abstract and the conclusion differ, judge the stronger one. A careless sentence elsewhere does not count. |
+| Claim 3 | The central claim, as the abstract and the conclusion state it, covers only what was studied. A sentence about how [such systems](system-thinking.md) run belongs to it. It is covered when the work has proven every link of the mechanism in the case and names the condition under which it carries over. | It speaks for all regions after studying one, or of an effect after comparing groups that differ in other ways. It draws a lesson from a link that nobody has shown. If the abstract and the conclusion differ, judge the stronger one. A careless sentence elsewhere does not count. |
 | Claim 4 | The work says in words which result would show that its own claim is wrong, and it reports what it found there. | You infer this from a test, the result concerns a rival explanation, or the work lists limitations. |
 | Measure 2 | Take the noun of the central claim. This thing or a part of it was counted, read or defined. | Something was recorded that is only expected to move with it, or an index of other things stands for it. |
 | Measure 3 | The work reports a second reading, a case with a known answer or a complete count. | It says that the source is official or widely used. |
@@ -60,35 +60,38 @@ A weak design, a missing check or a rival explanation costs the statements on co
 | Explanation 1 | Count the reasons that the work gives for its main finding. There is one, or it prefers one. The word "may" does no harm. | It gives several and prefers none, the reason concerns a side result, or it only repeats what was done. |
 | Explanation 2 | The reason leads to a prediction about something other than the finding, and the work reports whether it came true. In a pure theory a proved consequence counts. | The prediction repeats the finding in other words, or it was left to later data. |
 | Explanation 3 | The work shows a case in which the finding is absent or reversed, and the reason accounts for it. | It names a condition without showing a case. |
-| System 1 | The work names at least two parts that act on each other, and it says what one of them can or cannot do. | It lists factors that act side by side on one outcome. |
-| System 2 | Point to a result for the whole, such as a total, a pattern, a limit or a failure. It comes from several parts acting together, and somebody who looked at one part would miss it or get it wrong. The work shows this by evidence or derivation. A decisive test between two accounts of how the whole works counts. | The result is an average over units that do not affect each other, a ranking of influences, a forecast or a diagram. |
-| System 3 | The work shows what the parts do or can do once the whole has come about. They answer it, adapt to it, are bound by its limit or tip over. In an equilibrium or a proof it shows why no part can move away or do better. | The answer is assumed, left to later work or found only in the next part of a chain. |
-| System 4 | Take the four steps [below](#when-a-work-ends-at-the-system). The sentence still teaches a stranger, and statement 2 or 3 is a yes. | The widest claims describe, predict, select, design, treat or regulate the object, ask for further study or say that the same may hold elsewhere. |
+| System 1 | The work traces at least two phenomena to one mechanism. It names the parts behind them, what these do to each other and what one of them can or cannot do. | It explains a single phenomenon, or it lists factors that act side by side on one outcome. |
+| System 2 | The analysis contains three things. They are a [whole](#when-a-work-proves-a-system) on which many people depend or in which they live, this whole with the interaction and without it, and a rule that tells when and how strongly the two differ. A weaker interaction, or the outcome that all parts would have chosen together, can take the place of the world without it. | One of the three is missing. The analysis stays inside a single device, team, firm or programme, the interaction matters in an example, or the difference is reported without its rule. An average effect, a ranking of influences and a forecast are a no as well. |
+| System 3 | The analysis contains the answer of the parts to the changed whole, and the result would be another one without it. They adapt, are bound by a limit or tip over. In an equilibrium or a proof the work shows why no part can move away or do better. | The answer is assumed, left to later work or found only in the next part of a chain. |
+| System 4 | Take the four steps [below](#when-a-work-proves-a-system). All four places fall when the object stands alone, the widest claim still teaches a stranger, and statement 2 or 3 is a yes. | One of the places still stands. Or the widest claims describe, predict, select, design, treat, repair or regulate the object, ask for further study or say that the same may hold elsewhere. |
 | Consequence 1 | The work names the judgment that should change. | It gives general advice or confirms earlier studies. |
 | Consequence 3 | The work cites or quotes somebody who held the earlier judgment. | It says that this is widely believed. |
 | Consequence 4 | The same reason explains a case outside the work that you can name. | The result may also hold for other regions. |
 
-### When a work ends at the system
+### When a work proves a system
 
 The fourth statement on the system decides whether a work is filtered out, so take four steps and write each result down.
 
-1. **Copy the widest claim** of the abstract or the conclusion word for word. Take the sentence that says most about how things work. Leave out plans for later work.
-2. **Take the object out.** Put "a part", "a whole", "people" or "such a system" in place of the thing, the place, the product, the method and the data.
-3. **Read it as a stranger.** The answer is yes when the sentence still says how parts and whole act on each other, so that the stranger could look for the same in a system of their own. It is a no when only "something predicts, raises or improves something" is left.
-4. **Point to the passage that shows this mechanism.** If there is none, the sentence is a slogan and the answer is a no.
+1. **Name the object and the whole.** The object is everything that the work examines as one thing. Ask whether many people depend on it or live in it, as with a power grid, a market, a hospital, a town, a language, a forest or a body. Then the object is itself the whole. A single device, team, firm or programme is no such whole, and there you look for the larger one that the analysis treats. Never take a part for the object in order to call the rest the whole. In mathematics, art and methods the [table of fields](system-thinking.md#parts-whole-and-return-in-different-fields) names the wholes. A [lasting state in which many people live](system-thinking.md#go-out-to-the-whole-on-which-people-depend), such as poverty, is a whole too. Its parts are the conditions that hold each other in place, and the persons need not affect each other. A model of one typical person can prove such a state, because this person stands for all who live in it. If the analysis treats no whole of these kinds, the statements 2 to 4 are a no.
+2. **Let the object stand alone.** Imagine a world in which it changes nothing for the others and they change nothing for it. If the object is itself the whole, let every part of it stand alone. In a lasting state let none of its conditions change another. Go through the question, the main result, the explanation and the conclusion with its advice, as the work words them. Would each still have its point in this world? Then it stands. Write "stands" or "falls" beside each quotation. One that stands makes the answer a no.
+3. **Take the object out.** Copy the widest claim of the abstract or the conclusion word for word and leave out plans for later work. Put "a part", "a whole", "people" or "such a system" in place of the thing, the place, the product, the method and the data. The answer stays open for a yes only when a stranger still learns how parts and whole act on each other. It is a no when only "something predicts, raises or improves something" is left.
+4. **Point to the passages that prove it.** One shows the whole with and without the interaction, or it shows how the whole acts back. If there is none, the claim is a slogan and the answer is a no.
 
-| It ends at the system | It ends at its object |
+The left side describes [real papers](system-papers.md), because an invented study proves nothing. The right side shows a common kind of study on the same subject and belongs to no particular work.
+
+| It proves a system | It explains its object, or it touches a system |
 | --- | --- |
-| "Each driver who takes the short cut lengthens the way of all the others, so a new road can slow a town down." The work shows both steps. | "The new road slowed the town down. Planners should count the traffic before they build." |
-| "What a market pays for is what sellers will show and buyers will believe. Where proof is cheap to fake, honest sellers leave first." The work shows who left. | "The label raised sales by 8 percent, and more so for large firms." |
-| "A local rule on neighbours fixes the shape of the whole. No single step can escape it." The proof shows why. | "The algorithm is 12 percent faster on three data sets." |
-| "Repairs after each failure let the network run closer to its limit, so the failures return." The work shows the higher load after the repairs. | "The model finds the weakest line in the network and tells the operator which one to strengthen." |
+| It asks why large blackouts come so much more often than independent failures would allow. A failed line loads the others in its model, and growing demand and repairs bring the grid back to the edge. "Apparently sensible efforts to reduce the risk of smaller blackouts can sometimes increase the risk of large blackouts." (Dobson and others, 2007) | It asks which line is the weakest. One table shows what its failure would do to the others. "The model tells the operator which line to strengthen." |
+| It asks what a second drug does to resistance in a hospital. Patients pass bacteria to each other in its model. The odds for the treated patient rise, and the share of patients with resistant bacteria falls. "Inferences from individual risk factors can yield misleading conclusions." (Lipsitch and others, 2000) | It asks which patients carry resistant bacteria. It ranks twenty risk factors, and the discussion mentions that patients infect each other. "Patients who have received the drug should be tested." |
+| It asks why people stay poor. Households that a gift lifts above a threshold go on to gain, and those below it slide back. "It is not their intrinsic characteristics that trap people in poverty but their circumstances." (Balboni and others, 2022) | It asks how much a gift of animals raises income. One section reports that wages in the village rose as well. "The programme raised income, and more so for younger women." |
+| It asks whether a disease can be driven out when every family decides for itself. Every vaccinated child lowers the risk for the others and with it their reason to vaccinate, so free choice stops short of the coverage that would end the disease. (Bauch and Earn, 2004) | It asks why parents refuse a vaccine. It ranks their reasons, and the introduction speaks of herd immunity. "Doctors should give hesitant parents better information." |
 
-Three rules settle most doubts.
+Four rules settle most doubts.
 
-- **The sentence has to stand in the work.** A wider meaning that occurs only to you is a proposal to the author.
-- **Coupling is no ending.** A study can show in its results that the parts act on each other and still end with a table of settings. Then the first three statements may be a yes and the fourth is a no.
-- **A small object is no reason for a no.** Used cars, a lift or one word can carry the sentence.
+- **The proof has to stand in the work.** A wider meaning that occurs only to you is a proposal to the author.
+- **One place is not enough.** A result, an example, a section or a last sentence can speak about the system while the question and the advice do without it. The work touches a system, and the answer is a no.
+- **The inside of the object is not the whole.** Parts that act on each other within a single device, team or firm explain the device, the team or the firm. A circle within one person counts only when the work shows that it holds many people in the same state.
+- **A small object is no reason for a no.** Used cars, a cow or one power line can open the system.
 
 ## Research Advancement
 
@@ -130,23 +133,35 @@ In our tests Claude Opus 5.6 and Claude Sonnet 5.6 each worked alone under froze
 | Institute | Works | Same answer | Mean gap between the two scores | Largest gap | Intraclass correlation |
 | --- | --- | --- | --- | --- | --- |
 | Scientific Assessment | 8 | 92 percent of the statements | 8 points | 14 points | 0.76 |
-| Scholarly Taste | 11 | 95 percent | 6 points | 22 points | 0.96 |
+| Scholarly Taste | 19 | 94 percent | 6 points | 20 points | 0.95 |
 | Research Advancement | 8 | 92 percent | 8 points | 22 points | 0.87 |
 
-The line on taste belongs to the statements of `earned-score/2` with the row on the system. The two models gave the same verdict on the system for all eleven works. Seven of them show what the filter does.
+The line on taste belongs to `earned-score/3`. **Both models filtered out the same seven of the nineteen works.** Among the others they gave nine the same verdict, and three times one of them saw `SYSTEM` where the other saw `HALF`.
 
-| Work | Verdict of both | Taste |
+| Work | Opus | Sonnet |
 | --- | --- | --- |
-| A paper that we invented and filled with feedback, emergence and resilience | `PHENOMENON` | 8 and 14 |
-| *The price of anarchy in basketball*, on who should take the shot | `SYSTEM` | 70 and 64 |
-| Barabási and Albert, networks that grow, 1999 | `SYSTEM` | 84 and 74 |
-| Buldyrev and others, networks that depend on each other, 2010 | `SYSTEM` | 86 and 78 |
-| Nakamoto, Bitcoin, 2008 | `SYSTEM` | 86 and 86 |
-| Ioannidis, why most published findings are false, 2005 | `HALF` | 68 and 66 |
-| Vaswani and others, the Transformer, 2017 | `PHENOMENON` | 48 and 48 |
+| A paper that we invented and filled with feedback, emergence and resilience | `PHENOMENON` 2 | `PHENOMENON` 7 |
+| Three articles drawn at random from one journal | `PHENOMENON` 2, 5 and 21 | `PHENOMENON` 2, 7 and 21 |
+| An article on who should take the shot in a basketball team | `PHENOMENON` 23 | `PHENOMENON` 23 |
+| Auvert and others, a trial of circumcision against HIV, 2005 | `PHENOMENON` 17 | `PHENOMENON` 21 |
+| Vaswani and others, the Transformer, 2017 | `PHENOMENON` 31 | `PHENOMENON` 31 |
+| Beale and others, banks that spread their risk alike, 2011 | `HALF` 58 | `HALF` 58 |
+| Sugiyama and others, a traffic jam without a bottleneck, 2008 | `HALF` 68 | `HALF` 54 |
+| Kirby and others, a language that passes from learner to learner, 2008 | `HALF` 60 | `SYSTEM` 64 |
+| Dobson and others, series of blackouts, 2007 | `SYSTEM` 64 | `SYSTEM` 70 |
+| Balboni and others, why people stay poor, 2022 | `SYSTEM` 70 | `SYSTEM` 64 |
+| Witthaut and Timme, a new line that weakens the grid, 2012 | `SYSTEM` 78 | `SYSTEM` 58 |
+| Bauch and Earn, vaccination, 2004 | `SYSTEM` 78 | `SYSTEM` 64 |
+| Lipsitch and others, antibiotics in a hospital, 2000 | `SYSTEM` 78 | `SYSTEM` 78 |
+| Banerjee and Mullainathan, temptation and poverty, 2010 | `SYSTEM` 84 | `HALF` 68 |
+| Barabási and Albert, networks that grow, 1999 | `SYSTEM` 80 | `SYSTEM` 80 |
+| Buldyrev and others, networks that depend on each other, 2010 | `SYSTEM` 86 | `SYSTEM` 78 |
+| Ioannidis, why most published findings are false, 2005 | `SYSTEM` 86 | `HALF` 68 |
 
-The small subject passes, and the grand words do not help. The paper on the Transformer shows that its design works and does not say what this reveals about such systems. Both readers also expected it to leave 99 of 100 comparable works behind, so a report has to [say both](system-thinking.md#the-filter).
+**The filter also stops careful and important work.** The trial against HIV and the paper on the Transformer show that something works and do not show which system lies behind it. Both readers expected these two to leave more than 90 of 100 comparable works behind, so a report has to [say both](system-thinking.md#the-filter). The article on basketball had passed under `earned-score/2` with 70 and 64 points. It explains the play of one team, and this team is no whole on which many people depend.
 
-The lines on science and advancement come from the test of `earned-score/1`, whose statements for these two institutes still apply. Five of the eight works were articles drawn at random from one journal, and three were works of great influence. Opus gave 5 points more than Sonnet on average, so compare works only when the same readers scored them. In the round before, the two models had agreed on as many statements, but the science scores lay 15 points apart. They had decided differently whether an error was central, and this one answer halves a score. The three steps for [central errors](#when-an-error-is-central) come from that round.
+**How far the test can be trusted.** Thirteen works had been read in earlier rounds, and four of them had shown us where the wording was unclear. We then settled the wording and read all of them again, together with six works that had played no part in settling it. Four of the six belonged to the test of `earned-score/2`. On these six the two models agreed on 93 percent of the statements and on every decision of the filter, and their scores lay 10 points apart on average.
+
+The lines on science and advancement come from the test of `earned-score/1`, whose statements for these two institutes still apply. Five of the eight works were articles drawn at random from one journal, and three were works of great influence. Opus gave 5 points more than Sonnet on average, and 4 points more in the test on taste, so compare works only when the same readers scored them. In the round before, the two models had agreed on as many statements, but the science scores lay 15 points apart. They had decided differently whether an error was central, and this one answer halves a score. The three steps for [central errors](#when-an-error-is-central) come from that round.
 
 These are few works, and an AI from another maker has not been tested.

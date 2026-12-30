@@ -4,7 +4,7 @@ Use each field to answer its own scholarly question. Consult the current work's 
 
 Begin with the declared discipline, contribution type, form of evidence and status of any applicable [discipline profile](../discipline-profiles.md). The examples follow one fictional procurement study and illustrate other methods where what counts as support changes. A discipline may use different formal labels or omit a heading. Mark a field inapplicable where its scholarly or formal function does not arise, and use the applicable institutional template for a dissertation, autoreferat or presentation.
 
-For explanatory work, [follow the mechanism](../mechanism.md) across the fields. Check how each task answers part of the aim and how the findings together change the final judgment. The problem, the aim, the core proposition, the significance and the conclusion together have to reach the [system](../system-thinking.md) behind the case.
+For explanatory work, [follow the mechanism](../mechanism.md) across the fields. Check how each task answers part of the aim and how the findings together change the final judgment. The problem, the aim, the tasks, the core proposition, the significance and the conclusion together have to carry the proof of the [system](../system-thinking.md) behind the case.
 
 | Standard | Field | Academic function |
 | --- | --- | --- |

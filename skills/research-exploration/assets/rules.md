@@ -6,7 +6,7 @@ Replace every marked item, then freeze this file before the first result.
 
 - **Hunting ground.** TODO Name the phenomenon, market, place or body of data.
 - **Worth keeping.** TODO Give the author's own bar in the author's words. One example is a pattern that surprises a specialist, follows from a mechanism with a prediction of its own and could change a decision.
-- **System.** TODO Name the system into which this search is meant to look. A pattern that can only explain its own object is set aside.
+- **System.** TODO Name the larger whole into which this search is meant to look, such as a market, a network or a town. A pattern that can only explain its own object is set aside.
 - **Already known.** TODO List earlier papers, rejected ideas and familiar findings that a candidate must go beyond.
 
 ## Data

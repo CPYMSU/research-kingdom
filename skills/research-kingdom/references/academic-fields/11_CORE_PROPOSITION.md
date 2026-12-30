@@ -8,7 +8,7 @@ State the strongest evidence-supported idea the work as a whole gives the reader
 
 ## How to write it
 
-Use the [core proposition structure](../core-proposition-record.md#seven-sentence-core-proposition) to develop one continuous argument. Show what motivates the claim, which evidence or reasoning establishes it, and what the reader now understands about how the [system](../system-thinking.md) behind the case runs. A recommendation can follow from this understanding and never takes its place. Explain what makes the result hold in the contribution's terms, such as a mechanism, a proof step, a design property linked to validation, or evidence that distinguishes interpretations. For several studies, show what their results together establish. Follow the [versioned proposition workflow](../core-proposition-record.md) to propose, confirm and reuse the exact active text.
+Use the [core proposition structure](../core-proposition-record.md#seven-sentence-core-proposition) to develop one continuous argument. Show what motivates the claim, which evidence or reasoning establishes it, and what the reader now understands about how the [system](../system-thinking.md) behind the case runs. The earlier moves have to prove this understanding. A recommendation can follow from it and never takes its place. Explain what makes the result hold in the contribution's terms, such as a mechanism, a proof step, a design property linked to validation, or evidence that distinguishes interpretations. For several studies, show what their results together establish. Follow the [versioned proposition workflow](../core-proposition-record.md) to propose, confirm and reuse the exact active text.
 
 ## Review questions
 
