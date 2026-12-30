@@ -114,7 +114,7 @@ class AgentRecords(unittest.TestCase):
             self.assertEqual(
                 rules.read_text(encoding="utf8")
                 .replace("](skills/research-kingdom/references/", "](")
-                .replace("](skills/research-kingdom/SKILL.md", "](../SKILL.md"),
+                .replace("[order of work](skills/research-kingdom/SKILL.md#order-of-work)", "order of work"),
                 bundled_text,
             )
             for target in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", bundled_text):

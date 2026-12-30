@@ -16,7 +16,7 @@ class GuideTests(unittest.TestCase):
         # Keep the common entry small enough to use without loading specialist manuals.
         root = guide.ROOT
         # Count Windows line endings, so that every checkout gives the same answer.
-        entry = (root/"SKILL.md").read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        entry = guide.entry(root).read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
         self.assertLess(len(entry), 8000)
         tasks = guide.routes()
         self.assertEqual(set(tasks), {"argument", "claim", "reply", "revision", "writing", "assessment", "readiness",
@@ -36,6 +36,14 @@ class GuideTests(unittest.TestCase):
             for ref in re.findall(r"\]\(([^)#]+)", path.read_text(encoding="utf8")):
                 if "://" not in ref:
                     self.assertTrue((path.parent/ref).exists(), f"{name}: {ref}")
+
+    def test_a_carried_copy_names_its_entry_page_differently(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/"ENTRY.md").write_text("- `claim` Trace [premises](references/claim-support.md).\n", encoding="utf8")
+            self.assertEqual(list(guide.routes(root)), ["claim"])
+            (root/"SKILL.md").write_text("- `reply` Read [the page](references/reviewer-responses.md).\n", encoding="utf8")
+            self.assertEqual(list(guide.routes(root)), ["reply"])
 
     def test_redirected_legacy_console(self):
         result = subprocess.run([sys.executable, "-B", str(guide.ROOT/"scripts/guide.py"), "route", "reply"],

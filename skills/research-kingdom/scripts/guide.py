@@ -10,8 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 LIMIT = 5400  # UTF-8 bytes, including line endings, for the selected text
 
 
+def entry(root=ROOT):
+    """Return the entry page. A Skill that carries this folder names it ENTRY.md, because a Skill may hold only one SKILL.md."""
+    page = root / "SKILL.md"
+    return page if page.is_file() else root / "ENTRY.md"
+
+
 def routes(root=ROOT):
-    source = (root / "SKILL.md").read_text(encoding="utf-8-sig")
+    source = entry(root).read_text(encoding="utf-8-sig")
     rows = {}
     for match in re.finditer(r"^- `([a-z-]+)` (.+)$", source, re.M):
         name, task = match.groups()
