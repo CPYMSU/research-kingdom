@@ -27,12 +27,21 @@ class ClaudeAgentTests(unittest.TestCase):
                 head = text.split("---\n")[1]
                 self.assertIn(description.rstrip("."), head)
                 self.assertIn("omitClaudeMd: true", head)
-                self.assertEqual("Write" in head.split("tools:")[1].splitlines()[0], name in claude_agents.WRITE)
+                tools = head.split("tools:")[1].splitlines()[0]
+                self.assertEqual("Write" in tools, name in claude_agents.WRITE)
+                self.assertEqual("Web" in tools, name not in claude_agents.TEXT_ONLY)
                 if sys.version_info >= (3, 11):
                     import tomllib
                     role = tomllib.loads(path.read_text(encoding="utf-8-sig"))
                     self.assertEqual((role["name"], role["description"], role["developer_instructions"].strip()),
                                      (name, description, instructions))
+
+    def test_another_skill_can_reuse_a_role(self):
+        path = claude_agents.SKILL / "agents" / "research_reader.toml"
+        text = claude_agents.agent(path, name="independent-reader", skill="econ-paper-review", start="Start. {duty}\n", more="More.\n")
+        self.assertIn("name: independent-reader\n", text)
+        self.assertIn("Assigned by the econ-paper-review Skill.", text)
+        self.assertTrue(text.endswith(claude_agents.fields(path.read_text(encoding="utf-8-sig"))[2] + "\nMore.\n"))
 
     def test_write_and_check(self):
         program = [sys.executable, "-X", "utf8", str(claude_agents.SKILL / "scripts" / "claude_agents.py")]

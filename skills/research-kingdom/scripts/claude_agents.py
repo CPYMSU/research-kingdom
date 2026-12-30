@@ -16,10 +16,14 @@ CALCULATE = {"research_council", "research_quality_lead", "research_methods", "r
              "research_quality_findings", "research_creative_model", "research_creative_data"}
 # These roles write into a new file once the author has authorized a revision.
 WRITE = {"research_writer", "research_language"}
+# This role answers from the manuscript alone, so it cannot look anything up.
+TEXT_ONLY = {"research_reader"}
+TOOLS = {"text": "Read, Grep, Glob", "read": READ, "calculate": READ + ", Bash", "write": READ + ", Bash, Write, Edit"}
 START = ("Paths that begin with references/, assets/ or scripts/ belong to the Research Kingdom Skill. The assignment names its folder. "
          "Otherwise it is ${{CLAUDE_PLUGIN_ROOT}}/skills/research-kingdom, skills/research-kingdom in the repository, "
          "or research-kingdom under .claude/skills or ~/.claude/skills. {duty}\n\n")
-DUTIES = {"read": "You read and report. Return your report as your reply.",
+DUTIES = {"text": "You read the manuscript and report. Return your report as your reply.",
+          "read": "You read and report. Return your report as your reply.",
           "calculate": "You read, calculate and report. Work on copies in a new temporary folder, leave every source as it is and return your report as your reply.",
           "write": "Read and report by default. Write only into a new file, and only when the assignment says that the author has authorized it."}
 
@@ -32,18 +36,19 @@ def fields(text):
     return json.loads(found[1]), json.loads(found[2]), found[3].strip()
 
 
+def agent(path, name=None, skill="research-kingdom", start=START, more=""):
+    """Return one agent file. A Skill that carries a copy of this one can name the role anew and add its own part."""
+    role, description, instructions = fields(path.read_text(encoding="utf-8-sig"))
+    kind = "write" if role in WRITE else "calculate" if role in CALCULATE else "text" if role in TEXT_ONLY else "read"
+    return (f"---\nname: {name or role}\ndescription: {description.rstrip('.')}. Assigned by the {skill} Skill.\n"
+            f"tools: {TOOLS[kind]}\nmodel: inherit\nomitClaudeMd: true\n---\n\n"
+            + start.format(duty=DUTIES[kind]) + instructions + "\n" + more)
+
+
 def roles():
     """Return the text of each agent file under the name of its role."""
-    files = {}
-    for path in sorted((SKILL / "agents").glob("*.toml")):
-        name, description, instructions = fields(path.read_text(encoding="utf-8-sig"))
-        kind = "write" if name in WRITE else "calculate" if name in CALCULATE else "read"
-        tools = READ + {"read": "", "calculate": ", Bash", "write": ", Bash, Write, Edit"}[kind]
-        files[f"{name}.md"] = (
-            f"---\nname: {name}\ndescription: {description.rstrip('.')}. Assigned by the research-kingdom Skill.\n"
-            f"tools: {tools}\nmodel: inherit\nomitClaudeMd: true\n---\n\n"
-            + START.format(duty=DUTIES[kind]) + instructions + "\n")
-    if not files or (CALCULATE | WRITE) - {name.removesuffix(".md") for name in files}:
+    files = {f"{path.stem}.md": agent(path) for path in sorted((SKILL / "agents").glob("*.toml"))}
+    if not files or (CALCULATE | WRITE | TEXT_ONLY) - {name.removesuffix(".md") for name in files}:
         raise ValueError("The roles in agents/ and the lists in this program do not match.")
     return files
 
