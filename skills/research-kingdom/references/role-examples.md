@@ -8,7 +8,7 @@ The examples use fictional facts. Where a task refers to the paired bench experi
 
 **Assignment.** You have retained a manuscript-only first reading of the paired bench study. Integrate the specialist findings and the prior comparison for a claim about performance in service.
 
-**Example result.** Table 1 supports a comparison on this apparatus. The calibration record and in-service observations needed for the performance claim are missing. Record the required evidence IDs, list the primary comparisons with their fit, and use HOLD with a scoped provisional judgment if the warranted bench result can be judged. Preserve the original reading in the report.
+**Example result.** Table 1 supports a comparison on this apparatus. The calibration record and in-service observations needed for the performance claim are missing. Record the required evidence IDs, list the primary comparisons with their fit, and use HOLD with a scoped provisional judgment if the warranted bench result can be judged. Its widest claim is about one apparatus, and nothing remains for a stranger to learn when the apparatus is taken out. The verdict is `PHENOMENON`, however careful the four comparisons are. Preserve the original reading in the report.
 
 ## research_question
 
@@ -68,17 +68,17 @@ The examples use fictional facts. Where a task refers to the paired bench experi
 
 **Assignment.** Revisit the locked bench manuscript after retaining the source-only first reading and receiving the independent specialist findings.
 
-**Example result.** Reconcile the repeated direction of the measured contrast with the missing calibration and absence of field testing. Record how the same-rig comparison can guide a follow-on trial. Identify a reader who can use that distinction, retain the located evidence, and produce the integrated interpretation within the assigned advisory or authorized writing scope.
+**Example result.** Reconcile the repeated direction of the measured contrast with the missing calibration and absence of field testing. Record how the same-rig comparison can guide a follow-on trial. Identify a reader who can use that distinction, retain the located evidence, and produce the integrated interpretation within the assigned advisory or authorized writing scope. The study says how much water one gate saved and nothing about what the saved water, the next cell or the sewer do in return. Name this as the first missing link and mark the question as a proposal.
 
 ## research_creative_core
 
-**Assignment.** Independently explain why repair access can differ between workshops with equally long contractor lists. After recording the mechanism and deeper implication, study the finished proposition below.
+**Assignment.** Independently explain what a longer list of repair contractors protects a workshop against. After recording the mechanism and deeper implication, study the finished proposition below.
 
 **Finished seven-sentence proposition.**
 
-A manufacturer gains a dependable outside option only when a substitute can deliver under the conditions that interrupt its current supply. Two workshops may each list three repair contractors, yet a breakdown can leave one waiting much longer when all its contractors draw on the same pool of certified technicians. We use a stylized scheduling model to compare workshops with equally long contractor lists and identical failure risks, allowing their contractors to reserve either shared or separate technicians. In a modeled rush where the usual crew is occupied, three contracts backed by that crew yield the same earliest repair time as one contract with it, whereas access to a separate available crew can bring the repair forward. Workshop managers compare the earliest times at which contractors can actually repair their equipment, and contractors that depend on the occupied crew must all wait for the job already underway to finish. Where switching costs are small and the alternative crew can service the equipment, securing independent staffing from an existing contractor can improve continuity while the supplier list stays the same. A procurement manager can therefore assess continuity by checking which services would remain deliverable when the usual crew is occupied and direct the budget toward capacity that would actually shorten a stoppage.
+The safety that one buyer gains from a second supplier can vanish when every buyer seeks it, because contracts decide who is served first and only capacity decides how many are served. Two workshops may each list three repair contractors, yet after a breakdown one of them waits much longer because all its contractors send the same crew of certified technicians. We use a stylized scheduling model to ask what a longer list protects against, first when a single workshop reserves a separate crew and then when the whole district does so while the number of crews stays the same. In a modeled rush that needs every crew, three contracts with the busy crew bring the same waiting time as one, a separate crew brings the first workshop forward and sets others back, and once every workshop holds such a contract the average wait is as long as at the beginning. Every manager compares the contractors on the list and sensibly chooses the one who can come first, but this choice also takes a place in everybody else's queue, so that many sensible choices together use up the reserve on which each of them relied. The gain therefore lasts where the new contracts pay for additional crews, and it disappears where they only divide the existing ones, although every list now looks safer than before. Safety in such a network belongs to the spare capacity that its members share, and whoever adds up their precautions one by one can believe the network safest at the very moment when nothing is left in reserve.
 
-The fifth sentence identifies the shared constraint on actual delivery. The sixth derives what managers can change under feasible substitution. The seventh uses that inference to change procurement. See the [full bilingual example and notes](core-proposition-writing-example.md).
+The fifth sentence shows what a sensible choice does to everybody else. The sixth names the condition that turns the result round. The seventh takes the workshops out and says how a network makes and loses its safety. A version that ends with advice to a procurement manager stops at its phenomenon. See the [full bilingual example and notes](core-proposition-writing-example.md).
 
 ## research_creative_abstract
 
@@ -114,7 +114,7 @@ The fifth sentence identifies the shared constraint on actual delivery. The sixt
 
 **Assignment.** Close the argument established by the paired bench comparison.
 
-**Example result.** Give the reader a concrete understanding of which routing rule performed better on the apparatus. Explain how that result motivates measurement on independent cells and under a defined set of field conditions. Keep prospective design separate from the study's observed findings.
+**Example result.** Give the reader a concrete understanding of which routing rule performed better on the apparatus. Explain how that result motivates measurement on independent cells and under a defined set of field conditions. Keep prospective design separate from the study's observed findings. Tell the Chair that the evidence ends at the apparatus, and leave out any sentence about drainage networks that it has not earned.
 
 ## research_author_liaison
 
@@ -132,7 +132,7 @@ The fifth sentence identifies the shared constraint on actual delivery. The sixt
 
 **Assignment.** Review a chapter that claims the paired bench study establishes reliable field performance.
 
-**Example result.** Preserve the original independent reading, then integrate the index, repeated directional bench finding, prior routing rule and scope distinction. Name the in-service evidence necessary for the chapter's claim and return the justified qualitative disposition. Apply the scoped judgment protocol only when scoring is requested.
+**Example result.** Preserve the original independent reading, then integrate the index, repeated directional bench finding, prior routing rule and scope distinction. Name the in-service evidence necessary for the chapter's claim and return the justified qualitative disposition. Say that the rule was known, that the chapter ends at one apparatus, and what a chapter about the behaviour of the whole drainage network would have to show. Apply the scoped judgment protocol only when scoring is requested.
 
 ## research_quality_index
 
