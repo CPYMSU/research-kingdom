@@ -10,7 +10,7 @@
 
 ## Exact proposition
 
-[Write one continuous argument from the central idea and motivating contrast through the question and approach, decisive finding and support, explanatory reasoning, further inference, and what the reader can now judge. Use the discipline's reasoning and evidence. Record the exact wording proposed for approval or confirmed.]
+[Write one continuous argument from the central idea and motivating contrast through the question and approach, decisive finding and support, explanatory reasoning, further inference, and what people now understand about how such a system runs. Use the discipline's reasoning and evidence. Record the exact wording proposed for approval or confirmed.]
 
 ## Evidence and scope
 
@@ -18,7 +18,7 @@
 
 ## Sentence review
 
-[For each sentence, identify the idea it contributes, the sufficiency of its explanation, the evidence or reasoning it depends on, and the advance it makes in the argument. Check how the evidence and the mechanism yield the deeper inference and how the close develops the opening idea.]
+[For each sentence, identify the idea it contributes, the sufficiency of its explanation, the evidence or reasoning it depends on, and the advance it makes in the argument. Check how the evidence and the mechanism yield the deeper inference and how the close develops the opening idea. Take the object out of the last sentence and say what it still teaches.]
 
 ## Revision basis
 
