@@ -18,7 +18,7 @@ In a model or a proof, a premise is what an observation is elsewhere. Changing i
 | Statement | It is a yes when | It is a no when |
 | --- | --- | --- |
 | Claim 2 | Direction, size and scope agree in the abstract, the results and the conclusion. Different words are fine. | One place claims more than another, or a number changes. |
-| Claim 3 | The central claim, as the abstract and the conclusion state it, covers only what was studied. | It speaks for all regions after studying one, or of an effect after comparing groups that differ in other ways. If the two differ, judge the stronger one. A careless sentence elsewhere does not count. |
+| Claim 3 | The central claim, as the abstract and the conclusion state it, covers only what was studied. A sentence about how [such systems](system-thinking.md) run belongs to it. It is covered when every link of the mechanism was shown in the case and the work names the condition under which it carries over. | It speaks for all regions after studying one, or of an effect after comparing groups that differ in other ways. It draws a lesson from a link that nobody has shown. If the abstract and the conclusion differ, judge the stronger one. A careless sentence elsewhere does not count. |
 | Claim 4 | The work says in words which result would show that its own claim is wrong, and it reports what it found there. | You infer this from a test, the result concerns a rival explanation, or the work lists limitations. |
 | Measure 2 | Take the noun of the central claim. This thing or a part of it was counted, read or defined. | Something was recorded that is only expected to move with it, or an index of other things stands for it. |
 | Measure 3 | The work reports a second reading, a case with a known answer or a complete count. | It says that the source is official or widely used. |
@@ -28,7 +28,7 @@ In a model or a proof, a premise is what an observation is elsewhere. Changing i
 | Contrast 4 | Something outside the control of those who were studied decides the comparison, or the proof is complete. | The comparison needs control variables, matching or an instrument that has to be defended. |
 | Recalculation 4 | The inputs can be obtained and every step and setting is described. Code is not required. | The data are confidential or available on request, or you would have to ask the authors before you could start. |
 | Endurance 2 | The work leaves out its largest case, its most influential unit or its strongest premise and reports what remains. | It reports other checks. |
-| Endurance 3 | Name the two checks that a sceptic would ask for first. The work reports both, and the central claim needs no change. | One of them is missing, or the claim would have to be weakened. |
+| Endurance 3 | Name the two checks that a sceptic would ask for first. Take them from the proof that the [benchmark of the field](benchmark.md) demands. The work reports both, and the central claim needs no change. | One of them is missing, or the claim would have to be weakened. |
 | Endurance 4 | A second sample, place, period or kind of case, on which the main result does not rest, shows the same. | It is a part of the same material. |
 
 ### When an error is central
@@ -60,13 +60,35 @@ A weak design, a missing check or a rival explanation costs the statements on co
 | Explanation 1 | Count the reasons that the work gives for its main finding. There is one, or it prefers one. The word "may" does no harm. | It gives several and prefers none, the reason concerns a side result, or it only repeats what was done. |
 | Explanation 2 | The reason leads to a prediction about something other than the finding, and the work reports whether it came true. In a pure theory a proved consequence counts. | The prediction repeats the finding in other words, or it was left to later data. |
 | Explanation 3 | The work shows a case in which the finding is absent or reversed, and the reason accounts for it. | It names a condition without showing a case. |
-| Economy 1 | You can point to one row, one figure or one paragraph that gives the main answer. | The answer has to be collected from several places. |
-| Economy 2 | Name the part that costs a reader the most effort and strike it out. A sentence of the main answer then loses its evidence. | A simpler table, figure or argument in the work still carries every sentence of the main answer. |
-| Economy 3 | The work says in words why this case or premise can settle the question. | It was the usual choice, the data were available, or the region is important. |
-| Economy 4 | You can write the question, the comparison, the result and the reason from memory in four sentences, and nothing decisive is missing. | Without a technical condition, a definition or a second table the argument no longer holds. |
+| System 1 | The work names at least two parts that act on each other, and it says what one of them can or cannot do. | It lists factors that act side by side on one outcome. |
+| System 2 | Point to a result for the whole, such as a total, a pattern, a limit or a failure. It comes from several parts acting together, and somebody who looked at one part would miss it or get it wrong. The work shows this by evidence or derivation. A decisive test between two accounts of how the whole works counts. | The result is an average over units that do not affect each other, a ranking of influences, a forecast or a diagram. |
+| System 3 | The work shows what the parts do or can do once the whole has come about. They answer it, adapt to it, are bound by its limit or tip over. In an equilibrium or a proof it shows why no part can move away or do better. | The answer is assumed, left to later work or found only in the next part of a chain. |
+| System 4 | Take the four steps [below](#when-a-work-ends-at-the-system). The sentence still teaches a stranger, and statement 2 or 3 is a yes. | The widest claims describe, predict, select, design, treat or regulate the object, ask for further study or say that the same may hold elsewhere. |
 | Consequence 1 | The work names the judgment that should change. | It gives general advice or confirms earlier studies. |
 | Consequence 3 | The work cites or quotes somebody who held the earlier judgment. | It says that this is widely believed. |
 | Consequence 4 | The same reason explains a case outside the work that you can name. | The result may also hold for other regions. |
+
+### When a work ends at the system
+
+The fourth statement on the system decides whether a work is filtered out, so take four steps and write each result down.
+
+1. **Copy the widest claim** of the abstract or the conclusion word for word. Take the sentence that says most about how things work. Leave out plans for later work.
+2. **Take the object out.** Put "a part", "a whole", "people" or "such a system" in place of the thing, the place, the product, the method and the data.
+3. **Read it as a stranger.** The answer is yes when the sentence still says how parts and whole act on each other, so that the stranger could look for the same in a system of their own. It is a no when only "something predicts, raises or improves something" is left.
+4. **Point to the passage that shows this mechanism.** If there is none, the sentence is a slogan and the answer is a no.
+
+| It ends at the system | It ends at its object |
+| --- | --- |
+| "Each driver who takes the short cut lengthens the way of all the others, so a new road can slow a town down." The work shows both steps. | "The new road slowed the town down. Planners should count the traffic before they build." |
+| "What a market pays for is what sellers will show and buyers will believe. Where proof is cheap to fake, honest sellers leave first." The work shows who left. | "The label raised sales by 8 percent, and more so for large firms." |
+| "A local rule on neighbours fixes the shape of the whole. No single step can escape it." The proof shows why. | "The algorithm is 12 percent faster on three data sets." |
+| "Repairs after each failure let the network run closer to its limit, so the failures return." The work shows the higher load after the repairs. | "The model finds the weakest line in the network and tells the operator which one to strengthen." |
+
+Three rules settle most doubts.
+
+- **The sentence has to stand in the work.** A wider meaning that occurs only to you is a proposal to the author.
+- **Coupling is no ending.** A study can show in its results that the parts act on each other and still end with a table of settings. Then the first three statements may be a yes and the fourth is a no.
+- **A small object is no reason for a no.** Used cars, a lift or one word can carry the sentence.
 
 ## Research Advancement
 
@@ -78,7 +100,7 @@ A weak design, a missing check or a rival explanation costs the statements on co
 | Increment 4 | The work states a rule that its field uses and shows the first case in which the rule fails. Or it answers for one case a question that nobody could answer before. | Such cases were known, or the result adds to what the field holds. |
 | Support 2 | Beyond its main analysis the work reports a check that could have gone against the new part. The strictest of these checks leaves the new part standing. | There is only the main analysis with its usual controls, the check removes most of the finding, or it concerns something else. |
 | Support 3 | The second sample, setting or line of evidence shares no observations with the first. In a proof it is a second way to the result. | The same units, prices or weeks appear with another measure, or the second sample contains the first. |
-| Support 4 | The work leaves no question open on which the new part depends. | It names such a question itself, or a reader finds one. |
+| Support 4 | The work leaves no question open on which the new part depends. | It names such a question itself, or a reader finds one. It recommends an action and does not show how the others would answer it. |
 | Reach 3 | The work shows a case in which the new part stops or turns round, and it gives the reason. | It asserts a limit without a case, names a limit of its method, or reports a difference without a reason. |
 | Reach 4 | The work changes the condition, or compares cases that differ in it, and the result follows. In a model the changed premise is the test. | The reason is plausible and nothing more. |
 | Use 1 | The work names a profession, an office or a group that has to decide something. | It speaks of policy makers or researchers in general. |
@@ -103,14 +125,28 @@ Two readers of a formal assessment decide alone. `python scripts/institute_score
 
 Human referees of the same manuscript often disagree. A review of 48 studies found an average agreement of [only 0.34](https://pmc.ncbi.nlm.nih.gov/articles/PMC3001856), measured by the intraclass correlation. It would be 1 if all referees of a manuscript gave the same mark. Questions with a yes or a no help AI readers. A checklist of such questions [raised the agreement among twelve AI models by 0.45](https://arxiv.org/abs/2403.18771) on average.
 
-In our last test Claude Opus 5.6 and Claude Sonnet 5.6 each read eight works that had not been used before. Five were articles drawn at random from one journal, and three were works of great influence. The rules were frozen, and each model worked alone.
+In our tests Claude Opus 5.6 and Claude Sonnet 5.6 each worked alone under frozen rules.
 
-| Institute | Same answer | Mean gap between the two scores | Largest gap | Intraclass correlation |
-| --- | --- | --- | --- | --- |
-| Scientific Assessment | 92 percent of the statements | 8 points | 14 points | 0.76 |
-| Scholarly Taste | 94 percent | 4 points | 10 points | 0.98 |
-| Research Advancement | 92 percent | 8 points | 22 points | 0.87 |
+| Institute | Works | Same answer | Mean gap between the two scores | Largest gap | Intraclass correlation |
+| --- | --- | --- | --- | --- | --- |
+| Scientific Assessment | 8 | 92 percent of the statements | 8 points | 14 points | 0.76 |
+| Scholarly Taste | 11 | 95 percent | 6 points | 22 points | 0.96 |
+| Research Advancement | 8 | 92 percent | 8 points | 22 points | 0.87 |
 
-The scores ran from 10 to 86. Opus gave 5 points more than Sonnet on average, so compare works only when the same readers scored them. In the round before, the two models had agreed on as many statements, but the science scores lay 15 points apart. They had decided differently whether an error was central, and this one answer halves a score. The three steps for [central errors](#when-an-error-is-central) come from that round.
+The line on taste belongs to the statements of `earned-score/2` with the row on the system. The two models gave the same verdict on the system for all eleven works. Seven of them show what the filter does.
 
-Eight works are few, and an AI from another maker has not been tested.
+| Work | Verdict of both | Taste |
+| --- | --- | --- |
+| A paper that we invented and filled with feedback, emergence and resilience | `PHENOMENON` | 8 and 14 |
+| *The price of anarchy in basketball*, on who should take the shot | `SYSTEM` | 70 and 64 |
+| Barabási and Albert, networks that grow, 1999 | `SYSTEM` | 84 and 74 |
+| Buldyrev and others, networks that depend on each other, 2010 | `SYSTEM` | 86 and 78 |
+| Nakamoto, Bitcoin, 2008 | `SYSTEM` | 86 and 86 |
+| Ioannidis, why most published findings are false, 2005 | `HALF` | 68 and 66 |
+| Vaswani and others, the Transformer, 2017 | `PHENOMENON` | 48 and 48 |
+
+The small subject passes, and the grand words do not help. The paper on the Transformer shows that its design works and does not say what this reveals about such systems. Both readers also expected it to leave 99 of 100 comparable works behind, so a report has to [say both](system-thinking.md#the-filter).
+
+The lines on science and advancement come from the test of `earned-score/1`, whose statements for these two institutes still apply. Five of the eight works were articles drawn at random from one journal, and three were works of great influence. Opus gave 5 points more than Sonnet on average, so compare works only when the same readers scored them. In the round before, the two models had agreed on as many statements, but the science scores lay 15 points apart. They had decided differently whether an error was central, and this one answer halves a score. The three steps for [central errors](#when-an-error-is-central) come from that round.
+
+These are few works, and an AI from another maker has not been tested.

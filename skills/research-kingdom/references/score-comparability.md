@@ -1,8 +1,10 @@
 # Score comparability by research design
 
-Report an overall score with its applicable comparison basis. A 0–100 score expresses the three leads' judgment of this work in its field, for its declared contribution and evidence requirements. Use numeric comparisons only for work with a materially equivalent basis and assessment coverage. The [institute scores](institute-scores.md) that current plans use count what was proved and spread over the whole range. Earlier scores were judged as a whole and lay close together. Never compare or average scores from the two, and never read a lower number on the new scale as a loss of quality.
+Report an overall score with its applicable comparison basis. A 0–100 score expresses the three leads' judgment of this work in its field, for its declared contribution and evidence requirements. Use numeric comparisons only for work with a materially equivalent basis and assessment coverage. The [institute scores](institute-scores.md) that current plans use count what was proved and spread over the whole range. Plans under `earned-score/2` also hold the [system standard](system-thinking.md) and lock the [benchmark](benchmark.md) of the field. Plans under `earned-score/1` counted without both, and still earlier scores were judged as a whole and lay close together. Never compare or average scores of different policies, and never read a lower number on the newer scale as a loss of quality.
 
 ## Lock what the work is trying to establish
+
+**Lock the bar first.** Name the [benchmark](benchmark.md) of the field in the plan, or have agents build one that is extremely high. Two scores can be compared only under the same benchmark.
 
 Record the field and substantive research question, the design or contribution type, and the level of the central claim. Identify the evidence indispensable to each material claim before judging the paper. Use the claims actually made in the submitted manuscript and any applicable confirmed core proposition. If the two differ, record the divergence and keep each claim's evidence requirement visible. Narrower work can receive a scoped assessment while a broader central claim remains unresolved.
 

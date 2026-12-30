@@ -1,0 +1,414 @@
+{
+ "protocol": "research-kingdom/benchmark/1",
+ "id": "structures-networks",
+ "field": "Structures and infrastructure networks",
+ "covers": [
+  "structural engineering",
+  "bridges and buildings",
+  "power networks",
+  "water networks",
+  "transport networks",
+  "data networks"
+ ],
+ "system": {
+  "parts": "Members, joints, materials with flaws, foundations, lines, pipes, roads, links and routers. Weight, wind, earthquakes, power, vehicles and data act on them. Designers, operators, drivers and senders belong to the system as well, because they react to its state.",
+  "whole": "The parts form paths that carry loads or flows. Stiffness, capacity, control and the choices of users decide how much each path takes. Strength, delay and the size of a failure belong to the whole arrangement and cannot be read off from one part.",
+  "return": "The whole acts back by shifting the load. When a member yields, a line trips or a road fills, the rest has to carry more, which can relieve the weak part or overload the next one. New capacity draws new demand, and a long time without failure tempts people to thinner margins.",
+  "open": "How to tell beforehand whether a local failure will stop or run through the whole, above all where the parts adapt."
+ },
+ "works": [
+  {
+   "id": "wohler-1870",
+   "work": "Wöhler, repeated loads on iron and steel, 1870",
+   "form": "experiment",
+   "link": "https://onlinebooks.library.upenn.edu/webbin/book/lookupid?key=ha011617584",
+   "before": "A part is judged by the single load that breaks it. A railway axle that broke under a much smaller load was a puzzle.",
+   "saw": "Many repetitions of a stress break metal that would never break under it once, and the range between the highest and the lowest stress decides.",
+   "settled": "Machines of his own bent and turned samples up to millions of times under steady, rising and alternating loads.",
+   "followed": "Strength under repeated load became a quantity of its own that is tested and designed for.",
+   "system": "Strength does not belong to the part alone. The traffic of a railway writes a history of loads on every axle, and the number and the range of these loads decide how long it lives. How a history adds up to damage was worked out later by Palmgren and Miner.",
+   "shown_by": "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/wohler-august",
+   "attack": "Others had broken metal by repeated loads before him, and he gave no rule for adding up loads of different size.",
+   "answer": "The entry claims neither. The independent source calls his results universally valid and prints his law. Failure can come through constantly repeated vibrations of which none reaches the breaking limit, and the differences between the stresses are decisive."
+  },
+  {
+   "id": "griffith-1921",
+   "work": "Griffith, rupture and flow in solids, 1921",
+   "form": "theory",
+   "link": "https://archive.org/stream/philtrans01457975/01457975_djvu.txt",
+   "before": "A body breaks where the stress reaches a fixed value. By this rule a scratch weakens a shaft as much as a deep groove of the same shape, which tests contradicted.",
+   "saw": "A crack spreads when the elastic energy that its growth releases pays for the new surfaces.",
+   "settled": "Glass with cracks of known length broke in the order of the predicted stress, and fresh thin fibres were far stronger than thick ones. In a note he added that the calculated energy needed a correction and the comparison with the tests some reconsideration.",
+   "followed": "Irwin and others built fracture mechanics on it, and engineers assess whether a crack can be tolerated.",
+   "system": "The whole loaded body stores energy, and the flaw is the gate through which it escapes. A longer crack releases more, so beyond a critical length the body drives the crack without further load.",
+   "shown_by": "https://royalsociety.org/blog/2015/04/phenomena-of-rupture-and-flow-in-solids",
+   "attack": "By the author's own note the energy was calculated wrongly, so the agreement with the tests on glass proves less than it seems to.",
+   "answer": "The entry says so. The note also says that the order of magnitude and the main argument stand. The Royal Society traces fracture mechanics to this paper and names Irwin as the one who built on it."
+  },
+  {
+   "id": "cross-1930",
+   "work": "Cross, moments in continuous frames, 1930",
+   "form": "method",
+   "link": "https://doi.org/10.1061/TACEAT.0004333",
+   "before": "Continuous frames were understood in principle and led to more simultaneous equations than a designer could solve by hand.",
+   "saw": "Lock every joint, release one at a time, and let each imbalance spread to the neighbours until nothing is left to correct.",
+   "settled": "The corrections shrink quickly, so simple arithmetic reaches any precision that a design needs.",
+   "followed": "It was the usual way to design continuous frames until computers came. In 1936 Cross carried the idea to networks of pipes, for which it was the first really useful method (https://arxiv.org/abs/1904.08488).",
+   "system": "Each joint shares its imbalance among the members that meet there, and each member passes a part on. The state in which all these exchanges come to rest fixes what every member has to carry.",
+   "shown_by": "https://link.springer.com/article/10.1007/s00004-001-0020-y",
+   "attack": "Computers made the method obsolete, and Čališev had published successive corrections for frames in 1922.",
+   "answer": "The entry says that its time has passed. Čališev corrected the rotations of the joints, and Cross balanced the moments themselves. The independent source says that architects and engineers \"inevitably turned to\" his method when they had to find out what happened in such a frame."
+  },
+  {
+   "id": "koiter-1945",
+   "work": "Koiter, the stability of elastic equilibrium, 1945",
+   "form": "theory",
+   "link": "https://apps.dtic.mil/sti/pdfs/AD0704124.pdf",
+   "before": "Theory gave one buckling load for a perfect shell. Tests fell as low as a fifth of it, and nobody could say when to expect this.",
+   "saw": "What a structure does just after it buckles in its perfect form decides how badly small imperfections weaken the real one.",
+   "settled": "An expansion of the energy around the critical point tied the loss of load to the size of the imperfection. It explained why a supported flat plate carries on and a compressed cylinder collapses.",
+   "followed": "The thesis was written in Dutch and became widely known about fifteen years later. Since then imperfections have been a governing property of thin shells and no longer an excuse for bad tests.",
+   "system": "Many patches of a shell share the load through their curvature. A small dent changes the sharing, and the changed stresses deepen the dent until the whole shell gives way.",
+   "shown_by": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9922546/",
+   "attack": "Hardly anybody read the thesis for fifteen years, and von Kármán and Tsien had attacked the same gap between theory and tests around 1940.",
+   "answer": "The entry names the delay. The preface to a collection of the Royal Society from 2023 credits Koiter with the link between the behaviour after buckling and the weakness caused by imperfections, which is the step claimed here."
+  },
+  {
+   "id": "turner-1956",
+   "work": "Turner, Clough, Martin and Topp, the stiffness of complex structures, 1956",
+   "form": "method",
+   "link": "https://doi.org/10.2514/8.3664",
+   "before": "To calculate a plate, engineers replaced it by an assembly of bars, as McHenry and Hrennikoff had done. This did not work for the wing of an aircraft with an unusual shape. The mathematician Courant had divided an area into triangles in a paper of 1943.",
+   "saw": "A body of any shape can be cut into simple pieces that meet at points, and the stiffness of the whole is the sum of theirs.",
+   "settled": "A triangular piece that fits parts of any shape, worked out for the wings of aircraft.",
+   "followed": "It grew into the finite element method, which Clough named in 1960. For a large part of the engineers the method begins with this paper.",
+   "system": "Each piece answers only to the points that it shares with its neighbours. Balance at all these points together fixes how the whole moves, and the movement of the whole tells each piece what it has to carry.",
+   "shown_by": "https://link.springer.com/article/10.1007/s11831-022-09740-9",
+   "attack": "Courant had used triangles before them, McHenry and Hrennikoff had cut bodies into simple parts, and Argyris worked out a similar method at the same time.",
+   "answer": "The entry names the forerunners. The independent source names them as well and still calls the triangular piece a quantum leap, because it suits parts of any shape. It also says that for much of the engineering community the method begins with this paper."
+  },
+  {
+   "id": "davenport-1961",
+   "work": "Davenport, statistics of wind loads, 1961",
+   "form": "method",
+   "link": "https://www.aivc.org/resource/application-statistical-concepts-wind-loading-structures",
+   "before": "Wind was treated as a steady pressure taken from the strongest gust.",
+   "saw": "Wind is a random process, and the load is the answer of the structure to climate, terrain, turbulence and its own vibration.",
+   "settled": "Gusts described by their spectrum were passed through the response of a simple structure and gave the expected peak.",
+   "followed": "The chain of reasoning became the common framework of wind engineering. A later review calls it almost an axiom and also a straitjacket, because thunderstorms do not fit it.",
+   "system": "Climate, ground, shape and damping change the load one after the other. The structure acts back, because its own frequency and damping select the gusts that matter.",
+   "shown_by": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2020.00063/full",
+   "attack": "Liepmann had brought the same statistics into aeronautics in 1952, under almost the same title.",
+   "answer": "The statistics came from there. The step claimed here is the chain from the climate to the building. The review confirms that the paper put meteorology, aerodynamics and the vibration of structures into one framework."
+  },
+  {
+   "id": "baran-1964",
+   "work": "Baran, distributed communications, 1964",
+   "form": "design",
+   "link": "https://www.rand.org/pubs/research_memoranda/RM3420.html",
+   "before": "Networks were built around central switches, and reliability was sought in better equipment. The loss of a few centres could silence the whole.",
+   "saw": "A network of unreliable parts survives heavy damage when every station has a few extra links and messages find their own way.",
+   "settled": "He counted the stations that survive a simulated attack and stay connected. About three times the least possible number of links was enough for very heavy attacks.",
+   "followed": "With the independent work of Davies the idea of small message blocks in a mesh became packet switching.",
+   "system": "Connection is a property of the pattern and of no single station. The state of the damaged network acts back on every message by changing its route.",
+   "shown_by": "https://www.internethalloffame.org/inductee/paul-baran/",
+   "attack": "It is a design on paper with a simulation. No such network ran.",
+   "answer": "The entry claims a design and nothing more. The Internet Hall of Fame confirms the message blocks and says that Davies came to a similar conclusion at about the same time."
+  },
+  {
+   "id": "heyman-1966",
+   "work": "Heyman, the stone skeleton, 1966",
+   "form": "interpretation",
+   "link": "https://doi.org/10.1016/0020-7683(66)90018-7",
+   "before": "Masonry arches were checked with elastic calculations or with the rule that the thrust stays in the middle third. Cracks were read as signs of failure. Kooharian had tried the limit theorems on an arch in 1952.",
+   "saw": "A masonry structure stands if one line of thrust that balances the loads fits inside the stone, so its safety lies in its shape and hardly in its strength.",
+   "settled": "Three assumptions, no tension, no crushing and no sliding, bring masonry under the limit theorems of plasticity and explain why old cracked buildings still stand. Arches that slide or crush fall outside them.",
+   "followed": "Limit analysis became a main tool for the assessment of arch bridges and historic buildings.",
+   "system": "The stones form one structure through contact alone. Movements of the supports open cracks, the cracks move the path of the thrust, and the new path decides which joints open.",
+   "shown_by": "https://www.mdpi.com/2571-9408/7/5/107",
+   "attack": "Kooharian came first, and a review of 2024 calls the assumption that stones never slide \"overly restrictive at best, and misleading at worst\".",
+   "answer": "The entry names him and the limits. The same review says that Heyman \"expanded greatly\" on Kooharian and that his method \"has proven to be an enduring and robust method\"."
+  },
+  {
+   "id": "braess-1968",
+   "work": "Braess, a paradox of traffic planning, 1968",
+   "form": "proof",
+   "link": "https://link.springer.com/article/10.1007/BF01918335",
+   "before": "It seemed obvious that an additional road can only help.",
+   "saw": "When everybody chooses the best route for themselves, an additional road can make the journey longer for everybody.",
+   "settled": "A small network that can be checked by hand.",
+   "followed": "The effect was looked for far beyond traffic. A laboratory experiment of 2022 showed it in a power grid and offered a way to predict harmful extensions.",
+   "system": "Single choices of route make the pattern of traffic, and the pattern sets the delay on every road. The delays act back on the choices until the network rests in a state that can be worse for all.",
+   "shown_by": "https://arxiv.org/abs/2209.13278",
+   "attack": "The network is invented, and Pigou had shown in 1920 that free choice of roads can waste time.",
+   "answer": "Pigou compared uses of roads that exist. Braess showed that adding a road can harm everybody. The experiment in the power grid shows that the effect is more than an invented case."
+  },
+  {
+   "id": "cornell-1968",
+   "work": "Cornell, engineering seismic risk analysis, 1968",
+   "form": "method",
+   "link": "https://doi.org/10.1785/BSSA0580051583",
+   "before": "Design relied on zone maps, on the largest known earthquake or on judgement. Nobody could say how often a given shaking would be exceeded at a site.",
+   "saw": "The danger at a site is the sum over all possible earthquakes from all sources, each weighted by how often it occurs.",
+   "settled": "Geometry, activity, magnitudes and the decay of the shaking with distance were combined into one curve of shaking against return period. Esteva contributed the models of how earthquakes occur and how the ground moves.",
+   "followed": "Such analyses became the basis of design against earthquakes, from ordinary buildings under a code to nuclear power plants.",
+   "system": "Many faults with different activity make the hazard of one site together. The curve decides how strong buildings must be and with it what the next earthquake can destroy.",
+   "shown_by": "https://nap.nationalacademies.org/read/12734/chapter/9",
+   "attack": "Esteva's part was often passed over, and early studies neglected how much ground motion scatters, so their results were too low.",
+   "answer": "The entry names Esteva, and the memorial tribute says that Cornell himself insisted on it. The neglected scatter concerns how the method was used, and the list demands the range of every result for this reason."
+  },
+  {
+   "id": "jacobson-1988",
+   "work": "Jacobson with Karels, congestion avoidance and control, 1988",
+   "form": "design",
+   "link": "https://ee.lbl.gov/papers/congavoid.pdf",
+   "before": "A sender could send as much as the receiver accepted and send again when nothing came back. Collapses of the network had been described since the middle of the 1980s.",
+   "saw": "A connection in balance puts a new packet into the network only when an old one has left, and a lost packet is the signal to slow down.",
+   "settled": "In October 1986 the throughput between two sites 400 yards apart fell from 32 kilobits to 40 bits a second. Measurements and reports from testers then showed that the changed TCP program coped well with a crowded network.",
+   "followed": "The mechanisms became required in TCP. The Internet's own documents call them the original fix for the meltdown and add that the devices of the network must now help.",
+   "system": "Thousands of senders fill shared queues, and the queues answer with delay and loss. Each sender adjusts to the signal, so a stable network arises from local rules without a central controller.",
+   "shown_by": "https://datatracker.ietf.org/doc/html/rfc7567",
+   "attack": "Others had described the collapse before, and even today local collapses are \"by no means rare\".",
+   "answer": "The entry calls the work the original fix and not the last one, as the document of the Internet's engineers does. It asks for further help from the devices of the network and builds on these mechanisms."
+  },
+  {
+   "id": "leland-1994",
+   "work": "Leland, Taqqu, Willinger and Wilson, self-similar network traffic, 1994",
+   "form": "measurement",
+   "link": "https://doi.org/10.1109/90.282603",
+   "before": "Data traffic was modelled like telephone calls, so many sources were expected to smooth the total.",
+   "saw": "Data traffic is bursty on every time scale, and more sources can strengthen the bursts.",
+   "settled": "Hundreds of millions of packets recorded between 1989 and 1992. None of the usual models of traffic showed the pattern.",
+   "followed": "Research moved from models without memory to bursty models with long memory. Ten years later a review found that traffic in the core of the Internet can still agree with the older assumption.",
+   "system": "Many users with very uneven activity make one flow with long memory. Such a flow fills the shared queues for long periods, and every sender then meets the delay. The paper measures the flow, and later work followed it into the queues.",
+   "shown_by": "https://doi.org/10.1109/MIC.2004.46",
+   "attack": "The records come from the local networks of one company, and the core of the Internet can behave differently.",
+   "answer": "The entry reports both. The review of 2004 describes a shift in the thinking of the whole field, and this shift is the claim made here."
+  },
+  {
+   "id": "dallard-2001",
+   "work": "Dallard and others, the London Millennium Bridge, 2001",
+   "form": "field study",
+   "link": "https://doi.org/10.1061/(asce)1084-0702(2001)6:6(412)",
+   "before": "Crowds had set footbridges swaying sideways in Germany in 1972, in Japan in 1993 and in Paris in 1999. The cases stayed single reports, and the movement in London came unexpected.",
+   "saw": "Walkers on a moving deck feed energy into its sway, and beyond a certain size of the crowd the motion grows.",
+   "settled": "Films of the opening day, with sideways movements up to 70 mm, and tests with crowds of known size on the bridge.",
+   "followed": "The bridge received dampers, and designers of other slender footbridges check for the critical crowd. Later work argues that walking in step is a consequence and not the cause.",
+   "system": "Bridge and crowd form one system. The moving deck changes how people keep their balance, and their steps then drive the deck.",
+   "shown_by": "https://www.nature.com/articles/s41467-021-27568-y",
+   "attack": "The effect was not discovered in London, and the explanation by walking in step is now disputed.",
+   "answer": "The entry says both. New in London were the tests with crowds and the critical number. The study of 2021 supports this number, because on average each walker takes damping away from the bridge."
+  },
+  {
+   "id": "blackout-2004",
+   "work": "U.S.-Canada Power System Outage Task Force, the blackout of 14 August 2003, 2004",
+   "form": "field study",
+   "link": "https://www.energy.gov/sites/prod/files/oeprod/DocumentsandMedia/BlackoutFinal-Web.pdf",
+   "before": "Rules for a reliable grid were voluntary, and compliance was expected as a matter of good practice.",
+   "saw": "A few lines that touched trees became a blackout for up to 50 million people, because the operators did not see the state of their own system and nobody else could warn them in time.",
+   "settled": "The course of events was rebuilt step by step and compared with seven earlier blackouts. Trees in the lines and operators without a clear view had been there before. The task force named three features as new, a poor view from one region into the next, the failure of a control centre's own monitoring and the missing reserve for it.",
+   "followed": "Its most important recommendation was to make the rules binding. A law of 2005 followed, and since June 2007 the electricity industry of the United States has worked under binding standards with fines.",
+   "system": "When one line fails, its power moves at once to the others, which heat up, sag and fail in turn. Protection that saves each piece of equipment takes the whole apart, and the people who run it act on the picture that they have of it.",
+   "shown_by": "https://www.nerc.com/pa/Stand/Resources/Documents/Milestones_NERC_Reliability_Standards.pdf",
+   "attack": "It is an official inquiry into one event, and the law made the rules binding. Experts at Carnegie Mellon University add that even the features it called new had forerunners.",
+   "answer": "The entry claims the reconstruction of one event and what followed from it. The history of the standards, written by the body that issues them, leads from this blackout to the binding rules. The dispute about what was new leaves the course of events as it is (https://www.cmu.edu/ceic/assets/docs/publications/working-papers/ceic-04-01.pdf)."
+  },
+  {
+   "id": "duranton-turner-2011",
+   "work": "Duranton and Turner, the fundamental law of road congestion, 2011",
+   "form": "field study",
+   "link": "https://ideas.repec.org/a/aea/aecrev/v101y2011i6p2616-52.html",
+   "before": "Downs had proposed in 1962 that new highways fill up. Critics answered that roads are built where traffic grows anyway, and agencies went on to forecast lasting relief.",
+   "saw": "In cities, driving on interstate highways grows in proportion to the highways provided.",
+   "settled": "A comparison of metropolitan areas in the United States over time. The highway plan of 1947, the railway routes of 1898 and the paths of old expeditions separate cause from effect.",
+   "followed": "The result entered official practice in California, where a calculator of induced travel takes its value for interstate highways from this study.",
+   "system": "Road space lowers the cost of a trip, and residents, freight firms and newcomers drive more. Their traffic brings the congestion back, so the network shapes the demand that it was built to serve.",
+   "shown_by": "https://travelcalculator.ncst.ucdavis.edu/about.html",
+   "attack": "Downs had stated the law almost fifty years earlier, so the study only confirms it.",
+   "answer": "The entry names him. The step is the separation of cause and effect together with a number that planners can use, and an authority works with it."
+  }
+ ],
+ "proof": [
+  {
+   "demand": "The strength of large members under compression is proved with their real joints and lattice and not extrapolated from small ones. The assumed loads are checked against the structure as it is really built, and the calculation is repeated whenever the weight changes.",
+   "who": "The Royal Commission on the Quebec Bridge, and the expert Schneider for the joints and the lattice",
+   "link": "https://www.structuremag.org/article/quebec-bridge-the-first-failure-1907/",
+   "failed": "The Quebec Bridge collapsed during construction in 1907 because lower chords near the main pier were badly designed. The commission found a second grave error. The assumed dead load was too low and was never revised, and this alone would have condemned the bridge (https://www.structuremag.org/article/quebec-bridge-part-2/)."
+  },
+  {
+   "demand": "Every element on the path of the load, including each connection, is calculated, rated and inspected, and the calculation includes weight added later. Nobody assumes that a joint is stronger than the members that it joins.",
+   "who": "The National Transportation Safety Board of the United States",
+   "link": "https://www.ntsb.gov/investigations/Pages/HWY07MH024.aspx",
+   "failed": "The I-35W bridge in Minneapolis collapsed in 2007 because its gusset plates were too weak. Ratings of the load had left such plates out, because it was commonly presumed that they are stronger than the members they connect (https://www.fhwa.dot.gov/publications/research/randt/evaluations/17039/001.cfm)."
+  },
+  {
+   "demand": "A competent independent party calculates the critical parts anew and does not only read the results of the designer. When cracks appear that nobody expected, the work stops and the road below is closed until the design has been checked again.",
+   "who": "The National Transportation Safety Board of the United States",
+   "link": "https://www.ntsb.gov/investigations/Pages/HWY18MH009.aspx",
+   "failed": "A footbridge at Florida International University collapsed in 2018. The review had missed an error of calculation at one node, and work went on although the cracks were growing."
+  },
+  {
+   "demand": "A computer result is verified for the critical region with a finer model and with a separate calculation of the load at failure, whose formula has been tested for the same combination of forces. The details of the reinforcement are checked down to their anchorage.",
+   "who": "The engineers who investigated the loss of the Sleipner platform",
+   "link": "https://www-users.cse.umn.edu/~arnold/disasters/sleipner.html",
+   "failed": "The Sleipner A platform sank in 1991. The model had underestimated the shear stresses by 47 percent, and the design rules overestimated the strength of the wall. Rules of the same kind gave failure at a depth of 120 metres. The real failure came at about 65, and the analysis that gave 62 was made after the loss (https://www.canadianconsultingengineer.com/features/failure-of-an-offshore-platform/)."
+  },
+  {
+   "demand": "A flexible structure is tested with models in moving air before it is built. Today the tests cover the wind speeds and the damping that it can meet. Strength under a steady pressure proves nothing about stability.",
+   "who": "The Carmody Board on the Tacoma Narrows Bridge",
+   "link": "https://wsdot.wa.gov/tnbhistory/bridges-failure.htm",
+   "failed": "The Tacoma Narrows Bridge twisted itself apart in a moderate wind in 1940."
+  },
+  {
+   "demand": "When people react to the movement of a structure, its damping is measured and it is tested with real people up to the number that it will carry. The critical number and the distance to it are reported.",
+   "who": "The researchers on footbridges after the opening of the Millennium Bridge",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8664840/",
+   "failed": "The Millennium Bridge had to close two days after its opening in June 2000 (https://en.wikipedia.org/wiki/Millennium_Bridge,_London). Earlier cases in Germany, Japan and France were on record."
+  },
+  {
+   "demand": "A detail that has to survive an earthquake by yielding is proved by several tests at full size, with the depth of the beams, the steel, the welding and the workmanship of the real building. Every early failure is reported, and the detail is used only within the tested range.",
+   "who": "The building code authorities of the United States after the Northridge earthquake",
+   "link": "https://www.structuremag.org/article/welded-steel-moment-resisting-frames/",
+   "failed": "Tests of 1972 had confirmed the usual welded connection of steel frames. It fractured in many buildings in 1994, and an emergency change removed it from the code."
+  },
+  {
+   "demand": "A model of a network is compared with recorded disturbances again and again. At least one of them played no part in its tuning, and nobody sets limits with a model that has failed.",
+   "who": "The North American Electric Reliability Corporation, whose standard MOD-033 demands a comparison with the behaviour of the real system at least every 24 months. The disturbance kept apart is a demand of this list.",
+   "link": "https://www.nerc.com/pa/Stand/Reliability%20Standards/MOD-033-2.pdf",
+   "failed": "After the blackout in western North America on 10 August 1996 a simulation with the standard database did not agree with the recordings (https://doi.org/10.1109/59.780909)."
+  },
+  {
+   "demand": "The error of a method is measured by predictions made before the result is known, and the spread among them is reported as well. Agreement found afterwards can come from tuning.",
+   "who": "The Pacific Earthquake Engineering Research Center, with its contests of blind prediction",
+   "link": "https://peer.berkeley.edu/node/1349",
+   "failed": "Forty-one teams predicted the behaviour of one concrete column in 2010. The median prediction was off by 5 to 35 percent for the displacement and by 25 to 118 percent for the acceleration."
+  },
+  {
+   "demand": "The design names which element is taken away, under which load, and how much damage is allowed. Either the load finds another path, or this element is strong enough for the abnormal load, or strong ties hold the parts together.",
+   "who": "The National Institute of Standards and Technology, in its guide on progressive collapse",
+   "link": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir7396.pdf",
+   "failed": "In the Ronan Point tower in London a gas explosion in one kitchen brought down the corner of the building from the roof almost to the ground in 1968."
+  },
+  {
+   "demand": "Every control and every protection setting on which the whole system counts is shown to act in operation, across all plants and operators.",
+   "who": "Drawn from the final report of the expert panel of the European network of transmission operators, March 2026",
+   "link": "https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/",
+   "failed": "Spain and Portugal lost their power supply on 28 April 2025. Gaps in the control of voltage and reactive power were among several causes that acted together."
+  },
+  {
+   "demand": "A claim about how users react to a network separates cause from coincidence and is tested on places that were not used to find it.",
+   "who": "Duranton and Turner for cause and coincidence, and for the test elsewhere Hsu and Zhang in Japan and Garcia-López, Pasidis and Viladecans-Marsal in 545 European cities (https://ideas.repec.org/a/oup/jecgeo/v22y2022i5p931-960..html)",
+   "link": "https://ideas.repec.org/a/aea/aecrev/v101y2011i6p2616-52.html",
+   "failed": "Roads are built where traffic grows anyway. A plain comparison of roads and traffic therefore cannot say how much of it a new road causes."
+  },
+  {
+   "demand": "Every result carries the scatter of its data through the calculation to the final number, keeps natural variation apart from missing knowledge and states the range in which it holds.",
+   "who": "Bommer and Abrahamson, for the hazard of earthquakes",
+   "link": "https://doi.org/10.1785/0120060043",
+   "failed": "Studies of the 1970s and 1980s neglected how much ground motion scatters or reduced it artificially. This is the main reason why later studies gave appreciably higher loads for design."
+  }
+ ],
+ "ordinary": [
+  {
+   "work": "Liao, Okazaki, Ballarini, Schultz and Galambos, critical gusset plates in the I-35W bridge, 2011",
+   "link": "https://doi.org/10.1061/(ASCE)ST.1943-541X.0000269",
+   "missing": "Careful and useful work. It shows that large parts of the plates had yielded before the collapse and supports the official finding. It explains one collapse with known mechanics. The missing step says for bridges of this kind when a connection and not a member decides, and tests it on bridges that still stand."
+  },
+  {
+   "work": "Caetano, Cunha, Magalhães and Moutinho, vibration of the Pedro e Inês footbridge, 2010",
+   "link": "https://repositorio-aberto.up.pt/handle/10216/94190",
+   "missing": "Careful measurements confirm the formula from the Millennium Bridge on another bridge and serve the design of its dampers. The study applies an understanding of the system and does not change it."
+  },
+  {
+   "work": "Buisson and Ladier, measurements of the traffic of a whole city, 2009",
+   "link": "https://doi.org/10.3141/2124-12",
+   "missing": "It takes a relation between the density of vehicles in a whole network and their flow, which others had found in Yokohama, to a French city and shows that uneven measurements change its shape. The missing step explains how the choices of drivers and the state of the streets make such a relation or break it."
+  }
+ ],
+ "traps": [
+  {
+   "looks": "A very detailed simulation reproduces a famous collapse or blackout almost perfectly.",
+   "lacks": "The model was adjusted until it matched an outcome that was already known. It makes no prediction in advance and rules out no rival explanation. It earns credit once it predicts a separate test or event."
+  },
+  {
+   "looks": "An abstract network study covers power, water, traffic and data with one graph and announces a universal law of collapse.",
+   "lacks": "Its nodes and links obey neither the physics nor the operating rules of a real network. Nobody checked the law against recorded failures or with real flows and capacities."
+  },
+  {
+   "looks": "A bridge, a tower or a clever control breaks a record, wins prizes and is presented as a new principle.",
+   "lacks": "It has solved its own case. It does not show why it works or where it would fail, and nobody changed their practice because of it. The Tacoma Narrows Bridge was admired as well."
+  },
+  {
+   "looks": "A striking effect in one structure is presented as a discovery.",
+   "lacks": "Earlier cases are on record and the text does not mention them. The reader cannot see what is new, whether it is a test, a number or a mechanism."
+  }
+ ],
+ "left_out": [
+  {
+   "work": "Geroliminis and Daganzo, the traffic of a whole city, 2008",
+   "why": "A challenger brought it down. Godfrey had described such a relation in 1969, later data show that it depends on even congestion, and no source shows a change of practice so far."
+  },
+  {
+   "work": "Dobson, Carreras, Lynch and Newman, series of blackouts as a complex system, 2007",
+   "why": "It asks how margins drift towards failure over many years. No source shows a change of practice so far."
+  },
+  {
+   "work": "Cross, flow in networks of pipes, 1936",
+   "why": "It carries the idea of the entry on his frames to water, and that entry names it. Nobody has examined it as a work of its own yet."
+  },
+  {
+   "work": "Scanlan and Tomko, how the wind makes a bridge deck flutter, 1971",
+   "why": "Proposed by a challenger. Nobody has examined it for this list yet."
+  },
+  {
+   "work": "Joukowsky, water hammer, 1898",
+   "why": "Proposed by a challenger. Nobody has examined it for this list yet."
+  },
+  {
+   "work": "Erlang, waiting and loss in telephone exchanges, 1917",
+   "why": "Proposed by a challenger. Nobody has examined it for this list yet."
+  },
+  {
+   "work": "Terzaghi, the mechanics of soil, 1925",
+   "why": "Proposed by a challenger. Nobody has examined it for this list yet."
+  },
+  {
+   "work": "Biot and Housner, the response spectrum, from 1932",
+   "why": "Proposed by a challenger. Nobody has examined it for this list yet."
+  },
+  {
+   "work": "Gvozdev, and Drucker, Prager and Greenberg, the limit theorems of plasticity, 1936 and 1952",
+   "why": "Proposed by a challenger. Nobody has examined it for this list yet."
+  },
+  {
+   "work": "Schweppe and Wildes, estimating the state of a power system, 1970",
+   "why": "Proposed by a challenger. Nobody has examined it for this list yet."
+  }
+ ],
+ "built": {
+  "date": "2026-12-31",
+  "brief": "Field: Engineering of structures and infrastructure networks. Object: how structures and the networks for power, water, traffic and data carry loads and flows, and how they fail. Kind of work: mechanics, measurement, model or design.",
+  "builders": [
+   {
+    "role": "research_discipline",
+    "run": "efcd0285-f72b-46c1-b5d7-6bbe5c3d17a4",
+    "model": "claude-opus-5-6"
+   },
+   {
+    "role": "research_originality",
+    "run": "bdf74154-fa5a-4168-82ef-9522133f2801",
+    "model": "claude-sonnet-5-6"
+   }
+  ],
+  "challenger": {
+   "run": "f1489ee6-0c4c-492f-844c-9416bba4aefa",
+   "model": "claude-opus-5-6"
+  },
+  "later_challengers": [
+   {
+    "run": "005cf0e9-86e6-45a1-9116-bfdf72880186",
+    "model": "claude-opus-5-6"
+   }
+  ]
+ }
+}

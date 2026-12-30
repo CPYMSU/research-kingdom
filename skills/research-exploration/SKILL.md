@@ -4,7 +4,7 @@ description: Search data for new, explainable patterns before a research questio
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.1.0"
+  version: "1.2.0"
   companion: research-protocol
 ---
 
@@ -15,6 +15,7 @@ Find patterns that deserve a proper test. The result is a short ranked list. Eac
 - **The search uses up its data.** A pattern chosen because it stood out in a table cannot be confirmed by the same table. Reserve some data before you begin.
 - **Doubt the most striking result first.** A change in how the data were collected or chosen can look larger than anything people did.
 - **A survivor is still untested.** Many fail or become narrower in the next study. Say so in the report.
+- **A pattern is a window.** It may be tiny, and it has to open onto a [system](https://github.com/CPYMSU/research-kingdom/blob/main/skills/research-kingdom/references/system-thinking.md). A candidate that can only ever explain its own object is set aside, however certain it is.
 
 Fit the work to the request. If someone already has a pattern and asks whether it is real, begin with section 5 and note that no plan came before it. A quick look needs one line, a few cards and a ledger. To resume earlier work, read its rules, ledgers and list of deviations, then run `check`.
 
@@ -48,7 +49,7 @@ Lines do not need several agents. Work through them in turn by default. Start ag
 
 ## 3. Write the card before the number
 
-Complete a card in PLAN.md for each candidate: the pattern in one sentence, the everyday answer it contradicts, the mechanism, a prediction that the strongest rival does not make, the exact computation, a placebo, the main robustness check and the rule for keeping it. The rule names the smallest size that would matter.
+Complete a card in PLAN.md for each candidate: the pattern in one sentence, the everyday answer it contradicts, the mechanism, the system behind it, a prediction that the strongest rival does not make, the exact computation, a placebo, the main robustness check and the rule for keeping it. The rule names the smallest size that would matter.
 
 Until the plan is frozen, look only at columns, units, coverage and gaps. Run the decision rule on invented data with an effect, without one, with the opposite sign and with too few observations. Repair a rule that cannot return each verdict.
 
@@ -101,7 +102,7 @@ The verifier took no part in the search. They recompute the main numbers from th
 
 ## 8. Rank and report
 
-Rank by what would be different if the pattern holds, by novelty and by robustness. A small step towards settling an open dispute comes before a large topic without one. Between equals, prefer a claim that can be tested on many units and periods that nobody has read. Write each line's results from the [findings](assets/findings.md) and [verification](assets/verification.md) templates. Fill SUMMARY.md in the author's language: what was searched, how many patterns were tried, the short list, what the failures taught, defects in the data and one recommended next step. Label every statement as found by searching, seen in two sources, description only or mechanism untested.
+First ask of every survivor which parts act on each other, what they make together and how that acts back on them. Park a survivor without an answer. Rank the others by what would be different if the pattern holds, by novelty and by robustness. A small step towards settling an open dispute comes before a large topic without one. Between equals, prefer a claim that can be tested on many units and periods that nobody has read. Write each line's results from the [findings](assets/findings.md) and [verification](assets/verification.md) templates. Fill SUMMARY.md in the author's language: what was searched, how many patterns were tried, the short list, what the failures taught, defects in the data and one recommended next step. Label every statement as found by searching, seen in two sources, description only or mechanism untested.
 
 ```sh
 python scripts/explore.py check WORK

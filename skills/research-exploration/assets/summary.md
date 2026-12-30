@@ -18,6 +18,7 @@ TODO Repeat this block for each candidate in order of what would be different if
 - **Why it might happen.** TODO
 - **What was tried against it.** TODO
 - **What could still explain it.** TODO
+- **Which system it opens.** TODO Name the parts, the whole, the way back and the links that are still a guess.
 - **What it means for the future and the world.** TODO
 - **The test that could refute it.** TODO
 

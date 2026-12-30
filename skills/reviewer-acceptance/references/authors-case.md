@@ -34,7 +34,7 @@ Put the report aside. Write five lines from the paper and its files before you p
 - **Support.** The results that carry it, each with its table and row.
 - **Reach.** What it covers, and what the paper has never claimed.
 - **Breaking point.** The finding that would make it false.
-- **Value.** What a reader learns from it.
+- **Value.** What a reader learns from it about how such systems run. This is the wider sentence that reports most often ask to remove.
 
 Every later decision is held against these lines. The claim changes when the evidence reaches the breaking point, or when a verified fault shows that a sentence went beyond its support. A doubt, a stern tone, a low rating and a comment that comes back for the third time are not findings.
 
@@ -66,6 +66,7 @@ Write the strongest honest answer in this order. State the claim. Give the evide
 | The other explanation fails its own test | It predicts something the data can show | “If new records produced the rise, schools with new records and no breakfast would show one too. They do not (−0.4%, interval −2.1 to +1.3, Table 4).” |
 | The claim survives without the disputed part | The result holds when that part is left out | “Without the two districts in question the estimate is +11% instead of +12%.” |
 | The point is true and leaves the claim standing | It changes the size, the reach or nothing | “Some schools began to serve breakfast in the middle of the term. That lowers our estimate, so a full term would raise attendance by at least this much.” |
+| The wider sentence is supported | The comment asks the paper to speak only of its own object | “The data come from 41 districts. The sentence rests on the two steps in Tables 2 and 5: pupils who eat at school arrive earlier, and fuller classes bring back those who had stayed away.” |
 | The comment is right about one part | A verified fault | “Table 2 covers 41 districts and the text said 40. We corrected the count. The estimate was always computed on 41.” |
 
 Now change sides and try to break the answer. Drop any argument that rests on authority, on an explanation nobody tested or on what the reviewer may have wanted. An answer that sets a group with an effect against a group without one needs the difference between them, with its interval. Two estimates can look different and still overlap, and the next report will say so. If the answer breaks and the claim breaks with it, change the claim. The corrected claim is then the strongest position the authors have.

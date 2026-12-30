@@ -2,6 +2,10 @@
 
 [Stable work ID, locked manuscript and version, proposition status and approval when available, discipline, shared evidence and requested scope]
 
+**Where the work ends** [`SYSTEM`, `HALF` or `PHENOMENON`. Quote the widest claim of the work with its place and say what a stranger still learns from it when the object is taken out. For `HALF` and `PHENOMENON` name the first missing link, the sentence that the present results could already carry and the smallest new evidence that would close the circle, both marked as proposals. [System standard](../../references/system-thinking.md)]
+
+**The bar** [Name, version and status of the benchmark, its SHA-256, who built it and which of its works stand beside this one. A `DRAFT` or the general ruler alone makes every score provisional. [Benchmark](../../references/benchmark.md)]
+
 **What the work means for the future and the world** [One paragraph drawn from the three sealed answers. Name what people believe or do today, who will judge or do what differently, where else it should hold and what can be asked or built from now on. Say so when the work changes little. [Five questions](../../references/future-and-world.md)]
 
 **Where the scores apply** [Field and substantive question, research design, level of claim, indispensable evidence, actual verification depth and scoring protocol. Use numeric comparisons only for reviews with materially matching bases and coverage.]
@@ -9,9 +13,9 @@
 | Lead | Score and assessed scope | Decisive evidence, primary comparisons and original judgment |
 | --- | --- | --- |
 | Prof. Dr. Edmund Lu · Scientific Assessment | [Whole number 0–100, provisional, pending or NE] | [How sure a careful reader can be of the central claim, what the lead calculated again, actual verification depth and material scientific check] |
-| Prof. Dr. Alexander Gu · Economic Thought & Scholarly Taste | [Whole number 0–100, provisional, pending or NE] | [What an informed reader judges differently after reading, meaning recovered from the argument, deepest supported inference, reader consequence and T01–T06] |
+| Prof. Dr. Alexander Gu · Economic Thought & Scholarly Taste | [Whole number 0–100, provisional, pending or NE] | [What an informed reader understands better about how the world runs, how the parts make the whole and how the whole acts back, deepest supported inference, reader consequence and T01–T06] |
 | Prof. Dr. Benjamin Meng · Research Advancement | [Whole number 0–100, provisional, pending or NE] | [What is known or possible now that was not before, nearest prior result and knowledge added] |
-| **Three-Institute average** | [Equal-weight mean of three supported same-scope scores, with status, or unavailable] | [Reason for grade, provisional or diagnostic status, or withheld mean] |
+| **Three-Institute average** | [Equal-weight mean of three supported same-scope scores, with status, or unavailable] | [Reason for grade, provisional, diagnostic or filtered status, or withheld mean] |
 
 | Expected influence after ten years | Place among 100 comparable works | Step, from 0 to 5 | Sign and year, what lifts the work and what stands in its way |
 | --- | --- | --- | --- |

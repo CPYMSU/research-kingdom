@@ -9,7 +9,17 @@ If the aim asks *how* or *why*, the explanation belongs at the centre of the wor
 3. Work **backwards** from each conclusion. Locate the [support](claim-support.md) for each consequential link. Which step follows from a model, which was measured, and which is a proposed explanation or scenario? A result can support an outcome while leaving its cause open. Keep negative tests, timing, units and counterexamples where they alter the answer. Preserve parallel mechanisms, competing accounts and feedback over time. One question can have several answers.
 4. Hold the headline observation fixed and change a premise. What choice, prediction or decision would differ? Locate the comparison that distinguishes the accounts. If the evidence cannot choose between them, state what each implies under its own conditions. Never invent a reversal, motive, link or causal finding to finish a diagram.
 
-For a descriptive paper, explain what the comparison measures. For a proof, follow the decisive deduction. For interpretive work, explain how the sources discriminate between readings. Use the work's own form of reasoning. A descriptive aim or an identified effect can stand without a causal mechanism.
+For a descriptive paper, explain what the comparison measures. For a proof, follow the decisive deduction. For interpretive work, explain how the sources discriminate between readings. Use the work's own form of reasoning. A descriptive aim or an identified effect can be sound without a causal mechanism. Scientific Assessment then credits it for what it shows. It does not pass the [system standard](system-thinking.md).
+
+## Close the circle
+
+An explanation of the case is half of the way. Go on until you know how the [system](system-thinking.md) runs of which the case is a part.
+
+5. **From the parts to the whole.** What do the responses come to together? Would somebody who looked at one actor or one component have expected it?
+6. **From the whole back to the parts.** Which price, load, habit, rule or belief has changed by now, and what do the parts do next? A remedy starts such a round as well. Ask who answers it, and whether it still works when everybody uses it.
+7. **From the case to the world.** Take the object out of your conclusion. If a sentence about how parts and whole act on each other remains, and a passage carries it, the work ends at the system. If nothing remains, it ends at its phenomenon.
+
+The numbers and the object stay as particular as they are. Mark each step of the circle as observed, derived or inferred, and name the link that is still open.
 
 ## Carry the explanation through the paper
 
@@ -21,7 +31,7 @@ For a multi-part explanation, use a private [mind map](mind-map.md) as the commo
 | Task and hypothesis | Which missing link does this task address? What would differ under a rival account? |
 | Theory, data and results | Why should the response follow, and which link does the comparison actually test? |
 | Novelty and defence | What can the reader now explain that the previous account could not distinguish? |
-| Synthesis and conclusion | How do the separate answers resolve the opening problem? Under which conditions does the decision change? |
+| Synthesis and conclusion | How do the separate answers resolve the opening problem? Under which conditions does the decision change? What do we now understand about how such systems run? |
 
 Read the opening sentences and final inference of each part in sequence. If a chapter could disappear without changing the explanation, locate its missing contribution or its proper supporting role. Across a paper, formal summary and slides, match actor, comparator, direction, period, outcome and strength of evidence by meaning. A change from a **share** to a **count**, or from a conditional result to an observed effect, needs its own support. Report the first broken link, its location and the judgment it changes. Under a length limit drop a secondary point before cutting its subject, comparison or condition.
 
@@ -30,3 +40,5 @@ For the [full seven moves](core-proposition-record.md#seven-sentence-core-propos
 ## Fictional example
 
 More people passing through a station gate may reflect a shorter connection that attracts new travellers, or a transfer rule that makes existing travellers pass twice. The gate counts entries. A comparison of distinct travellers over the same period can distinguish those accounts. Capacity planning at the gate uses entries, while an estimate of the population served needs distinct travellers. The same observation informs two decisions differently.
+
+That explains the gate. The circle begins when the operator answers a high count with more trains, the shorter wait draws people from the neighbouring line, and that line loses trains because its own count has fallen. What the study then shows is how a measure that steers supply creates the demand that it was meant to follow.

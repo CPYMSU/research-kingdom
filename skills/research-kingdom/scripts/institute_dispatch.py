@@ -51,7 +51,7 @@ def first_card(joint, institute):
 
 def review_instruction(joint, institute):
     return (PROPOSITION_REVIEW_INSTRUCTION + (argument_review.SECOND if "argument_policy" in joint else "")
-            + (institute_scores.instruction(institute) if "score_policy" in joint else ""))
+            + (institute_scores.instruction(institute, joint["score_policy"]) if "score_policy" in joint else ""))
 
 
 def receipt(item, folder):
@@ -158,6 +158,7 @@ def prepare_handoff(joint, institute, plan_hash, first_path, specialists, folder
         "core_proposition_status": joint["core_proposition_status"],
         "core_proposition": joint["core_proposition"],
         "comparison_basis": joint["comparison_basis"],
+        **({"benchmark": joint["benchmark"]} if "benchmark" in joint else {}),
         "specialists": list(observed.values()),
         "review_instruction": review_instruction(joint, institute),
         "prepared_at": timestamp(),
@@ -179,6 +180,7 @@ def verify_handoff(joint, institute, plan_hash, handoff, folder):
         "core_proposition_status": joint["core_proposition_status"],
         "core_proposition": joint["core_proposition"],
         "comparison_basis": joint["comparison_basis"],
+        "benchmark": joint.get("benchmark"),
     }
     if any(handoff.get(key) != value for key, value in binding.items()):
         raise ValueError("The Turn 2 handoff must match the exact work, scope and evidence in the joint plan.")

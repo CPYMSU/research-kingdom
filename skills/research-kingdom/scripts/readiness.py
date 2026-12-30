@@ -19,6 +19,9 @@ DIMENSIONS = {
 }
 IMPACT = {"YES": "clear", "CAN": "minor", "MUST": "material", "NA": "unknown", "NE": "unknown"}
 FIELDS = {"grade", "impact", "where", "finding", "challenge", "action"}
+PLAN = {"version", "scope", "proposition", "agents", "files", "arguments", "visuals"}
+# See references/system-thinking.md. Plans locked before this standard have no "system" and are checked as before.
+VERDICTS = ("SYSTEM", "HALF", "PHENOMENON")
 
 
 def digest(raw):
@@ -43,11 +46,12 @@ def real(value):
                                                   "yes", "checked", "unknown", "待填", "通過"})
 
 
-def manifest(path):
+def manifest(path, new=False):
     raw = path.read_bytes()
     spec = parse(raw)
-    require(isinstance(spec, dict) and set(spec) ==
-            {"version","scope","proposition","agents","files","arguments","visuals"}, "Invalid plan fields")
+    require(isinstance(spec, dict) and set(spec) - {"system"} == PLAN, "Invalid plan fields")
+    require("system" in spec or not new,
+            "Quote the widest claim of the work under system, as references/readiness.md describes")
     require(real(spec["version"]) and real(spec["scope"]), "Missing version or scope")
     require(spec["proposition"] in ("candidate","approved","absent"), "Record proposition status")
     for key in ("agents", "visuals"):
@@ -67,12 +71,26 @@ def manifest(path):
         require(file not in paths, f"Duplicate input {key}")
         paths.add(file)
         require(digest(file.read_bytes()) == row["sha256"], f"Source changed: {key}")
+    if "system" in spec:
+        row = spec["system"]
+        require(isinstance(row, dict) and set(row) == {"claim", "where"} and real(row["claim"])
+                and isinstance(row["where"], str), "system needs the quoted claim and where it stands")
+        source, _, locator = row["where"].partition(" ")
+        require(source in spec["files"] and source not in spec["arguments"] and real(locator),
+                "system: name a locked source and specific location")
     return spec, digest(raw)
 
 
 def check_report(row, agent, spec, seal):
-    require(isinstance(row, dict) and set(row) == {"agent", "run", "lock", "visuals", "judgments"},
+    require(isinstance(row, dict) and set(row) == {"agent", "run", "lock", "visuals", "judgments"} | set(spec) & {"system"},
             "Invalid report keys")
+    if "system" in spec:
+        found = row["system"]
+        require(isinstance(found, dict) and set(found) == {"verdict", "without_object", "reason"}
+                and found["verdict"] in VERDICTS and real(found["reason"]),
+                "system needs a verdict, the claim without its object and a reason")
+        require(real(found["without_object"]) or found["verdict"] == "PHENOMENON" and found["without_object"] == "",
+                "system: say what remains when the object is taken out")
     require(row["agent"] == agent and row["lock"] == seal and real(row["run"]),
             "Wrong reviewer, run or lock")
     visuals = row["visuals"]
@@ -99,7 +117,7 @@ def check_report(row, agent, spec, seal):
 def assess(path, votes, expected):
     spec, seal = manifest(path)
     require(expected == seal, "Changed plan. Verify the original roster and the frozen inputs")
-    holds, gaps, matrix, receipts, graphs = [], [], {}, {}, {}
+    holds, gaps, matrix, receipts, graphs, system = [], [], {}, {}, {}, {}
     runs, replies = set(), set()
     for label, standard in spec["arguments"].items():
         require(standard in ("supported", "conditional"), f"Unsupported claim type {label}")
@@ -128,6 +146,10 @@ def assess(path, votes, expected):
             missing = set(spec["visuals"]) - set(row["visuals"])
             if missing:
                 gaps.append(f"{agent}/D6: no rendered check for {sorted(missing)}")
+            if "system" in spec:
+                system[agent] = row["system"]["verdict"]
+                if system[agent] == "PHENOMENON":
+                    holds.append(f"{agent}/system: the work stops at its phenomenon. {row['system']['reason']}")
             matrix[agent] = {key: scores[key]["grade"] for key in DIMENSIONS}
             for key, grade in matrix[agent].items():
                 if grade == "MUST":
@@ -140,6 +162,7 @@ def assess(path, votes, expected):
     return dict(status="HOLD" if holds else "INCOMPLETE" if gaps else "PASS", lock=seal,
                 version=spec["version"], agents=spec["agents"], expected=len(spec["agents"])*6,
                 counts=dict(counts), matrix=matrix, arguments=graphs, holds=holds, gaps=gaps,
+                system=system if "system" in spec else "Not asked by this earlier plan",
                 reports=receipts, scope="Six-question internal check only. No submission authority.")
 
 
@@ -158,7 +181,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.mode == "lock":
-            spec, key = manifest(args.plan)
+            spec, key = manifest(args.plan, new=True)
             print(json.dumps(dict(lock=key, agents=spec["agents"], dimensions=DIMENSIONS), indent=2))
             return 0
         result = assess(args.plan, args.votes, args.lock)

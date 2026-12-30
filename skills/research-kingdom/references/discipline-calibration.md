@@ -10,6 +10,8 @@ Use this workflow to create or revise a discipline-specific rubric. The output o
 
 Reuse source evidence across layers where appropriate. Count the university, journal, or discipline result separately from universal academic points. Keep the universal weights and the applicable method, evidence and integrity gates in force. A scholarly preference can inform preparation advice. Establish its scope before applying it and cite the applicable formal rule for any readiness decision.
 
+The [benchmark](benchmark.md) of the field is a separate record. It holds the works and the proof that set the bar, and every plan needs one. A profile holds the criteria of an institution or a degree and is optional. While a profile is being drafted, use the works of the benchmark for D05 and D08.
+
 ## Run the calibration before scoring
 
 Give `research_discipline` a field brief that names the question, claimed discipline, degree level, jurisdiction and research type. The brief can be written without circulating the target manuscript. Start a separate `research_council` session after receiving the profile and calibration records. The council checks the exact proposal intended for approval. [Agent plan and records](agent-reviews.md)

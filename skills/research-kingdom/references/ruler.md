@@ -2,7 +2,9 @@
 
 These works changed what people know or do. Some earned a Nobel Prize and some did not. The [institute scores](institute-scores.md) measure a new work against them, and they fix the upper end of the scale.
 
-Each institute compares a different column. Taste looks at what the work saw, Scientific Assessment at what settled the matter and Research Advancement at what followed.
+Each institute compares a different column. Taste looks at what the work saw and at [the circle behind the case](#how-each-of-them-reaches-the-system), Scientific Assessment at what settled the matter and Research Advancement at what followed.
+
+This ruler serves every field and settles none. A formal score also needs the [benchmark of the field](benchmark.md). Where a field has none, agents build one before anybody scores.
 
 | Work | Before it, many people held that | It saw that | What settled the matter | What followed |
 | --- | --- | --- | --- | --- |
@@ -20,9 +22,31 @@ Each institute compares a different column. Taste looks at what the work saw, Sc
 | [Card and Krueger](https://davidcard.berkeley.edu/papers/njmin-aer.pdf), minimum wages, 1994 | A higher minimum wage costs jobs. The authors call this prediction "unambiguous". | It need not. | Fast-food restaurants on two sides of a state border, before and after a rise. | [Natural experiments](https://www.nobelprize.org/prizes/economic-sciences/2021/popular-information/) became a standard way to test policies. |
 | [Arendt](https://www.ebsco.com/research-starters/literature-and-writing/eichmann-jerusalem-hannah-arendt), the Eichmann trial, 1963 | Monstrous crimes need monsters. | Great evil can be done by people who have stopped thinking about what they do. | A reading of one trial. | The idea entered everyday language and is still disputed. |
 
+## How each of them reaches the system
+
+Each work began with one case. The table tells in our own words how the parts make the whole and how the whole acts back. This is the [standard](system-thinking.md) for every new work.
+
+| Work | The circle behind the case |
+| --- | --- |
+| Snow | The sick foul the water, the water carries the disease to houses that have never met them, and the newly sick foul it again. Snow writes that such diseases come from "some material which passes from the sick to the healthy" and multiplies in those whom it attacks. |
+| Haavelmo | In an economy everything that is observed comes from many relations that act on each other at once. Whoever estimates one of them alone is misled, because the others stand behind each number. |
+| Shannon | Sender, code, channel and noise form one whole. The channel sets a limit that no single message can see, and a code that spreads every message over many signals comes as close to it as anyone wants. |
+| Gale and Shapley | Each offer depends on the offers of all the others. When nobody can find a better partner who would agree, the whole stands still by itself. |
+| Nalin, Cash and colleagues | The body loses water by one path while [another path stays open](https://pubmed.ncbi.nlm.nih.gov/3069448/) as long as sugar and salt arrive together. The balance of the two decides whether the patient lives. The trial itself ends with the treatment, so this work leads in the last column. |
+| Akerlof | Buyers pay for average quality, so the best sellers leave. The average falls, and with it the price, until the next best leave as well. |
+| Schelling | Each move changes the neighbourhood of those who stay and makes the next move more likely. |
+| Molina and Rowland | What makes the gas harmless near the ground carries it to the place where it does harm. There each chlorine atom starts a chain that destroys ozone again and again. |
+| Sen | Prices rise while the work and the wages of one group disappear, and food follows those who can still pay. Areas in famine have even exported food. |
+| Marshall and Warren | Medicine that lowered the acid healed the ulcer and left the bacteria in place, so the ulcer came back. The cure answered the symptom while the cause went on. |
+| Ostrom | Users keep a rule as long as they see the others keep it. Watching each other, small penalties and a say in the rules hold this circle together, and rules from outside are broken more often. |
+| Card and Krueger | Two accounts of the whole labour market were on trial. If firms have to take the wage as given, a higher minimum costs jobs. If they choose the wage that they pay, it need not. |
+| Arendt | Offices, orders and set phrases spare each person the question of what they are doing. Everyone who no longer asks keeps the machine running. |
+
 ## What the ruler teaches
 
 **The size of the topic earns nothing.** The ruler contains used cars, spray cans, hamburger restaurants and college admission. Each idea fits in one sentence that a stranger can repeat, and it contradicts something the stranger believed. The reason comes with the idea. The means are plain compared with what they settle. Afterwards people judged or did something differently.
+
+**None of them stays with its topic.** Nobody reads Akerlof to buy a car. The case is the window, and the work shows what lies behind it.
 
 **A work can lead in one column only.** Card and Krueger changed how economists test a policy. Their own measurements were [contested](https://www.aeaweb.org/articles?id=10.1257/aer.90.5.1362) and [defended](https://www.aeaweb.org/articles?id=10.1257/aer.90.5.1397) six years later. The three numbers for one work can therefore lie far apart.
 

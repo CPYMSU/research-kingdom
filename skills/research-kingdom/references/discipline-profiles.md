@@ -8,13 +8,15 @@
 
 Start with the declared discipline and the question the contribution addresses. Record the subfield, contribution type and applicable evidence. Record the jurisdiction and degree level where relevant. For interdisciplinary work, justify the primary scope and identify which claims require other field expertise or profiles. Apply universal method, evidence and integrity requirements throughout. [Discipline and scope record](academic-fields/02_DISCIPLINE_SCOPE.md)
 
-Record the applicable discipline profile by name and status. Use its criteria for source-linked field findings when the profile is approved and frozen. When a named profile is a draft, record its name and status and use the evidence guide below for the universal review. Record that no applicable profile is available when none exists. To generate or revise a profile, dispatch `research_discipline` and a separate council Agent. For a formal comparison, pin the same profile ID, version and SHA-256 for every manuscript version. Reproduce a historical review under its recorded profile status, sources and requirements. [Calibration workflow](discipline-calibration.md)
+Record the applicable discipline profile by name and status. Use its criteria for source-linked field findings when the profile is approved and frozen. When a named profile is a draft, record its name and status and use the evidence guide below for the universal review. Record that no applicable profile is available when none exists. **The universal review is as strict as any field profile.** It needs a [benchmark](benchmark.md) with the greatest works of the field and its strictest demands on proof. If none fits, agents build one before anybody scores. To generate or revise a profile, dispatch `research_discipline` and a separate council Agent. For a formal comparison, pin the same profile ID, version and SHA-256 for every manuscript version. Reproduce a historical review under its recorded profile status, sources and requirements. [Calibration workflow](discipline-calibration.md)
 
 | Bundled profile | Scope | Status |
 |---|---|---|
 | [World Economy 5.2.5](profiles/world-economy-5.2.5.md) | Russian World Economy specialty, with an international-trade-focused pilot for MK73 | Draft for council review and owner approval |
 
 ## Evidence guide for universal reviews
+
+This table names the least that each kind of work has to show. The proof demanded by the strictest people of the field stands in its [benchmark](benchmark.md), and the [system standard](system-thinking.md) applies to every row.
 
 | Contribution | Evidence and originality checks |
 |---|---|

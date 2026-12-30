@@ -12,7 +12,9 @@ import agent_review as academic
 import committee_review as taste
 import institute_dispatch as dispatch
 import institute_review as joint
+import institute_scores as scores
 from test_argument_review import sample
+from test_benchmark import ready
 from test_institute_scores import sample as earned
 
 QUOTE = "compares borrowers with distinct credit terms"
@@ -28,6 +30,7 @@ class InstituteReviewTests(unittest.TestCase):
         self.evidence = self.file("evidence.md", "Fixture result for borrowers with distinct credit terms.")
         self.approval = "Synthetic author decision approving cp.md."
         self.version = "v1"
+        self.field = ready()
         self.scope = "Entire synthetic article"
         self.joint = self.file("joint.json", joint.plan(self.source, self.version, self.scope, self.cp,
                                                       self.approval, [self.evidence], protocol=joint.LEGACY_PROTOCOL))
@@ -267,6 +270,8 @@ class InstituteReviewTests(unittest.TestCase):
                 "--version", self.version, "--scope", self.scope,
                 "--confirmed-cp", self.cp, "--cp-approval", self.approval, "--out", path)
         self.assertIn("--comparison-basis", self.cli(*args, exit_code=2))
+        self.assertIn("Name the benchmark of this field", self.cli(*args, "--comparison-basis", basis, exit_code=2))
+        args += ("--benchmark", self.file("benchmark.json", self.field))
         for changes, error in (
                 ({"field": "N/A"}, "substantive value"),
                 ({"required_evidence": []}, "at least one"),
@@ -277,6 +282,7 @@ class InstituteReviewTests(unittest.TestCase):
         self.file(basis.name, record)
         plan = self.cli(*args, "--comparison-basis", basis)
         self.assertEqual(plan["comparison_basis"], record)
+        self.assertEqual((plan["benchmark"]["id"], plan["benchmark"]["status"]), ("fixture-household-1", "READY"))
         self.current_plan()
         seal = self.current_seal("academic", 88)
         registered = joint.read(self.joint)
@@ -435,7 +441,8 @@ class InstituteReviewTests(unittest.TestCase):
     def native_plan(self, **proposition):
         self.joint = self.file("native.json", joint.plan(
             self.source, self.version, self.scope, evidence=[self.evidence], comparison=self.comparison_record(),
-            work_id="fixture-credit", discipline="Household finance", **proposition,
+            work_id="fixture-credit", discipline="Household finance",
+            field_benchmark=self.file("benchmark.json", self.field), **proposition,
         ))
         return joint.read(self.joint)
 
@@ -506,7 +513,7 @@ class InstituteReviewTests(unittest.TestCase):
         if "argument_policy" in record:
             judgments["argument_review"] = sample(academic.digest(initial))
         if "score_policy" in record and value is not None:
-            judgments["score_review"] = earned(institute, value, QUOTE, science)
+            judgments["score_review"] = earned(institute, value, QUOTE, science, record["score_policy"])
         return handoff, second, report, self.file(f"{institute}-judgment.json", judgments)
 
     def native_seal(self, institute, value, *, scope=None, provisional=False, inputs=None, **kwargs):
@@ -559,9 +566,60 @@ class InstituteReviewTests(unittest.TestCase):
 
     def test_prior_plan_retains_seal_behavior(self):
         plan = self.native_plan()
-        del plan["argument_policy"], plan["score_policy"]
+        del plan["argument_policy"], plan["score_policy"], plan["benchmark"]
         self.file(self.joint.name, plan)
         self.native_seal("taste", 85)
+
+    def test_a_plan_of_the_earlier_policy_is_replayed_without_the_system_gate(self):
+        plan = self.native_plan()
+        plan["score_policy"] = scores.EARLIER
+        del plan["benchmark"]
+        self.file(self.joint.name, plan)
+        seals = [self.native_seal(institute, value) for institute, value in zip(joint.INSTITUTES, (88, 94, 83))]
+        result = joint.check(self.joint, seals)
+        self.assertEqual((result["composite"]["status"], result["composite"]["grade"]), ("ASSESSED", 3))
+        self.assertNotIn("system_standard", result)
+        self.assertNotIn("benchmark", result)
+        self.assertIn("economy", result["scores"]["taste_score"]["score_review"]["tests"])
+
+    def test_a_work_that_stops_at_its_phenomenon_receives_no_grade(self):
+        self.native_plan()
+        seals = [self.native_seal(institute, value) for institute, value in zip(joint.INSTITUTES, (88, 48, 83))]
+        result = joint.check(self.joint, seals)
+        self.assertEqual(result["composite"]["status"], "FILTERED")
+        self.assertEqual(result["composite"]["value"], 73.0)
+        self.assertIsNone(result["composite"]["grade"])
+        self.assertEqual(result["system_standard"]["verdict"], "PHENOMENON")
+        self.assertIn("stops at its phenomenon", result["system_standard"]["meaning"])
+        self.assertEqual(result["system_standard"]["ends_at"], QUOTE)
+        self.assertNotIn("say_with_it", result["system_standard"])
+
+    def test_a_founding_method_is_filtered_and_its_influence_is_said_with_it(self):
+        def results(verdict, step):
+            return {"taste": {"score_review": {"system": {"verdict": verdict}, "influence": {"ten_years": 1}}},
+                    "advancement": {"score_review": {"influence": {"ten_years": step}}}}
+        self.assertIn("same opening", joint.system_view(results("PHENOMENON", 4))["say_with_it"])
+        self.assertNotIn("say_with_it", joint.system_view(results("PHENOMENON", 3)))
+        self.assertNotIn("say_with_it", joint.system_view(results("SYSTEM", 5)))
+
+    def test_a_field_needs_its_benchmark_before_anybody_scores(self):
+        with self.assertRaisesRegex(ValueError, "Name the benchmark of this field"):
+            joint.plan(self.source, self.version, self.scope, evidence=[self.evidence], comparison=self.comparison_record(),
+                       work_id="fixture-credit")
+        self.field["traps"] = []
+        self.native_plan()
+        with self.assertRaisesRegex(ValueError, "finished benchmark of the field"):
+            self.native_seal("taste", 80)
+        self.native_seal("taste", 80, provisional=True)
+        self.field = ready()
+        self.native_plan()
+        seal = self.native_seal("taste", 80)
+        handoff = joint.read(self.folder / "taste-turn-2.json")
+        self.assertEqual(handoff["benchmark"]["id"], "fixture-household-1")
+        self.assertNotIn("benchmark", joint.read(self.folder / "taste-card.json"))
+        self.file("benchmark.json", {**self.field, "proof": self.field["proof"][:4]})
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            joint.check(self.joint, [seal])
 
     def test_native_no_proposition_or_author_brief_can_complete(self):
         plan = self.native_plan()

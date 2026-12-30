@@ -1,0 +1,52 @@
+{
+  "name": "research-kingdom",
+  "displayName": "Research Kingdom",
+  "version": "3.6.0",
+  "description": "Evaluate research against the greatest works of its field, filter out work without system thinking, and plan, write, draw, revise and defend papers.",
+  "author": {
+    "name": "Peiyuan Cai",
+    "url": "https://github.com/CPYMSU"
+  },
+  "homepage": "https://github.com/CPYMSU/research-kingdom",
+  "repository": "https://github.com/CPYMSU/research-kingdom",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "peer-review",
+    "academic-writing",
+    "complex-systems",
+    "thesis",
+    "figures",
+    "agent-skills"
+  ],
+  "agents": [
+    "./.claude/agents/research_author_liaison.md",
+    "./.claude/agents/research_council.md",
+    "./.claude/agents/research_creative_abstract.md",
+    "./.claude/agents/research_creative_chair.md",
+    "./.claude/agents/research_creative_conclusion.md",
+    "./.claude/agents/research_creative_core.md",
+    "./.claude/agents/research_creative_data.md",
+    "./.claude/agents/research_creative_introduction.md",
+    "./.claude/agents/research_creative_model.md",
+    "./.claude/agents/research_creative_theory.md",
+    "./.claude/agents/research_discipline.md",
+    "./.claude/agents/research_evidence.md",
+    "./.claude/agents/research_journal_strategy.md",
+    "./.claude/agents/research_language.md",
+    "./.claude/agents/research_methods.md",
+    "./.claude/agents/research_originality.md",
+    "./.claude/agents/research_publication.md",
+    "./.claude/agents/research_quality_concepts.md",
+    "./.claude/agents/research_quality_findings.md",
+    "./.claude/agents/research_quality_index.md",
+    "./.claude/agents/research_quality_lead.md",
+    "./.claude/agents/research_quality_literature.md",
+    "./.claude/agents/research_quality_synthesis.md",
+    "./.claude/agents/research_question.md",
+    "./.claude/agents/research_reader.md",
+    "./.claude/agents/research_taste_committee.md",
+    "./.claude/agents/research_visuals.md",
+    "./.claude/agents/research_writer.md"
+  ]
+}

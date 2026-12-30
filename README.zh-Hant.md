@@ -8,9 +8,11 @@
 
 博士論文要讓讀者看懂一個主張如何從證據推出，以及什麼情況會改變結論。科研王國把同樣的要求用在研究過程中。評審綁定明確的稿件版本，每項回饋都指出相關段落、研究結果或前人文獻，說明作者眼下能作什麼判斷，還有哪些問題需要證據。
 
-這套流程用清楚的分工來管理研究。Codex 專家檢查證據，作者決定核心論點，獨立主席統籌論證與修訂。各段編輯可以在共用的術語與證據約定下並行工作。新稿完成後，研究團隊可以回到原來的評審紀錄，查清哪些問題已解決、哪些仍影響結論。
+這套流程用清楚的分工來管理研究。Codex 或 Claude Code 裡的專家 Agent 檢查證據，作者決定核心論點，獨立主席統籌論證與修訂。各段編輯可以在共用的術語與證據約定下並行工作。新稿完成後，研究團隊可以回到原來的評審紀錄，查清哪些問題已解決、哪些仍影響結論。
 
 **這項研究對未來、對世界意味著什麼？** 每一項任務都從這個問題開始。答案要說清楚：人們現在相信什麼、怎麼做；以後誰會有不同的判斷或行動；換個地方還成不成立；從此可以追問什麼。換成另一篇論文就不成立的答案才算數，所以用[五個問題](skills/research-kingdom/references/future-and-world.md)把它說具體。這套系統最鼓勵開創一個領域的研究。早期的計量經濟學就是榜樣：它把只能爭論的理論，變成了可以用資料判斷對錯的問題。
+
+**論文最後有沒有走到整個系統？** 研究可以從極小的現象開始，數據和數學也可以很具體，但認識不能停在那裡。[系統標準](skills/research-kingdom/references/system-thinking.md)問四件事：各部分怎樣互相作用，合起來形成什麼結果，這個整體又怎樣反過來改變各部分，以及這個案例讓人對世界的運行多懂了什麼。把研究對象從最寬的那句主張裡拿掉，如果什麼都不剩，這篇論文就只是描述了一個小現象和它的解法：學術品味低於 50 分，不給正式等級，報告第一句就說明這一點。寫上「反饋」「系統」這類詞不算，聯立方程不算，箭頭全憑作者一句話的示意圖也不算。選題、研究計劃、寫作、插圖和修回都用同一個標準。
 
 **內審採用[逐人六項門檻](skills/research-kingdom/references/readiness.md)。** 每位參評者都必須獨立核對六個問題，逐項提供依據並給出 Yes 或 Can be improved。任何一項 Must be improved 或主張缺少必要證據都不能通過。缺評列為未完成，學術分數另計。
 
@@ -48,9 +50,11 @@
 
 **分數是怎麼來的？** 每個院只回答自己的一個問題，再逐條判斷[關於這篇作品的二十個陳述](skills/research-kingdom/references/institute-scores.md)成不成立。成立必須引用原文證明。幾乎每篇都做得到的只值 2 分，很少作品做得到的值 8 分，所以分數能從 0 分散到 100 分。過去三個院共用一張評分表，寫得工整但沒有新意的論文也能拿到 80 分，查出錯誤也不會扣分。現在核心結果有錯時，其他部分寫得再好也補不回來。最高的分數由[真正改變了人類認識或做法的作品](skills/research-kingdom/references/ruler.md)決定，例如 Snow 對倫敦兩家自來水公司的比較，以及 Akerlof 的二手車市場。
 
+**沒有預設基準的學科，標準由誰定？** 由 Agent 定，而且在評分之前就定得極高。兩位研究者各自去找該領域最偉大的作品，以及最嚴格的同行要求什麼證明。每個來源都要打開核對，再由第三位想辦法推翻每一條。留下來的就是[學科基準](skills/research-kingdom/references/benchmark.md)，會鎖進評審計畫。Skill 自帶[經濟學](skills/research-kingdom/references/benchmarks/economics.json)以及[結構與基礎設施網絡](skills/research-kingdom/references/benchmarks/structures-networks.json)兩份基準。基準沒有完成之前，所有分數都只能算暫評。
+
 **它能影響多遠？** 除了分數，每個院還要估計：十年後，這篇作品會超過 100 篇同類作品中的幾篇。學術評估院看有多少後來的研究建立在它上面，學術品味院看有多少人因為它改變想法，科研成果院看有多少人拿它來工作或決策。三個位置並列呈現，不影響分數。我們用 2015 年的論文檢驗過這些估計。 [預期影響力](skills/research-kingdom/references/expected-influence.md)
 
-**換一個 AI 評，結果會一樣嗎？** 兩位讀者各自獨立判斷同一批陳述，第二位最好用不同的模型。容易有爭議的情況寫在[判斷指南](skills/research-kingdom/references/statement-guide.md)裡，程式會列出兩人答案不同的地方。在最後一輪測試裡，兩個 Claude 模型各自評了八篇從未用來調整規則的作品，對 93% 的陳述給出相同答案，分數平均相差 7 分。其他公司的模型還沒有測試過。
+**換一個 AI 評，結果會一樣嗎？** 兩位讀者各自獨立判斷同一批陳述，第二位最好用不同的模型。容易有爭議的情況寫在[判斷指南](skills/research-kingdom/references/statement-guide.md)裡，程式會列出兩人答案不同的地方。在最近的測試裡，兩個 Claude 模型對品味的陳述有 95% 判得一樣，其他陳述有 92% 判得一樣，分數平均相差 6 到 8 分。論文有沒有走到整個系統，它們對十一篇作品的判斷完全相同。其他公司的模型還沒有測試過。
 
 ## 先研究，再寫論文
 
@@ -76,7 +80,7 @@ flowchart TB
     Scope --> Output["科研成果院<br/>Prof. Dr. Benjamin Meng<br/>五位成果覆核專家"]
 ```
 
-**學術評估院**判斷細心的讀者能多有把握地相信核心主張是真的。**學術品味院**判斷內行的讀者讀完之後，看這個問題的方式有沒有改變。做經濟學時，它特別追問同一環境下的人為何有不同預期和選擇，以及他們的決策如何改變彼此的條件。**科研成果院**判斷現在能知道或做到什麼以前做不到的事。
+**學術評估院**判斷細心的讀者能多有把握地相信核心主張是真的。**學術品味院**判斷內行的讀者讀完之後，是否更懂得世界怎樣運行，而且這是作者做到的。它追問各部分如何改變彼此的條件，合起來形成什麼，整體又怎樣反過來改變它們。**科研成果院**判斷現在能知道或做到什麼以前做不到的事。
 
 完整論文預設使用唯讀三院評估。入案時記錄核心論點為已確認、候選或尚無，三位院長先各自讀稿，再核對本院專家的獨立解讀，與同領域的最接近研究及代表性高水平原始研究比較。聯席報告保留三份定論、三項分數及分歧。三個同範圍且有依據的數字可計算等權平均，並標示正式、暫評或診斷。報告另列實際執行及科學狀態。重大科學疑點待核驗或未通過時，正式品級暫緩。圖中姓名是虛擬 AI 角色。 分數適用於相同領域、研究設計和主張層級，對照一篇同類論文的完整打分須另行提出。 [分數可比性](skills/research-kingdom/references/score-comparability.md) [各院 Agent 分工與交接](ARCHITECTURE.zh-Hant.md#agent-組織與分工) · [三院章程](skills/research-kingdom/references/three-institutes.md)
 
@@ -115,7 +119,7 @@ flowchart TB
 
 評估專家唯讀核查並提交解讀和證據。三院院長形成整體判斷與分數。A、N、V、L、Q、W 與 T 提供可追查的評審線索，G 與 R 記錄科學查核及深度。歷史加權分依原規則重現，改稿仍由作者另行授權。 [評估權限](AGENTS.md) · [評審記錄](skills/research-kingdom/references/records.md)
 
-V2.6 品味委員會由七位專家提供合議成果，再由獨立主席作全文學術定論。主席判斷讀者獲得甚麼新認知、研究的推理與證據是否講透，以及哪些表達值得保留或補強。作者對接 Agent 負責核對指導文件與處理情形。取得改稿授權後，可將主席統合的表達另存新版本。 [委員會流程](skills/research-kingdom/references/creative-committee.md) · [主席 AGENTS.md](skills/research-kingdom/references/chair/AGENTS.md)
+V2.6 品味委員會由七位專家提供合議成果，再由獨立主席作全文學術定論。主席判斷讀者對世界的運行多懂了什麼、研究的推理與證據是否講透，以及哪些表達值得保留或補強。作者對接 Agent 負責核對指導文件與處理情形。取得改稿授權後，可將主席統合的表達另存新版本。 [委員會流程](skills/research-kingdom/references/creative-committee.md) · [主席 AGENTS.md](skills/research-kingdom/references/chair/AGENTS.md)
 
 授權改稿前，主席先建立有版本的評審修訂意見。每項記錄原稿位置、證據、處理決定與驗證方式。撰稿 Agent 依分派的項目改稿，並回填新稿位置和核對結果。 [評審修訂意見流程](skills/research-kingdom/references/revision-opinions.md)
 
@@ -136,8 +140,19 @@ V2.6 品味委員會由七位專家提供合議成果，再由獨立主席作全
 | 同行評審、評估學位論文答辯準備度 | 論文、圖表，以及相關摘要或簡報 | 核心論點、證據位置、實質缺陷及待查事項 |
 | 三院綜合評估 | 同一版稿件、核心論點狀態及可用證據 | 三位院長的定論與獨立分數、可得的等權平均及分歧紀錄 |
 | 評審學術語言與表述有效性 | 特定版本的論文及其核心論點 | 有位置的問題診斷，以及具體的理解影響 |
+| 為還沒有基準的學科建立基準 | 學科、研究對象與作品類型，不必提供題目或結果 | 該領域最偉大的作品、最嚴格的證明要求和常見陷阱，每一條都附來源和最有力的反對意見 |
 | 核對原創性、比較修訂稿 | 核心論點和最接近的文獻，或兩個明確版本 | 既有成果與新增貢獻的對照，或用同一套標準比較修訂前後 |
 | 核對投稿與發表狀態 | 作品編號與各版本的投稿或出版憑證 | 去重後的作品數、已核實狀態和待確認事項 |
+
+在 Claude Code 裡，一行指令就能裝好全部六個 Skill 和 28 個評審角色。
+
+```text
+/plugin install research-kingdom --marketplace CPYMSU/research-kingdom
+```
+
+這些角色啟動後都是獨立的 Agent，看不到您的筆記，也看不到先前的對話。完整評估至少要用六個，Skill 會先告訴您數量。[在 Claude Code 裡怎麼用](skills/research-kingdom/references/claude-code.md)列出每一步。
+
+在 Codex 和其他環境裡，按名稱逐個安裝。
 
 ```sh
 npx skills add CPYMSU/research-kingdom --skill research-kingdom --agent codex
@@ -159,7 +174,7 @@ npx skills add . --skill research-kingdom --agent codex
 
 > 使用 $research-kingdom 審閱 examples/rain-garden-study.md。請原創性與證據 Agents 各自檢查最接近的既有研究和結果表，交付有引用位置的獨立解讀及待查事項。
 
-在既有研究工作區安裝 Skill 後，可直接向獨立啟動的 Agent 提供套件內的角色指引，也可在 `.codex/agents/` 登記具名角色。倉庫範例是合成資料。自己的未公開論文與評審紀錄可以保存在私人工作區。 [評審標準](skills/research-kingdom/references/rubric.md) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
+在既有研究工作區安裝 Skill 後，可直接向獨立啟動的 Agent 提供套件內的角色指引，也可在 `.codex/agents/` 登記具名角色，或用 `claude_agents.py` 寫進 `~/.claude/agents/`。倉庫範例是合成資料。自己的未公開論文與評審紀錄可以保存在私人工作區。 [評審標準](skills/research-kingdom/references/rubric.md) · [學科指南](skills/research-kingdom/references/discipline-profiles.md)
 
 重現有原始版本紀錄的語言評審時，可用下列指令核對該版本的計算與缺項。 [範本](skills/research-kingdom/assets/language-review) · [記錄格式](skills/research-kingdom/references/records.md)
 

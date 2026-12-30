@@ -1,0 +1,16 @@
+{
+  "name": "research-kingdom",
+  "owner": {
+    "name": "CPYMSU",
+    "url": "https://github.com/CPYMSU"
+  },
+  "description": "Research Skills and reviewer agents for doctoral research, peer review and revision.",
+  "plugins": [
+    {
+      "name": "research-kingdom",
+      "source": "./",
+      "description": "Evaluate research against the greatest works of its field, filter out work without system thinking, and plan, write, draw, revise and defend papers.",
+      "version": "3.6.0"
+    }
+  ]
+}

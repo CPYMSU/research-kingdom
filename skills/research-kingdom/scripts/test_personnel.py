@@ -1,4 +1,4 @@
-"""Check V1.2 role coverage and the information visible at dispatch."""
+"""Check V1.3 role coverage and the information visible at dispatch."""
 
 import unittest
 from pathlib import Path

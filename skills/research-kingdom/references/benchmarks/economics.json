@@ -1,0 +1,390 @@
+{
+ "protocol": "research-kingdom/benchmark/1",
+ "id": "economics",
+ "field": "Economics",
+ "covers": [
+  "economics",
+  "international trade",
+  "finance",
+  "economic policy"
+ ],
+ "system": {
+  "parts": "People, firms, banks, unions and states. Each has its own aims, knows only a part and expects something of the others.",
+  "whole": "Prices, wages, trade, credit, growth, crises and the distribution of income. Most of it was chosen by nobody.",
+  "return": "Prices, incomes, rules and expected policies change what each of them can do and finds worth doing. A regularity that a policy uses can disappear, and the fear of a collapse can cause it.",
+  "open": "How to get from well-measured answers of particular people, firms and places to the behaviour of the whole, once prices, migration, expectations and politics respond."
+ },
+ "works": [
+  {
+   "id": "keynes-1936",
+   "work": "Keynes, the General Theory, 1936",
+   "form": "theory",
+   "link": "https://www.marxists.org/reference/subject/economics/keynes/general-theory/index.htm",
+   "before": "Flexible wages and interest rates bring an economy back to full employment by themselves.",
+   "saw": "Total spending can settle at a level that leaves many people without work, and nothing automatic corrects it.",
+   "settled": "An account of total demand that could explain the mass unemployment between the wars, which the older view could not. Much of the original theory has since been revised or replaced.",
+   "followed": "A new field studied the economy as a whole, and deficits in a downturn received a general theory.",
+   "system": "The spending of one person is the income of another. When all save more or accept lower wages, income falls, and lower income cuts spending again.",
+   "shown_by": "https://www.econlib.org/library/Enc/bios/Keynes.html",
+   "attack": "Economists had already argued for deficits in 1932, and little of the original theory survives in modern work.",
+   "answer": "The entry claims the theory of total demand and not the invention of deficits. The independent source says that the book \"revolutionized the way economists think about economics\", and it says as well that little of the original work survives."
+  },
+  {
+   "id": "arrow-1951",
+   "work": "Arrow, social choice, 1950 and 1951",
+   "form": "proof",
+   "link": "https://econpapers.repec.org/RePEc:ucp:jpolec:v:58:y:1950:p:328",
+   "before": "Cycles in majority voting are a defect of particular methods, and a better method would remove them.",
+   "saw": "No rule that turns the rankings of individuals into one ranking of the group meets a short list of reasonable conditions at once.",
+   "settled": "A proof from stated conditions. Blau found a gap in the first version in 1957, and Arrow restated the conditions in 1963. Whether all of them should be required is still disputed.",
+   "followed": "Social choice became a field of its own and entered welfare economics and political theory.",
+   "system": "Every member can be consistent and the group still contradicts itself. What a whole can be said to want has limits that no member has.",
+   "shown_by": "https://plato.stanford.edu/entries/arrows-theorem/",
+   "attack": "The theorem as first stated was \"in fact false in general\", as Blau showed with a counterexample.",
+   "answer": "Blau himself restored the result for a wider range of disagreement, and the form of 1963 has stood since. The Stanford Encyclopedia says that the theorem set the agenda for the modern theory of social choice."
+  },
+  {
+   "id": "nash-1950",
+   "work": "Nash, equilibrium in games, 1950 and 1951",
+   "form": "proof",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1063129/",
+   "before": "Theory could settle games of two players in which one gains what the other loses. For all other games it assumed that players join in coalitions. Cournot had described such a state for two competing firms in 1838.",
+   "saw": "Every game with finitely many players and moves has at least one state in which nobody gains by changing alone, provided that players may leave a choice to chance.",
+   "settled": "A proof of one page in 1950. The longer paper of 1951 works out games, among them a poker game for three.",
+   "followed": "It became a standard tool in almost all areas of economic theory, from the competition of firms to economic policy.",
+   "system": "The best move of each depends on the moves of all the others. In such a state all these answers fit together, and the state gives nobody a reason to leave it. The work does not say how players get there.",
+   "shown_by": "https://www.nobelprize.org/prizes/economic-sciences/1994/press-release/",
+   "attack": "It proves that the state exists and not that anybody reaches it. Hart and Mas-Colell proved in 2003 that no way of adjusting in which players ignore the payoffs of the others is guaranteed to lead there.",
+   "answer": "The entry says so. The work stands for the proof and for a common language of decisions that depend on each other. Holt and Roth write that it \"helped produce a revolution in the use of game theory in economics\"."
+  },
+  {
+   "id": "arrow-debreu-1954",
+   "work": "Arrow and Debreu, equilibrium of a competitive economy, 1954",
+   "form": "proof",
+   "link": "https://econometricsociety.org/publications/econometrica/1954/07/01/existence-equilibrium-competitive-economy",
+   "before": "Smith and Walras had described how prices bring supply and demand together. Whether prices exist that do this in all markets at once had been shown only under strong conditions, by Wald. A proof by McKenzie, which began with a model of world trade, appeared one issue earlier.",
+   "saw": "Under stated conditions there are prices at which the plans of all households and all firms fit together in every market.",
+   "settled": "A proof that treats the economy as a generalised game. Its conditions on firms and households are weaker than those of Wald.",
+   "followed": "The Nobel committee calls the model the starting point for the major part of further research on general equilibrium.",
+   "system": "Every household and every firm answers to prices alone, and their plans together decide whether each market clears. Only at equilibrium prices can all these plans be carried out at once. The proof shows that such prices exist and leaves open how an economy finds them.",
+   "shown_by": "https://www.nobelprize.org/prizes/economic-sciences/1972/press-release/",
+   "attack": "McKenzie published first, and a proof of existence does not say that prices ever get there. Scarf gave examples in which they swing without end.",
+   "answer": "The entry names McKenzie, to whom a later study in the Journal of Economic Perspectives gives priority in publication. It claims that such prices exist and leaves the way there open. The Nobel committee names this model as the one from which most later work began."
+  },
+  {
+   "id": "solow-1956",
+   "work": "Solow, economic growth, 1956",
+   "form": "theory",
+   "link": "https://econpapers.repec.org/RePEc:oup:qjecon:v:70:y:1956:i:1:p:65-94.",
+   "before": "Growth seemed to stand on a knife edge, where the smallest mismatch between saving, capital and labour drives the economy away from its path. So Solow read Harrod and Domar. Historians add that Harrod had meant shorter fluctuations.",
+   "saw": "When capital and labour can replace each other and everybody finds work, the economy returns to a steady path, as long as each addition of capital yields enough less than the one before.",
+   "settled": "A derivation that changed one assumption of the older model. Swan found the same model independently and published it ten months later. In a second paper of Solow only an eighth of the rise in output per hour of work came from more capital.",
+   "followed": "Research turned to technical progress as the source of lasting growth and began to account for the sources of growth.",
+   "system": "Households save part of what the economy produces, and the saving becomes capital. Each addition of capital raises output less than the one before, so capital grows more slowly until it keeps pace with labour.",
+   "shown_by": "https://www.econlib.org/library/Enc/bios/Solow.html",
+   "attack": "Swan had the same model in the same year. Full employment is assumed and not explained, and the paper itself draws cases in which no steady path exists.",
+   "answer": "The entry names Swan and the conditions. The step stands in the work itself, where falling returns to capital take the place of the knife edge. The independent source says that the older conclusion went \"out the window\"."
+  },
+  {
+   "id": "coase-1960",
+   "work": "Coase, social cost, 1960",
+   "form": "theory",
+   "link": "https://doi.org/10.1086/466560",
+   "before": "Whoever causes a harm should be stopped or taxed by the state.",
+   "saw": "Harm between neighbours is a conflict over the use of one thing. What matters is who holds the right and what it costs to bargain.",
+   "settled": "The case of straying cattle and damaged crops, argued and not measured. If bargaining cost nothing, the same use would follow whoever was liable.",
+   "followed": "Law and economics became a field, and economists began to compare real institutions with one another.",
+   "system": "Neighbours bargain within the rights that the law gives them, and their bargains decide how land is used. The costs and conflicts that remain decide which rules and organisations are worth having.",
+   "shown_by": "https://www.econlib.org/library/Enc/bios/Coase.html",
+   "attack": "Bargaining without cost never happens, and the evidence is an example in numbers.",
+   "answer": "The work uses the case without cost as a foil and puts the weight on what bargaining costs. The independent source says that it \"gave rise to the field called law and economics\"."
+  },
+  {
+   "id": "smith-1962",
+   "work": "Smith, competitive markets in the laboratory, 1962",
+   "form": "experiment",
+   "link": "https://econpapers.repec.org/RePEc:ucp:jpolec:v:70:y:1962:p:111",
+   "before": "A competitive price needs very many well-informed traders, and economists cannot test this in a laboratory. A first classroom market of 1948 seemed to confirm the doubt.",
+   "saw": "The rules of trading can lead a few traders who know only their own values to the competitive price.",
+   "settled": "Smith gave the traders their values, so he knew the right price and they did not. With public bids and repeated rounds prices moved close to it.",
+   "followed": "Experiments became an accepted source of evidence and served to study electricity prices, landing slots and the auctions of radio spectrum.",
+   "system": "Each trader answers the last bid, and the bids together form a price that nobody chose. This price then guides the next bid of everybody.",
+   "shown_by": "https://www.econlib.org/library/Enc/bios/SmithV.html",
+   "attack": "Chamberlin had run a market in a classroom in 1948, so this was not the first experiment.",
+   "answer": "The entry says so. The advance lies in the rule of trading and in the repetition. They brought the price to the competitive level where the earlier design had missed it."
+  },
+  {
+   "id": "friedman-schwartz-1963",
+   "work": "Friedman and Schwartz, monetary history, 1963",
+   "form": "synthesis",
+   "link": "https://ideas.repec.org/b/nbr/nberbk/frie63-1.html",
+   "before": "Money played a passive part in the Great Depression.",
+   "saw": "The collapse of the money stock turned a downturn into the Great Depression, and the central bank could have stopped it.",
+   "settled": "Almost a century of records with episodes in which money moved for reasons that had little to do with current business.",
+   "followed": "Central banks took the prevention of a monetary collapse as their duty. In 2002 a governor of the Federal Reserve accepted its responsibility in public.",
+   "system": "Depositors, banks and the central bank make the stock of money together. Failing banks frighten depositors, who withdraw their money and make more banks fail.",
+   "shown_by": "https://www.federalreserve.gov/boarddocs/speeches/2002/20021108/default.htm",
+   "attack": "Currie and Warburton had blamed the contraction of money before them.",
+   "answer": "The book is the long record that won the argument and not its first statement. Bernanke told the authors in public: \"You're right, we did it.\""
+  },
+  {
+   "id": "akerlof-1970",
+   "work": "Akerlof, used cars, 1970",
+   "form": "theory",
+   "link": "https://econpapers.repec.org/RePEc:oup:qjecon:v:84:y:1970:i:3:p:488-500.",
+   "before": "Differences in what buyers and sellers know are a detail, and the price takes care of quality.",
+   "saw": "When only the sellers know the quality, good cars leave the market and trade can stop.",
+   "settled": "Used cars and a short derivation from ordinary self-interest. The strength of the effect in real markets for used cars stayed disputed.",
+   "followed": "Economists began to ask who knows what in a market, and read warranties as an answer to it.",
+   "system": "Buyers offer a price for the average quality, and sellers of good cars leave. The average falls and with it the next offer.",
+   "shown_by": "https://www.econlib.org/library/Enc/bios/Akerlof.html",
+   "attack": "Tests on used vehicles find little or mixed evidence in the market that gave the paper its name.",
+   "answer": "The entry says so. What spread was the mechanism, and the independent source names credit and health insurance as markets where it is at work."
+  },
+  {
+   "id": "lucas-1976",
+   "work": "Lucas, judging policies with statistical models, 1976",
+   "form": "method",
+   "link": "https://ideas.repec.org/a/eee/crcspp/v1y1976ip19-46.html",
+   "before": "Equations fitted to the past were used to forecast a new policy as if they would keep their values. Frisch and Haavelmo had warned against it, and practice went on.",
+   "saw": "People expect what a policy will do, so a new policy changes the behaviour that the old equations recorded.",
+   "settled": "The argument for consumption, investment and unemployment, made while the supposed trade-off between inflation and unemployment was breaking down.",
+   "followed": "A good fit to the past no longer suffices for advice, and models start from aims, limits and expectations.",
+   "system": "Households and firms act on what they expect of the government and together make the patterns that it measures. When it uses these patterns, they change.",
+   "shown_by": "https://www.econlib.org/library/Enc/bios/Lucas.html",
+   "attack": "The warning was not new. Frisch and Haavelmo had given it decades earlier.",
+   "answer": "The entry says so. Lucas added expectations and worked cases, and practice changed after him. The independent source says that changed expectations make the older models \"useless for predicting the results of different fiscal and monetary policies\"."
+  },
+  {
+   "id": "sen-1981",
+   "work": "Sen, famine, 1981",
+   "form": "synthesis",
+   "link": "https://econpapers.repec.org/RePEc:oxp:obooks:9780198284635",
+   "before": "The common view took a shortage of food for the most important and often the only cause of a famine.",
+   "saw": "People starve when they lose the means to obtain food, even in years when supply has hardly fallen.",
+   "settled": "A comparison of famines in Bengal, Ethiopia, the Sahel and Bangladesh. The size of the shortfall in Bengal is still disputed.",
+   "followed": "To understand a famine one now asks which groups have lost work, wages or purchasing power, and why.",
+   "system": "Wages, prices, hoarding and bans on trade together decide who can buy food. Dearer food takes work and claims from the poorest first, and they starve beside food that others can pay for.",
+   "shown_by": "https://www.nobelprize.org/prizes/economic-sciences/1998/press-release/",
+   "attack": "A commission in British India had already found in 1880 that the provinces had a surplus of grain, and a reviewer called the approach too comprehensive.",
+   "answer": "The work stands for the general account and for the comparison of famines. The Nobel committee says that it challenged the common view on the basis of a careful study of several catastrophes."
+  },
+  {
+   "id": "diamond-dybvig-1983",
+   "work": "Diamond and Dybvig, bank runs, 1983",
+   "form": "theory",
+   "link": "https://www.minneapolisfed.org/research/quarterly-review/bank-runs-deposit-insurance-and-liquidity",
+   "before": "Runs are panic, or a sign that a bank has bad assets. That a run can feed itself was known, and nobody had shown why a sound bank is open to one.",
+   "saw": "The service that makes a bank useful, ready money from slow loans, also makes it reasonable to run once others are expected to run.",
+   "settled": "A model in which the good outcome and the run are both equilibria of the same sound bank.",
+   "followed": "It became the common starting point of research on banks and was used to read the crisis of 2008.",
+   "system": "Each depositor decides by guessing what the others will do. Their withdrawals decide whether the bank survives, and its expected fate decides what each of them does.",
+   "shown_by": "https://www.richmondfed.org/publications/research/economic_quarterly/2010/q1/prescott",
+   "attack": "That runs feed themselves was known long before, and the model does not say when a run will come.",
+   "answer": "The step was to show that the useful service of a sound bank is what opens it to a run. The Federal Reserve Bank of Richmond calls the model a workhorse of research on banks."
+  },
+  {
+   "id": "ostrom-1990",
+   "work": "Ostrom, shared resources, 1990",
+   "form": "synthesis",
+   "link": "https://www.cambridge.org/core/books/governing-the-commons/7AB7AE11BADA84409C34815CC288CD79",
+   "before": "Shared resources are ruined unless they become private or the state runs them.",
+   "saw": "Users can make rules of their own, watch over them and enforce them for long periods.",
+   "settled": "Lasting cases beside failed and fragile ones, among them meadows, forests, irrigation systems and fisheries.",
+   "followed": "Government by the users became a third possibility beside the state and private property.",
+   "system": "Users watch each other and punish breaches in steps. The state of the resource and the conduct of the others decide whether each of them goes on keeping the rules.",
+   "shown_by": "https://www.nobelprize.org/prizes/economic-sciences/2009/press-release/",
+   "attack": "The cases were chosen and compared by hand, so they show that self-government can last and not when it will.",
+   "answer": "The work sets failures beside successes and names what the lasting cases share. The Nobel committee says that it \"challenged the conventional wisdom that common property is poorly managed\"."
+  },
+  {
+   "id": "krugman-1991",
+   "work": "Krugman, core and periphery, 1991",
+   "form": "theory",
+   "link": "https://econpapers.repec.org/RePEc:ucp:jpolec:v:99:y:1991:i:3:p:483-99",
+   "before": "Myrdal and Hirschman had described in the 1950s how the lead of one region feeds itself. Nobody had derived it from the decisions of single firms and workers, and the theory of trade and the study of location were separate fields.",
+   "saw": "Two equal regions can turn into a centre and a hinterland without any difference in nature.",
+   "settled": "A small model in which scale economies, the cost of transport and the share of manufacturing decide. Beyond a critical point the smallest lead of one region grows until this region holds all manufacturing.",
+   "followed": "Trade and the location of industry became one field of research.",
+   "system": "Firms settle where demand is large, and workers spend their wages where firms have settled, so the larger market draws the next firm. Farmers who cannot move keep some demand in the other region and hold the pull in check.",
+   "shown_by": "https://www.nobelprize.org/prizes/economic-sciences/2008/press-release/",
+   "attack": "A lead that feeds itself was an old idea, and the evidence for it is mixed. Japanese cities returned to their former size after the bombing of the Second World War.",
+   "answer": "The entry names the predecessors. The Nobel committee credits the work with a strict model of the old idea. It stands as a theory of how regions can drift apart. The study of the Japanese cities concludes that natural advantages set the pattern and that increasing returns help to decide how strong it becomes."
+  },
+  {
+   "id": "roth-peranson-1999",
+   "work": "Roth and Peranson, the market for young doctors, 1999",
+   "form": "design",
+   "link": "https://www.aeaweb.org/articles?id=10.1257/aer.89.4.748",
+   "before": "Economists had only begun to design markets, with the auctions of radio spectrum in 1994, and the theory of matching left out couples and linked posts.",
+   "saw": "A market can be designed like a bridge, with theory as a guide and tests of what the theory leaves out.",
+   "settled": "Computations for a market of about 20,000 posts a year. The possible stable results and the room for strategy were surprisingly small.",
+   "followed": "The procedure has placed young doctors ever since, and the same approach was used to match pupils with schools and kidneys with patients.",
+   "system": "The rule turns the lists of both sides into one set of places. If the result leaves pairs who would rather have each other, they go around it and the market comes apart.",
+   "shown_by": "https://www.minneapolisfed.org/article/2015/interview-with-alvin-roth",
+   "attack": "Economists had designed the auctions of radio spectrum five years earlier.",
+   "answer": "The entry says so. The work stands for a design that was tested where its theory no longer applies, and the interview confirms that it is still in use."
+  },
+  {
+   "id": "autor-dorn-hanson-2013",
+   "work": "Autor, Dorn and Hanson, import competition, 2013",
+   "form": "measurement",
+   "link": "https://www.aeaweb.org/articles?id=10.1257/aer.103.6.2121",
+   "before": "Workers who lose their jobs to imports soon move to other work or other places.",
+   "saw": "The cost of trade falls on whole places, and also on people there who never competed with imports.",
+   "settled": "The earlier mix of industries shows how exposed each local labour market was, and exports to other rich countries separate the cause. The design compares places, so the total for the whole country is disputed.",
+   "followed": "Research on trade turned to places and to slow adjustment. In 2021 the authors followed the losses up to 2019.",
+   "system": "All employers of a place share one labour market. When imports close factories, the demand for local services falls while more people look for work there, so wages fall outside the factories as well.",
+   "shown_by": "https://cosm.aei.org/you-autor-know/",
+   "attack": "The data end in 2007, the usual errors overstate the precision of such a design, and it cannot give the effect on the whole country.",
+   "answer": "The entry claims the effect on places alone. The independent source is a critic who disputes the national numbers and still calls no research in this debate more influential."
+  }
+ ],
+ "proof": [
+  {
+   "demand": "The published numbers can be rebuilt from the raw data. Every exclusion, weight and filled-in value is justified, and the result survives reasonable alternatives. Whoever uses data that cannot be passed on says how others get them.",
+   "who": "The American Economic Association with its Data Editor for the numbers, and Herndon, Ash and Pollin for the choices behind them",
+   "link": "https://www.aeaweb.org/journals/data/data-code-policy",
+   "failed": "A reported growth of -0.1 percent above a debt of 90 percent of output became 2.2 percent when others found a coding error, data left out and unusual weights (https://peri.umass.edu/publication/does-high-public-debt-consistently-stifle-economic-growth-a-critique-of-reinhart-and-rogoff/). The authors admitted the coding error and rejected the other two charges."
+  },
+  {
+   "demand": "A causal claim rests on a comparison, a threshold or an instrument that separates the cause from everything else that changed. The author shows that the compared groups are alike, says for whom the effect holds and how large a violation would overturn the result.",
+   "who": "LaLonde for the comparison, and Rambachan and Roth for the size of the violation in comparisons over time (https://ideas.repec.org/a/oup/restud/v90y2023i5p2555-2591..html)",
+   "link": "https://econpapers.repec.org/RePEc:aea:aecrev:v:76:y:1986:i:4:p:604-20",
+   "failed": "Many of the usual statistical methods missed an effect of job training that was known from an experiment, although they had comparison groups as well."
+  },
+  {
+   "demand": "Advice names what is assumed to stay the same under the new policy, gives evidence for it and says how the advice changes if it does not stay the same.",
+   "who": "Lucas and those who build expectations into their models",
+   "link": "https://www.econlib.org/library/Enc/bios/Lucas.html",
+   "failed": "Many policymakers of the 1960s believed that lower unemployment could be bought with a little more inflation. In the 1970s both were high, and changed expectations were one of several causes (https://www.federalreservehistory.org/essays/great-inflation)."
+  },
+  {
+   "demand": "The stated uncertainty respects how the data hang together over time, within groups and between places with similar industries. The author names the number of independent groups or shocks, shows that the method works with so few and tries it on policies that never existed.",
+   "who": "Bertrand, Duflo and Mullainathan, and Adão, Kolesár and Morales",
+   "link": "https://econpapers.repec.org/RePEc:oup:qjecon:v:119:y:2004:i:1:p:249-275.",
+   "failed": "With the usual errors, up to 45 percent of laws invented at random seemed to have an effect. For exposure built from industry shares it was up to 55 percent (https://www.nber.org/papers/w24944)."
+  },
+  {
+   "demand": "The raw measurements behind a clever design are real, comparable and coded independently. With an instrument the inference stays valid however weak it is, and the author argues why it acts through no other channel and says how much direct effect the result can bear.",
+   "who": "Albouy, in the debate on settlers and institutions, and Lee, McCrary, Moreira and Porter for instruments (https://econpapers.repec.org/RePEc:aea:aecrev:v:112:y:2022:i:10:p:3260-90)",
+   "link": "https://ideas.repec.org/a/aea/aecrev/v102y2012i6p3059-76.html",
+   "failed": "In a famous study of settlers and institutions, 36 of 64 countries had received their death rates from other countries. The authors defended their result in the same issue, and the whole dispute turns on this one column (https://ideas.repec.org/a/aea/aecrev/v102y2012i6p3077-3110.html). For a quarter of the specifications in 61 papers with instruments, corrected standard errors were at least 49 percent larger than the usual ones."
+  },
+  {
+   "demand": "The result is shown across all defensible specifications, and those that were chosen after seeing the data are marked. Whoever creates new data registers the study with a complete plan of analysis before collecting them, reports every departure from it and shows that the study is large enough to find the effect.",
+   "who": "Brodeur, Cook and Heyes for the search among specifications, and the Econometric Society for the registration (https://econometricsociety.org/publications/econometrica/editorial-procedures-and-policies)",
+   "link": "https://www.aeaweb.org/articles?id=10.1257/aer.20190687",
+   "failed": "Among more than 21,000 published tests, selective reporting was worst in studies with instrumental variables. In later trials registration alone made no difference, and a complete plan did (https://siepr.stanford.edu/publications/working-paper/do-pre-registration-and-pre-analysis-plans-reduce-p-hacking-and). Across 159 literatures the typical study had a power of 18 percent or less (https://econpapers.repec.org/RePEc:wly:econjl:v:127:y:2017:i:605:p:f236-f265)."
+  },
+  {
+   "demand": "A result is carried to another place, to other hands or to a whole country only with evidence that the causes are at work there. For a whole country the author estimates or bounds what prices, migration and the answers of others change.",
+   "who": "Deaton and Cartwright",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6019115",
+   "failed": "Contract teachers hired by a charity in Kenya raised test scores. The same contracts run by the government had no measurable effect (https://ideas.repec.org/a/eee/pubeco/v168y2018icp1-20.html)."
+  },
+  {
+   "demand": "A proof states all its conditions, shows that they can hold together and what fails without each of them, and stands against serious attempts to find a counterexample. Its text says which conditions matter for the use that is made of it, and it keeps existence apart from uniqueness, from stability and from the way there.",
+   "who": "Blau, and the readers of Arrow's theorem",
+   "link": "https://www.econometricsociety.org/publications/econometrica/1957/04/01/existence-social-welfare-functions",
+   "failed": "The theorem on social choice was false in general as first stated. The counterexample appeared in 1957, and the conditions had to be restated."
+  },
+  {
+   "demand": "A model is tested outside the data to which it was fitted and against a simple rival that the theory itself expects to beat, with the horizon and the measure of the error fixed in advance. Its author says which observation would count against it.",
+   "who": "Meese and Rogoff, and the research on forecasts that followed them (https://www.aeaweb.org/articles?id=10.1257/jel.51.4.1063), and Engel, Mark and West for the choice of the rival (https://www.nber.org/papers/w13318)",
+   "link": "https://doi.org/10.1016/0022-1996(83)90017-X",
+   "failed": "Models of the exchange rate fitted the past. One to twelve months ahead, the plain guess that the rate stays as it is did as well as any of them, although the models were given the true later values of what explains the rate (https://www.nber.org/papers/w1732)."
+  }
+ ],
+ "ordinary": [
+  {
+   "work": "Katz and Krueger, the minimum wage and fast food in Texas, 1992",
+   "link": "https://ideas.repec.org/a/sae/ilrrev/v46y1992i1p6-21.html",
+   "missing": "It compares restaurants that had to raise wages more with others that had to raise them less, and it finds a surprise two years before the famous study of 1994. It does not show how the labour market brings this about. The reader learns that the usual view is in trouble and not how such a market runs."
+  },
+  {
+   "work": "Balsvik, Jensen and Salvanes, Chinese imports into Norway, 2015",
+   "link": "https://ideas.repec.org/a/eee/pubeco/v127y2015icp137-144.html",
+   "missing": "It carries a known design to one more country. Workers with little training lost jobs and wages did not fall, and the authors name central wage bargaining as a reason. The missing step shows how such institutions decide what imports do to a place."
+  },
+  {
+   "work": "Castro, Correia-da-Silva and Mossay, the core-periphery model with three regions and more, 2012",
+   "link": "https://centaur.reading.ac.uk/25895/",
+   "missing": "A sound piece of theory that takes the model of Krugman from two regions to three and proves when industry gathers and when it spreads. With three regions it gathers more easily. The forces are those of the original. The reader learns how the known model behaves with more regions and nothing new about why regions drift apart."
+  }
+ ],
+ "traps": [
+  {
+   "looks": "A clean natural experiment with a precise estimate, many tables and a headline about a whole country",
+   "lacks": "Prices, migration and the answers of others change the effect when everybody is treated, and the work does not ask how."
+  },
+  {
+   "looks": "An elegant general model that reproduces known facts and gives policy numbers to a decimal place",
+   "lacks": "Its assumptions were chosen to deliver the facts. No observation could show it to be wrong, and no rival is ruled out."
+  },
+  {
+   "looks": "A sweep over centuries and countries with one striking correlation that governments soon quote",
+   "lacks": "The result hangs on a few codings, filled-in values and weights, and nobody examined the way from the outcome back to the supposed cause."
+  },
+  {
+   "looks": "A famous study that everybody cites for its mechanism",
+   "lacks": "Later papers supplied the mechanism. The text itself measures an effect and says that the known models do not explain it."
+  },
+  {
+   "looks": "A model proves that a state of rest exists, and its text speaks as if people get there",
+   "lacks": "Nobody showed that the steps of real people lead to this state. Existence says nothing about the way, and Scarf found economies whose prices swing for ever (https://ideas.repec.org/p/cwl/cwldpp/79.html)."
+  }
+ ],
+ "left_out": [
+  {
+   "work": "Kahneman and Tversky, prospect theory, 1979",
+   "why": "It explains how one person judges a risk and changed the whole field. What many such people do to a market, and what the market does to them, came in later works."
+  },
+  {
+   "work": "Miguel and Kremer, deworming in Kenyan schools, 2004",
+   "why": "Proposed by two challengers as a field trial that measures how treated pupils protect others. A later correction cut the distance over which it found this. Nobody has examined it for this list yet."
+  },
+  {
+   "work": "McKenzie, equilibrium in a model of world trade, 1954",
+   "why": "Its proof appeared one issue before that of Arrow and Debreu. Their entry names it."
+  },
+  {
+   "work": "Kuznets, national income of the United States, 1934",
+   "why": "Proposed by a challenger as the measurement on which later work on growth rests. Nobody has examined it for this list yet."
+  },
+  {
+   "work": "Berry, Levinsohn and Pakes, prices of automobiles, 1995",
+   "why": "Proposed by a challenger for estimating demand and cost in a market of few firms. Nobody has examined it for this list yet."
+  }
+ ],
+ "built": {
+  "date": "2026-12-31",
+  "brief": "Field: Economics. Object: how people, firms, states and markets act on each other, within countries and across borders. Kind of work: empirical study, theory or synthesis.",
+  "builders": [
+   {
+    "role": "research_discipline",
+    "run": "2f592f20-594e-4b02-b18d-e7e2a241cf48",
+    "model": "claude-opus-5-6"
+   },
+   {
+    "role": "research_originality",
+    "run": "9134e4d6-4ae6-4bee-8335-c457cd93442e",
+    "model": "claude-sonnet-5-6"
+   }
+  ],
+  "challenger": {
+   "run": "4b39a268-30ee-4be5-bb34-1ec7696dd4eb",
+   "model": "claude-opus-5-6"
+  },
+  "later_challengers": [
+   {
+    "run": "18ce807d-e072-48fb-82a2-dc39a4506a31",
+    "model": "claude-opus-5-6"
+   },
+   {
+    "run": "96767808-7add-42be-957c-a972dd604abc",
+    "model": "claude-opus-5-6"
+   }
+  ]
+ }
+}

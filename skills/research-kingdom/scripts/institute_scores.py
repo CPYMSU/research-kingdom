@@ -6,17 +6,19 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import benchmark
 from chair_quotes import manuscript_paragraphs
 
-POLICY = "earned-score/1"
+POLICY = "earned-score/2"
+EARLIER = "earned-score/1"
 QUESTIONS = {
     "academic": "How sure can a careful reader be that the central claim is true?",
-    "taste": "Does an informed reader see the subject differently after reading, and did the author bring that about?",
+    "taste": "Does an informed reader understand better how the world runs, and did the author bring that about?",
     "output": "What does the field know, or what can people do, that was not possible before?",
 }
 TESTS = {
     "academic": ("claim", "measure", "contrast", "recalculation", "endurance"),
-    "taste": ("question", "idea", "explanation", "economy", "consequence"),
+    "taste": ("question", "idea", "explanation", "system", "consequence"),
     "output": ("increment", "support", "reach", "use", "handover"),
 }
 FUTURE = {
@@ -31,11 +33,38 @@ OWN_WORK = {
 }
 
 
-def instruction(institute):
+# A review that was planned under the earlier policy keeps its question, its rows and its sums.
+RULES = {
+    POLICY: (QUESTIONS, TESTS),
+    EARLIER: (
+        {**QUESTIONS, "taste": "Does an informed reader see the subject differently after reading, and did the author "
+                               "bring that about?"},
+        {**TESTS, "taste": ("question", "idea", "explanation", "economy", "consequence")},
+    ),
+}
+VERDICTS = {
+    "SYSTEM": "The work shows how the parts make the whole and how the whole acts back, and it ends at the system.",
+    "HALF": "The work ends at the system and shows one direction only.",
+    "PHENOMENON": "The work stops at its phenomenon. It is filtered out and receives no formal grade.",
+}
+LIMITS = {"SYSTEM": 100, "HALF": 68, "PHENOMENON": 48}
+
+
+def instruction(institute, policy=POLICY):
+    questions, tests = RULES[policy]
+    standard, field, end = "", "", ""
+    if policy != EARLIER:
+        standard = (" Apply references/system-thinking.md. A work that ends at its own small phenomenon and a remedy is "
+                    "filtered out, however carefully it was done.")
+        field = (" The benchmark in this handoff names the great works and the proof of the field. If it belongs to "
+                 "another field, say so and return NE.")
+        end = (" Copy the widest claim of the work, take the object out of it and record system_check."
+               if institute == "taste" else "")
     return (
-        " Count the number with references/institute-scores.md and references/ruler.md. Answer only this question: "
-        f"{QUESTIONS[institute]} {OWN_WORK[institute]} Decide the four statements in each of the rows "
-        f"{', '.join(TESTS[institute])} with yes or no and prove every yes with a quoted passage. "
+        f"{standard} Count the number with references/institute-scores.md and references/ruler.md.{field} "
+        f"Answer only this question: {questions[institute]} {OWN_WORK[institute]}{end} "
+        "Decide the four statements in each of the rows "
+        f"{', '.join(tests[institute])} with yes or no and prove every yes with a quoted passage. "
         "Use the whole range from 0 to 100. Say what the work means for the future and the world, and estimate with "
         f"references/expected-influence.md where it will stand among 100 comparable works: {FUTURE[institute]} "
         "Include score_review in the judgment."
@@ -61,9 +90,17 @@ def points(answers):
     return sum(2 * place for place, met in enumerate(answers, 1) if met)
 
 
+def verdict(met):
+    """Read the four answers on the system. The last one says whether the work ends there or at its own object."""
+    _, whole, back, meaning = met
+    return "PHENOMENON" if not meaning else "SYSTEM" if whole and back else "HALF"
+
+
 def count(institute, row, science=None):
-    """Add up the points of the five rows and apply the rules for errors."""
-    total = sum(points(answer["met"] for answer in row["tests"][name]) for name in TESTS[institute])
+    """Add up the points of the five rows and apply the rules for errors and for works without a system."""
+    total = sum(points(answer["met"] for answer in answers) for answers in row["tests"].values())
+    if "system" in row["tests"]:
+        total = min(total, LIMITS[verdict(answer["met"] for answer in row["tests"]["system"])])
     if institute == "academic" and any(item["central"] and not item["agrees"] for item in row["own_check"]["redone"]):
         total //= 2
     if institute != "taste":
@@ -79,8 +116,10 @@ def expected_place(future, second=None, science=None):
     return (2 * sum(places) + len(places)) // (2 * len(places))
 
 
-def check(institute, row, score, label, manuscript=None, science=None):
+def check(institute, row, score, label, manuscript=None, science=None, policy=POLICY, works=None):
     """Verify one institute's record and return the summary that is sealed with the score."""
+    names = RULES[policy][1][institute]
+
     def require(ok, message):
         if not ok:
             raise ValueError("score_review: " + message)
@@ -97,8 +136,8 @@ def check(institute, row, score, label, manuscript=None, science=None):
     label(row.get("answer"), "score_review.answer")
 
     tests = row.get("tests")
-    require(isinstance(tests, dict) and set(tests) == set(TESTS[institute]),
-            "decide exactly these tests: " + ", ".join(TESTS[institute]))
+    require(isinstance(tests, dict) and set(tests) == set(names),
+            "decide exactly these tests: " + ", ".join(names))
     for name, answers in tests.items():
         require(isinstance(answers, list) and len(answers) == 4, f"{name} needs its four answers in order")
         for number, answer in enumerate(answers, 1):
@@ -132,6 +171,18 @@ def check(institute, row, score, label, manuscript=None, science=None):
         require(own.get("by") in ("FRESH_READER", "LEAD"), "say who wrote the expected answer")
         require(not (own["sure"] and own["matches"] and tests["idea"][2]["met"]),
                 "idea 3 is a no when a reader expected the answer with certainty")
+        if "system" in tests:
+            end = row.get("system_check")
+            text(end, "system_check", "object", "ends_at", "location")
+            require(isinstance(end.get("without_object"), str),
+                    "system_check.without_object holds the widest claim after the object has been taken out, or stays empty")
+            require(manuscript is None or quoted(end["ends_at"], manuscript),
+                    "the widest claim in system_check is not in the locked manuscript. Quote it word for word")
+            whole, back, meaning = (answer["met"] for answer in tests["system"][1:])
+            require(not meaning or end["without_object"].strip(),
+                    "system 4 is a no when nothing is left of the widest claim without its object")
+            require(not meaning or whole or back,
+                    "system 4 needs a mechanism that the work shows, so system 2 or 3 has to be a yes")
     else:
         text(own, "own_check", "where", "closest", "difference")
         flags(own, "own_check", "same")
@@ -147,6 +198,10 @@ def check(institute, row, score, label, manuscript=None, science=None):
     kinds = [item["kind"] for item in beside]
     require(kinds.count("closest") >= 1 and kinds.count("ruler") >= 2,
             "compare with the closest earlier work and two works of the ruler")
+    if works is not None:
+        found = [item.get("id") for item in beside if item["kind"] == "ruler"]
+        require(set(found) <= works["all"], "give each great work the id under which the benchmark or the ruler lists it")
+        require(set(found) & works["field"], "take at least one great work from the benchmark of the field")
 
     future = row.get("influence")
     text(future, "influence", "meaning", "group", "lifts", "obstacle", "sign")
@@ -188,9 +243,12 @@ def check(institute, row, score, label, manuscript=None, science=None):
     if score >= 85:
         text(row.get("standing"), "standing", "work", "reason", "confirmed_by")
     return {
-        "policy": POLICY,
+        "policy": policy,
         "count": total,
-        "tests": {name: [answer["met"] for answer in tests[name]] for name in TESTS[institute]},
+        "tests": {name: [answer["met"] for answer in tests[name]] for name in names},
+        **({"system": {"verdict": verdict(answer["met"] for answer in tests["system"]),
+                       **{name: row["system_check"][name] for name in ("object", "ends_at", "location", "without_object")}}}
+           if "system" in tests else {}),
         "quotations": "UNVERIFIED" if manuscript is None else "FOUND_IN_MANUSCRIPT",
         "second_reading": second and {name: second[name] for name in ("by", "same", "settled", "place")},
         "influence": {
@@ -219,6 +277,9 @@ def spread(seals):
             "met_by_all": [name for name, met in answers.items() if all(met)],
             "met_by_none": [name for name, met in answers.items() if not any(met)],
         }
+        if "system" in names:
+            ends = [row["score_review"]["system"]["verdict"] for row in rows]
+            result[institute]["verdicts"] = {name: ends.count(name) for name in VERDICTS}
     return result
 
 
@@ -247,14 +308,16 @@ def attach(joint, institute, record, result, label, source):
     """Add the checked record to a current judgment. A plan without the policy keeps its earlier scale."""
     if "score_policy" not in joint:
         return
-    if joint["score_policy"] != POLICY:
+    policy = joint["score_policy"]
+    if policy not in RULES:
         raise ValueError("Unknown score policy")
     if result["value"] is None:
         return
     paragraphs = manuscript_paragraphs(source)
     science = (record.get("scientific_check") or {}).get("status")
     summary = check(institute, record.get("score_review"), result["value"], label,
-                    plain("".join(paragraphs)) if paragraphs else None, science)
+                    plain("".join(paragraphs)) if paragraphs else None, science, policy,
+                    benchmark.works(joint["benchmark"]) if "benchmark" in joint else None)
     limits = {"CR01": summary["count"] + 1, "CR02": summary["count"] + 1,
               "CR05": 5 * points(summary["tests"].get("use", []))}
     for item in record.get("crs_rows") or []:

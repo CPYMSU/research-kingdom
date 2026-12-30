@@ -1,11 +1,13 @@
 """Invented records show a complete score_review for each institute and what the program refuses."""
 
+import hashlib
 import unittest
 from copy import deepcopy
 from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import benchmark
 import institute_scores as scores
 from institute_review import evidence_label
 
@@ -40,20 +42,24 @@ def influence(place=62, offered=2, needed=1, quote=QUOTE):
     }
 
 
-def sample(institute, score=80, quote=QUOTE, science=None):
-    """Return a record whose answers add up to the given score, with the common statements proved first."""
-    names = scores.TESTS[institute]
+def sample(institute, score=80, quote=QUOTE, science=None, policy=scores.POLICY):
+    """Return a record whose answers add up to the given score, with the common statements proved first.
+
+    From 50 upwards a record of the Taste institute proves the whole row on the system."""
+    names = sorted(scores.RULES[policy][1][institute], key=lambda name: name != "system")
     total = min(100, score * (4 if science == "FAIL" and institute != "taste" else 1)) // 2 * 2
+    circle = "system" in names and total > scores.LIMITS["PHENOMENON"]
     proved = next(rows[::-1] for rows in product(range(6), repeat=4)
-                  if sum(points * number for points, number in zip((8, 6, 4, 2), rows)) == total)
+                  if sum(points * number for points, number in zip((8, 6, 4, 2), rows)) == total
+                  and (min(rows[:3]) > 0 or not circle))
     record = {
         "answer": "Reminders can raise the number of missed visits because they replace a habit.",
         "own_check": deepcopy(OWN_CHECK[institute]),
         "beside": [
             {"kind": "closest", "work": "An earlier trial of reminders", "distance": "It finds fewer missed visits."},
-            {"kind": "ruler", "work": "Schelling, neighbourhoods, 1971",
+            {"kind": "ruler", "id": "schelling-1971", "work": "Schelling, neighbourhoods, 1971",
              "distance": "Both show an outcome that nobody wanted. Schelling's reaches far more fields."},
-            {"kind": "ruler", "work": "Card and Krueger, minimum wages, 1994",
+            {"kind": "ruler", "id": "card-krueger-1994", "work": "Card and Krueger, minimum wages, 1994",
              "distance": "Both contradict a firm prediction. The earlier work rules out more rival explanations."},
         ],
         "tests": {name: [{"met": place < number, "quote": quote if place < number else "", "location": "Paragraph 1",
@@ -61,6 +67,9 @@ def sample(institute, score=80, quote=QUOTE, science=None):
                   for place, name in enumerate(names)},
         "influence": influence(quote=quote),
     }
+    if "system" in names:
+        record["system_check"] = {"object": "Reminders of a clinic", "ends_at": quote, "location": "Paragraph 1",
+                                  "without_object": "A helper that people trust replaces a habit." if proved[3] else ""}
     if score >= 70:
         record["challenge"] = {"by": "Second reader", "attack": "Busier patients could explain the missed visits.",
                                "answer": "Patients whose messages always arrived missed no more than before.",
@@ -97,6 +106,64 @@ class InstituteScoreTests(unittest.TestCase):
                 answer = next(row[place] for row in changed["tests"].values() if not row[place]["met"])
                 answer.update(met=True, quote=QUOTE)
                 self.assertEqual(scores.count(institute, changed), 20 + points)
+
+    def test_a_work_that_stops_at_its_phenomenon_is_filtered_out(self):
+        cases = {"PHENOMENON": ((True, True, True, False), 48), "HALF": ((True, False, True, True), 68),
+                 "SYSTEM": ((False, True, True, True), 98)}
+        for verdict, (row, count) in cases.items():
+            for others in (True, False):
+                with self.subTest(verdict=verdict, others=others):
+                    record = sample("taste", 100)
+                    for name, answers in record["tests"].items():
+                        for place, answer in enumerate(answers):
+                            answer["met"] = row[place] if name == "system" else others
+                    total = count if others else scores.points(row)
+                    self.assertEqual(scores.count("taste", record), total)
+                    found = self.check("taste", record, total)
+                    self.assertEqual(found["system"]["verdict"], verdict)
+                    self.assertEqual(found["system"]["ends_at"], QUOTE)
+                    if others and verdict != "SYSTEM":
+                        self.refuse(f"add up to {count}", "taste", record, 90)
+        self.assertNotIn("system", self.check("academic", sample("academic", 40), 40))
+
+    def test_the_end_of_the_work_has_to_be_shown(self):
+        record = sample("taste", 100)
+        for change, message in ((("ends_at", "Every helper makes people careless."), "widest claim in system_check"),
+                                (("without_object", " "), "system 4 is a no when nothing is left"),
+                                (("without_object", None), "or stays empty"), (("object", ""), "system_check.object")):
+            wrong = deepcopy(record)
+            wrong["system_check"].update([change])
+            self.refuse(message, "taste", wrong, 100)
+        del wrong["system_check"]
+        self.refuse("supply system_check", "taste", wrong, 100)
+        for place in (1, 2):
+            record["tests"]["system"][place].update(met=False, quote="")
+        self.refuse("system 4 needs a mechanism", "taste", record, 68)
+
+    def test_great_works_come_from_the_benchmark(self):
+        def check(works, record):
+            return scores.check("output", record, 45, evidence_label, scores.plain(TEXT), works=works)
+
+        general = benchmark.works(benchmark.describe(benchmark.locate("general")))
+        check(general, sample("output", 45))
+        with self.assertRaisesRegex(ValueError, "from the benchmark of the field"):
+            check({"field": {"lake-1"}, "all": general["all"] | {"lake-1"}}, sample("output", 45))
+        record = sample("output", 45)
+        record["beside"][1]["id"] = "my-own-favourite"
+        with self.assertRaisesRegex(ValueError, "the id under which"):
+            check(general, record)
+
+    def test_a_review_under_the_earlier_policy_can_be_replayed(self):
+        wording = {"academic": "097e5dd9f2318f45", "taste": "78060a057bb17b1b", "output": "da3a101a7be2de21"}
+        for institute, start in wording.items():
+            text = scores.instruction(institute, scores.EARLIER)
+            self.assertEqual(hashlib.sha256(text.encode()).hexdigest()[:16], start)
+            self.assertIn("system-thinking.md", scores.instruction(institute))
+        record = sample("taste", 90, policy=scores.EARLIER)
+        found = scores.check("taste", record, 90, evidence_label, scores.plain(TEXT), policy=scores.EARLIER)
+        self.assertEqual((found["policy"], found["count"], "system" in found), (scores.EARLIER, 90, False))
+        self.assertIn("economy", found["tests"])
+        self.refuse("decide exactly these tests", "taste", record, 90)
 
     def test_errors_cannot_be_balanced(self):
         for institute in ("academic", "output"):
@@ -241,6 +308,7 @@ class InstituteScoreTests(unittest.TestCase):
         self.assertEqual([found["taste"][key] for key in ("works", "lowest", "highest", "in_fullest_ten_points")],
                          [4, 6, 92, 2])
         self.assertEqual(found["taste"]["influence"], [62, 62, 62, 62])
+        self.assertEqual(found["taste"]["verdicts"], {"SYSTEM": 1, "HALF": 0, "PHENOMENON": 3})
         self.assertIn("question 1", found["taste"]["met_by_all"])
         self.assertIn("consequence 4", found["taste"]["met_by_none"])
 

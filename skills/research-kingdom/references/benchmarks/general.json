@@ -1,0 +1,235 @@
+{
+  "protocol": "research-kingdom/benchmark/1",
+  "id": "general",
+  "field": "Every field",
+  "covers": [
+    "comparison beside the benchmark of the field"
+  ],
+  "system": {
+    "parts": "whatever acts and answers in the case",
+    "whole": "the result that nobody could read off from one part",
+    "return": "the way in which this result changes what the parts do or can do",
+    "open": "whether the same circle runs in systems that look different"
+  },
+  "works": [
+    {
+      "id": "snow-1855",
+      "work": "Snow, cholera in London, 1855",
+      "form": "field study",
+      "link": "https://www.gutenberg.org/ebooks/72894",
+      "before": "Foul air spreads the disease.",
+      "saw": "People drink it with their water.",
+      "settled": "Two companies supplied houses in the same streets. Per 10,000 houses there were 315 deaths with one company and 37 with the other.",
+      "followed": "It became a model for tracing an epidemic to its source.",
+      "system": "The sick foul the water, the water carries the disease to houses that have never met them, and the newly sick foul it again. Snow writes that such diseases come from \"some material which passes from the sick to the healthy\" and multiplies in those whom it attacks.",
+      "shown_by": "https://www.sciencehistory.org/stories/magazine/john-snow-hunts-the-blue-death/"
+    },
+    {
+      "id": "haavelmo-1944",
+      "work": "Haavelmo, testing economic theories, 1944",
+      "form": "theory",
+      "link": "https://doi.org/10.2307/1906935",
+      "before": "Statistical tests do not suit economic data, and nobody can say how well a theory has to fit.",
+      "saw": "A theory can be stated as a probability. Then the data can contradict it.",
+      "settled": "The whole way from the statement of a theory to its test, worked out step by step.",
+      "followed": "It laid the foundation of modern econometrics.",
+      "system": "In an economy everything that is observed comes from many relations that act on each other at once. Whoever estimates one of them alone is misled, because the others stand behind each number.",
+      "shown_by": "https://www.nobelprize.org/prizes/economic-sciences/1989/press-release/"
+    },
+    {
+      "id": "shannon-1948",
+      "work": "Shannon, communication, 1948",
+      "form": "theory",
+      "link": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+      "before": "Fewer errors always cost speed, and a message without errors would take forever.",
+      "saw": "Every channel has a limit. Below that limit a message can arrive with as few errors as anyone wants.",
+      "settled": "One measure of information and one theorem.",
+      "followed": "Engineers design digital communication against this limit.",
+      "system": "Sender, code, channel and noise form one whole. The channel sets a limit that no single message can see, and a code that spreads every message over many signals comes as close to it as anyone wants.",
+      "shown_by": "https://www.cst.uwaterloo.ca/CSIT/en/history.html"
+    },
+    {
+      "id": "gale-shapley-1962",
+      "work": "Gale and Shapley, college admission, 1962",
+      "form": "proof",
+      "link": "https://jmvidal.cse.sc.edu/library/gale62a.pdf",
+      "before": "Colleges and applicants can only guess about each other.",
+      "saw": "If offers are held until nobody wants to make another, no college and applicant are left who would both rather have each other.",
+      "settled": "A seven-page paper whose proof is written \"not in mathematical symbols but in ordinary English\".",
+      "followed": "Doctors are matched with hospitals and pupils with schools by such procedures.",
+      "system": "Each offer depends on the offers of all the others. When nobody can find a better partner who would agree, the whole stands still by itself.",
+      "shown_by": "https://www.nobelprize.org/prizes/economic-sciences/2012/popular-information/"
+    },
+    {
+      "id": "nalin-cash-1968",
+      "work": "Nalin, Cash and colleagues, cholera treatment, 1968",
+      "form": "experiment",
+      "link": "https://doi.org/10.1016/S0140-6736(68)90591-6",
+      "before": "Severe dehydration has to be treated through a vein.",
+      "saw": "Patients can drink back what they lose if the water contains sugar and salt.",
+      "settled": "A clinical trial with cholera patients in Dhaka.",
+      "followed": "The treatment is credited with saving tens of millions of lives.",
+      "system": "The body loses water by one path while another path stays open as long as sugar and salt arrive together. The balance of the two decides whether the patient lives. The trial itself ends with the treatment, so this work leads in the last column.",
+      "shown_by": "https://www.hsph.harvard.edu/news/features/50-years-ort-richard-cash/"
+    },
+    {
+      "id": "akerlof-1970",
+      "work": "Akerlof, used cars, 1970",
+      "form": "theory",
+      "link": "https://doi.org/10.2307/1879431",
+      "before": "Markets sort goods by quality.",
+      "saw": "When only the sellers know the quality, good cars leave the market and trade can stop.",
+      "settled": "Used cars and a short derivation.",
+      "followed": "It explains gaps in insurance and credit.",
+      "system": "Buyers pay for average quality, so the best sellers leave. The average falls, and with it the price, until the next best leave as well.",
+      "shown_by": "https://www.nobelprize.org/prizes/economic-sciences/2001/popular-information/"
+    },
+    {
+      "id": "schelling-1971",
+      "work": "Schelling, neighbourhoods, 1971",
+      "form": "theory",
+      "link": "https://doi.org/10.1080/0022250X.1971.9989794",
+      "before": "Divided towns show intolerant people.",
+      "saw": "A mild wish for a few similar neighbours is enough to divide a town.",
+      "settled": "A model that can be played with coins on a checkerboard.",
+      "followed": "Researchers look for social outcomes that nobody intended.",
+      "system": "Each move changes the neighbourhood of those who stay and makes the next move more likely.",
+      "shown_by": "https://www.nobelprize.org/prizes/economic-sciences/2005/popular-information/"
+    },
+    {
+      "id": "molina-rowland-1974",
+      "work": "Molina and Rowland, spray-can gases, 1974",
+      "form": "synthesis",
+      "link": "https://doi.org/10.1038/249810a0",
+      "before": "These gases react with nothing, so they are ideal for the environment.",
+      "saw": "They last until they reach the ozone layer because they react with nothing. Ultraviolet light then frees chlorine that destroys ozone.",
+      "settled": "Findings of two other groups, joined by one argument and a calculation.",
+      "followed": "The Montreal Protocol of 1987 limits the gases.",
+      "system": "What makes the gas harmless near the ground carries it to the place where it does harm. There each chlorine atom starts a chain that destroys ozone again and again.",
+      "shown_by": "https://www.nobelprize.org/prizes/chemistry/1995/press-release/"
+    },
+    {
+      "id": "sen-1981",
+      "work": "Sen, famine, 1981",
+      "form": "synthesis",
+      "link": "https://doi.org/10.1093/0198284632.001.0001",
+      "before": "People starve because there is too little food.",
+      "saw": "People starve when they lose the means to obtain food, even in years when supply has hardly fallen.",
+      "settled": "A comparison of famines in India, Bangladesh and the countries of the Sahara.",
+      "followed": "Work on preventing famine asks who loses income and which prices rise.",
+      "system": "Prices rise while the work and the wages of one group disappear, and food follows those who can still pay. Areas in famine have even exported food.",
+      "shown_by": "https://www.nobelprize.org/prizes/economic-sciences/1998/press-release/"
+    },
+    {
+      "id": "marshall-warren-1984",
+      "work": "Marshall and Warren, stomach ulcers, 1984",
+      "form": "field study",
+      "link": "https://doi.org/10.1016/S0140-6736(84)91816-6",
+      "before": "Stress and way of life cause ulcers.",
+      "saw": "A bacterium causes most of them.",
+      "settled": "Patients were cured only when the bacteria were gone.",
+      "followed": "A chronic disease can be cured with a short course of medicine.",
+      "system": "Medicine that lowered the acid healed the ulcer and left the bacteria in place, so the ulcer came back. The cure answered the symptom while the cause went on.",
+      "shown_by": "https://www.nobelprize.org/prizes/medicine/2005/press-release/"
+    },
+    {
+      "id": "ostrom-1990",
+      "work": "Ostrom, shared resources, 1990",
+      "form": "synthesis",
+      "link": "https://doi.org/10.1017/CBO9780511807763",
+      "before": "Shared pastures and waters decay unless they become private or the state runs them.",
+      "saw": "Users can make rules of their own and enforce them.",
+      "settled": "Many field studies, read side by side.",
+      "followed": "Management by the users counts as a third way.",
+      "system": "Users keep a rule as long as they see the others keep it. Watching each other, small penalties and a say in the rules hold this circle together, and rules from outside are broken more often.",
+      "shown_by": "https://www.nobelprize.org/prizes/economic-sciences/2009/popular-information/"
+    },
+    {
+      "id": "card-krueger-1994",
+      "work": "Card and Krueger, minimum wages, 1994",
+      "form": "experiment",
+      "link": "https://davidcard.berkeley.edu/papers/njmin-aer.pdf",
+      "before": "A higher minimum wage costs jobs. The authors call this prediction \"unambiguous\".",
+      "saw": "It need not.",
+      "settled": "Fast-food restaurants on two sides of a state border, before and after a rise.",
+      "followed": "Natural experiments became a standard way to test policies.",
+      "system": "Two accounts of the whole labour market were on trial. If firms have to take the wage as given, a higher minimum costs jobs. If they choose the wage that they pay, it need not.",
+      "shown_by": "https://www.nobelprize.org/prizes/economic-sciences/2021/popular-information/"
+    },
+    {
+      "id": "arendt-1963",
+      "work": "Arendt, the Eichmann trial, 1963",
+      "form": "interpretation",
+      "link": "https://www.newyorker.com/magazine/1963/02/16/eichmann-in-jerusalem-i",
+      "before": "Monstrous crimes need monsters.",
+      "saw": "Great evil can be done by people who have stopped thinking about what they do.",
+      "settled": "A reading of one trial.",
+      "followed": "The idea entered everyday language and is still disputed.",
+      "system": "Offices, orders and set phrases spare each person the question of what they are doing. Everyone who no longer asks keeps the machine running.",
+      "shown_by": "https://www.ebsco.com/research-starters/literature-and-writing/eichmann-jerusalem-hannah-arendt"
+    }
+  ],
+  "proof": [
+    {
+      "demand": "Say what each rival explanation predicts before looking at the result.",
+      "who": "Meselson and Stahl, the copying of DNA, 1958",
+      "link": "https://en.wikipedia.org/wiki/Meselson%E2%80%93Stahl_experiment",
+      "failed": "Three accounts of the copying of DNA stood side by side until one experiment gave each of them a different density to predict."
+    },
+    {
+      "demand": "Let chance decide who is compared with whom, and keep the decision secret where people could react to it.",
+      "who": "The polio vaccine trial, 1954",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1114166",
+      "failed": "In 127 other test areas nobody received a placebo, and this design was criticised at the time and since."
+    },
+    {
+      "demand": "Test a method where the right answer is known.",
+      "who": "LaLonde, job training, 1986",
+      "link": "https://econpapers.repec.org/RePEc:aea:aecrev:v:76:y:1986:i:4:p:604-20",
+      "failed": "Many of the usual statistical methods missed an effect that was known from an experiment."
+    },
+    {
+      "demand": "Recalculate the decisive number.",
+      "who": "Herndon, Ash and Pollin, public debt and growth, 2013",
+      "link": "https://peri.umass.edu/publication/does-high-public-debt-consistently-stifle-economic-growth-a-critique-of-reinhart-and-rogoff/",
+      "failed": "A reported growth of -0.1 percent became 2.2 percent when others repeated the calculation."
+    },
+    {
+      "demand": "Look for a fault in the measurement before you believe a great surprise.",
+      "who": "The OPERA experiment, 2011",
+      "link": "https://www.scientificamerican.com/blog/basic-space/faster-than-light-neutrinos-explained/",
+      "failed": "Neutrinos seemed faster than light because of two faults in the timing equipment."
+    },
+    {
+      "demand": "Follow every step of a proof.",
+      "who": "Wiles and his referees, 1993",
+      "link": "https://nautil.us/how-maths-most-famous-proof-nearly-broke-235447",
+      "failed": "One step of the first proof of Fermat's last theorem did not hold and was repaired in the following year."
+    }
+  ],
+  "ordinary": [],
+  "traps": [
+    {
+      "looks": "Coupled equations, a ranking of influences and a mechanism in the title",
+      "lacks": "The last claims tell how to predict or set the device, and nobody learns how such systems run."
+    },
+    {
+      "looks": "A great subject with a diagram of a whole economy, body or network",
+      "lacks": "The arrows rest on the author's word."
+    },
+    {
+      "looks": "A clean measurement of what one measure did",
+      "lacks": "Nobody asks how the others answer the measure and what then becomes of its effect."
+    },
+    {
+      "looks": "The words system, resilience, network and feedback on every page",
+      "lacks": "Nothing is shown that acts on anything."
+    }
+  ],
+  "built": {
+    "date": "2026-12-31",
+    "brief": "The ruler of the Skill, chosen for its influence across fields.",
+    "builders": [],
+    "challenger": null
+  }
+}

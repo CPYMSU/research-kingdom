@@ -10,6 +10,7 @@ Write the argument in four to eight sentences. A sentence that a reader would do
 | Structure | Who dealt with whom? | Flows between a few groups |
 | Sample | Who was affected, and how strongly? | The distribution of the key variable, and of its weights |
 | Mechanism | How can this happen? | Two equilibria and the curve that moved |
+| System | What do the parts make together, and how does it come back to them? | A closed path with few stations. Solid arrows are observed, dashed ones derived and dotted ones inferred |
 | Comparison | Do the data show it without a model? | Groups with every unit, and a few named cases |
 | Estimate | How large is it, and does the theory predict this size? | The observations, the line, its interval and the predicted range |
 | Limits | Where does it hold, and where does it fail? | All checks on one scale, also those that failed |

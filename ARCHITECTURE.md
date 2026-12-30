@@ -40,7 +40,8 @@ This separation has a practical benefit. A clearer explanation of a hypothesis m
 
 | Stage | Who acts | Inputs and work | Retained output or condition for proceeding |
 | --- | --- | --- | --- |
-| Scope and lock | Coordinator with the author | Identify the contribution, field and output. Pin the manuscript and authorized evidence | Shared work identity, scope and comparison basis, with the CP designated approved, candidate or absent |
+| Benchmark | Two builders and a challenger, before any scoring | Take the finished benchmark of the field. If there is none, agents build it from the greatest works of the field and its strictest demands on proof | A [benchmark](skills/research-kingdom/references/benchmark.md) without a gap. Without it every score stays provisional |
+| Scope and lock | Coordinator with the author | Identify the contribution, field and output. Pin the manuscript, the benchmark and authorized evidence | Shared work identity, scope and comparison basis, with the CP designated approved, candidate or absent |
 | Independent first reading | Each institute lead | Read the locked manuscript in a fresh context with the other judgments, confirmed CP and supporting packet withheld | A manuscript-only first reading bound to the actual run |
 | Specialist analysis | The assigned experts in each institute | Follow claims to data, calculations, definitions, figures, alternative explanations and closest research. Use the appropriate depth for each question | Separate source-linked interpretations. Specialists explain findings without assigning a current full-work score |
 | Comparison and judgment | The same three leads | Use any applicable approved CP alongside independent interpretations and authorized evidence. Compare the closest primary work and a relevant high-quality original study | Each lead records a complete qualitative conclusion, an integer from 0 to 100 or NE, and the reason for the judgment |
@@ -50,10 +51,12 @@ This separation has a practical benefit. A clearer explanation of a hypothesis m
 | Institute | Judgment it owns | An example of a consequential gap |
 | --- | --- | --- |
 | Institute of Scientific Assessment | What the reasoning and evidence establish, and how reliable that conclusion is | A claimed effect changes when the published inference is confined to the actual comparison |
-| Institute of Economic Thought & Scholarly Taste | How well the manuscript develops and communicates a consequential idea | A mechanism can be reconstructed from the results but the intended reader has to supply its crucial next step |
+| Institute of Economic Thought & Scholarly Taste | What the work teaches about how the world runs, and whether it ends at the system or at its own object | The study explains a small phenomenon well and closes with a remedy, although its results already show how the parts act back on each other |
 | Institute of Research Advancement | What the work adds relative to existing knowledge and which judgment that addition changes | The main result is already known, while a useful extension is left undeveloped |
 
 Each lead judges the whole work within the institute's remit. The lead answers one question of its own, does one piece of the work again and decides twenty statements with yes or no. Every yes needs a quoted passage. Common statements earn 2 points and rare ones up to 8. A score can therefore lie anywhere from 0 to 100, and 85 or more needs an equal among [works that changed what people know or do](skills/research-kingdom/references/ruler.md). One general impression can then no longer be written down three times, and a wrong central number halves the science score. [Institute scores](skills/research-kingdom/references/institute-scores.md)
+
+One row of Scholarly Taste is a gate. A work has to show how its parts make a whole, how this whole changes the parts and what the case teaches about such systems. If the widest claim says nothing once its object is taken out, Taste stops at 48, the composite carries the status `FILTERED` and no formal grade is given. The other two scores stand, because careful and useful work deserves its own numbers. We made this a gate and no mere row of points because a well-made study of a small thing otherwise collects enough points elsewhere to look like great research. [From the phenomenon to the system](skills/research-kingdom/references/system-thinking.md)
 
 Each lead also estimates the expected influence with the institute's own standard. The number is a place among 100 comparable works after ten years. We first added up points for five steps of influence. In a test with old papers the sum showed no relation to the later citations of papers that the readers did not know, while a direct estimate of the place did. The steps therefore give reasons and earn no points. [Expected influence](skills/research-kingdom/references/expected-influence.md)
 
@@ -165,7 +168,9 @@ The Advancement lead receives the index and all specialist interpretations for t
 
 A mathematical result can be checked by tracing a proof and testing a purported counterexample against its assumptions. An engineering model can reproduce a benchmark while a performance claim still needs measurements in the stated operating conditions. An economic estimate can be checked for the comparison that identifies it and for which agents would change their behavior. A historical interpretation needs source context and a way to address contrary evidence. The common workflow binds and records the judgment in every case. The field supplies what counts as evidence. [Discipline guidance](skills/research-kingdom/references/discipline-profiles.md) · [Calibration](skills/research-kingdom/references/discipline-calibration.md)
 
-The Economics Research Evaluation companion packages economics-specific reasoning and review roles for Claude Code and other hosts. Its current full numeric reviews use Research Kingdom's three-institute workflow. [Economics companion architecture](https://github.com/CPYMSU/econ-research-evaluation/blob/main/ARCHITECTURE.md)
+The general template asks for as much as any preset. When no benchmark fits a field, two builders search alone and a third agent tries to bring their entries down, so that the bar does not depend on what one reader happens to remember. [Benchmark of a field](skills/research-kingdom/references/benchmark.md)
+
+The Economics Research Evaluation companion packages economics-specific reasoning and review roles for Claude Code and other hosts. It carries an exact copy of this Skill's rules and programs. [Economics companion architecture](https://github.com/CPYMSU/econ-research-evaluation/blob/main/ARCHITECTURE.md)
 
 ## 5. Turn an assessment into authorized feedback
 
@@ -227,7 +232,9 @@ Current economics portfolio ranking uses verified CRS; specialist seats use AQS 
 | [Skill and role instructions](skills/research-kingdom/SKILL.md) | Route tasks, select the right agent roles and define their access, reviews and deliverables |
 | [Review record checker](skills/research-kingdom/scripts/agent_review.py) | Check registered files, run identifiers, review coverage and output-review records |
 | [Committee checker](skills/research-kingdom/scripts/committee_review.py) | Verify the retained first reading, second-turn handoff, source quotations and records required for an authorized draft |
-| [Institute checker](skills/research-kingdom/scripts/institute_review.py) | Check the shared plan and workflow records, validate the three seals and calculate the eligible composite |
+| [Institute checker](skills/research-kingdom/scripts/institute_review.py) | Check the shared plan and workflow records, validate the three seals, apply the gate on the system and calculate the eligible composite |
+| [Benchmark checker](skills/research-kingdom/scripts/benchmark.py) | Write neutral briefs for the builders, name what a benchmark still lacks and lock its digest into the plan |
+| [Claude Code roles](skills/research-kingdom/scripts/claude_agents.py) | Turn the role files into Claude Code agents and stop when a copy differs |
 | [Discipline profile checker](skills/research-kingdom/scripts/discipline_profile.py) | Check the versioned discipline profile and approval records |
 | Agent host and coordinator | Dispatch real sessions, restrict first-read inputs, route evidence to authorized reviewers, and apply the author's permissions |
 | Researchers and specialized agents | Decide whether a data source, proof, primary comparison or interpretation supports a particular conclusion |

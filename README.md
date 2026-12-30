@@ -8,9 +8,11 @@
 
 A dissertation has to show how a claim follows from its evidence and what would change the conclusion. Research Kingdom brings that discipline to the way research teams work. Reviews are tied to exact manuscript versions. Each finding points to a passage, result or prior study and explains what the author can decide from it and which questions still need evidence.
 
-The system applies separation of concerns to research. Specialist Codex agents examine the evidence, the author controls the core proposition, and an independent Chair coordinates the argument and its revision. Assigned editors can work in parallel within shared terms and evidence limits. When a new draft arrives, the team can revisit an earlier judgment on its original record and see whether the revision resolved it.
+The system applies separation of concerns to research. Specialist agents in Codex or Claude Code examine the evidence, the author controls the core proposition, and an independent Chair coordinates the argument and its revision. Assigned editors can work in parallel within shared terms and evidence limits. When a new draft arrives, the team can revisit an earlier judgment on its original record and see whether the revision resolved it.
 
 **What does the study mean for the future and the world?** Every task begins with this question. The answer says what people believe or do today, who will judge or act differently, where else it holds and what can be asked from now on. It has to be false for another paper, so [five questions](skills/research-kingdom/references/future-and-world.md) keep it concrete. The system encourages works that open a field more than any others. Early econometrics is the example to follow. It turned theories that people could only argue about into questions that data can decide.
+
+**Does the work end at the system?** A study may begin with something tiny, and its data and mathematics may stay narrow. Its understanding must not. The [system standard](skills/research-kingdom/references/system-thinking.md) asks how the parts act on each other, what they make together, how this whole changes the parts and what the case teaches about how the world runs. Take the object out of the widest claim. If nothing is left, the work describes a small phenomenon and its remedy. It then receives fewer than 50 points for Taste and no formal grade, and the report opens with this finding. Words such as feedback do not help, and neither do coupled equations or a diagram whose arrows rest on the author's word. The standard holds for choosing a topic, planning, writing, figures and revision as well.
 
 **Before a manuscript passes internal review**, [all assigned reviewers must check six questions](skills/research-kingdom/references/readiness.md). A single necessary repair or a missing prerequisite blocks clearance. An incomplete check remains open. The decision is separate from academic scoring.
 
@@ -48,9 +50,11 @@ The **V2.6 workflow** starts with scope and evidence, locks the relevant records
 
 **Where does a score come from?** Each institute answers one question of its own and decides [twenty statements about the work](skills/research-kingdom/references/institute-scores.md) with yes or no. A yes needs a quoted passage. What nearly every text can show earns 2 points, and what few works achieve earns 8, so a score can lie anywhere from 0 to 100. Earlier versions used one table of general quality for all three institutes. A careful but ordinary paper could receive 80 points, and a failed check did not lower the number. Good work elsewhere can no longer balance an error in the central result. The upper end is set by [works that changed what people know or do](skills/research-kingdom/references/ruler.md), from Snow's two water companies to Akerlof's used cars.
 
+**Who sets the bar where no preset exists?** Agents do, and they set it extremely high before anybody scores. Two researchers search alone for the greatest works of the field and for the proof that its strictest people demand. Every source is opened, and a third researcher tries to bring each entry down. The result is a [benchmark](skills/research-kingdom/references/benchmark.md) that is locked into the plan. Benchmarks for [economics](skills/research-kingdom/references/benchmarks/economics.json) and for [structures and infrastructure networks](skills/research-kingdom/references/benchmarks/structures-networks.json) come with the Skill. Without a finished benchmark every score stays provisional.
+
 **How far will a work travel?** Beside its score, each institute estimates how many of 100 comparable works this one will have left behind after ten years. Scientific Assessment counts the later works that rest on it, Scholarly Taste the people who think differently because of it, and Research Advancement the people who use it. The three places stay side by side and never change a score. We compared them with what became of articles from 2015. [Expected influence](skills/research-kingdom/references/expected-influence.md)
 
-**Do different AIs reach the same result?** Two readers decide the same statements alone, and a different model is best as the second reader. A [guide](skills/research-kingdom/references/statement-guide.md) settles the doubtful cases, and a program lists the answers that differ. In our last test two Claude models read eight works that were new to the rules. They gave the same answer to 93 percent of the statements, and their scores lay 7 points apart on average. An AI from another maker has not been tested yet.
+**Do different AIs reach the same result?** Two readers decide the same statements alone, and a different model is best as the second reader. A [guide](skills/research-kingdom/references/statement-guide.md) settles the doubtful cases, and a program lists the answers that differ. In our last tests two Claude models gave the same answer to 95 percent of the statements on taste and to 92 percent of the others. Their scores lay six to eight points apart on average, and they agreed for all eleven works whether the work ends at the system. An AI from another maker has not been tested yet.
 
 ## Start a study before drafting
 
@@ -76,7 +80,7 @@ flowchart TB
     Scope --> Output["Research Advancement<br/>Prof. Dr. Benjamin Meng<br/>Five output specialists"]
 ```
 
-The **Institute of Scientific Assessment** asks how sure a careful reader can be that the central claim is true. The **Institute of Economic Thought & Scholarly Taste** asks whether an informed reader sees the subject differently afterwards. Its economists examine how people form expectations, choose under constraints, and change one another's options. The **Institute of Research Advancement** asks what is known or possible now that was not before.
+The **Institute of Scientific Assessment** asks how sure a careful reader can be that the central claim is true. The **Institute of Economic Thought & Scholarly Taste** asks whether an informed reader understands better how the world runs, and whether the author brought that about. Its economists examine how people form expectations, choose under constraints, and change one another's options. The **Institute of Research Advancement** asks what is known or possible now that was not before.
 
 An assessment of a complete paper defaults to a **read-only Three-Institute Review**. The same locked manuscript can be reviewed while its standalone core proposition is still a candidate or absent. Each lead first reads independently, weighs the specialists' evidence and compares the work with relevant primary studies. The joint report preserves each lead's score and disagreements and displays their equal-weight mean when all three give supported numbers on the same scope. Execution, scientific status and any eligible grade appear separately. The names in the diagram identify fictional AI roles. Scores apply within a matched field, design and claim scope. You can request a separate scored review of a comparable paper. [Score comparability](skills/research-kingdom/references/score-comparability.md) [Agent organization and assignments](ARCHITECTURE.md#agent-organization) · [Three Institutes Charter](skills/research-kingdom/references/three-institutes.md)
 
@@ -130,18 +134,31 @@ What is one claim your field sees too often, and what evidence would settle it? 
 | Compare all three institutes' judgments | One locked draft and available evidence, with proposition status recorded | Three lead-owned scores and reports, the available equal-weight average, and material disagreements |
 | Review academic language and statement validity | An exact manuscript version and its core proposition | Located issues and their concrete effects on the reader |
 | Check the originality of a paper or compare draft revisions | The core claim and closest prior work, or two identified manuscript versions | A traceable comparison of prior results and new contributions, or a revision assessment on the same rubric |
+| Build a benchmark for a field that has none | The field, what it studies and the kind of work, without the title or the findings | The greatest works of the field, its strictest demands on proof and its typical traps, each with a source and the strongest objection |
 | Calibrate a discipline-specific rubric | Discipline, jurisdiction, degree level and research type | Source-backed 0–5 anchors, external calibration and a proposal for council review and owner approval |
 | Audit submissions and publication stages | Work IDs with versioned submission and publication records | Counts of unique works, verified stages and outstanding confirmations |
 
-[Skill instructions](skills/research-kingdom/SKILL.md) · [Runnable example with expected findings](examples/README.md) · [Codex subagents](.codex/agents)
+[Skill instructions](skills/research-kingdom/SKILL.md) · [Runnable example with expected findings](examples/README.md) · [Codex subagents](.codex/agents) · [Claude Code agents](.claude/agents)
 
 ## Install the skill
+
+In Claude Code one line installs all six Skills and the 28 reviewer roles.
+
+```text
+/plugin install research-kingdom --marketplace CPYMSU/research-kingdom
+```
+
+In Codex and other hosts install each Skill by its name.
 
 ```sh
 npx skills add CPYMSU/research-kingdom --skill research-kingdom --agent codex
 ```
 
 The companion Skills are installed in the same way, for example with `--skill research-figures`. With GitHub CLI you can also install Research Kingdom using `gh skill install CPYMSU/research-kingdom research-kingdom --agent codex`.
+
+### Try it in Claude Code
+
+Start a new session, open the cloned repository and use the prompt below without the dollar sign. The roles start as separate agents that see neither your notes nor the conversation. A complete assessment needs at least six of them, and the Skill tells you the number first. [Roles in Claude Code](skills/research-kingdom/references/claude-code.md) shows each step.
 
 ### Try it in Codex
 
@@ -157,7 +174,7 @@ Start a new Codex session and try the bundled example with this prompt.
 
 > Use $research-kingdom to review examples/rain-garden-study.md. Ask the originality and evidence Agents to explain what the closest research established and what the results table adds. Give me their interpretations with source locations and unresolved checks.
 
-In an existing workspace, named roles can be registered in `.codex/agents/`. A Skill-only installation can supply the bundled definitions to separately launched general-purpose Agents. Keep private manuscripts and records in a private workspace. Agent delegation uses the host's existing tools and permissions. [Codex skills](https://learn.chatgpt.com/docs/build-skills) · [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+In an existing workspace, named roles can be registered in `.codex/agents/` or written into `~/.claude/agents/` with `claude_agents.py`. A Skill-only installation can supply the bundled definitions to separately launched general-purpose Agents. Keep private manuscripts and records in a private workspace. Agent delegation uses the host's existing tools and permissions. [Codex skills](https://learn.chatgpt.com/docs/build-skills) · [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 
 ## What it reviews
 

@@ -10,6 +10,7 @@ from pathlib import Path
 import agent_review
 import audit
 import argument_review
+import benchmark
 import institute_scores
 import paragraph_logic
 import committee_review
@@ -113,6 +114,8 @@ def verify_inputs(record, folder):
             evidence_label(record["discipline"], "discipline")
         agent_review.verify_review_proposition(record.get("core_proposition"), record.get("core_proposition_status"),
                                                folder, files)
+        if record.get("score_policy") == institute_scores.POLICY or "benchmark" in record:
+            benchmark.verify(record.get("benchmark"), folder)
     else:
         agent_review.verify_proposition(record.get("core_proposition"), folder, files)
     if protocol in (SCOPED_PROTOCOL, PROTOCOL):
@@ -122,7 +125,7 @@ def verify_inputs(record, folder):
 
 
 def plan(source, version, scope, cp=None, approval=None, evidence=(), *, protocol=PROTOCOL, comparison=None,
-         work_id=None, candidate_cp=None, discipline=None, thesis=False):
+         work_id=None, candidate_cp=None, discipline=None, thesis=False, field_benchmark=None):
     record = {
         "protocol": protocol,
         "framework_version": agent_review.FRAMEWORK_VERSION,
@@ -140,6 +143,10 @@ def plan(source, version, scope, cp=None, approval=None, evidence=(), *, protoco
     if protocol == PROTOCOL:
         record["argument_policy"] = argument_review.POLICY
         record["score_policy"] = institute_scores.POLICY
+        if field_benchmark is None:
+            raise ValueError("Name the benchmark of this field. `benchmark.py list` shows the presets. For another field "
+                             "build one before anybody scores, as references/benchmark.md explains.")
+        record["benchmark"] = benchmark.describe(benchmark.locate(field_benchmark))
         if thesis:
             record["thesis"] = True
         state, proposition = agent_review.review_proposition(cp, approval, candidate_cp)
@@ -149,7 +156,7 @@ def plan(source, version, scope, cp=None, approval=None, evidence=(), *, protoco
         if discipline is not None:
             record["discipline"] = evidence_label(discipline, "discipline")
     else:
-        if any(value is not None for value in (work_id, candidate_cp, discipline)):
+        if any(value is not None for value in (work_id, candidate_cp, discipline, field_benchmark)):
             raise ValueError("A historical review retains its original work and proposition records.")
         record["core_proposition"] = agent_review.proposition_descriptor(cp, approval)
     if protocol in (SCOPED_PROTOCOL, PROTOCOL):
@@ -405,6 +412,8 @@ def evaluate_entry(joint, institute, entry, folder):
         assessed_scope = evidence_label(entry.get("assessed_scope"), "assessed_scope")
         if entry["state"] == "ASSESSED" and assessed_scope != joint["scope"]:
             raise ValueError("A narrower assessed scope may only receive a provisional score.")
+        if entry["state"] == "ASSESSED" and joint.get("benchmark", {}).get("status", "READY") != "READY":
+            raise ValueError("Without a finished benchmark of the field a score stays provisional.")
         lead, identities, first_read, used_hashes, execution, specialist_hashes = institute_dispatch.assessment(
             joint, institute, entry, folder,
         )
@@ -481,6 +490,19 @@ def combined_judgment(results, missing):
     return result
 
 
+def system_view(results):
+    """Say whether the work reaches the system. The joint report opens with this answer."""
+    found = results.get("taste", {}).get("score_review", {}).get("system")
+    if found is None:
+        return {"verdict": "OPEN", "meaning": "The Taste institute has not decided the row on the system."}
+    steps = [entry["score_review"]["influence"]["ten_years"] for entry in results.values() if "score_review" in entry]
+    view = {**found, "meaning": institute_scores.VERDICTS[found["verdict"]]}
+    if found["verdict"] != "SYSTEM" and max(steps, default=0) >= 4:
+        view["say_with_it"] = ("An institute expects this work to change how others work or think. Say so in the same "
+                               "opening, and name the missing account of the system as the next step.")
+    return view
+
+
 def scoped_composite(results, missing, *, grade_eligible=True):
     """Report the arithmetic separately from eligibility for a formal grade."""
     states = {judgment["scientific_check"]["status"] for judgment in results.values()
@@ -497,7 +519,9 @@ def scoped_composite(results, missing, *, grade_eligible=True):
     if len(scopes) != 1:
         return {**result, "status": "SCOPE_MISMATCH"}
     provisional = not grade_eligible or any(entry["status"] != "ASSESSED" for entry in results.values())
-    status = "DIAGNOSTIC" if science != "PASS" else "PROVISIONAL" if provisional else "ASSESSED"
+    stops = system_view(results)["verdict"] == "PHENOMENON"
+    status = ("DIAGNOSTIC" if science != "PASS" else "FILTERED" if stops else "PROVISIONAL" if provisional
+              else "ASSESSED")
     mean = Fraction(sum(entry["value"] for entry in results.values()), len(INSTITUTES))
     result.update(status=status, value=audit.display(mean), raw_score=str(mean), assessed_scope=scopes.pop())
     if status == "ASSESSED":
@@ -569,6 +593,8 @@ def role_perspectives(joint_path, views_path):
                    for institute, (_, score_key) in INSTITUTES.items()},
         "composite": scoped_composite(results, missing, grade_eligible=False),
         **({"expected_influence": influence_view(results)} if "score_policy" in joint else {}),
+        **({"system_standard": system_view(results), "benchmark": joint["benchmark"]}
+           if joint.get("score_policy") == institute_scores.POLICY else {}),
     }
 
 
@@ -629,6 +655,8 @@ def check(joint_path, seal_paths):
         )
         if "score_policy" in joint:
             result["expected_influence"] = influence_view(results)
+        if joint.get("score_policy") == institute_scores.POLICY:
+            result.update(system_standard=system_view(results), benchmark=joint["benchmark"])
     elif not historical:
         result["composite"] = combined_judgment(results, missing)
     if joint["protocol"] in (SCOPED_PROTOCOL, PROTOCOL):
@@ -652,6 +680,8 @@ def main():
     prepare.add_argument("--scope", required=True)
     prepare.add_argument("--comparison-basis", type=Path, required=True,
                          help="JSON field, design, claim scope and indispensable evidence requirements")
+    prepare.add_argument("--benchmark", help="id or file of the field's benchmark. Without one of its own a field first "
+                                              "gets one from agents, see references/benchmark.md")
     prepare.add_argument("--evidence", type=Path, action="append", default=[])
     prepare.add_argument("--out", type=Path, required=True)
     card = commands.add_parser("first-read-card", help="print or retain the manuscript-only lead assignment")
@@ -702,7 +732,8 @@ def main():
         if args.action == "plan":
             result = plan(args.source, args.version, args.scope, args.confirmed_cp, args.cp_approval,
                           args.evidence, comparison=read(args.comparison_basis), work_id=args.work_id,
-                          candidate_cp=args.candidate_cp, discipline=args.discipline, thesis=args.thesis)
+                          candidate_cp=args.candidate_cp, discipline=args.discipline, thesis=args.thesis,
+                          field_benchmark=args.benchmark)
         elif args.action in ("first-read-card", "seal-first-read", "prepare-turn-2"):
             joint = read(args.review)
             verify_inputs(joint, args.review.parent)

@@ -21,7 +21,8 @@ class ReadinessTests(unittest.TestCase):
             status="supported", reason="Counted the data rows", challenge="Excluded the table header",
             evidence=[dict(family="demo", locator="Table 1")])])
         self.spec = dict(version="fictional revision", scope="Six questions", proposition="candidate",
-                         agents=["one","two","three"], visuals=["T1"], files={}, arguments={"map":"supported"})
+                         agents=["one","two","three"], visuals=["T1"], files={}, arguments={"map":"supported"},
+                         system=dict(claim="A helper that people trust replaces a habit.", where="paper p. 9"))
         self.source = self.base/"paper.txt"
         self.source.write_text("Fictional candidate", encoding="utf8")
         self.lock()
@@ -41,6 +42,9 @@ class ReadinessTests(unittest.TestCase):
                       for k in gate.DIMENSIONS}
             self.rows[agent] = dict(agent=agent, run=f"test/{agent}", lock=self.key,
                                     visuals=["T1"], judgments=scores)
+            if "system" in self.spec:
+                self.rows[agent]["system"] = dict(verdict="SYSTEM", without_object="Help removes the habit that it replaces.",
+                                                  reason="Table 1 shows both directions.")
         self.save()
 
     def save(self):
@@ -63,6 +67,33 @@ class ReadinessTests(unittest.TestCase):
                 item.update(grade="MUST",impact="material")
                 self.assertEqual(self.result()["status"],"HOLD")
                 item.update(grade="YES",impact="clear")
+
+    def test_one_reader_who_finds_only_a_phenomenon_stops_the_clearance(self):
+        row = self.rows["two"]["system"]
+        row["verdict"] = "HALF"
+        self.assertEqual(self.result()["status"], "PASS")
+        row.update(verdict="PHENOMENON", without_object="")
+        found = self.result()
+        self.assertEqual((found["status"], found["system"]["two"]), ("HOLD", "PHENOMENON"))
+        self.assertIn("stops at its phenomenon", found["holds"][0])
+        for change in (dict(verdict="SYSTEM", without_object=""), dict(verdict="GREAT", without_object="A rule."),
+                       dict(verdict="SYSTEM", without_object="A rule.", reason=" ")):
+            row.update(change)
+            self.assertEqual(self.result()["status"], "INCOMPLETE")
+        del self.rows["two"]["system"]
+        self.assertEqual(self.result()["status"], "INCOMPLETE")
+
+    def test_new_plans_name_the_widest_claim_and_earlier_ones_can_still_be_checked(self):
+        gate.manifest(self.plan, new=True)
+        self.spec["system"]["where"] = "map T"
+        with self.assertRaisesRegex(ValueError, "locked source"):
+            self.lock()
+        del self.spec["system"]
+        self.lock()
+        self.assertEqual(self.result()["status"], "PASS")
+        self.assertIn("earlier plan", self.result()["system"])
+        with self.assertRaisesRegex(ValueError, "widest claim"):
+            gate.manifest(self.plan, new=True)
 
     def test_missing_or_unavailable_cannot_pass(self):
         item = self.rows["two"]["judgments"]["D1"]

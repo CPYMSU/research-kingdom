@@ -4,7 +4,7 @@ description: Plan, draw, check and place the figures of a research paper in one 
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.0.0"
+  version: "1.1.0"
   companion: research-kingdom
 ---
 
@@ -35,7 +35,7 @@ The command gives the width for the figures. It also notices text that is indent
 
 ## 2. Plan the set before drawing
 
-Write the argument as a row of questions and give each one its figure in the [plan](assets/figure-plan.md). An empirical paper often needs this row: what happened, who was affected, how it works, what a plain comparison shows, how large the effect is beside the prediction, whether it holds, and which explanation fits. Leave out what this paper does not need. Tables and diagnostics belong in the appendix. When the whole set is new, draw two or three figures and show them to the author before the rest. [Planning](references/planning.md) has the reasons and a completed plan.
+Write the argument as a row of questions and give each one its figure in the [plan](assets/figure-plan.md). An empirical paper often needs this row: what happened, who was affected, how it works, what a plain comparison shows, how large the effect is beside the prediction, whether it holds, and which explanation fits. One figure shows the [system](https://github.com/CPYMSU/research-kingdom/blob/main/skills/research-kingdom/references/system-thinking.md): what the parts do, what they make together and how that comes back to them. Mark each arrow as observed, derived or inferred. Without such a figure the set stops at the phenomenon. Leave out what this paper does not need. Tables and diagnostics belong in the appendix. When the whole set is new, draw two or three figures and show them to the author before the rest. [Planning](references/planning.md) has the reasons and a completed plan.
 
 ## 3. Choose the form from the question
 
