@@ -57,6 +57,8 @@ A study is a finding with its own evidence. One paper can hold two of them, and 
 
 ## 3. Derive every join
 
+After independent first readings, use the [four narrative benchmarks](narrative-benchmarks.md). Choose by form and by the question the manuscript cannot yet answer. Compare each major transition and the ending with the selected passages. Deliver the comparison beside the report, including one limit of the analogy. Only the manuscript can supply its own evidence.
+
 The next study is there because the last one forces its question. "The next chapter turns to" is no reason.
 
 | Step | What to write |
