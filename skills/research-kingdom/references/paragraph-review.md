@@ -90,6 +90,32 @@ Report which manuscript and companion files were inspected, which previous items
 | “This study has several limitations.” | Which claim does each one change? | “We measured the wells only in June, so the finding concerns the start of the dry season.” |
 | “A full account is beyond the scope of this paper.” | Does the claim need it? | The answer, if the claim needs one. Otherwise nothing. |
 
+### No result is left at its verdict
+
+“Whether the second boat shortens the queue remains open, and waits at the other piers did not follow the prediction.” This sentence tells readers that two things went wrong and stops where their question begins. It is worse than silence, because it gives up the claim and teaches nothing.
+
+**A test that failed or stayed undecided is the start of an analysis.** Before writing about it, work out
+
+1. **why it came out this way.** Split the measure into its parts, look at the cases that went against the prediction, and calculate how large an effect the theory itself expects in this sample;
+2. **where the effect should appear** if the reasoning is right, and whether the cases at hand reach that far;
+3. **what follows** for the reader's judgment, for the next measurement or for a decision.
+
+> **Written after the analysis.** Waits at the other piers rose although the second boat carried more people, because the new bus line brought twice as many passengers. Waiting time follows arrivals. Whether a boat helps has to be read from the number of people it carries.
+
+Report the test and its outcome once, where the results stand, with this reason beside it. Mark a comparison made after the test as such. An explanation that was only thought of and not computed stays conditional. If the data allow no explanation, leave the point out of the abstract, the introduction and the conclusion, and state in the results what was tested and what came out.
+
+### The abstract carries findings
+
+An abstract says, in this order, **what the theory or the study found, what is new about it, what it contributes and what follows from it at a higher level**. It never reports that a test failed, that a question is open or that a prediction was missed. Such a sentence may not enter an abstract with a reason either. Its place is the results section.
+
+This rule protects no claim. When a test bears on a sentence of the abstract, narrow that sentence until it is true as it stands. Do not write that the records confirm what they did not confirm. Name what they do show. The full outcome stays in the results.
+
+**A reviewer may not ask for such a sentence.** “Add to the abstract that the second test was not supported” repairs nothing. Two requests are valid. One asks for a narrower claim, the other for the missing analysis. The Chair returns any other wording, and praise for “openly” reporting a bare verdict counts as no finding.
+
+`python scripts/sentence_check.py gate final.docx` exits 1 while the abstract holds a verdict or a doubt, or the body leaves a verdict without its reason in the next two sentences. Run it on every delivered version. `readiness.py lock` refuses a manuscript whose abstract fails, and `readiness.py check` refuses a report that proposes such wording. The search knows common phrases only, so read the abstract and the conclusion for the same fault.
+
+### Find the remaining sentences
+
 `python scripts/sentence_check.py scan final.docx` lists such sentences as `unexplained-doubt`, each with the question it leaves open. It knows common phrases only, so read the paragraphs as well.
 
 Preserve the original research classifications, inconclusive, unsupported or contrary findings, model conditions and specific evidence limits. Give each where it governs the inference. Keep technical explanations with their methods or evidence, direct quotations as they stand, and the authority of exact approved wording. Use the existing `EVIDENCE` flag when a change would alter the scientific claim. In a minimal revision, leave the sentences alone that no comment concerns.

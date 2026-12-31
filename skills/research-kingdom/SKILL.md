@@ -4,7 +4,7 @@ description: Evaluate research against the greatest works of its field and filte
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "3.7.0"
+  version: "3.8.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -16,19 +16,19 @@ metadata:
 
 Use [argument attribution](references/argument-review.md) in assessment, writing and clearance. Credit only supported author reasoning. Check why every paragraph belongs.
 
-1. Identify the requested deliverable, discipline, audience and version. Lock the relevant inputs. Separate read-only questions from authorized edits. Keep private material in the authorized workspace. Editing, new research, sending and publication have separate authority.
-2. When explaining, follow the [mechanism](references/mechanism.md) from aim to conclusion. Trace [claims and premises](references/claim-support.md) to evidence. Ask what could change the answer. Keep uncertainty, counterexamples, excluded cases and inconclusive results that bear on it.
-3. Record the [proposition](references/core-proposition-record.md) as approved, candidate or absent. Review the work even without approval. Only the author can activate exact wording. Settle the abstract before rewriting the body around it. Keep a new proposal separate from the current claim.
+1. Identify the requested deliverable, discipline, audience and version. Lock the inputs. Keep private material in the authorized workspace. Editing, new research, sending and publication have separate authority.
+2. When explaining, follow the [mechanism](references/mechanism.md) from aim to conclusion. Trace [claims and premises](references/claim-support.md) to evidence. Ask what could change the answer. Explain uncertainty, counterexamples and inconclusive results that bear on it.
+3. Record the [proposition](references/core-proposition-record.md) as approved, candidate or absent. Review the work even without approval. Only the author can activate exact wording. Settle the abstract before rewriting the body around it.
 4. Use only the matching route and the records it calls for. With independent reviewers, protect manuscript-only first readings before sharing expected answers or other opinions. See [assignments](references/agent-handoff.md). Apply the [authority rules](references/review-rules.md) and preserve pinned historical reviews under their original versions and scope.
-5. State what was checked, where it appears and which inference it changes. Verify the assembled version. Keep scientific support, approval and delivery status separate. Replace defensive prose with the analysis behind it. Never keep a claim and doubt it.
+5. State what was checked, where it appears and which inference it changes. Verify the assembled version. Keep scientific support, approval and delivery status separate. Replace defensive prose with its analysis. Never keep a claim and doubt it. **Say [why a test failed and what follows](references/paragraph-review.md#no-result-is-left-at-its-verdict). An abstract never reports a failed or open test.**
 
-**Before any internal manuscript clearance**, use the [strict six-question review](references/readiness.md). Every reviewer independently gives Yes or Can be improved on all six questions with located evidence. One Must be improved, a missing judgment, an unsupported necessary inference or a work that proves no system prevents clearance. No averaging.
+**Before any internal manuscript clearance**, use the [strict six-question review](references/readiness.md). Every reviewer independently gives Yes or Can be improved on all six questions with located evidence. One Must be improved, a missing judgment, an unsupported necessary inference or a work without a proven system prevents clearance.
 
-**Every delivered sentence has to work for a reader who has only that document.** Leave a point out rather than clip a sentence. Under a length limit, plan the space first. A finding closes when someone who did not edit the text confirms that the problem is gone. Reports to the author meet the same standard. Use the [sentence check](references/sentence-check.md).
+**Every delivered sentence has to work for a reader who has only that document.** Leave a point out rather than clip a sentence. A finding closes when someone who did not edit the text confirms that the problem is gone. Reports to the author are held to it. Run the [sentence check](references/sentence-check.md).
 
 ## Choose the mode
 
-Combine routes in task order. Keep small requests scoped. `python scripts/guide.py route reply` lists files and `guide.py read reviewer-responses.md` gives bounded text. To defend a contested claim, see [reviewer-acceptance](https://github.com/CPYMSU/research-kingdom/tree/main/skills/reviewer-acceptance).
+Combine routes in task order. `python scripts/guide.py route reply` lists files and `guide.py read reviewer-responses.md` gives bounded text. To defend a contested claim, see [reviewer-acceptance](https://github.com/CPYMSU/research-kingdom/tree/main/skills/reviewer-acceptance).
 
 - `argument` 核心論點、逐段理由與跨章推理. [Check authorship, reasoning and abstract content](references/argument-review.md).
 - `claim` Trace [premises and evidence](references/claim-support.md). Explain the core proposition in [seven moves](references/core-proposition-record.md#seven-sentence-core-proposition).
@@ -47,6 +47,6 @@ Combine routes in task order. Keep small requests scoped. `python scripts/guide.
 - `quality` Requested deep review of a locked result. Use the [six-role team](references/result-quality-review.md).
 - `explore` 探索數據找選題. [Find a question in data](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-exploration).
 - `figures` 論文插圖. [Plan and draw them](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-figures).
-- `study` New studies, replication and resumed experiments use [Research Protocol](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-protocol).
-- `compute` 多语言科研计算. For authorized calculations within `study` or direct computation, look up the separate installed skill `$mk-research-compute` by exact frontmatter name in the active skill registry. Read its SKILL.md and dispatch only the relevant roles. Keep Research Protocol in charge of the design. Supply the locked task, permitted input paths, units, sample, split, seed, tolerances and output directory. Keep expected answers and holdouts away from discovery. Return the manifest, sample flow, estimates, uncertainty, discrepancies and skipped engines as evidence. If unavailable, disclose this and use the project's existing reproducible workflow. Preserve read-only review and scoring boundaries.
+- `study` New or resumed studies use [Research Protocol](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-protocol).
+- `compute` 多语言科研计算. See [authorized calculations](references/research-compute.md).
 - `hosting` A requested hosted page uses the [BIU quickstart](scripts/biu_quickstart.py). Keep credentials local.

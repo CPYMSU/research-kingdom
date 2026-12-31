@@ -4,7 +4,7 @@ description: Surgical (外科手術級) manuscript revision in response to edito
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.2.0"
+  version: "1.2.1"
   companion: research-kingdom
 ---
 

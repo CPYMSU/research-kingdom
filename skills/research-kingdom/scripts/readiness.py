@@ -8,6 +8,8 @@ import re
 import sys
 
 from claim_support import evaluate, require
+from defensive import gate as unexplained
+from sentence_check import running, units
 
 DIMENSIONS = {
     "D1": "Introduction, context and relevant references",
@@ -23,6 +25,7 @@ PLAN = {"version", "scope", "proposition", "agents", "files", "arguments", "visu
 # See references/system-thinking.md. Plans locked before this standard have no "system", and those of version 3.6 name no
 # object. Both are checked as before.
 VERDICTS = ("SYSTEM", "HALF", "PHENOMENON")
+QUOTED = re.compile(r"[“\"「]([^”\"」]{15,})[”\"」]")
 PLACES = ("question", "result", "explanation", "conclusion")
 
 
@@ -81,6 +84,13 @@ def manifest(path, new=False):
         source, _, locator = row["where"].partition(" ")
         require(source in spec["files"] and source not in spec["arguments"] and real(locator),
                 "system: name a locked source and specific location")
+    if new:
+        for key in set(spec["files"]) - set(spec["arguments"]):
+            file = (path.parent / spec["files"][key]["path"]).resolve()
+            if file.suffix.lower() in (".docx", ".md", ".txt"):
+                stop = [hit for hit in unexplained(running(units(file)[1])) if hit[1] == "abstract"]
+                require(not stop, f"{key}: the abstract reports a verdict or a doubt. Give the finding, what is new and what "
+                                  f"follows, and keep the test with its reason in the body: {stop[0][2] if stop else ''}")
     return spec, digest(raw)
 
 
@@ -118,6 +128,11 @@ def check_report(row, agent, spec, seal):
         require(source in spec["files"] and source not in spec["arguments"] and real(locator),
                 f"{key}: name a locked source and specific location")
         require(item["finding"].strip() not in findings, f"{key}: repeated assessment")
+        if "object" in spec.get("system", {}):  # reports under earlier plans stay as they were written
+            bare = [hit for text in QUOTED.findall(item["action"]) for hit in unexplained([text], whole=True)
+                    if "abstract" in item["action"].casefold() or unexplained([text])]
+            require(not bare, f"{key}: the proposed wording states a verdict without its analysis. Ask for the reason and "
+                              f"what follows from it, or for a narrower claim: {bare[0][2] if bare else ''}")
         findings.add(item["finding"].strip())
     return scores
 

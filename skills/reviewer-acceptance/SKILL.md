@@ -4,7 +4,7 @@ description: Argue the authors' case in response to an editorial decision, an R&
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "1.5.0"
+  version: "1.5.1"
   companion: surgical-revision
 ---
 

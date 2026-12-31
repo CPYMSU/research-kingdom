@@ -27,7 +27,7 @@ For an explanatory claim, check the [mechanism](mechanism.md) in D2, D4 and D5. 
 
 ## Decision rule
 
-For each cell give a specific locator, finding and consequence, the adverse check actually performed and the smallest repair or feature to preserve. Distinguish a limited refinement from a defect a reader cannot resolve.
+For each cell give a specific locator, finding and consequence, the adverse check actually performed and the smallest repair or feature to preserve. When a test failed or stayed undecided, ask for [the analysis or a narrower claim](paragraph-review.md#no-result-is-left-at-its-verdict), never for a sentence that announces the outcome in the abstract or the conclusion. Distinguish a limited refinement from a defect a reader cannot resolve.
 
 | Grade | Impact | Test |
 | --- | --- | --- |

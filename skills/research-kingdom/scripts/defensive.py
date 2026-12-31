@@ -6,6 +6,8 @@ left out. An empty list does not show that a text explains its results. No model
 
 find and scan   sentences that state a doubt and keep its cause to themselves
 closing_limit   a last sentence that says what the paper cannot do, with or without a reason
+verdicts        a test reported as open or failed where no sentence beside it says why or what follows
+gate            verdicts in the body, and any verdict or doubt in the abstract, where a reason does not excuse it
 weaker          the words of doubt that a new wording adds to an old one
 
 research-kingdom, reviewer-acceptance and surgical-revision carry the same file. Change the copies together.
@@ -86,7 +88,7 @@ REASON = re.compile(r"\bbecause\b(?! of (?:\w+ ){0,3}(?:limitations?|constraints
 SIZE = re.compile(r"\d\s?(?:%|％|percent\b|percentage points?\b|個百分點|个百分点)|\bfrom [^.;]{0,30}\d[^;]{0,30}? to [^.;]{0,15}\d|"
                   r"\bbetween [−+-]?\d[^;]{0,20}? and [−+-]?\d|\b\d+ of (?:the |all )?\d|[\[(][^\])]*(?:[−+]\d|\d\.\d)[^\])]*[\])]", re.I)
 YEAR = re.compile(r"\b(?:19|20)\d\d\b")
-END = re.compile(r"(?<=[.!?])[\"”’)\]]*\s+(?=[\"“‘(\[]?[A-Z0-9])|(?<=[。！？])")
+END = re.compile(r"(?<=[.!?])[\"”’)\]]*\s+(?=[\"“‘(\[]?[A-ZА-ЯЁ0-9])|(?<=[。！？])")
 
 
 HEDGE = re.compile(r"\b(?:may|might|could|perhaps|possibl[ey]|potential(?:ly)?|appears? to|seems?|suggest(?:s|ed|ive)?|"
@@ -106,6 +108,63 @@ def find(sentence):
         if match:
             return kind, match[0].strip(), question
     return None
+
+
+# A test or a question left at its verdict. The reader learns that something failed or is open and nothing else.
+VERDICT = re.compile(
+    r"(?<!channel )(?<!market )(?<!markets )(?<!economy )(?<!border )(?<!borders )(?<!route )\b(?:remains?|remained|is|are|stays?) (?:\w+ )?(?:open|unresolved|unsettled|undecided)\b(?! (?:to|for|from|until|during|on|at|all|source|access)\b)|"
+    r"\b(?:leaves?|left|leaving) (?:it |this |that |[\w’'-]+ ){0,9}?(?:open|unresolved|unsettled|undecided)\b(?! (?:to|for|from|until|during|on|at)\b)|"
+    r"\b(?:does|do|did) not (?:\w+ )?(?:follow|match|meet|fit|bear out|support|confirm|settle) (?:\w+ ){0,4}?(?:predict\w+|hypothes[ie]s|expectations?|question|account|theory|model|them|it)\b|"
+    r"\b(?:predictions?|hypothes[ie]s|account|expectations?)\b (?:\w+ ){0,4}?(?:is|are|was|were) (?:\w+ )?(?:not (?:\w+ )?(?:supported|confirmed|borne out|met)|rejected|unsupported)\b|"
+    r"\b(?:speaks?|spoke|counts?|counted) against (?:\w+ ){0,5}?(?:account|model|theory|prediction|hypothesis|rule)\b|"
+    r"\bcannot be (?:judged|settled|decided|answered)\b|\btests? (?:[\w-]+ ){0,5}?(?:is|are|was|were|remains?) (?:\w+ )?inconclusive\b|"
+    r"остаётся (?:\w+ )?(?:открыт|неясн|нерешён)\w*|остается (?:\w+ )?(?:открыт|неясн|нерешен)\w*|\bнеясн(?:о|ым|ой|а)\b|\bне (?:подтвержда|подтверди|следовал|соответств)\w*|"
+    r"(?:尚|仍|還|还)?(?:無|无|未有|沒有|没有)(?:明確|明确)?定論|(?:尚|仍|還|还)?(?:無|无|未有|沒有|没有)(?:明确)?定论|(?:尚|仍|還|还)(?:不清楚|不明確|不明确|待(?:檢驗|检验|驗證|验证|研究))|"
+    r"(?:未|沒有|没有|並未|并未)(?:能)?(?:符合|支持|證實|证实|得到支持|獲得支持|获得支持|獲支持|获支持)[^，。；]{0,6}?(?:預測|预测|假設|假设|模型|理論|理论|支持)|(?:與|与)(?:預測|预测|假設|假设)(?:不符|相反)", re.I)
+WHY = re.compile(REASON.pattern + r"|\bexplain(?:s|ed)?\b|\bshows? why\b|\bthe reasons?\b|\bso that\b|\btherefore\b|\bthus\b|\bhence\b|\bfollows? from\b|"
+                 r"потому что|поскольку|поэтому|所以|因此|由此|這說明|这说明", re.I)
+NEAR = 2  # sentences after a verdict in which its reason has to begin
+OPENING = re.compile(r"^(?:abstract|аннотация|摘\s*要)\s*(?:$|[.:：—–]\s*)", re.I)
+CLOSING = re.compile(r"^(?:\d+\.?\s*)?(?:key ?words|index terms|introduction|jel\b|journal of economic literature|highlights|contents|ключевые слова|"
+                     r"коды jel|введение|關鍵詞|关键词|關鍵字|引言|緒論|绪论)", re.I)
+
+
+def verdicts(text):
+    """Return (sentence, phrase) for each verdict that no reason accompanies, in the sentence or the two after it."""
+    rows, found = [s.strip() for s in END.split(" ".join(text.split())) if s.strip()], []
+    for n, sentence in enumerate(rows):
+        match = VERDICT.search(sentence)
+        if match and not any(WHY.search(s) for s in rows[n:n + 1 + NEAR]):
+            found.append((sentence, match[0].strip()))
+    return found
+
+
+def abstracts(rows):
+    """Return the paragraph numbers of every abstract, from its heading to the keywords or the introduction."""
+    found, inside = [], False
+    for n, text in enumerate(rows):
+        if CLOSING.match(text) or len(text) < 60 and not re.search(r"[.!?。！？]\W*$", text):  # the next heading
+            inside = False
+        head = OPENING.match(text)
+        if head:
+            inside, text = True, text[head.end():]
+        if inside and text:
+            found.append(n)
+    return found
+
+
+def gate(rows, whole=False):
+    """Return (paragraph, place, sentence, phrase). whole treats every row as an abstract."""
+    top, found = set(range(len(rows)) if whole else abstracts(rows)), []
+    for n, text in enumerate(rows):
+        if n not in top:
+            found += [(n + 1, "body", *hit) for hit in verdicts(text)]
+            continue
+        for sentence in END.split(" ".join(text.split())):
+            match = next((m for p in (VERDICT, *(k[2] for k in KINDS)) if (m := p.search(sentence))), None)
+            if match:
+                found.append((n + 1, "abstract", sentence.strip(), match[0].strip()))
+    return found
 
 
 def scan(text):

@@ -16,7 +16,7 @@ In a fictional study of ferry fares, an abstract over its limit might say
 
 > **Clipped.** The test required six piers. Four reported. The night slope missed the threshold.
 
-> **Usable.** We planned to compare fares before and after the bus depot closed if at least six piers had kept records. Only four had, so that comparison remains open.
+> **Usable.** We planned to compare fares before and after the bus depot closed if at least six piers had kept records. Only four had, all on the north shore, so the comparison speaks for the north shore alone, where fares fell by a tenth.
 
 Leaving the comparison to the appendix is just as good when no conclusion of the abstract depends on it.
 
@@ -49,6 +49,7 @@ The command pairs the changed paragraphs and shows which words disappeared. It m
 ```sh
 python scripts/sentence_check.py scan final.docx --known HS,PXRT
 python scripts/sentence_check.py scan final.docx --decisions kept.json
+python scripts/sentence_check.py gate final.docx
 ```
 
 | The search lists | The reader's question |
@@ -58,6 +59,7 @@ python scripts/sentence_check.py scan final.docx --decisions kept.json
 | `no-antecedent` | Which test, whose threshold, the top ten of what? |
 | `bare-count` | What does 41/67 count? |
 | `unexplained-doubt` | What makes the authors cautious, how large is it and what still holds? [Replace the doubt with its analysis](paragraph-review.md#remove-defensive-prose). |
+| `bare-verdict` | Why did the test come out this way, and what follows? [Finish the analysis](paragraph-review.md#no-result-is-left-at-its-verdict). |
 | `clipped-run` | How do these three short sentences belong together? |
 | `bare-page`, `mixed-terms` | Page 3 of which file? Why do two regional vocabularies alternate? |
 

@@ -3,6 +3,7 @@
 scan     finds codes that were never introduced, comparisons without a baseline, references to nothing
          earlier in the text, bare counts, doubts stated without their explanation and runs of clipped sentences.
 compare  shows what each changed paragraph lost between two versions.
+gate     stops a text whose abstract reports a failed or open test, or whose body leaves one without its reason.
 """
 import argparse
 from collections import Counter
@@ -16,7 +17,7 @@ from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile, ZipFile
 
 from author_review import specific
-from defensive import find as doubt
+from defensive import find as doubt, gate, verdicts
 from reading_path import ABBREVIATION, END, LABEL
 from revision_scope import word_blocks
 
@@ -267,6 +268,8 @@ def scan(rows, known=(), report=False):
             if len(run) >= RUN:
                 found.append(item("clipped-run", n, " ".join(run), f"{len(run)} in a row"))
             run = []
+        for part, phrase in verdicts(text):
+            found.append(item("bare-verdict", n, part, f"{phrase} · why did it turn out this way, and what follows from it?"))
         near, before = " ".join(rows[max(0, n - 3):n - 1]) + " ", ""
         earlier = " ".join(rows[max(0, n - 1 - BACK):n - 1]).casefold().replace("-", "") + " "
         for part in parts:
@@ -442,7 +445,10 @@ def main(argv=None):
     two = modes.add_parser("compare", help="show what changed paragraphs lost")
     two.add_argument("old", type=Path)
     two.add_argument("new", type=Path)
-    for mode in (one, two):
+    three = modes.add_parser("gate", help="refuse an abstract with a verdict and a verdict without its reason")
+    three.add_argument("final", type=Path)
+    three.add_argument("--abstract", action="store_true", help="the file holds an abstract only")
+    for mode in (one, two, three):
         mode.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     try:
@@ -455,6 +461,10 @@ def main(argv=None):
             still = [x for x in found if not specific(kept.get(x["id"]))]
             result = {"sha256": sha, **shape(rows), "open": still, "kept": len(found) - len(still),
                       "stale": sorted(set(kept) - {x["id"] for x in found})}
+        elif args.mode == "gate":
+            sha, rows = units(args.final)
+            still = [dict(zip(("paragraph", "place", "sentence", "phrase"), hit)) for hit in gate(running(rows), args.abstract)]
+            result = {"sha256": sha, "open": still}
         else:
             (old_sha, old), (new_sha, new) = units(args.old), units(args.new)
             rows = sorted(compare(old, new), key=lambda r: (-len(r["losses"]), r["new_unit"] or r["old_unit"]))
@@ -466,6 +476,10 @@ def main(argv=None):
         print(json.dumps(result, ensure_ascii=False, indent=2))
     elif args.mode == "scan":
         show_scan(args.final.name, result)
+    elif args.mode == "gate":
+        for x in still:
+            print(f"[{x['place']}] paragraph {x['paragraph']} · {x['phrase']}\n  {x['sentence'][:400]}")
+        print(f"{'STOP' if still else 'CLEAR'} | {args.final.name} | {len(still)} verdicts without their analysis")
     else:
         show_compare(result)
     return 1 if still else 0

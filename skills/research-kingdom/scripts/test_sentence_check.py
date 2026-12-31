@@ -141,7 +141,7 @@ class ScanTests(unittest.TestCase):
         for text in empty:
             self.assertIn("unexplained-doubt", kinds([text]), text)
         told = ["We agree, and we can now say why.", "We agree that the estimate is uncertain because one pier produces most of it.",
-                "One more boat changes night traffic by between −5% and +12%.", "The results do not support the second hypothesis.",
+                "One more boat changes night traffic by between −5% and +12%.",
                 "The estimate falls from 21% to 6% without Pier 17.",
                 "The records cannot separate the two causes because nobody noted when the depot closed.",
                 "The interval runs from −3% to +9%, so the direction remains uncertain.",
@@ -151,6 +151,35 @@ class ScanTests(unittest.TestCase):
                 "兩種方法的權重不同。", "去掉第17號碼頭後，估計值從21%降到6%。"]
         for text in told:
             self.assertNotIn("unexplained-doubt", kinds([text]), text)
+
+    def test_a_verdict_needs_its_analysis(self):
+        bare = ["Whether the second boat shortens the queue remains open, and waits elsewhere did not follow the prediction.",
+                "The results do not support the second hypothesis.", "The tests as a whole leave open whether a boat helps.",
+                "Waits moved as predicted at only seven of twelve piers, which speaks against this part of the account.",
+                "Elsewhere it cannot be judged.", "Влияние второго катера неясно, а очереди не следовали прогнозу.",
+                "第二班船是否縮短排隊目前尚無定論，其他碼頭的等待時間也未符合預測。"]
+        for text in bare:
+            self.assertIn("bare-verdict", kinds([text]), text)
+            self.assertTrue(defensive.gate([text], whole=True), text)
+        told = ["The results do not support the second hypothesis. Arrivals doubled when the bus line opened, so that waits rose.",
+                "Waits did not follow the prediction because the bus line brought twice as many passengers.",
+                "The pier remains open until May.", "Above this size the channel is open.", "The office leaves the gate open at night.", "The data are open to all readers."]
+        for text in told:
+            self.assertNotIn("bare-verdict", kinds([text]), text)
+
+    def test_the_abstract_carries_findings(self):
+        reason = "Waits did not follow the prediction because the bus line brought more passengers."
+        rows = ["Abstract", reason, "Keywords: ferries", "1. Introduction", reason]
+        self.assertEqual([hit[:2] for hit in defensive.gate(rows)], [(2, "abstract")])
+        self.assertEqual(defensive.gate(["Abstract. A second boat cuts waits where arrivals are steady. Demand decides what a boat is worth.",
+                                         "Introduction"]), [])
+        self.assertEqual([hit[1] for hit in defensive.gate(["Аннотация", "Влияние катера неясно.", "Ключевые слова: порт"])], ["abstract"])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "text.md"
+            for text, code in ((reason, 1), ("A second boat cuts waits.", 0)):
+                path.write_text("# Abstract\n\n" + text + "\n\n# Introduction\n", encoding="utf-8")
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(sc.main(["gate", str(path)]), code)
 
     def test_an_edit_that_adds_doubt(self):
         for old, new, words in (("Night boats cut waiting time.", "Night boats may cut waiting time.", ["may"]),

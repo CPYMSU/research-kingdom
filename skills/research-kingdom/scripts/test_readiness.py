@@ -153,6 +153,21 @@ class ReadinessTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Duplicate key"):
             gate.parse(b'{"D1":"MUST","D1":"YES"}')
 
+    def test_no_verdict_enters_an_abstract(self):
+        """Neither the manuscript nor a reviewer's wording may leave a test at its verdict."""
+        self.source.write_text("Abstract\nWhether the second boat helps remains open.\nIntroduction\nText.", encoding="utf8")
+        self.lock()  # an earlier plan is read as before
+        with self.assertRaisesRegex(ValueError, "abstract reports a verdict"):
+            gate.manifest(self.plan, new=True)
+        self.source.write_text("Abstract\nA second boat cuts waits.\nIntroduction\nText.", encoding="utf8")
+        self.lock()
+        gate.manifest(self.plan, new=True)
+        item = self.rows["one"]["judgments"]["D5"]
+        item["action"] = 'Add "Waits elsewhere did not follow the prediction." to the abstract'
+        self.assertIn("without its analysis", " ".join(self.result()["gaps"]))
+        item["action"] = 'Narrow the claim to "A second boat cuts waits where arrivals are steady."'
+        self.assertEqual(self.result()["status"], "PASS")
+
     def test_supported_minor_votes_cannot_clear_broken_argument(self):
         row=self.graph["claims"][0]
         for state in ("unresolved","contradicted","conditional"):
