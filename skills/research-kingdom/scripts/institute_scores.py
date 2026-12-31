@@ -9,9 +9,11 @@ from pathlib import Path
 import benchmark
 from chair_quotes import manuscript_paragraphs
 
-POLICY = "earned-score/3"
+POLICY = "earned-score/4"
+PROVEN = "earned-score/3"
 ENDING = "earned-score/2"
 EARLIER = "earned-score/1"
+STRICT = (POLICY, PROVEN)
 QUESTIONS = {
     "academic": "How sure can a careful reader be that the central claim is true?",
     "taste": "Does an informed reader understand better how the world runs, and did the author bring that about?",
@@ -37,6 +39,7 @@ OWN_WORK = {
 # A review that was planned under an earlier policy keeps its question, its rows and its sums.
 RULES = {
     POLICY: (QUESTIONS, TESTS),
+    PROVEN: (QUESTIONS, TESTS),
     ENDING: (QUESTIONS, TESTS),
     EARLIER: (
         {**QUESTIONS, "taste": "Does an informed reader see the subject differently after reading, and did the author "
@@ -58,6 +61,7 @@ VERDICTS = {
         "PHENOMENON": "The work stops at its phenomenon. It is filtered out and receives no formal grade.",
     },
 }
+VERDICTS[PROVEN] = VERDICTS[POLICY]
 LIMITS = {"SYSTEM": 100, "HALF": 68, "PHENOMENON": 48}
 # These places of the argument have to fall when the object stands alone.
 PLACES = ("question", "result", "explanation", "conclusion")
@@ -73,11 +77,14 @@ def instruction(institute, policy=POLICY):
         standard = (" Apply references/system-thinking.md. A work that ends at its own small phenomenon and a remedy is "
                     "filtered out, however carefully it was done.")
         end = " Copy the widest claim of the work, take the object out of it and record system_check."
-    elif policy == POLICY:
+    elif policy in STRICT:
         standard = (" Apply references/system-thinking.md. The analysis and every step of the argument have to prove a system "
                     "on which many people depend or in which they live. A single device, team, firm or programme is none. "
                     "A work that only touches a system is filtered out, however carefully it was done.")
         end = (" Let the object stand alone, then take it out of the widest claim, and record both tests in system_check.")
+        if policy == POLICY:
+            end = (" Say with references/system-dynamics.md which force moves the whole and when it no longer returns."
+                   + end + " What the author did not study earns nothing, even when you can easily imagine it.")
     end = end if institute == "taste" else ""
     return (
         f"{standard} Count the number with references/institute-scores.md and references/ruler.md.{field} "
@@ -92,7 +99,7 @@ def instruction(institute, policy=POLICY):
 
 def has_gate(joint):
     """Plans since earned-score/2 filter by the system and need the benchmark of the field."""
-    return joint.get("score_policy") in (POLICY, ENDING)
+    return joint.get("score_policy") in (*STRICT, ENDING)
 
 
 def plain(text):
@@ -125,7 +132,7 @@ def count(institute, row, science=None, policy=POLICY):
     total = sum(points(answer["met"] for answer in answers) for answers in row["tests"].values())
     if "system" in row["tests"]:
         found = verdict(answer["met"] for answer in row["tests"]["system"])
-        total = total // 2 if policy == POLICY and found == "PHENOMENON" else min(total, LIMITS[found])
+        total = total // 2 if policy in STRICT and found == "PHENOMENON" else min(total, LIMITS[found])
     if institute == "academic" and any(item["central"] and not item["agrees"] for item in row["own_check"]["redone"]):
         total //= 2
     if institute != "taste":
@@ -204,7 +211,7 @@ def check(institute, row, score, label, manuscript=None, science=None, policy=PO
             require(manuscript is None or quoted(end["ends_at"], manuscript),
                     "the widest claim in system_check is not in the locked manuscript. Quote it word for word")
             named, whole, back, meaning = (answer["met"] for answer in tests["system"])
-            if policy == POLICY:
+            if policy in STRICT:
                 phenomena, alone = end.get("phenomena"), end.get("alone")
                 require(isinstance(phenomena, list), "system_check.phenomena lists what the work traces to one mechanism")
                 for item in phenomena:
@@ -297,7 +304,7 @@ def check(institute, row, score, label, manuscript=None, science=None, policy=PO
         **({"system": {"verdict": verdict(answer["met"] for answer in tests["system"]),
                        **{name: row["system_check"][name] for name in ("object", "ends_at", "location", "without_object")},
                        **({"whole": row["system_check"]["whole"], "phenomena": row["system_check"]["phenomena"],
-                           "stands": stands} if policy == POLICY else {})}}
+                           "stands": stands} if policy in STRICT else {})}}
            if "system" in tests else {}),
         "quotations": "UNVERIFIED" if manuscript is None else "FOUND_IN_MANUSCRIPT",
         "second_reading": second and {name: second[name] for name in ("by", "same", "settled", "place")},

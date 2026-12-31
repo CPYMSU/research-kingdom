@@ -11,7 +11,8 @@ Read the title, the abstract, the introduction and the conclusion. Leave tables 
 1. **Write the idea without its names.** One sentence without a country, firm, product, year or number, as [taste comes first](taste-first.md#say-the-idea-without-its-names) shows.
 2. **Answer the eight questions** below. A yes needs the passage, word for word. A no says in one sentence what is missing.
 3. **Lay the idea beside the best.** `python scripts/taste_desk.py ideas` prints the [core ideas](core-ideas.json) of more than fifty works on economics and complex systems, each with what people expected before. Choose the three nearest. Say what the work shares with each and what it lacks. The list shows ideas and passes no judgment on the works. Some of the older ones brought less evidence than this desk asks for.
-4. **Decide.** `SEND` or `REJECT`.
+4. **Find the deepest layer.** Go down the [eight layers](system-dynamics.md#eight-layers) from what happened to the next system and stop at the first one that the author did not study. This rejects nobody. It tells the author where the next study begins.
+5. **Decide.** `SEND` or `REJECT`.
 
 ## The eight questions
 
@@ -117,6 +118,7 @@ python scripts/taste_desk.py check desk.json
 | `run`, `model` | the actual run and the AI model |
 | `idea` | the idea without its names |
 | `questions` | `01` to `08`, each with `answer` (`yes` or `no`), `quote` for a yes and `missing` for a no |
+| `layer`, `layer_quote` | the deepest of the [eight layers](system-dynamics.md#eight-layers) that the work reaches without a gap, and the passage that reaches it. Write 0 and no passage when even the first is missing |
 | `outside` | empty, or the reason why no person has a part in the subject |
 | `nearest` | three entries with the `id` from the list, `shares` and `lacks` |
 | `decision` | `SEND` or `REJECT` |

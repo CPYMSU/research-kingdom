@@ -49,8 +49,8 @@ def sample(institute, score=80, quote=QUOTE, science=None, policy=scores.POLICY)
     system, and the current policy divides its sum by two."""
     names = scores.RULES[policy][1][institute]
     total = min(100, score * (4 if science == "FAIL" and institute != "taste" else 1)) // 2 * 2
-    halved = "system" in names and policy == scores.POLICY and total < 48
-    circle = "system" in names and not halved and total > scores.LIMITS["PHENOMENON"] - 2 * (policy == scores.POLICY)
+    halved = "system" in names and policy in scores.STRICT and total < 48
+    circle = "system" in names and not halved and total > scores.LIMITS["PHENOMENON"] - 2 * (policy in scores.STRICT)
     total *= 2 if halved else 1
     names = sorted(names, key=lambda name: (name != "system") != halved)
     proved = next(rows[::-1] for rows in product(range(6), repeat=4)
@@ -75,7 +75,7 @@ def sample(institute, score=80, quote=QUOTE, science=None, policy=scores.POLICY)
         ends = record["tests"]["system"][3]["met"]
         record["system_check"] = {"object": "Reminders of a clinic", "ends_at": quote, "location": "Paragraph 1",
                                   "without_object": "A helper that people trust replaces a habit." if ends else ""}
-        if policy == scores.POLICY:
+        if policy in scores.STRICT:
             record["system_check"].update(
                 phenomena=["Missed visits after the reminders", "Medicine taken at the wrong time"],
                 whole="All patients and clinics of a region",
@@ -135,7 +135,7 @@ class InstituteScoreTests(unittest.TestCase):
                 found = self.check("taste", record, total, policy=policy)
                 self.assertEqual((found["policy"], found["system"]["verdict"]), (policy, verdict))
                 self.assertEqual(found["system"]["ends_at"], QUOTE)
-                self.assertEqual("whole" in found["system"], policy == scores.POLICY)
+                self.assertEqual("whole" in found["system"], policy in scores.STRICT)
                 if others and verdict != "SYSTEM":
                     self.refuse(f"add up to {total}", "taste", record, 90, policy=policy)
         self.assertNotIn("system", self.check("academic", sample("academic", 40), 40))
@@ -201,6 +201,7 @@ class InstituteScoreTests(unittest.TestCase):
 
     def test_a_review_under_an_earlier_policy_can_be_replayed(self):
         wording = {scores.EARLIER: ("097e5dd9f2318f45", "78060a057bb17b1b", "da3a101a7be2de21"),
+                   scores.PROVEN: ("0140426cff777f76", "00990297661434d1", "26f096107af5b629"),
                    scores.ENDING: ("4f6b71c9866bb759", "1d46b7f224ae932e", "8f973813342710fd")}
         for policy, starts in wording.items():
             for institute, start in zip(scores.QUESTIONS, starts):

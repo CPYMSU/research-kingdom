@@ -386,6 +386,27 @@
    "link": "https://doi.org/10.1287/mnsc.1080.0869",
    "expected": "People grow more careful after a disaster has nearly happened.",
    "idea": "When luck averts a disaster people count the event as a success, feel safer and take a greater risk the next time."
+  },
+  {
+   "id": "rudolph-repenning-2002",
+   "work": "Rudolph and Repenning, Disaster Dynamics: Understanding the Role of Quantity in Organizational Collapse, 2002",
+   "link": "https://doi.org/10.2307/3094889",
+   "expected": "A disaster needs an extraordinary event.",
+   "idea": "Ordinary interruptions that pile up shift an organisation from absorbing trouble to amplifying it, so their number alone can bring it down."
+  },
+  {
+   "id": "card-mas-rothstein-2008",
+   "work": "Card, Mas and Rothstein, Tipping and the Dynamics of Segregation, 2008",
+   "link": "https://doi.org/10.1162/qjec.2008.123.1.177",
+   "expected": "Neighbourhoods change step by step with the wishes of their residents.",
+   "idea": "Beyond a certain share of new neighbours the old residents leave at once, and where this point lies depends on how tolerant a city is."
+  },
+  {
+   "id": "walters-maguire-1996",
+   "work": "Walters and Maguire, Lessons for Stock Assessment from the Northern Cod Collapse, 1996",
+   "link": "https://doi.org/10.1007/BF00182340",
+   "expected": "A growing catch shows that the stock is healthy.",
+   "idea": "When the success of the users serves as the measure of what is left, the resource is easily overestimated, and hopeful forecasts build the capacity that empties it."
   }
  ]
 }

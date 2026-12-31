@@ -14,7 +14,7 @@ A work of extraordinary taste proves four things.
 | --- | --- | --- |
 | **1 · Phenomena** | Several phenomena that looked separate take part in one mechanism. The work names the parts behind them, how they act on each other and what limits each of them. | "These things belong together." |
 | **2 · Whole** | The way the parts act on each other changes a whole on which many people depend or in which they live, such as a power grid, a market, a town or a body. The work measures this change and gives the rule behind it. | "Nobody chose this, and yet it comes about." |
-| **3 · Return** | The changed whole alters what the parts do or can do, through a feedback, an adaptation, a limit or a tipping point. | "They act differently now, because of what they have made." |
+| **3 · Return** | The changed whole alters what the parts do or can do, through a feedback, an adaptation, a limit or a tipping point. The work shows which force moves the whole and when it no longer returns, or that it always returns. | "They act differently now, because of what they have made." |
 | **4 · Argument** | The question, the main result, the explanation and the conclusion all rest on this proof. The conclusion says what the case reveals about how such systems run. | "I know this from somewhere else." |
 
 The data and the mathematics may be as particular as the case requires. One clinic, one staircase, one product or one equation is enough. The understanding has to be large, and the object may be tiny.
@@ -42,7 +42,7 @@ The television was the window. Behind it the reader sees poverty as a system in 
 
 **An accident shows the difference.** In 1986 the space shuttle Challenger broke apart after launch, because the seal of a rocket joint had failed. A study of the seal explains how the parts behaved. The [presidential commission](https://www.nasa.gov/history/rogersrep/v1ch5.htm) also "examined the chain of decisions" and found a launch "based on incomplete and sometimes misleading information". Its next chapter is called [An Accident Rooted in History](https://www.nasa.gov/history/rogersrep/v1ch6.htm). Earlier flights had come back with damaged seals, and "the reaction by both NASA and Thiokol was to increase the amount of damage considered 'acceptable'". Every flight that ended well turned the damage into evidence of safety. Damage led to a judgment, the judgment to the next flight, and the flight to more damage. Whoever repairs only the seal leaves this circle running.
 
-[Phenomena and judgment](phenomena-and-judgment.md) follows this case through seven depths and shows how to measure the distance between the facts and a judgment. The [Taste desk](taste-desk.md#the-eight-questions) asks eight questions along this circle before any review.
+[Phenomena and judgment](phenomena-and-judgment.md) follows this case through eight layers and shows how to measure the distance between the facts and a judgment. [System dynamics](system-dynamics.md) finds the force that moves a system and the point from which it no longer returns. The [Taste desk](taste-desk.md#the-eight-questions) asks eight questions along this circle before any review.
 
 **What follows for a study**
 
@@ -63,9 +63,9 @@ Every work rests on something, be it a mathematical model, data, a simulation, a
 2. **The whole, assessed twice.** The work assesses it once as if every part stood alone and once with everything that the parts share and pass on to each other. The difference is what the system does. A world with a weaker interaction can take the first place, and so can the outcome that all parts would have chosen together.
 3. **The rule.** A derivation, an estimated relation or a row of compared cases tells when the whole differs, how strongly and why. A single example in which it differs tells none of this.
 4. **The return.** The answer of the parts to the changed whole is solved, observed or traced, and the result would be another one without it.
-5. **The turning point.** The analysis shows under which condition the circle settles, turns round or runs away.
+5. **The [turning point](system-dynamics.md).** The analysis shows which force moves the whole, under which condition the circle settles, and from which point it no longer comes back. Where it always comes back, the analysis shows what brings it back.
 
-The first three together prove what the parts do to the whole. The fourth proves the way back. The fifth is what the best works add.
+The first three together prove what the parts do to the whole. The fourth and the fifth prove the way back.
 
 | What carries the work | Where the interaction stands | How the whole is assessed twice |
 | --- | --- | --- |
@@ -172,7 +172,7 @@ The first and the last sentence are of a common kind and belong to no particular
 3. **Follow one response to the next.** Who or what has to adjust because of it? Go on until you return to the first part or reach something that gives way.
 4. **Go out to the whole.** What does it come to for the network, the market or the town? Assess this whole twice, and find the rule behind the difference.
 5. **Go back.** Which price, load, habit, rule, belief or limit has now changed, and what do the parts do next?
-6. **Look for the place where it tips.** When does the circle settle, run away or turn round? Then say in one sentence what people now understand about how the world runs.
+6. **Look for the [place where it tips](system-dynamics.md#find-the-force-and-the-point).** Which force moves it, what holds it, and from which point does it no longer come back? Who could still have acted, and why did they wait? Then say in one sentence what people now understand about how the world runs.
 
 Build the question, the model, the data and every step of the reasoning around these moves from the first day. A system that somebody adds at the end is never proven. Give every link its evidence and say whether it was observed, derived or inferred. A circle with one open link is honest work when the link is named. The [mechanism](mechanism.md) page shows how to test a link.
 

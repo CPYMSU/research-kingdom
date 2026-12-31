@@ -30,23 +30,24 @@ The two lower arrows matter most. The outcome changes the experience and the rul
 
 **The distance has two sources.** In the first, the information is wrong, late, missing or read with the wrong habit. In the second, everybody judges correctly and answers for their own part only, so that sensible choices add up to something that nobody wanted. A study says which of the two it has found, because the remedies differ. Better information does not help where interests part.
 
-## Seven depths
+## From the broken part to the system
 
-The question "why did it happen?" has a different answer at each depth. The right column follows the [report on the loss of the space shuttle Challenger](https://www.nasa.gov/history/rogersrep/v1ch6.htm) (1986) as far as it goes.
+The question "why did it happen?" has a different answer at each of the [eight layers](system-dynamics.md#eight-layers). The right column follows the [report on the loss of the space shuttle Challenger](https://www.nasa.gov/history/rogersrep/v1ch6.htm) (1986) as far as it goes.
 
-| | The question | The answer in the case |
+| Layer | The question | The answer in the case |
 | --- | --- | --- |
-| 1 | What gave way? | "The pressure seal in the aft field joint of the right Solid Rocket Motor" (chapter IV) |
-| 2 | How did it give way? | The rubber ring was slow to return to its shape when it was cold (chapter IV). |
-| 3 | What had brought it into this state? | "A faulty design unacceptably sensitive to a number of factors" (chapter IV), and a launch on a cold day |
-| 4 | What did the people who decided take to be true? | They "were unaware of the recent history of problems concerning the O-rings" (chapter V). Earlier damage counted as "within the data base" of experience (chapter VI). |
-| 5 | Which rules, interests and limits shaped this judgment? | The tracking of problems failed (chapter VI), safety staff decreased while flights increased (chapter VII), and an accelerated flight rate strained people and material (chapter VIII). |
-| 6 | How did the outcome act back on the next judgment? | "NASA and Thiokol accepted escalating risk apparently because they 'got away with it last time'" (chapter VI). |
-| 7 | Which rule does this teach about other systems? | The report stays with its case. Later research took this step. Dillon and Tinsley showed in [experiments](https://doi.org/10.1287/mnsc.1080.0869) that people take a disaster averted by luck for a success and then accept more risk. |
+| 1 | What happened? | The shuttle was lost through "the failure of the pressure seal in the aft field joint of the right Solid Rocket Motor" (chapter IV). |
+| 2 | Why did it happen? | "A faulty design unacceptably sensitive to a number of factors", among them temperature (chapter IV). A cold rubber ring is slow to return to its shape. |
+| 3 | Which conditions and which judgments brought it about together? | A cold morning met people who "were unaware of the recent history of problems concerning the O-rings" (chapter V). Earlier damage counted as "within the data base" of experience (chapter VI). |
+| 4 | How did the judgments change the conditions? | "The reaction by both NASA and Thiokol was to increase the amount of damage considered 'acceptable'" (chapter VI). |
+| 5 | Why did sensible choices add up to this? | At the Marshall center the "safety, reliability and quality assurance work force was decreasing" while flights increased (chapter VII), and the accelerated flight rate strained people and material (chapter VIII). |
+| 6 | Which force took away the ability to return, and when? | "NASA and Thiokol accepted escalating risk apparently because they 'got away with it last time'" (chapter VI). Our reading: every safe return weakened the check that could have stopped the next flight. The report gives no date for a limit. |
+| 7 | Why did nobody act in time? | Engineers advised against the launch the evening before, and their management reversed the advice. Those who decided did not know of the first recommendation (chapter V). |
+| 8 | Can we recognise it elsewhere? | The report stays with its case. Later research took this step. Dillon and Tinsley showed in [experiments](https://doi.org/10.1287/mnsc.1080.0869) that people take a disaster averted by luck for a success and then accept more risk. |
 
-**Depths 1 to 3 explain the object, and a study that ends there is mechanics.** Depths 4 to 6 explain how the system makes such an outcome. Depth 7 is what the Skill encourages most. A work may enter at any depth and has to go down to the last. Nobody can jump from the third to the seventh, because a rule without the judgments in between is a guess.
+**Layers 1 and 2 explain the object, and a study that ends there is mechanics.** Layers 3 to 5 explain how the system makes such an outcome. Layers 6 to 8 belong to the [dynamics of the system](system-dynamics.md): the force, the limit, the time in which acting still helped, and the next system. A work may enter at any layer and has to go down to the last. Nobody can jump from the second to the eighth, because a warning without the judgments in between is a guess.
 
-The seventh depth has to say something new. That a long time without accidents makes people careless is known since at least these works. A new study would show when this happens, how fast, to whom, or what stops it.
+The eighth layer has to say something new. That a long time without accidents makes people careless is known since at least these works. A new study would show when this happens, how fast, to whom, or what stops it.
 
 ## Measure the distance
 

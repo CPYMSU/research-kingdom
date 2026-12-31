@@ -19,6 +19,7 @@ def sent(source, quote):
     record = desk.card(source)
     entry = record["editors"][0]
     entry.update(run="editor-1", model="model-a", idea="New capacity can draw in new use until it is full.", decision="SEND")
+    entry.update(layer=5, layer_quote=quote)
     for number, row in entry["questions"].items():
         row.update({"answer": "yes", "quote": quote} if number not in ("04", "07") else {"answer": "no", "missing": "No record."})
     for row, idea in zip(entry["nearest"], desk.library()):
@@ -83,7 +84,7 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.decide(other)["decision"], "SEND")
         other = rejected(self.source)
         other["editors"][1].update(decision="SEND", faults=[])
-        self.assertEqual(self.decide(other), {"decision": "SEND", "taste_score": None, "agreed": False, "open": ["04", "07"]})
+        self.assertEqual(self.decide(other), {"decision": "SEND", "taste_score": None, "agreed": False, "open": ["04", "07"], "layer": 5})
 
     def test_a_fault_names_its_exact_place(self):
         for change, error in (
@@ -125,6 +126,13 @@ class DeskTests(unittest.TestCase):
         del record["editors"][0]["questions"]["08"]
         with self.assertRaisesRegex(ValueError, "eight questions"):
             self.decide(record)
+
+    def test_the_deepest_layer_needs_a_passage(self):
+        for change, error in (({"layer": 9}, "deepest of the eight"), ({"layer": None}, "deepest of the eight"), ({"layer_quote": "Nobody wrote this passage"}, "does not stand")):
+            record = sent(self.source, FIRST)
+            record["editors"][0].update(change)
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, error):
+                self.decide(record)
 
     def test_three_neighbours(self):
         record = sent(self.source, FIRST)

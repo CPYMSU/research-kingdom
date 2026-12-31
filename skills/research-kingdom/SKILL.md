@@ -4,7 +4,7 @@ description: Evaluate research against the greatest works of its field and filte
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "4.0.0"
+  version: "4.1.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -12,15 +12,15 @@ metadata:
 
 ## Order of work
 
-**[Taste comes first](references/taste-first.md).** Ask what the work teaches about how the world runs. Surveys and mere mechanics are no scholarship. A work proves a [system](references/system-thinking.md) of [phenomena and judgment](references/phenomena-and-judgment.md), as [real papers](references/system-papers.md) do. Ask what it means [for the future and the world](references/future-and-world.md). Encourage most the work that lets evidence decide a dispute.
+**[Taste comes first](references/taste-first.md).** Ask what the work teaches about how the world runs. Surveys and mere mechanics are no scholarship. A work proves a [system](references/system-thinking.md) of [phenomena and judgment](references/phenomena-and-judgment.md) and its [point of no return](references/system-dynamics.md), as [real papers](references/system-papers.md) do. Ask what it means [for the future and the world](references/future-and-world.md). Encourage work that lets evidence decide a dispute.
 
 Use [argument attribution](references/argument-review.md) in assessment, writing and clearance. Credit only supported author reasoning.
 
-1. Identify the requested deliverable, discipline, audience and version. Lock the inputs. Keep private material in the authorized workspace. Editing, new research, sending and publication have separate authority.
+1. Identify the deliverable, discipline, audience and version. Lock the inputs. Keep private material in its workspace. Editing, new research, sending and publication have separate authority.
 2. When explaining, follow the [mechanism](references/mechanism.md) from aim to conclusion. Trace [claims and premises](references/claim-support.md) to evidence. Ask what could change the answer. Explain uncertainty, counterexamples and inconclusive results that bear on it.
 3. Record the [proposition](references/core-proposition-record.md) as approved, candidate or absent. Review the work even without approval. Only the author can activate exact wording. Settle the abstract before rewriting the body around it.
-4. Use only the matching route and the records it calls for. With independent reviewers, protect manuscript-only first readings before sharing expected answers or other opinions. See [assignments](references/agent-handoff.md). Apply the [authority rules](references/review-rules.md) and preserve pinned historical reviews under their original versions and scope.
-5. State what was checked, where it appears and which inference it changes. Verify the assembled version. Keep support, approval and delivery status separate. Replace defensive prose with its analysis. Never keep a claim and doubt it. **Say [why a test failed and what follows](references/paragraph-review.md#no-result-is-left-at-its-verdict). An abstract never reports a failed or open test.**
+4. Use only the matching route and the records it calls for. With independent reviewers, protect manuscript-only first readings before sharing expected answers or other opinions. See [assignments](references/agent-handoff.md). Apply the [authority rules](references/review-rules.md) and keep pinned historical reviews under their own versions.
+5. State what was checked, where, and which inference it changes. Verify the assembled version. Keep support, approval and delivery status separate. Replace defensive prose with its analysis. Never keep a claim and doubt it. **Say [why a test failed and what follows](references/paragraph-review.md#no-result-is-left-at-its-verdict). An abstract never reports a failed or open test.**
 
 **Before any internal manuscript clearance**, use the [strict six-question review](references/readiness.md). Every reviewer independently gives Yes or Can be improved on all six questions with located evidence. One Must be improved, a missing judgment, an unsupported necessary inference or a work without a proven system prevents clearance.
 

@@ -65,6 +65,19 @@ The editor answers eight questions. [Phenomena and judgment](skills/research-kin
 
 **No reviewer may answer for the author.** What the author did not study earns nothing, even when every reviewer can easily imagine it.
 
+**Where does the system stop returning?** A study goes down through eight layers. [System dynamics](skills/research-kingdom/references/system-dynamics.md) shows how to find the force that moves a system, the force that holds it and the point of no return. It follows the collapse of the northern cod, in which the growing skill of the fleet made the stock look richer than it was.
+
+| Layer | Question |
+| --- | --- |
+| 1 | What happened? |
+| 2 | Why did it happen? |
+| 3 | Which conditions and which judgments brought it about together? |
+| 4 | How did the judgments change the conditions from which they had started? |
+| 5 | Why did sensible choices add up to something that nobody had expected? |
+| 6 | Which force took away the ability of the system to return, and when? |
+| 7 | Why did nobody act while the outcome could still be changed? |
+| 8 | Can we recognise the same mechanism in other systems before they pass their limit? |
+
 **Where does a score come from?** Each institute answers one question of its own and decides [twenty statements about the work](skills/research-kingdom/references/institute-scores.md) with yes or no. A yes needs a quoted passage. What nearly every text can show earns 2 points, and what few works achieve earns 8, so a score can lie anywhere from 0 to 100. Earlier versions used one table of general quality for all three institutes. A careful but ordinary paper could receive 80 points, and a failed check did not lower the number. Good work elsewhere can no longer balance an error in the central result. The upper end is set by [works that changed what people know or do](skills/research-kingdom/references/ruler.md), from Snow's two water companies to Akerlof's used cars.
 
 **Who sets the bar where no preset exists?** Agents do, and they set it extremely high before anybody scores. Two researchers search alone for the greatest works of the field and for the proof that its strictest people demand. Every source is opened, and a third researcher tries to bring each entry down. The result is a [benchmark](skills/research-kingdom/references/benchmark.md) that is locked into the plan. Benchmarks for [economics](skills/research-kingdom/references/benchmarks/economics.json) and for [structures and infrastructure networks](skills/research-kingdom/references/benchmarks/structures-networks.json) come with the Skill. Without a finished benchmark every score stays provisional.
