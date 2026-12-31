@@ -65,6 +65,17 @@ def last_moment(cut, delay=0.0, **world):
     return low
 
 
+def mildest(year, delay=0.0, start=1.0, rise=0.02, size=10.0):
+    """The highest pressure to which a decision in this year may still go so that the stock returns."""
+    low, high = 1.0, start + rise * (year + delay)
+    if recovers(year, high, delay, start, rise, size):
+        return high
+    while high - low > 0.005:
+        middle = (low + high) / 2
+        low, high = (middle, high) if recovers(year, middle, delay, start, rise, size) else (low, middle)
+    return low
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--rise", type=float, default=0.02, help="growth of the pressure per year, from 1")
@@ -79,6 +90,9 @@ def main():
     for cut in args.cut:
         found = [last_moment(cut, delay, rise=args.rise) for delay in (0, args.delay)]
         print(f"{cut:.2f} | " + " | ".join("any" if year is None else f"{year:.0f}" for year in found))
+    print("year of the decision | mildest pressure that still brings the stock back, with the delay")
+    for year in range(max(0, round(crossing - args.delay)), round(crossing) + 11, 2):
+        print(f"{year} | {mildest(year, args.delay, rise=args.rise):.1f}")
 
 
 if __name__ == "__main__":

@@ -35,5 +35,13 @@ class TippingTests(unittest.TestCase):
         self.assertIsNone(tipping.last_moment(1.5))
 
 
+class ChoiceTests(unittest.TestCase):
+    def test_the_easy_choices_go_first(self):
+        page = PAGE.read_text(encoding="utf-8")
+        for year in (80, 84, 86, 88):
+            self.assertIn(f"| {year} | {tipping.mildest(year, 10):.1f} |", page)
+        self.assertAlmostEqual(tipping.mildest(95, 10), tipping.limits()[0], places=1)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 # System dynamics: forces, limits and the point of no return
 
-A system can absorb pressure for years and look the same. Then one more push of ordinary size moves it to another state, and taking the push back does not bring the old state back. **A study of a complex system finds the force that moves it, the force that holds it, and the point at which the second one loses.** This page shows how.
+A system can absorb pressure for years and look the same. Then one more push of ordinary size moves it to another state, and taking the push back does not bring the old state back. **A study of a complex system finds the force that moves it, the force that holds it, and the point at which the second one loses.** This page shows how. It also asks the question behind it: when did people lose their choice, and when did they notice?
 
 ## Eight layers
 
@@ -60,6 +60,22 @@ Write these down before you write an equation.
 
 **Look for the moment when the leading circle changes.** As long as the holding force answers faster than the pushing one, the system absorbs. It turns when the pushing circle becomes the faster one. Rudolph and Repenning derive this for organisations. A growing pile of ordinary interruptions shifts them ["from a resilient, self-regulating regime"](https://doi.org/10.2307/3094889) to one that amplifies every further interruption.
 
+### Five forces, often in different hands
+
+Ask of each force who exerts it. The answer is seldom the same person or body.
+
+| Force | The question |
+| --- | --- |
+| **The first push** | What broke the old balance? |
+| **The slow push** | Whose everyday choices changed the structure step by step? |
+| **The deciding push** | Which change took away the ability to return? |
+| **The force that keeps the new state** | Why does the new structure stay when the first cause is gone? |
+| **The force that wants to go back** | Who still wants the old state, and why did they not succeed? |
+
+**The strongest force need not be the deciding one.** A great shock may leave the way back open, and a small decision made years later may close it. So never take the size of a push as evidence of its role.
+
+**Look for those who wanted to prevent the outcome, and ask what their action did.** In the case of the cod, the higher catch of 1989 was meant to "minimize job losses". Whether it added to the loss of the fishery and its jobs is a question that a study has to answer, and it is a better one than who was careless. The strongest finding shows that a sensible act of protection was itself the push, and it names the information that made the act look sensible.
+
 ## Four changes that are easily confused
 
 | Change | When the force is taken back | How to tell |
@@ -91,14 +107,65 @@ It teaches four things about judgment.
 
 **So there are three moments and not one:** the limit of the force, the point after which the chosen remedy fails, and the last day on which deciding still helps. A study says which one it has found.
 
+## The choices that disappear
+
+**The deepest subject may be neither the collapse nor the limit. It is how choices disappear, and when people notice that they are gone.** A choice seldom ends with a decision to end it. It ends while everybody still counts on it.
+
+Two clocks run beside each other. One belongs to the facts and the other to judgment.
+
+| Clock | What it shows | Where to find it |
+| --- | --- | --- |
+| **The choice is gone** | the last day on which this remedy would still have worked | the dynamics, with the delay taken into account |
+| **People know that it is gone** | the first day on which those who could have decided act or speak as if it no longer existed | minutes, plans, orders, prices, contracts and statements of that time |
+
+**The distance between the two clocks can be measured.** Before the first stroke people have a choice. Between the two strokes they believe that they have one, and they plan, promise and negotiate with something that no longer exists. When knowledge comes first, a system can still be saved. A study of this distance joins the [fact and the judgment](phenomena-and-judgment.md) in one number, and it asks what makes the distance grow or shrink.
+
+The model shows the first clock. Ten years pass between a decision and its effect. The table gives the mildest measure that still works.
+
+| Decision in year | The pressure may stay at most at | What people see |
+| --- | --- | --- |
+| 80 | 2.6 | The yield rises. |
+| 84 | 2.5 | The yield rises. |
+| 86 | 2.2 | The yield rises. |
+| 88 | 1.8 | The yield still rises a little. |
+| after 92 | 1.8 | The yield falls for the first time. |
+
+Until about year 70 it would be enough to stop the increase. By year 88 every milder choice is gone, and only the hardest remains. The first bad figure arrives after that. **Choices do not vanish all at once. The easy ones go first, and nobody receives a notice.**
+
+How to study it:
+
+1. **List the choices** that existed at the start, with those who held each of them and what it would have cost.
+2. **Date the end of each one.** Say what closed it: a stock used up, a skill or a supplier lost, a contract signed, a rival's move, an expectation that others now hold.
+3. **Date the knowledge.** Look for the first act that treats the choice as gone. What somebody remembers years later is weak evidence, because everybody knows the end by then.
+4. **Explain the distance.** Did the sign come late, was it explained away, or was it a gain for those who saw it to stay silent? Did the choice vanish through many small steps, each of which left it apparently intact?
+5. **Look for a case in which people noticed in time** and ask what was different there.
+
+Economists have long treated the loss of a choice as a cost of its own. [Arrow and Fisher (1974)](https://doi.org/10.2307/1883074) showed that uncertainty about a step that cannot be undone is a reason for restraint. Their decision maker knows that the step is final. **The open question is how people act when they do not know that it is.**
+
 ## Find the force and the point
 
 1. **Write the balance.** The change of the state equals what builds it up minus what wears it away. Name who or what decides each term, and which picture of the state they use. The [distance between fact and judgment](phenomena-and-judgment.md#measure-the-distance) belongs in this equation.
 2. **Find the states in which it rests,** and ask of each whether a small push dies out. The limit lies where a state in which the system can rest meets the point from which it falls, and both vanish.
 3. **Measure how the change depends on the state.** Plot the next change against the present level. Growth that turns into decline below some level is the sign of a threshold in the state. This is a level of the state itself, and step 2 looks for a level of the force. [Card, Mas and Rothstein](https://doi.org/10.1162/qjec.2008.123.1.177) found in this way where neighbourhoods tip, and [Balboni and others](system-papers.md#from-a-television-to-poverty) found the wealth below which people slide back.
-4. **Test the return.** Look for cases in which the force was taken back. Did the state come back, how far, and how long did it take? Without such a case write "did not return within the period that we observe".
+4. **Test the return.** Look for cases in which the force was taken back. Did the state come back, how far, and how long did it take? Without such a case write "did not return within the period that we observe". Then [lift the force at different dates](#lift-the-force-at-different-dates) in the analysis.
 5. **Take each force out in turn.** The one without which the limit is never reached is the force you are looking for. Compare it with systems that carried the same push and held.
 6. **Date the three moments,** each with its uncertainty. A limit that moves by years when one assumption changes is reported as a range.
+
+### Lift the force at different dates
+
+Let the force end after one month, after half a year, after two years and after five, and follow what happens each time. The same end of the same force can lead to five results.
+
+| Result | What happens after the force has ended |
+| --- | --- |
+| **It returns** | The old structure comes back by itself. |
+| **It returns late** | The old structure comes back, and the time that this takes grows with the date of the end. |
+| **It depends on what people expect of each other** | Both structures can last. Which one comes depends on what each believes that the others will do. |
+| **It returns only with help** | Somebody has to pay, coordinate or invest beyond the end of the force. |
+| **It is no longer worth it** | A return is possible and would cost more than it brings. |
+
+**The finding is the dates and conditions at which one result gives way to the next.** They tell when each of the [choices](#the-choices-that-disappear) was gone. A study needs evidence for each step, such as cases in which the force ended early and late, or choices that people made while they expected its end.
+
+**The third result needs special care, because belief and fact can produce each other.** Did people stop believing in a return because it had become impossible, or did it become impossible because they stopped believing in it? [Merton (1948)](https://doi.org/10.2307/4609267) described how a false belief can make itself true, and [Diamond and Dybvig (1983)](https://doi.org/10.1086/261155) derived it for banks. The two directions call for different remedies. Look at the order in time, and look for a shock that moved the belief and left the facts alone, or the reverse.
 
 ## Why nobody acted
 
@@ -112,7 +179,14 @@ Layer 7 asks about the time between the first sign and the last useful day. Go t
 | What would acting have cost them, and what would waiting have cost whom? | a wrong judgment from a right one for the wrong person |
 | What would have counted as proof, and could it have come in time? | caution from a rule that asks for proof only the collapse can give |
 
-The last row often holds the deepest answer. A loss that is certain today is weighed against a collapse that is uncertain and belongs to somebody else tomorrow.
+The last row often holds the deepest answer. A rescue seems too dear while it is cheap, and by the time everybody agrees that it is needed nobody can pay for it. Four mismatches can bring this about, and each leaves other traces.
+
+| Mismatch | What it means | Where it shows |
+| --- | --- | --- |
+| **In time** | The cost falls today, and the benefit comes later. | budgets, terms of office, the horizon of a contract |
+| **Between one and all** | Each hopes that somebody else will pay for what all of them need. | negotiations, contributions, who moved first |
+| **Between risk and perception** | The system still works, and this hides that its ability to recover is shrinking. | the figures that were watched beside those that were not |
+| **Between power and loss** | Those who could stop it are not those who would bear the loss. | who decided, who warned and who paid in the end |
 
 ## Recognise it elsewhere in time
 
@@ -133,10 +207,19 @@ A general sign has been proposed as well. Close to some limits a system recovers
 - **A collapse as proof of a limit.** A steady force also ends at zero.
 - **A date found afterwards** that nobody could have known. Say what was visible then.
 
-## When there is no such point
+## When the system always returns
 
-Many systems always return. **To show this is an answer as well.** Say which force brings the system back, how fast, and what would have to be destroyed before it failed to do so. A market that settles at one equilibrium from wherever it starts has a strong hold, and the study should explain where it comes from. Never add a tipping point to please a reader.
+**The point of no return is a hypothesis, and the evidence must be able to overturn it.** Write down before the analysis which finding would do so, for example a return after the force was taken back, or a stock that grew again from the lowest level that it ever reached.
+
+**To find that a system always returns can be just as deep a discovery.** Most things that people live from have survived pressures that should have ended them, and this needs an explanation as much as a collapse does. The finding is complete when the work answers four questions.
+
+1. **Which force protects the return?** Take it out of the analysis, and the system should no longer come back.
+2. **Who maintains this force,** and do they know that they do? A reserve, a habit or a rival that seems wasteful is often the protection itself.
+3. **How far does the protection reach?** Say which pressures were observed. A return after small pushes does not prove a return after large ones.
+4. **What could destroy it without anybody noticing?** A system that always came back teaches people to stop paying for whatever brings it back.
+
+A market that settles at one equilibrium from wherever it starts has a strong hold, and the study should explain where it comes from. Never add a tipping point to please a reader.
 
 ## What it does to a review
 
-The third [statement on the system](institute-scores.md#the-statements-of-scholarly-taste) asks for this proof. Without it a work reaches the verdict `HALF` at best, and its Taste score stays below 70. At the [Taste desk](taste-desk.md) the editors record the deepest layer that a work reaches without a gap, so that its author sees where the next study begins. What the author did not study is [never supplied by the reviewer](taste-desk.md#never-answer-for-the-author).
+The third [statement on the system](institute-scores.md#the-statements-of-scholarly-taste) asks for this proof. A proven return counts as much as a proven point of no return. Without it a work reaches the verdict `HALF` at best, and its Taste score stays below 70. At the [Taste desk](taste-desk.md) the editors record the deepest layer that a work reaches without a gap, so that its author sees where the next study begins. What the author did not study is [never supplied by the reviewer](taste-desk.md#never-answer-for-the-author).

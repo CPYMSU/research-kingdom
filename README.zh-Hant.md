@@ -78,6 +78,8 @@
 | 第七層 | 為什麼在仍然可以改變結果的時候，相關主體沒有採取行動？ |
 | 第八層 | 我們能否在其他系統尚未跨越臨界點之前，識別出同樣的形成機制？ |
 
+**人何時失去了選擇權，又是何時才意識到的？** 最容易的選擇最先消失，而那時各項數字往往還很好看。一項研究要確定[這兩個時刻](skills/research-kingdom/references/system-dynamics.md#the-choices-that-disappear)，並解釋兩者之間的距離。證據也可以推翻不可逆的假設。如果系統始終能夠恢復，說清楚[究竟是哪種力量保護了這種能力](skills/research-kingdom/references/system-dynamics.md#when-the-system-always-returns)，同樣可以是非常深刻的發現。
+
 **分數是怎麼來的？** 每個院只回答自己的一個問題，再逐條判斷[關於這篇作品的二十個陳述](skills/research-kingdom/references/institute-scores.md)成不成立。成立必須引用原文證明。幾乎每篇都做得到的只值 2 分，很少作品做得到的值 8 分，所以分數能從 0 分散到 100 分。過去三個院共用一張評分表，寫得工整但沒有新意的論文也能拿到 80 分，查出錯誤也不會扣分。現在核心結果有錯時，其他部分寫得再好也補不回來。最高的分數由[真正改變了人類認識或做法的作品](skills/research-kingdom/references/ruler.md)決定，例如 Snow 對倫敦兩家自來水公司的比較，以及 Akerlof 的二手車市場。
 
 **沒有預設基準的學科，標準由誰定？** 由 Agent 定，而且在評分之前就定得極高。兩位研究者各自去找該領域最偉大的作品，以及最嚴格的同行要求什麼證明。每個來源都要打開核對，再由第三位想辦法推翻每一條。留下來的就是[學科基準](skills/research-kingdom/references/benchmark.md)，會鎖進評審計畫。Skill 自帶[經濟學](skills/research-kingdom/references/benchmarks/economics.json)以及[結構與基礎設施網絡](skills/research-kingdom/references/benchmarks/structures-networks.json)兩份基準。基準沒有完成之前，所有分數都只能算暫評。

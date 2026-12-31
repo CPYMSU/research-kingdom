@@ -59,6 +59,7 @@ The commission did this with two figures (chapter VI). When only the flights wit
 2. **Calculate the judgment that the available facts allowed,** and then the one that all facts would have allowed. The first distance shows how people used what they had. The second shows what never reached them.
 3. **Explain the distance** by information or by interests, and look for a case in which this reason was absent.
 4. **Follow the next round.** Did the outcome make the distance smaller or larger?
+5. **Measure the distance in time as well.** When was a [choice gone](system-dynamics.md#the-choices-that-disappear), and when did those who had held it notice?
 
 ## Where the evidence lies
 
