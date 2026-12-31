@@ -155,6 +155,7 @@ def plan(source, version, scope, cp=None, approval=None, evidence=(), *, protoco
         record["benchmark"] = benchmark.describe(benchmark.locate(field_benchmark))
         if desk is not None:
             record["desk"] = taste_desk.admit(desk, source)
+            thesis = thesis or read(desk).get("form", "paper") != "paper"  # a book gets the audit of its chapters as well
         if thesis:
             record["thesis"] = True
         state, proposition = agent_review.review_proposition(cp, approval, candidate_cp)

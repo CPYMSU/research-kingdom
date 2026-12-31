@@ -1,5 +1,7 @@
 """The editor's report of the Taste desk, written from a checked record. Every reading ends in one, whatever the decision. No model calls."""
 
+import desk_audit
+import desk_whole
 import opinion
 
 REASONS = {
@@ -14,6 +16,9 @@ GROUNDS = {
            "EVIDENCE": "The mechanism that the work puts first appears only in its model."},
     "zh-Hant": {"PHENOMENON": "論文只報告了現象，沒有說明為什麼會有人或事物作出反應。", "BROKEN": "論證中有兩步接不上。",
                 "ORIGIN": "解釋還沒有追到作出判斷和選擇的人，就停下來了。", "EVIDENCE": "論文放在最前面的機制只在模型裡成立。"}}
+for _language, _text in desk_whole.GROUND.items():
+    GROUNDS[_language]["COLLECTION"] = _text
+    GROUNDS[_language]["REMAINS"] = desk_audit.GROUND[_language]
 LEVELS = {
     "en": [("Observation", "What happened?"), ("Regularity", "Which phenomena follow a common rule?"), ("Cause", "What brought these phenomena about?"),
            ("Mechanism", "Through which process did the cause lead to the result?"),
@@ -103,6 +108,11 @@ def render(record, result, ideas):
     out += [(w["contains"].format(("、" if language == "zh-Hant" else ", ").join(map(label, has))) if has else w["none"]) + (" " if language == "en" else "") + end(lead["stop"]),
             cell(lead["stop"]["why"]), f"{w['version']}: {cell(record['source'].get('path', '')).replace(chr(92), '/').rsplit('/', 1)[-1]}",
             f"## {w['idea']}", cell(lead["idea"]), f"**{w['stands']}**", cell(lead["strength"]["what"]), "> " + cell(lead["strength"]["quote"])]
+    if "audit" in lead:
+        out += desk_audit.render(lead, language, cell, quote)
+    if "whole" in lead:
+        top = place[lead["stop"]["level"]] + 1 if lead["stop"]["level"] else 0
+        out += desk_whole.render(lead["whole"], language, tuple(ROMAN), top, label, cell, quote)
     faults = result.get("faults") or [{"editor": n, **fault} for n, entry in enumerate(editors, 1) for fault in entry["faults"]]
     if faults:
         out.append(f"## {w['fault']}")
@@ -150,6 +160,10 @@ def render(record, result, ideas):
                  for level in ROMAN if entry["levels"][level]["answer"] != lead["levels"][level]["answer"]]
         lines += [f"- **{number}**: {w[row['answer']]}. {passage(row)}" for number, row in sorted(entry["questions"].items())
                   if row["answer"] != lead["questions"][number]["answer"]]
+        if "audit" in lead:
+            lines += desk_audit.other(entry, lead, language, cell)
+        if "whole" in lead:
+            lines += desk_whole.other(entry["whole"], lead["whole"], language, cell)
         if entry["stop"]["level"] != lead["stop"]["level"] or entry["stop"]["reason"] != lead["stop"]["reason"]:
             lines.append(f"- {end(entry['stop'])} {cell(entry['stop']['why'])}")
         out.append("\n".join(lines) or w["same"])

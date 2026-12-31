@@ -59,7 +59,7 @@ A study is a finding with its own evidence. One paper can hold two of them, and 
 
 After independent first readings, use the [narrative benchmarks and chapter map](narrative-benchmarks.md). Choose by form and by the question the manuscript cannot yet answer. Compare each major transition and the ending with the selected passages. Deliver the comparison beside the report, including one limit of the analogy. Only the manuscript can supply its own evidence.
 
-Map every adjacent chapter and any distant return, distinguishing premises, parallel cases, rival explanations, changes of scale, returns and boundaries. Use the [atlas](narrative-atlas.md) for the intended form. A chapter can contribute several studies and a study can recur. Apply the table below to claims of inference. For independent chapters compare the predictions they contribute to a common synthesis. Keep the reading order separate from the order of proof.
+[Sentences in which authors derive a join](author-joins.md) show how it can sound. Map every adjacent chapter and any distant return, distinguishing premises, parallel cases, rival explanations, changes of scale, returns and boundaries. Use the [atlas](narrative-atlas.md) for the intended form. A chapter can contribute several studies and a study can recur. Apply the table below to claims of inference. For independent chapters compare the predictions they contribute to a common synthesis. Keep the reading order separate from the order of proof.
 
 For dependent studies show exactly how the earlier result forces the next question. "The next chapter turns to" is no reason.
 
@@ -101,7 +101,7 @@ If no proposition survives, say which narrower results stand, and which study wo
 
 ## 5. Read the whole by its levels
 
-Apply the [twelve levels and the five questions](research-levels.md) to the whole. Its parts may reach different levels, and one study can carry several. Do not cut the book into twelve boxes. **The whole has to climb higher than the best study in it**, step by step. The [Taste desk](taste-desk.md) reads the finished manuscript as one work and follows its usual rules.
+Apply the [twelve levels and the five questions](research-levels.md) to the whole. Its parts may reach different levels, and one study can carry several. Do not cut the book into twelve boxes. **The whole has to climb higher than the best study in it**, step by step. The [Taste desk](taste-desk.md#a-thesis-or-a-book) reads the finished manuscript as one work and checks every join in it.
 
 Then two fresh readers test the joins. They know nothing about the project. For somebody who works alone, two agents without any memory of it can do this.
 
@@ -110,6 +110,7 @@ Then two fresh readers test the joins. They know nothing about the project. For 
 
 ## 6. Write it
 
+- **Let the theory lead and the example serve.** Each section begins with a step of the system, brings in the one case that decides it, and ends with what has changed in the system. [How to do it](theory-leads.md)
 - **Open with the puzzle and a short form of the whole**, so that every chapter arrives as something that is missing.
 - **Let each chapter begin with what the last one could not decide**, and end with what the reader now sees differently in it.
 - **Cite the earlier papers and do not print them again.** Their estimates and checks stay there. The whole brings the finding, the derivation and what follows.
@@ -149,5 +150,7 @@ Give the studies in reading order, and leave out `--manuscript` while nothing is
 - each join with its state, and what falls when a finding falls,
 - which studies carry nothing, which share one witness and which could change places,
 - how far the whole climbs beyond its best part.
+
+For every level that is reached, name in `studies` each study that reaches it by itself, even when the quotation comes from only one of them. Otherwise the best study looks weaker than it is, and the whole seems to add more than it does. From level II on, say in `from` how the level grows out of the one before. An empty `from` ends the climb there.
 
 Exit code 0 means that the whole is derived and written and that both fresh readers followed it. 1 means that something remains, and 2 that the record is faulty. The program checks words and structure, and a determined author can still fill it with empty ones. Whether a step is true is for the [review](assessment-work.md) to decide, and an author who fills in the record earns no score with it.

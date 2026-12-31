@@ -1,6 +1,6 @@
 # How a whole argument moves
 
-Open the [chapter atlas](narrative-atlas.md) for all 13 doctoral records and 11 books. Use the [long form](long-form.md) to test what the manuscript supports. The atlas offers selected passages and editorial reconstructions. An award carries no points and does not validate a particular work. Local degree requirements and publisher instructions still govern delivery.
+See [joins in their authors' own words](author-joins.md) first. Open the [chapter atlas](narrative-atlas.md) for all 13 doctoral records and 11 books. Use the [long form](long-form.md) to test what the manuscript supports. The atlas offers selected passages and editorial reconstructions. An award carries no points and does not validate a particular work. Local degree requirements and publisher instructions still govern delivery.
 
 ## Select after the independent readings
 
@@ -81,7 +81,7 @@ Chapter order is a reading path. Study dependencies form a separate graph. In an
 
 ### Games · John F. Nash Jr., 1950
 
-[Non-Cooperative Games, Princeton doctoral dissertation in mathematics](https://jmvidal.cse.sc.edu/library/nash50b.pdf). Use the thesis scan, including the abstract and contents, distinct from the later journal article.
+[Non-Cooperative Games, Princeton doctoral dissertation in mathematics](https://library.princeton.edu/sites/g/files/toruqf6021/files/documents/Non-Cooperative_Games_Nash.pdf). Use the thesis scan, including the abstract and contents, distinct from the later journal article.
 
 **Text.** The abstract distinguishes the scope of the game from the mathematical result. Sections 2–3 define terms and address existence. After a three-person poker example (§8), §9 (p. 21) asks how the concepts connect with observation and considers a population interpretation. Section 10 (pp. 25–26) turns to modelling negotiations in cooperative games.
 
@@ -91,7 +91,7 @@ Chapter order is a reading path. Study dependencies form a separate graph. In an
 
 ### Commons · Elinor Ostrom, 1990
 
-[Governing the Commons, Cambridge](https://www.cambridge.org/core/books/governing-the-commons/A8BB63BC4A1433A50A3FB92EDBBB97D5) · [reading copy](https://memoria-spu.gestao.gov.br/wp-content/uploads/tainacan-items/55832/249553/ostrom_1990.pdf). Locate by chapter across editions.
+[Governing the Commons, Cambridge](https://www.cambridge.org/core/books/governing-the-commons/A8BB63BC4A1433A50A3FB92EDBBB97D5) in a library copy. Locate by chapter across editions.
 
 **Text.** The preface traces the original basin study and credits William Blomquist's later investigation of what survived. Chapter 1 sets out models of collective action. After enduring arrangements in 3, chapter 4 compares negotiations in Raymond, West and Central Basins. Chapter 5 ends with arrangements that solve immediate problems yet may prove fragile. Chapter 6 opens by revisiting the models of chapter 1 and specifying the scale and dependence of the cases.
 

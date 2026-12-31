@@ -74,7 +74,7 @@ Say for each level that the work contains how it grows out of the last one or an
 
 - **A level that merely stands beside the others breaks the chain.** A chapter on expectations that no later step uses is such a level, and so is a model that explains something other than what was observed.
 - **Level I cannot be bridged.** Without an observed phenomenon there is nothing to climb from.
-- **One other missing level can be bridged** when the next one stands without it. A study of a single case may go from I to III. Two missing levels in a row break the chain. In this way nobody can go from the mechanism to the system without having met a person who judged or chose.
+- **A single missing level can be bridged** when the next one stands without it. This may happen at more than one place. A study of a single case may go from I to III. Two missing levels in a row break the chain. In this way nobody can go from the mechanism to the system without having met a person who judged or chose.
 - **Height is no merit without a chain.** A work that rises from I to VI step by step is stronger than one that shows I and then speaks of XI.
 
 ## 3. Where does the work stop, and why?
@@ -89,11 +89,11 @@ The work stops at the last level that the chain reaches. Quote the passage in wh
 | `SUBJECT` | The subject has no next level, for example because no person has a part in it. | Say so. This is no fault. |
 | `COMPLETE` | The work has reached level XII. | Compare it with the greatest works. |
 
-**A thesis or a book is read as one work.** Its studies may carry different levels, and the joins between them have to be [derived](long-form.md).
+**A thesis or a book is read as one work.** Its studies may carry different levels, and the joins between them have to be [derived](long-form.md). The desk [checks each of them](taste-desk.md#a-thesis-or-a-book) and compares the level of the whole with the level of its best chapter.
 
 ## 4. The decision
 
-**A work goes on when its chain reaches level V and each of the [four links](taste-desk.md#the-eight-questions) has a yes.** Both are needed. A work can climb high in a model, and question 08 still sends it back when nothing observed supports the mechanism that it puts first. The desk asks whether there is such support. How strong it is belongs to Scientific Assessment.
+**A work goes on when its chain reaches or passes level V, each of the [four links](taste-desk.md#the-eight-questions) has a yes, and [something remains](taste-desk.md#the-seven-audits) when its cases are forgotten.** All three are needed. A thesis or a book also has to prove something that none of its chapters proves alone. A work can climb high in a model, and question 08 still sends it back when nothing observed supports the mechanism that it puts first. The desk asks whether there is such support. How strong it is belongs to Scientific Assessment.
 
 | The chain ends at | What the work is | Decision |
 | --- | --- | --- |
@@ -104,7 +104,7 @@ The work stops at the last level that the chain reaches. Quote the passage in wh
 | VII or VIII | the account of a system | `SEND` when all four links have a yes. The review asks for its dynamics. |
 | IX to XII | the dynamics and the history of a system | `SEND` when all four links have a yes. The review compares it with the greatest works. |
 
-Works in which no person has a part are judged without the limit at level V. The ground `BROKEN` applies beside this table, and a rejection takes two editors. **The level is no score.** A certain and useful work can stop early, and Scientific Assessment and Research Advancement say so in their own numbers.
+Works in which no person has a part are judged without the limit at level V. The grounds `BROKEN`, `REMAINS` and, for a thesis or a book, `COLLECTION` apply beside this table, and a rejection takes two editors. **The level is no score.** A certain and useful work can stop early, and Scientific Assessment and Research Advancement say so in their own numbers.
 
 **The author receives a [complete report](taste-desk.md#every-reading-ends-in-a-complete-report) every time.** It opens with one sentence of this kind: "The work contains levels I, III, IV and VI. Each grows out of the last. It stops at VI, because it asks how the choices of the others would change and brings no evidence on them."
 

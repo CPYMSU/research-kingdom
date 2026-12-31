@@ -5,6 +5,8 @@
 - **text**　可讀到正文選段及目錄。允許參照敘事結構。每一行都是研究者的解讀或可追問的問題，並非作者原話。全書讀法不表示全本逐頁審定。
 - **選段**　該處至少一側另有正文或作者的回顧可定位。**結構**　依章序與題旨提出的候選連接。兩者都要重讀原文才可引述，不能單憑章序指認作者意圖。
 - **outline**　原提綱。**edition**　同名或相關出版版。**account**　摘要、回憶或轉述。**record**　書目或生平線索。這四類不得用來判定博士定稿的章際推演。
+- 仍受版權保護而沒有合法公開全文的書，只列出版社或圖書館頁面。引述前請用館藏或自購的版本重新核對章節位置。
+- 作者親筆寫出的銜接，見[作者自己的話](author-joins.md)。那裡的每句引文都已與原文核對。
 - 每部作品最後一列回看全篇。省略附錄、致謝、章後評註與書目。以下按章、節、講或獨立研究編號，未把引言或結語強行另編成章。
 
 ## 博士研究
@@ -36,7 +38,7 @@ UCLA 1965 · text · authority
 
 Princeton 1950 · text · proof
 
-[資料 1](<https://jmvidal.cse.sc.edu/library/nash50b.pdf>)　論文摘要、目錄、§9 p.21、§10 p.26。單位為節，略文獻與致謝。
+[資料 1](<https://library.princeton.edu/sites/g/files/toruqf6021/files/documents/Non-Cooperative_Games_Nash.pdf>)　論文摘要、目錄、§9 p.21、§10 p.26。單位為節，略文獻與致謝。
 
 **全篇**　把存在性、結構、計算、解釋和應用分開，結尾把合作談判轉成需要另建模型的問題。
 
@@ -52,14 +54,14 @@ Princeton 1950 · text · proof
 | 6 → 7 | 結構 | 幾何描述之外，怎樣排除不可能的候選？ |
 | 7 → 8 | 結構 | 用三人撲克展示抽象方法的操作 |
 | 8 → 9 | 選段 | 算出一個例子後，哪些可觀察行為能對應這些概念？<br>**定位**　§9 首段明問概念與可觀察現象的關係。 |
-| 9 → 10 | 選段 | 群體頻率等解讀所需條件能移植到談判嗎？<br>**定位**　§9 p.21 談群體頻率，§10 p.26 另提談判模型。 |
+| 9 → 10 | 選段 | 群體頻率等解讀所需條件能移植到談判嗎？<br>**定位**　§9 p.21 談群體頻率，§10 p.26 另提談判模型。作者沒有寫出兩節之間的連接句，這一步是我們的讀法。 |
 | 10 → 收束 | 選段 | 將談判的非合作表述留作新任務 |
 
 ### krugman-d · Paul R. Krugman · Essays on Flexible Exchange Rates
 
 MIT 1977 · text · essays
 
-[資料 1](<https://studyres.com/doc/68929/essays--on-flexible--exchange-rates-by-paul--robin-krugman>)　轉錄本摘要、I 開頭與 Conclusions、II 開頭及法郎小節、III 引言及法國實證目錄。
+[資料 1](<https://dspace.mit.edu/handle/1721.1/16348>)　（正文經轉錄本閱讀，尚未與 MIT 掃描件逐字核對）摘要、I 開頭與 Conclusions、II 開頭及法郎小節、III 引言及法國實證目錄。
 
 **全篇**　共同環境是浮動匯率。分別檢查價格關係、預期與不穩定的來源。三篇可以相互限制解釋，無須假定前篇證成下篇。
 
@@ -167,7 +169,7 @@ Columbia · NBER 1945 with Simon Kuznets · edition · archive
 
 Vienna 1923 · record · archive
 
-[資料 1](<https://digitalcollections2.hoover.org/browse/picture?limit=25&page=26&sort=title.keyword>) · [資料 2](<https://dokumen.pub/hayek-a-life-18991950-9780226816838.html>)　Hoover 檔案 1923 年 2 月打字稿題名，傳記的學位背景。
+[資料 1](<https://digitalcollections2.hoover.org/browse/picture?limit=25&page=26&sort=title.keyword>)　Hoover 檔案 1923 年 2 月打字稿題名，傳記的學位背景。
 
 **全篇**　待核歸算問題如何界定。以國家科學學位研究為對象。
 
@@ -199,7 +201,7 @@ Yale 1993 · record · archive
 
 1990 · text · failure
 
-[資料 1](<https://www.cambridge.org/core/books/governing-the-commons/A8BB63BC4A1433A50A3FB92EDBBB97D5>) · [資料 2](<https://memoria-spu.gestao.gov.br/wp-content/uploads/tainacan-items/55832/249553/ostrom_1990.pdf#page=7>)　序言的博士研究回顧，4 三流域談判，5 末至 6 開篇 pp.181–183。
+[資料 1](<https://www.cambridge.org/core/books/governing-the-commons/A8BB63BC4A1433A50A3FB92EDBBB97D5>)　序言的博士研究回顧，4 三流域談判，5 末至 6 開篇 pp.181–183。
 
 **全篇**　把一個早年案例放回多案例比較。先解釋何以存續，再問從何形成，最後用脆弱情形拆開短期解決與長期生存。
 
@@ -251,7 +253,7 @@ Yale 1993 · record · archive
 
 4th ed. 1997 · text · judgment
 
-[資料 1](<https://www.simonandschuster.com/books/Administrative-Behavior-4th-Edition/Herbert-A-Simon/9780684835822>) · [資料 2](<https://www.insuranceinstituteofindia.com/o/COI_WebPortal/cmc/particluarBookInfo?bookId=5095>) · [資料 3](<https://accord.edu.so/course/material/administrative-theory-and-behavior-218/pdf_content#page=161>)　I 出版社節選，XI p.304 回讀首章。按正文十一章，分開第四版後加評註。
+[資料 1](<https://www.simonandschuster.com/books/Administrative-Behavior-4th-Edition/Herbert-A-Simon/9780684835822>) · [資料 2](<https://www.insuranceinstituteofindia.com/o/COI_WebPortal/cmc/particluarBookInfo?bookId=5095>)　I 出版社節選，XI p.304 回讀首章。按正文十一章，分開第四版後加評註。
 
 **全篇**　先把組織拆成決定在哪裡、根據什麼形成，再將心理限制與組織影響重新組合。末章回看第一章的整體。
 
@@ -275,7 +277,7 @@ Yale 1993 · record · archive
 
 1978 · text · threshold
 
-[資料 1](<https://people.sabanciuniv.edu/atilgan/CEM-Spring17/Books/2.Thomas%20C.%20Schelling%20Micromotives%20and%20Macrobehavior%20%201978.pdf#page=5>)　第 1 章 pp.42–43 預告第 3–7 章，第 3 章臨界規模，第 6 章選擇的後果。七章位置見目錄。
+[資料 1](<https://wwnorton.com/books/Micromotives-and-Macrobehavior/>)　第 1 章 pp.42–43 預告第 3–7 章，第 3 章臨界規模，第 6 章選擇的後果。七章位置見目錄。
 
 **全篇**　先讓宏觀規律有一個不涉及動機的解釋，再引入相互依賴。更換分群特徵，檢查哪一部分機制仍然適用。
 
@@ -295,7 +297,7 @@ Yale 1993 · record · archive
 
 1990 · text · persistence
 
-[資料 1](<https://javieraparicio.net/wp-content/uploads/2012/09/north_1990.pdf#page=7>) · [資料 2](<https://www.cambridge.org/core/books/abs/institutions-institutional-change-and-economic-performance/path-of-institutional-change/C11F7CF88D5B28386D4A5566AE4C2F6A>) · [資料 3](<https://www.cambridge.org/core/books/abs/institutions-institutional-change-and-economic-performance/institutions-economic-theory-and-economic-performance/6EFFF44F23A7D0570D2A550F9C1849AD>)　第 1 章定義及第 9–14 章預告，11 開頭的分歧與持續性問題。末章依目錄與預告。
+[資料 1](<https://www.cambridge.org/core/books/abs/institutions-institutional-change-and-economic-performance/path-of-institutional-change/C11F7CF88D5B28386D4A5566AE4C2F6A>) · [資料 2](<https://www.cambridge.org/core/books/abs/institutions-institutional-change-and-economic-performance/institutions-economic-theory-and-economic-performance/6EFFF44F23A7D0570D2A550F9C1849AD>)　第 1 章定義及第 9–14 章預告，11 開頭的分歧與持續性問題。末章依目錄與預告。
 
 **全篇**　把規則和參與者拆開，再解釋學習與報酬如何使參與者改寫規則。最後讓歷史差異反過來限制理論。
 
@@ -322,7 +324,7 @@ Yale 1993 · record · archive
 
 2011 · 38 chapters · text · reframe
 
-[資料 1](<https://mlsu.ac.in/econtents/2950_Daniel%20Kahneman%20-%20Thinking%2C%20Fast%20and%20Slow%20%282013%29.pdf#page=345>) · [資料 2](<https://www.kriso.ee/thinking-fast-slow-db-9781846140556.html?id=ehKL2XW4>)　目錄，9 問題替代、17 均值回歸、23 外部觀點、25–26 風險選擇，31 回訪 23，Conclusions 的逆序回收。
+[資料 1](<https://us.macmillan.com/books/9780374533557/thinkingfastandslow/>) · [資料 2](<https://www.kriso.ee/thinking-fast-slow-db-9781846140556.html?id=ehKL2XW4>)　目錄，9 問題替代、17 均值回歸、23 外部觀點、25–26 風險選擇，31 回訪 23，Conclusions 的逆序回收。
 
 **全篇**　先教讀者辨認判斷過程，接著挑戰信心、選擇與福利。結語從兩個自我回到兩種人和兩套系統，按逆序取回全書概念。
 
@@ -373,7 +375,7 @@ Yale 1993 · record · archive
 
 1999 · text · welfare
 
-[資料 1](<https://dangcongsan.vn/upload/2006988/20250710/d8aca81c7143ef0d313593073bb9ca60amartya_kumar_sen_development_as_freedombookfi.pdf#page=8>) · [資料 2](<https://juristpanel.com/wp-content/uploads/2023/04/Amartya-Sens-Development-as-Freedom.pdf#page=4>)　導言及目錄，6–8 民主、饑荒與女性能動性，12 pp.283–284 責任。
+[資料 1](<https://www.penguinrandomhouse.com/books/163962/development-as-freedom-by-amartya-sen/>)　導言及目錄，6–8 民主、饑荒與女性能動性，12 pp.283–284 責任。
 
 **全篇**　讓同一概念先作評價目的，後作行動手段。饑荒等案例使人必須交代自由透過何種資訊與問責渠道起作用。
 
@@ -420,7 +422,7 @@ Yale 1993 · record · archive
 
 1991 · text · scale
 
-[資料 1](<https://mitpress.mit.edu/9780262610865/geography-and-trade/>) · [資料 2](<https://library.fbe.uii.ac.id/index.php?bid=5394&fid=1189&p=fstream-pdf#page=3>)　第 1 講開頭的大區域與產業對比，2 產業集中，3 暫時關稅與加拿大政策 pp.87–91。
+[資料 1](<https://mitpress.mit.edu/9780262610865/geography-and-trade/>)　第 1 講開頭的大區域與產業對比，2 產業集中，3 暫時關稅與加拿大政策 pp.87–91。
 
 **全篇**　換尺度後回到貿易問題。區域分化和個別產業聚集各自暴露一種聚合資料會掩蓋的問題。
 
@@ -436,7 +438,7 @@ Yale 1993 · record · archive
 
 1960 · Definitive Edition · text · applications
 
-[資料 1](<https://press.uchicago.edu/ucp/books/book/chicago/C/bo9253956.html>) · [資料 2](<https://pdf.stafforini.com/hayek-1960-constitution-of-liberty.pdf#page=10>) · [資料 3](<https://www.cato.org/sites/cato.org/files/articles/hayek-why-i-am-not-conservative.pdf#page=1>)　全文目錄，強制與自由的討論，6 繼承段，後記另核。正文 24 章，末列含後記。
+[資料 1](<https://press.uchicago.edu/ucp/books/book/chicago/C/bo9253956.html>) · [資料 2](<https://www.cato.org/sites/cato.org/files/articles/hayek-why-i-am-not-conservative.pdf#page=1>)　全文目錄，強制與自由的討論，6 繼承段，後記另核。正文 24 章，末列含後記。
 
 **全篇**　先給自由可用的含義，再追問法律如何約束強制，最後逐項走入政策爭議。後記辨明讀者容易混淆的政治立場。
 
@@ -473,7 +475,7 @@ Yale 1993 · record · archive
 
 2012 · text · turning
 
-[資料 1](<https://prhinternationalsales.com/book/?isbn=9780307719225>) · [資料 2](<https://larepublica.cd/wp-content/uploads/2021/08/Why-Nations-Fail-D.-Acemoglu-J.Robinson-2012-1.pdf#page=10>)　出版方目錄與章介，1 Nogales，4 分岔，11–12 回饋，14–15 破局與整體解釋。
+[資料 1](<https://prhinternationalsales.com/book/?isbn=9780307719225>)　出版方目錄與章介，1 Nogales，4 分岔，11–12 回饋，14–15 破局與整體解釋。
 
 **全篇**　用相鄰地點製造疑問，讓理論面對不利例子，再分出形成、延續、突破三種不同解釋任務。
 

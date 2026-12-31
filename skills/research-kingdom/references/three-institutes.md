@@ -14,7 +14,7 @@ The author decides the work's direction, confirms the exact core proposition and
 
 Every lead gives two main numbers. The [score](institute-scores.md) says what the work has shown. The [expected influence](expected-influence.md) says how far others may carry it, measured with the institute's own standard. Every lead also says what the work means [for the future and the world](future-and-world.md).
 
-**The Taste desk stands before the review.** Two editors who read alone may [reject a work](taste-desk.md) that only reports a phenomenon or whose steps do not fit. Its Taste score is 0, the other institutes do not begin, and the work receives no grade. One editor can send it on.
+**The Taste desk stands before the review.** Two editors who read alone may [reject a work](taste-desk.md) that only reports a phenomenon, whose steps do not fit, or that teaches nothing once its cases are forgotten. The desk page lists [all grounds](taste-desk.md#the-grounds). A thesis or a book also puts [one question more](taste-desk.md#a-thesis-or-a-book) to each institute. Its Taste score is 0, the other institutes do not begin, and the work receives no grade. One editor can send it on.
 
 **The system standard is a gate.** A study may begin with something very small, and it has to prove the [system](system-thinking.md) behind it, in its analysis and in every step of its argument. A work that explains or repairs its object, or touches a system on the way, receives the verdict `PHENOMENON`. Its Taste sum is divided by two, and it receives no formal grade. [Real papers](system-papers.md) show what the proof takes. The joint report opens with this verdict and the answer about the future.
 
@@ -108,7 +108,7 @@ Each lead judgment retains its existing `research-kingdom/institute-lead-judgmen
 The academic lead supplies `scientific_check` with `status` (PASS, HOLD or FAIL), `location` and `reason`. In /4 that lead also records `evidence_checks`, one object of `id`, `status`, `location` and `reason` for every required ID in the shared plan. Use `SUPPORTED`, `MISSING`, `UNVERIFIED` or `CONTRADICTED` as described in the [evidence status rules](score-comparability.md#diagnose-each-required-check). Each /4 lead records its `assessed_scope` in its own judgment. The exchange carries scientific status, execution, scope and comparison limits. Previously sealed /1–3 records retain their own procedures and arithmetic.
 
 ```sh
-python scripts/taste_desk.py card --source manuscript.md --out desk.json
+python scripts/taste_desk.py card --source manuscript.md --out desk.json   # add --form thesis or --form monograph
 python scripts/taste_desk.py check desk.json
 python scripts/institute_review.py plan --work-id PAPER --source manuscript.md --version v3 --scope "Full manuscript" --comparison-basis basis.json --benchmark economics --desk desk.json --out joint.json
 python scripts/institute_review.py first-read-card joint.json academic --out academic.card.json

@@ -20,7 +20,7 @@ A work that the desk rejects does not reach the institutes. Its author receives 
 
 ## The opinion
 
-Write a connected paragraph that a reader outside the field can follow. Say what the work establishes for your question, how it does so, and where it ends. Then name what stands and should be kept, with its passage. Never open with a list of faults and never praise in general words.
+Write a connected paragraph that a reader outside the field can follow. Say what the work establishes for your question, how it does so, and where it ends. Then name what stands and should be kept, with its passage. Never open with a list of faults and never praise in general words. For a thesis or a book the opinion also answers the [question to the whole](taste-desk.md#a-thesis-or-a-book).
 
 ## The advice
 

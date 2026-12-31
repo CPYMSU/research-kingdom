@@ -45,8 +45,27 @@ def sent(source, quote):
     entry["advice"] = advise(quote)
     for number, row in entry["questions"].items():
         row.update({"answer": "yes", "quote": quote} if number not in ("04", "07") else {"answer": "no", "missing": "No record."})
+    entry["audit"] = {"main": {"claim": "A full boat stops the next one.", "quote": quote},
+                      "theory": {"answer": "yes", "before": "A full boat brings a second one.", "teaches": "A full service can keep the next one away.",
+                                 "quote": quote, "elsewhere": "A crowded clinic need not attract another doctor."},
+                      "cases": [{"name": "The ferry", "task": "DECIDE", "relation": "Demand or expectation", "quote": quote}],
+                      "reading": {"answer": "yes", "theory": "Queues grow and nobody adds a boat."}}
     for row, idea in zip(entry["nearest"], desk.library()):
         row.update(id=idea["id"], shares="a response of others", lacks="the way back")
+    return record
+
+
+def whole(source, form="thesis"):
+    record = desk.card(source, form=form)
+    part = record["editors"][0]["whole"]
+    record["editors"][0] = {**sent(source, FIRST)["editors"][0], "whole": part}
+    part["chapters"] = [{"name": name, "establishes": "A fact about the ferry.", "quote": FIRST, "level": "III", "step": "A full service can keep the next one away.", "step_quote": FIRST, "without": ""} for name in ("Queues", "Piers")]
+    part["joins"] = [{"from": "Queues", "to": "Piers", "state": "DERIVED", "quote": "The ferry company bought no second boat"}]
+    part["beyond"] = {"answer": "yes", "what": "A full boat stops the next one.", "quote": LAST, "rests_on": ["Queues", "Piers"]}
+    if form == "thesis":
+        part["defended"] = [{"quote": LAST, "rests_on": []}]
+    else:
+        part["change"] = {"before": "Full boats bring more boats.", "after": "They do not.", "quote": LAST}
     return record
 
 
@@ -187,6 +206,10 @@ class DeskTests(unittest.TestCase):
             self.decide(record)
         record["editors"][0]["outside"] = "The subject is a star."
         self.assertEqual(self.decide(record)["stop"]["level"], "IV")
+        record["editors"][0]["questions"]["07"].update(answer="no", missing="Nobody decides in a star.")
+        text = desk.report(self.folder / "desk.json", record, self.decide(record)).read_text(encoding="utf-8")
+        self.assertIn("no person has a part", text)
+        self.assertNotIn("What did these people", text)
         record = rejected(self.source, "ORIGIN", [FIRST])
         for entry in record["editors"]:
             climb(entry, FIRST, 4)
@@ -253,11 +276,149 @@ class DeskTests(unittest.TestCase):
         self.assertIn("Taste score 0", out.getvalue())
         path.write_text(json.dumps(sent(self.source, FIRST)), encoding="utf-8")
         self.assertIn("sha256", desk.admit(path, self.source))
+        older = sent(self.source, FIRST)
+        older["protocol"] = desk.OLDER
+        with self.assertRaisesRegex(ValueError, "has no `form`"):
+            self.decide(older)
+        del older["form"], older["editors"][0]["audit"]
+        path.write_text(json.dumps(older), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "new desk reading"):
+            desk.admit(path, self.source)
+        path.write_text(json.dumps(sent(self.source, FIRST)), encoding="utf-8")
         newer = self.folder / "newer.md"
         newer.write_text(TEXT + " More.", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "another version"):
             desk.admit(path, newer)
 
+
+    def test_a_thesis_is_read_as_one_work(self):
+        self.assertEqual(self.decide(whole(self.source))["decision"], "SEND")
+        self.assertEqual(self.decide(whole(self.source, "monograph"))["decision"], "SEND")
+        cases = ((lambda w: w["chapters"].pop(), "at least two chapters"), (lambda w: w["chapters"][0].update(level="0"), "from I to XII"),
+                 (lambda w: w["chapters"][0].update(step=""), "only describes a case"), (lambda w: w["chapters"][0].update(step_quote="Nobody wrote this"), "does not stand"),
+                 (lambda w: w["joins"].clear(), "follow from an earlier one"), (lambda w: w["joins"][0].update(to="Queues", **{"from": "Piers"}), "earlier chapter"),
+                 (lambda w: w["joins"][0].update(quote="Nobody wrote this passage"), "does not stand"),
+                 (lambda w: w["joins"][0].update(state="ANNOUNCED"), "missing"),
+                 (lambda w: w["joins"][0].update(state="ANNOUNCED", missing="No reason.", ask="Why?"), "does not prove it"),
+                 (lambda w: w["beyond"].update(rests_on=["Queues"]), "belongs to that chapter"), (lambda w: w["beyond"].update(answer="no", missing="Nothing."), "needs `ask`"),
+                 (lambda w: w["beyond"].update(answer="no", missing="Nothing.", ask="What do both show together?"), "nothing beyond its chapters"),
+                 (lambda w: w["defended"].clear(), "statements that the thesis defends"), (lambda w: w["defended"][0].update(rests_on=["Boats"]), "names of chapters"))
+        for act, error in cases:
+            record = whole(self.source)
+            act(record["editors"][0]["whole"])
+            with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                self.decide(record)
+
+    def test_every_join_needs_its_own_passage(self):
+        record = whole(self.source)
+        part = record["editors"][0]["whole"]
+        part["chapters"].append({**part["chapters"][0], "name": "Fares"})
+        with self.assertRaisesRegex(ValueError, "Fares"):
+            self.decide(record)
+        part["joins"].append({**part["joins"][0], "to": "Fares"})
+        with self.assertRaisesRegex(ValueError, "Each join needs its own"):
+            self.decide(record)
+        part["joins"][1] = {"from": "Piers", "to": "Fares", "state": "MISSING", "missing": "Nothing leads there.", "ask": "Why do fares come last?"}
+        self.assertEqual(self.decide(record)["decision"], "SEND")
+
+    def test_a_collection_is_rejected_by_two(self):
+        record = rejected(self.source, "COLLECTION")
+        with self.assertRaisesRegex(ValueError, "belongs to a thesis or a book"):
+            self.decide(record)
+        record["form"] = "thesis"
+        for entry in record["editors"]:
+            entry["whole"] = whole(self.source)["editors"][0]["whole"]
+        with self.assertRaisesRegex(ValueError, "belongs to a thesis or a book"):
+            self.decide(record)
+        for entry in record["editors"]:
+            entry["whole"]["beyond"] = {"answer": "no", "missing": "It repeats the first chapter.", "ask": "What do both show together?"}
+        result = self.decide(record)
+        self.assertEqual((result["decision"], result["grounds"], result["taste_score"]), ("REJECT", ["COLLECTION"], 0))
+
+    def test_the_report_shows_the_whole(self):
+        for form, language, parts in (("thesis", "en", ("The work as a whole", "Statements for the defence", "goes further than its parts", "In 1 of 3 chapters the case", "Start here", "Why do fares come last?")),
+                                      ("monograph", "zh-Hant", ("整部作品", "讀者的認識怎樣改變", "整體比各章走得更遠", "只講了例子", "先從這裡做起", "Why do fares come last?"))):
+            record = whole(self.source, form)
+            part = record["editors"][0]["whole"]
+            part["chapters"].append({**part["chapters"][0], "name": "Fares", "step": "", "level": ""})
+            part["joins"].append({"from": "Piers", "to": "Fares", "state": "MISSING", "missing": "Nothing leads there.", "ask": "Why do fares come last?"})
+            record["language"] = language
+            text = desk.report(self.folder / f"{form}.json", record, self.decide(record)).read_text(encoding="utf-8")
+            for word in parts:
+                self.assertIn(word, text)
+
+    def test_something_remains_when_the_cases_are_forgotten(self):
+        def forget(entry):
+            entry["audit"]["theory"] = {"answer": "no", "before": "More demand brings more supply.", "missing": "Only common sense is left.", "ask": "Why did a full boat bring no second one?"}
+        record = sent(self.source, FIRST)
+        forget(record["editors"][0])
+        with self.assertRaisesRegex(ValueError, "nothing remains"):
+            self.decide(record)
+        record = rejected(self.source, "REMAINS", [FIRST])
+        with self.assertRaisesRegex(ValueError, "REMAINS needs a no"):
+            self.decide(record)
+        for entry in record["editors"]:
+            forget(entry)
+        for language, words in (("en", ("The theory has to be built again", "Why did a full boat bring no second one?")), ("zh-Hant", ("需要重新構建立論", "理論獨立性"))):
+            record["language"] = language
+            result = self.decide(record)
+            self.assertEqual((result["decision"], result["taste_score"], result["grounds"]), ("REJECT", 0, ["REMAINS"]))
+            text = desk.report(self.folder / "desk.json", record, result).read_text(encoding="utf-8")
+            for word in words:
+                self.assertIn(word, text)
+
+    def test_the_audits_are_answered(self):
+        cases = ((lambda a: a["main"].update(claim=""), "puts first"), (lambda a: a["main"].update(quote="Nobody wrote this passage"), "does not stand"), (lambda a: a["theory"].update(teaches="In 2015 the boats stayed away."), "figure or a year"), (lambda a: a["theory"].update(teaches=a["theory"]["before"]), "thought so before"),
+                 (lambda a: a["theory"].update(elsewhere=""), "elsewhere"), (lambda a: a["theory"].update(quote="Nobody wrote this passage"), "does not stand"),
+                 (lambda a: a["cases"][0].update(task="COLOUR"), "`task`"), (lambda a: a["cases"][0].update(task="NONE"), "ask"), (lambda a: a["cases"][0].update(relation=""), "relation"),
+                 (lambda a: a["reading"].update(answer="no"), "missing"), (lambda a: a.pop("cases"), "cases"))
+        for act, error in cases:
+            record = sent(self.source, FIRST)
+            act(record["editors"][0]["audit"])
+            with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                self.decide(record)
+
+    def test_the_report_shows_the_seven_audits(self):
+        record = whole(self.source)
+        record["language"] = "zh-Hant"
+        part = record["editors"][0]
+        part["audit"]["cases"].append({"name": "A pier", "task": "NONE", "quote": LAST, "ask": "Which step does the pier decide?"})
+        part["whole"]["chapters"].insert(1, {**part["whole"]["chapters"][0], "name": "Fares"})
+        part["whole"]["joins"].append({"from": "Queues", "to": "Fares", "state": "MISSING", "missing": "Nothing leads there.", "ask": "Why do fares come?"})
+        text = desk.report(self.folder / "desk.json", record, self.decide(record)).read_text(encoding="utf-8")
+        for word in ("論文放在首位的主張", "理論獨立性", "案例必要性", "系統完整性", "反饋完整性", "跨章推論", "知識增量", "學術閱讀體驗", "都沒有用到：Fares", "會站不住：Fares", "Which step does the pier decide?", "沒有任務"):
+            self.assertIn(word, text)
+
+    def test_a_space_after_a_name_hides_nothing(self):
+        record = whole(self.source)
+        part = record["editors"][0]["whole"]
+        name = part["beyond"]["rests_on"][0]
+        for row in part["chapters"]:
+            if row["name"] == name:
+                row.update(name=name + " ", step="", step_quote="")
+        with self.assertRaisesRegex(ValueError, "only describes a case"):
+            self.decide(record)
+        record = whole(self.source)
+        record["editors"][0]["whole"]["joins"][0]["from"] += " "
+        self.assertEqual(self.decide(record)["decision"], "SEND")
+        record["form"] = "paper"
+        with self.assertRaisesRegex(ValueError, "belongs to a thesis"):
+            self.decide(record)
+
+    def test_the_form_is_named(self):
+        self.assertEqual(desk.form_of(self.source, None), "paper")
+        with mock.patch.object(desk.desk_whole, "LONG", 10):
+            with self.assertRaisesRegex(ValueError, "--form"):
+                desk.form_of(self.source, None)
+            self.assertEqual(desk.form_of(self.source, "paper"), "paper")
+        older = sent(self.source, FIRST)
+        del older["form"]
+        older["protocol"] = desk.OLDER
+        del older["editors"][0]["audit"]
+        self.assertEqual(self.decide(older)["decision"], "SEND")
+        older["protocol"] = desk.PROTOCOL
+        with self.assertRaisesRegex(ValueError, "`form`"):
+            self.decide(older)
 
 if __name__ == "__main__":
     unittest.main()

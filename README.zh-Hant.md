@@ -4,7 +4,7 @@
 
 **怎樣把幾項研究寫成學位論文或學術著作？** 一篇接一篇放在一起，它們仍然只是幾篇論文。[學位論文與著作模式](skills/research-kingdom/references/long-form.md)先畫出整個系統，再把每項研究放到它所支撐的那條箭頭上，然後逐一推導每次連接：前一項發現留下兩種都說得通的解釋，後一項研究判斷哪一種成立，它的答案又改變讀者對前一項發現的理解。最後，整部作品必須證明一個讀完任何單篇都學不到的命題。程式會把每段引文與原文核對，報告會指出最先要補哪一步。Keynes 的《通論》示範了一本書怎樣交代自己的連接。執行 `python skills/research-kingdom/scripts/guide.py route thesis` 或 `route monograph`。
 
-[章際推演庫](skills/research-kingdom/references/narrative-atlas.md)分列 13 位得主的博士研究及 11 本專著，標明原文、提綱、版本與書目證據。[逐章對照](skills/research-kingdom/references/narrative-benchmarks.md)分開檢查閱讀順序與證明依賴，分別回到答辯命題或讀者判斷。
+[章際推演庫](skills/research-kingdom/references/narrative-atlas.md)分列 13 位得主的博士研究及 11 本專著，標明原文、提綱、版本與書目證據。[逐章對照](skills/research-kingdom/references/narrative-benchmarks.md)分開檢查閱讀順序與證明依賴，分別回到答辯命題或讀者判斷。[作者自己的話](skills/research-kingdom/references/author-joins.md)引用諾貝爾獎得主和他們的學生怎樣從一章推到下一章，也說明這種推導其實很少見。
 
 [English](README.md) · [完整架構與設計理由](ARCHITECTURE.zh-Hant.md) · [試審第一案](#科研議會第一案) · [開始試用](#開始試用) · [加入討論](https://github.com/CPYMSU/research-kingdom/discussions)
 
@@ -95,6 +95,10 @@
 | Ⅹ | 臨界轉變 | 哪一種推力的積累或阻力的消失，使系統在特定時刻改變方向？ |
 | Ⅺ | 不可逆性 | 系統何時失去了返回原有狀態的能力？人們何時才意識到這一點？ |
 | Ⅻ | 可能性的形成與消失 | 為什麼歷史最終實現了這一種可能性，而其他曾經真實存在的可能性逐漸消失？ |
+
+**忘記案例之後，還留下什麼？** 一部好的經濟學著作，應當讓讀者在忘記作者使用了哪些案例之後，仍然記得作者教會了他怎樣理解這個世界。所以編輯會遮住所有國名、企業、年份和數字，[只讀剩下的文字](skills/research-kingdom/references/taste-desk.md#the-seven-audits)。如果什麼都沒有留下，或者只剩人人早已知道的常識，兩位編輯可以退稿，品味分為 0，作者需要重新構建立論。短論文和著作都要通過這一關。另外六項審查會問：每個案例為什麼而來，個體選擇怎樣形成整體，整體又怎樣改變後來的選擇，以及單讀開頭和結尾能不能重建理論。執行 `python skills/research-kingdom/scripts/read_theory.py cover paper.docx --standing`，可以看到一篇文字拿掉案例之後的樣子。中文沒有大寫字母，程式認不出專有名詞，所以每個名稱都要加上 `--hide`，例如 `--hide 俄羅斯 --hide 中國`。寫法見[理論帶路，例子服務](skills/research-kingdom/references/theory-leads.md)。
+
+**學位論文或著作是不是一部作品？** 編輯還要[逐章檢查，並核對每一次連接](skills/research-kingdom/references/taste-desk.md#a-thesis-or-a-book)。書稿有沒有從前一章還沒有決定的問題推出下一章，還是只寫了一句過渡？整部作品又證明了什麼，是任何一章都沒有單獨證明的？如果沒有，它就只是論文合集，兩位編輯可以退稿；其中每篇論文仍然可以單獨成立。
 
 **每次審讀都會給出[完整的編輯報告](skills/research-kingdom/references/taste-desk.md#every-reading-ends-in-a-complete-report)，** 送審和退稿都一樣。報告寫明哪些部分站得住、思考停在哪裡、下一個問題是什麼、用什麼來回答，以及如果解釋是錯的，作者能從中學到什麼。
 

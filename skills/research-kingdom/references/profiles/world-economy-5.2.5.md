@@ -8,7 +8,7 @@
 | Sources checked | 2026-12-02 |
 | Jurisdiction | Russian Federation, specialty 5.2.5, economic sciences |
 | Initial research scope | Candidate-of-Sciences dissertations and related manuscripts on international trade and cross-border adjustment, including trade restrictions, commodity markets and production networks |
-| First planned application | MK73, subject to profile approval and review of the applicable manuscript version |
+| First planned application | A dissertation on international trade, subject to profile approval and review of the applicable manuscript version |
 | Approval | Independent council review and owner approval pending |
 
 ## Layer 2 · Discipline evidence and scope
@@ -116,6 +116,6 @@ Readiness profile `rudn-world-economy-defense` · Version `0.1.0` · Public sour
 | RUDN-04 | RUDN Economics describes a research school led by Inna V. Andronova on national interests and external economic security. Pak and Andronova illustrate this approach by distinguishing state and regional integration association levels in their framework and Table 1. [RUDN scientific schools](https://econ.rudn.ru/nauka/scientific_activity/nauchnye_shkoly/) · [Pak and Andronova, 2022](https://journals.rudn.ru/economics/article/view/33084) | This public scholarship supports a preparation question about the units at which trade interests, constraints and outcomes are defined. Its relevance to a defense question is an inference. |
 | RUDN-05 | Under the linked regulation's paragraphs 2.7 and 3.2, a foreign-language defense requires an application and a positive council decision. For that format, the rules call for an abstract in Russian and in the language of the defense. [RUDN degree regulation](https://www.rudn.ru/userfiles/files/102025/132_290224.pdf) | Apply the current rule to a proposed foreign-language defense and check the decision and both versions of the abstract in the actual case. |
 
-## MK73 pilot handoff
+## Pilot handoff
 
-On approval, pin the submitted manuscript version, the frozen profile and the verified institution and venue requirements before scoring. For the proposed sanctions and trade case, the initial passport fit to check is direction 7 (international trade and its regulation). Check other directions against the actual claims, for example 21 (international competitiveness) or 26 (Russia in the world economy). Place the universal academic score, discipline ratings and formal readiness findings in separate report fields. Carry forward the same frozen profile across manuscript versions used for direct comparison. The MK73 evidence, scores and formal readiness status remain to be evaluated.
+On approval, pin the submitted manuscript version, the frozen profile and the verified institution and venue requirements before scoring. For a dissertation on international trade, the initial passport fit to check is direction 7 (international trade and its regulation). Check other directions against the actual claims, for example 21 (international competitiveness) or 26 (Russia in the world economy). Place the universal academic score, discipline ratings and formal readiness findings in separate report fields. Carry forward the same frozen profile across manuscript versions used for direct comparison. The evidence, scores and formal readiness status of the pilot manuscript remain to be evaluated.

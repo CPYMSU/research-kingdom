@@ -23,6 +23,18 @@ Then ask **where the problem comes from**. A crash is not explained by the part 
 
 [System dynamics](system-dynamics.md#a-way-of-judging-and-a-way-of-writing) shows how such an idea is judged and how it becomes the movement of a text.
 
+## What remains when the cases are forgotten
+
+> A good work in economics lets its readers forget which cases it used and still remember how it taught them to understand the world.
+
+**Every work has to pass this, a short paper as well as a book.** Cover the places, firms, years and figures and read what is left. Then answer three questions.
+
+1. **What would a reader have thought before?** Write it down honestly. When the work ends there as well, it has taught nothing, however new its data are.
+2. **What does the reader understand now?** It has to be a sentence that the work derives, and somebody must have been able to believe the opposite.
+3. **What else does the reader now see differently?** Take a situation that the work never mentions. When nothing changes there, the work has described its case and explained nothing beyond it.
+
+**When only common sense is left, build the argument again.** "Incentives matter" and "institutions shape outcomes" were known before. A closing sentence about the wider meaning repairs nothing. Go back to the question and ask what the cases can decide that people really dispute. [The theory leads, the example serves](theory-leads.md) shows how, and the editor of the [Taste desk](taste-desk.md#what-remains-when-the-cases-are-forgotten) may reject a work on this ground.
+
 ## A fact has to earn its place
 
 A fact belongs in the argument when it **decides between two explanations**, fixes a magnitude on which the reasoning turns or shows the surprise itself. Write down beside each fact which explanation would be in trouble if it had come out otherwise. If the answer is "none", move it to the appendix or delete it.

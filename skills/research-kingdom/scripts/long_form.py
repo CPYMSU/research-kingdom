@@ -30,7 +30,7 @@ WORDS = {
         WHOLE="The whole is derived and written, and two fresh readers followed it. Its truth is for the review to judge.",
         READ="The whole is derived and written. Two fresh readers still have to follow it without help.", WRITE="The material for every step exists. The marked reasoning still has to be written.",
         RESEARCH="The whole does not hold yet. New research has to close at least one step.",
-        first="Do this first", firstlead="{}. {} later step(s) rest on it.", none="No step is waiting for research.",
+        first="Do this first", firstlead="{}. {} later step(s) rest on it.", lastlead="{}. This is the last step, and all the others serve it.", sidelead="{}. This is a side branch. No later step rests on it.", none="No step is waiting for research.",
         system="The system", solid="A solid arrow is carried by a study. A dashed arrow is carried by none.", circle="The system acts back on itself: {}.",
         halfcircle="This circle closes only through an arrow that no study carries: {}.", line="No outcome acts back on what came before it. The work describes a line of causes and no system yet.",
         apart="The drawing falls into {} parts that nothing connects. This is more than one work.", bare="Arrows without a study", idle="Studies that carry no arrow: {}. Give each one a task, or leave it out.",
@@ -49,7 +49,7 @@ WORDS = {
         five="Five questions to the whole", fivehead="| Question | What the whole answers | What it should ask next |", open="open",
         form_thesis="What is defended", form_monograph="What the reader understands", provision="| Claim | Studies | Stage |", ACHIEVED="achieved", TARGET="still a target",
         reader="| After | The reader believed | The reader now sees |", readers="Two fresh readers",
-        noreaders="Not done yet. Give one fresh reader each earlier result alone and ask for the next question. Give another the chapters in a shuffled order and ask for the right one.",
+        noreaders="Not done yet. Give one fresh reader the puzzle of the whole and one earlier result at a time, and ask for the next question. Give another the chapters in a shuffled order and ask for the right one.",
         asked="{} → {}: the reader asked “{}”", arrived="and arrived at the same question.", missed="and did not arrive at the author's question. The join is not derived yet.",
         good="The second reader restored an order that fits all joins.", bad="The second reader placed {} before {}. The text does not show why the order has to be the other way round."),
     "zh-Hant": dict(
@@ -57,7 +57,7 @@ WORDS = {
         WHOLE="整體命題已經推導並寫成，兩位新讀者也讀得通。它是否為真，由評審判斷。",
         READ="整體命題已經推導並寫成，還需要兩位新讀者在沒有提示的情況下讀通它。", WRITE="每一步的材料都已具備，標出的推理還需要寫出來。",
         RESEARCH="整體命題還不能成立，至少有一步需要新的研究。",
-        first="最先要做的事", firstlead="{}。後面有 {} 步依賴它。", none="沒有任何一步在等待新的研究。",
+        first="最先要做的事", firstlead="{}。後面有 {} 步依賴它。", lastlead="{}。這是最後一步，其餘各步都為它服務。", sidelead="{}。這是一條支線，後面沒有任何一步依賴它。", none="沒有任何一步在等待新的研究。",
         system="整個系統", solid="實線由某一項研究支撐，虛線還沒有任何研究支撐。", circle="結果會反過來改變起點：{}。",
         halfcircle="這個循環要靠一條還沒有研究支撐的箭頭才能閉合：{}。", line="沒有任何結果反過來影響前面的環節。目前寫的是一條因果鏈，還不是一個系統。",
         apart="這張圖分成互不相連的 {} 塊，所以這不只是一部作品。", bare="還沒有研究支撐的箭頭", idle="沒有支撐任何箭頭的研究：{}。請給它一項任務，或者不收入本書。",
@@ -76,7 +76,7 @@ WORDS = {
         five="向整部作品提出的五個問題", fivehead="| 問題 | 整部作品已經回答的 | 接下來應該問的 |", open="尚未回答",
         form_thesis="要答辯的論點", form_monograph="讀者的理解怎樣改變", provision="| 論點 | 依據的研究 | 階段 |", ACHIEVED="已取得", TARGET="仍是目標",
         reader="| 讀完 | 讀者原來相信 | 讀者現在看到 |", readers="兩位新讀者的測試",
-        noreaders="尚未進行。請讓一位新讀者只看前一項結果，說出下一個問題；再讓另一位把打亂的章節排回次序。",
+        noreaders="尚未進行。請把全書的謎告訴一位新讀者，每次只給一項前面的結果，請他說出下一個必須問的問題；再請另一位把打亂的章節排回次序。",
         asked="{} → {}：讀者問的是「{}」", arrived="與作者的問題相同。", missed="沒有想到作者的問題，所以這次連接還沒有推導出來。",
         good="第二位讀者排出的次序符合所有連接。", bad="第二位讀者把 {} 排在 {} 前面。文字還沒有說明為什麼次序必須相反。")}
 
@@ -245,7 +245,7 @@ def check(record, folder):
             waiting.append((len(rests) + bool(rests & used), row))
     if whole["status"] == "OPEN":
         waiting.append((0, whole))
-    waiting.sort(key=lambda pair: -pair[0])
+    waiting.sort(key=lambda pair: (-pair[0], pair[1] is not whole))
     once([row["written"] for row in record["joins"] + [whole] if row["status"] == "WRITTEN"], "Two joins")
     states = [row["status"] for row in record["joins"]] + [whole["status"]]
     decision = "RESEARCH" if "OPEN" in states else "WRITE" if "READY" in states else "READ"
@@ -359,7 +359,7 @@ def render(record, result):
            f"## {w['puzzle']}", cell(record["puzzle"]), f"## {w['whole']}", f"**{cell(record['whole']['proposition'])}**", points(record["whole"], ("gain", "rival", "against", "tested")), f"## {w['first']}"]
     if result["waiting"]:
         count, row = result["waiting"][0]
-        out += [w["firstlead"].format(join(row), count), points(row["work"], WORK)]
+        out += [w["firstlead" if count else "lastlead" if row is record["whole"] else "sidelead"].format(join(row), count), points(row["work"], WORK)]
     else:
         out.append(w["none"])
     if record["changes"]:
@@ -392,7 +392,7 @@ def render(record, result):
         out.append(w["loose"].format(comma.join(result["loose"])))
     for row in record["joins"]:
         out += [f"### {join(row)}: {w[row['status']]}" + ("" if row["needed"] else f" ({w['side']})"), "\n".join([f"- **{w['leaves']}**: {cell(row['leaves'])}", f"- **{w['explain']}**: (1) {cell(row['first'])} (2) {cell(row['second'])}",
-                                                                 f"- **{w['question']}**: {cell(row['question'])}", f"- **{w['carries']}**: {cell(row['carries'])}. {w['means'].format(row['from'], cell(row['means_from']), row['to'], cell(row['means_to']))}"])]
+                                                                 f"- **{w['question']}**: {cell(row['question'])}", f"- **{w['carries']}**: {cell(row['carries'])}\n- {w['means'].format(row['from'], cell(row['means_from']), row['to'], cell(row['means_to']))}"])]
         if row["status"] == "OPEN":
             out.append(w["above"] if row is result["waiting"][0][1] else points(row["work"], WORK[1:]))
         else:
@@ -436,8 +436,9 @@ def render(record, result):
 
 
 def main(argv=None):
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     actions = parser.add_subparsers(dest="action", required=True)
     make = actions.add_parser("card")

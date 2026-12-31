@@ -12,7 +12,7 @@ Record the applicable discipline profile by name and status. Use its criteria fo
 
 | Bundled profile | Scope | Status |
 |---|---|---|
-| [World Economy 5.2.5](profiles/world-economy-5.2.5.md) | Russian World Economy specialty, with an international-trade-focused pilot for MK73 | Draft for council review and owner approval |
+| [World Economy 5.2.5](profiles/world-economy-5.2.5.md) | Russian World Economy specialty, with a pilot on international trade | Draft for council review and owner approval |
 
 ## Evidence guide for universal reviews
 

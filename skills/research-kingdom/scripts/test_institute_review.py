@@ -16,7 +16,7 @@ import institute_scores as scores
 from test_argument_review import sample
 from test_benchmark import ready
 from test_institute_scores import sample as earned
-from test_taste_desk import advise, sent
+from test_taste_desk import FIRST, LAST, advise, sent, whole
 
 QUOTE = "compares borrowers with distinct credit terms"
 
@@ -268,6 +268,14 @@ class InstituteReviewTests(unittest.TestCase):
             "status": "ASSESSED", "value": 88.33, "raw_score": "265/3", "grade": 3, "scientific_status": "PASS",
         })
         self.assertEqual(self.cli("check", *args, "--exchange", exchange)["status"], "EXCHANGE_VERIFIED")
+
+    def test_a_thesis_brings_the_audit_of_its_chapters(self):
+        text = json.dumps(whole(self.source)).replace("The ferry company bought no second boat", "compares borrowers")
+        desk = self.file("desk.json", json.loads(text.replace(FIRST, QUOTE).replace(LAST, QUOTE)))
+        out = self.cli("plan", "--work-id", "Fixture-credit", "--source", self.source, "--version", self.version, "--scope", self.scope,
+                       "--confirmed-cp", self.cp, "--cp-approval", self.approval, "--desk", desk, "--comparison-basis",
+                       self.file("basis.json", self.comparison_record()), "--benchmark", self.file("benchmark.json", self.field), "--out", self.folder / "whole.json")
+        self.assertTrue(out["thesis"])
 
     def test_cli_plan_requires_and_locks_a_substantive_comparison_basis(self):
         record = self.comparison_record()
