@@ -1,7 +1,7 @@
 """Locate sentences a reader may be unable to use. Every hit needs a judgment in context. No model calls.
 
 scan     finds codes that were never introduced, comparisons without a baseline, references to nothing
-         earlier in the text, bare counts, doubts stated without their explanation and runs of clipped sentences.
+         earlier in the text, bare counts, doubts stated without their explanation, dense catalogues of cases and runs of clipped sentences.
 compare  shows what each changed paragraph lost between two versions.
 gate     stops a text whose abstract reports a failed or open test, or whose body leaves one without its reason.
 """
@@ -24,11 +24,13 @@ from revision_scope import word_blocks
 SHORT = 8        # words in a clipped sentence
 SHORT_HAN = 10   # characters in a clipped Chinese sentence
 RUN = 3          # consecutive clipped sentences worth a look
+DENSE = 12       # figures in a paragraph that may be a catalogue of cases, if they also outnumber the sentences three to one
 BACK = 10        # paragraphs a reader can be expected to look back for "the threshold"
 HAN = re.compile(r"[\u3400-\u9fff]")
 WORD = re.compile(r"[^\W\d_]+")
 TOKEN = re.compile(r"[^\W\d_]+(?:[-–’'][^\W\d_]+)*|\d+(?:[.,]\d+)*%?")
 YEAR = r"(?:1[89]|20)\d\d"
+FIGURE = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)*")
 # A run-in heading such as 'Practical significance.' or 'Degree of development.'
 RUN_IN = re.compile(r"[^\W\d_]+(?:\s+[^\W\d_]+)?[.:]|[^\W\d_]+\s+(?:of|and|for|in)\s+[^\W\d_]+[.:]")
 REFERENCE = re.compile(r"^(?:[•*-]\s*)?(?:\[?\d+\]?[.)]?\s+)?[A-ZА-ЯЁ][\w’'-]+,\s+(?:[A-ZА-ЯЁ]\.[\s,]*)+|https?://|\bdoi\b|"
@@ -268,6 +270,9 @@ def scan(rows, known=(), report=False):
             if len(run) >= RUN:
                 found.append(item("clipped-run", n, " ".join(run), f"{len(run)} in a row"))
             run = []
+        figures = len(FIGURE.findall(re.sub(r"\[\d+(?:[,–-]\s*\d+)*\]", "", text)))
+        if figures >= DENSE and figures >= 3 * len(parts) and len(WORD.findall(text)) > figures:
+            found.append(item("catalogue", n, parts[0], f"{figures} figures in {len(parts)} sentences · which explanation do they decide?", text))
         for part, phrase in verdicts(text):
             found.append(item("bare-verdict", n, part, f"{phrase} · why did it turn out this way, and what follows from it?"))
         near, before = " ".join(rows[max(0, n - 3):n - 1]) + " ", ""

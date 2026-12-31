@@ -1,5 +1,7 @@
 # Interpretation and composition
 
+**Settle the idea first.** State it without names and numbers, and let every fact [earn its place](taste-first.md). Rebuild a passage that reads like a survey before polishing it.
+
 Apply the [six scientific functions of the abstract](argument-review.md) and test the purpose of every paragraph. Mark a new line of reasoning as a proposal until the author incorporates and supports it.
 
 **Read as a scholar.** For current writing, diagnosis and revision use the [page and paragraph reading pass](reading-path.md). Before close reading, read the first few paragraphs on each displayed page and the first substantive sentence of every paragraph. Read past inline headings to the claim. Use the matching Word file when available. Record what question, disciplinary relationship and contribution a reader can recover. Then read in context. In authorized writing, give particular care to those openings and the passages that carry the argument. Preserve the author's exact protected language. Keep independent first readings free of expected answers.

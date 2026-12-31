@@ -11,6 +11,7 @@ import agent_review
 import audit
 import argument_review
 import benchmark
+import taste_desk
 import institute_scores
 import paragraph_logic
 import committee_review
@@ -116,6 +117,8 @@ def verify_inputs(record, folder):
                                                folder, files)
         if institute_scores.has_gate(record) or "benchmark" in record:
             benchmark.verify(record.get("benchmark"), folder)
+        if "desk" in record:
+            agent_review.quality_file(record["desk"], folder)
     else:
         agent_review.verify_proposition(record.get("core_proposition"), folder, files)
     if protocol in (SCOPED_PROTOCOL, PROTOCOL):
@@ -125,7 +128,7 @@ def verify_inputs(record, folder):
 
 
 def plan(source, version, scope, cp=None, approval=None, evidence=(), *, protocol=PROTOCOL, comparison=None,
-         work_id=None, candidate_cp=None, discipline=None, thesis=False, field_benchmark=None):
+         work_id=None, candidate_cp=None, discipline=None, thesis=False, field_benchmark=None, desk=None):
     record = {
         "protocol": protocol,
         "framework_version": agent_review.FRAMEWORK_VERSION,
@@ -147,6 +150,8 @@ def plan(source, version, scope, cp=None, approval=None, evidence=(), *, protoco
             raise ValueError("Name the benchmark of this field. `benchmark.py list` shows the presets. For another field "
                              "build one before anybody scores, as references/benchmark.md explains.")
         record["benchmark"] = benchmark.describe(benchmark.locate(field_benchmark))
+        if desk is not None:
+            record["desk"] = taste_desk.admit(desk, source)
         if thesis:
             record["thesis"] = True
         state, proposition = agent_review.review_proposition(cp, approval, candidate_cp)
@@ -156,7 +161,7 @@ def plan(source, version, scope, cp=None, approval=None, evidence=(), *, protoco
         if discipline is not None:
             record["discipline"] = evidence_label(discipline, "discipline")
     else:
-        if any(value is not None for value in (work_id, candidate_cp, discipline, field_benchmark)):
+        if any(value is not None for value in (work_id, candidate_cp, discipline, field_benchmark, desk)):
             raise ValueError("A historical review retains its original work and proposition records.")
         record["core_proposition"] = agent_review.proposition_descriptor(cp, approval)
     if protocol in (SCOPED_PROTOCOL, PROTOCOL):
@@ -684,6 +689,8 @@ def main():
                          help="JSON field, design, claim scope and indispensable evidence requirements")
     prepare.add_argument("--benchmark", help="id or file of the field's benchmark. Without one of its own a field first "
                                               "gets one from agents, see references/benchmark.md")
+    prepare.add_argument("--desk", type=Path, help="record of the Taste desk that sends this manuscript to the review, see "
+                                                   "references/taste-desk.md")
     prepare.add_argument("--evidence", type=Path, action="append", default=[])
     prepare.add_argument("--out", type=Path, required=True)
     card = commands.add_parser("first-read-card", help="print or retain the manuscript-only lead assignment")
@@ -732,10 +739,13 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "plan":
+            if args.desk is None:
+                raise ValueError("Let the Taste desk read the manuscript first, as references/taste-desk.md explains, and "
+                                 "name its record with --desk.")
             result = plan(args.source, args.version, args.scope, args.confirmed_cp, args.cp_approval,
                           args.evidence, comparison=read(args.comparison_basis), work_id=args.work_id,
                           candidate_cp=args.candidate_cp, discipline=args.discipline, thesis=args.thesis,
-                          field_benchmark=args.benchmark)
+                          field_benchmark=args.benchmark, desk=args.desk)
         elif args.action in ("first-read-card", "seal-first-read", "prepare-turn-2"):
             joint = read(args.review)
             verify_inputs(joint, args.review.parent)

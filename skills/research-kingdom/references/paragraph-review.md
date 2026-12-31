@@ -96,11 +96,13 @@ Report which manuscript and companion files were inspected, which previous items
 
 **A test that failed or stayed undecided is the start of an analysis.** Before writing about it, work out
 
-1. **why it came out this way.** Split the measure into its parts, look at the cases that went against the prediction, and calculate how large an effect the theory itself expects in this sample;
+1. **why it came out this way.** Calculate first how large an effect the theory itself expects in this sample and for whom. Then find the step of the reasoning that the records contradict, or the part of the measure that the theory does not speak about;
 2. **where the effect should appear** if the reasoning is right, and whether the cases at hand reach that far;
 3. **what follows** for the reader's judgment, for the next measurement or for a decision.
 
 > **Written after the analysis.** Waits at the other piers rose although the second boat carried more people, because the new bus line brought twice as many passengers. Waiting time follows arrivals. Whether a boat helps has to be read from the number of people it carries.
+
+**The answer is a piece of reasoning.** A more detailed count of cases replaces an empty sentence by an empty paragraph, and it turns the paper into a survey. [Taste comes first](taste-first.md#when-a-test-failed-or-stayed-undecided) gives the order of the possible answers.
 
 Report the test and its outcome once, where the results stand, with this reason beside it. Mark a comparison made after the test as such. An explanation that was only thought of and not computed stays conditional. If the data allow no explanation, leave the point out of the abstract, the introduction and the conclusion, and state in the results what was tested and what came out.
 

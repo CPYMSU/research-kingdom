@@ -48,6 +48,8 @@
 
 **V2.7 綜合科研能力（CRS-V1.0）**：完整經濟學論文保留三院學術質量 AQS，另按固定權重計算思想20%、創新20%、實證計量20%、數學建模15%、現實意義15%、學術表達10%。確認缺少實證或數理成果記0分；未核驗或棄權則不給完整總分。只有與原稿、三院封存記錄一致的正式結果可用於新版綜合能力排名。 [完整評分規程](skills/research-kingdom/references/comprehensive-research-score.md)
 
+**這篇值不值得看下去？** 編輯在評審之前先回答這一個問題。[品味院初審](skills/research-kingdom/references/taste-desk.md)先把論文的想法寫成一句不帶國名、公司名和數字的話，再逐步檢查論證能否串起來，並與經濟學和複雜系統的[五十個核心觀點](skills/research-kingdom/references/core-ideas.json)對照。只說現象，或前後步驟接不上的論文，品味院直接給 0 分，不再評審。退稿須由兩位編輯各自獨立得出同一結論，並引用原文指出論證斷在哪裡。
+
 **分數是怎麼來的？** 每個院只回答自己的一個問題，再逐條判斷[關於這篇作品的二十個陳述](skills/research-kingdom/references/institute-scores.md)成不成立。成立必須引用原文證明。幾乎每篇都做得到的只值 2 分，很少作品做得到的值 8 分，所以分數能從 0 分散到 100 分。過去三個院共用一張評分表，寫得工整但沒有新意的論文也能拿到 80 分，查出錯誤也不會扣分。現在核心結果有錯時，其他部分寫得再好也補不回來。最高的分數由[真正改變了人類認識或做法的作品](skills/research-kingdom/references/ruler.md)決定，例如 Snow 對倫敦兩家自來水公司的比較，以及 Akerlof 的二手車市場。
 
 **沒有預設基準的學科，標準由誰定？** 由 Agent 定，而且在評分之前就定得極高。兩位研究者各自去找該領域最偉大的作品，以及最嚴格的同行要求什麼證明。每個來源都要打開核對，再由第三位想辦法推翻每一條。留下來的就是[學科基準](skills/research-kingdom/references/benchmark.md)，會鎖進評審計畫。Skill 自帶[經濟學](skills/research-kingdom/references/benchmarks/economics.json)以及[結構與基礎設施網絡](skills/research-kingdom/references/benchmarks/structures-networks.json)兩份基準。基準沒有完成之前，所有分數都只能算暫評。

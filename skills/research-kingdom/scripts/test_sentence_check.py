@@ -119,6 +119,14 @@ class ScanTests(unittest.TestCase):
                                 "until the depot reopens. Traffic falls."]), [])
         self.assertEqual(kinds(["Practical significance. Boats leave late. Passengers take buses."]), [])
 
+    def test_a_catalogue_of_cases_is_listed(self):
+        listed = ("The north pier opened in 2019 with 12 boats and 340 seats. The south pier followed in 2021 with 9 boats and 280 seats. "
+                  "By 2024 they carried 41% and 37% of all passengers, after 44% and 21% in 2022 and 2023.")
+        argued = ("A second pier pays only if it wins passengers whom the first one would lose. Where the bridge closed, nobody could be lost, "
+                  "and the company kept 12 boats at one pier.")
+        self.assertIn("catalogue", kinds([listed]))
+        self.assertNotIn("catalogue", kinds([argued]))
+
     def test_counts_say_what_is_counted(self):
         self.assertEqual(kinds(["Keeping the late weeks changes the count to 41/67."]), ["bare-count"])
         self.assertEqual(kinds(["The 2021/22 season and one third (1/3) of the calls."]), [])

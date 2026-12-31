@@ -1,0 +1,168 @@
+"""The Taste desk decides whether a manuscript is worth a review. A rejection is a Taste score of 0. No model calls.
+
+ideas  prints the core ideas of good works, or those that contain the given words.
+card   locks the manuscript and writes the empty record.
+check  verifies the quotations and the rules. Exit 0 is SEND, 1 is REJECT, 2 is a faulty record.
+"""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+import agent_review
+from chair_quotes import manuscript_paragraphs
+from institute_scores import plain, quoted
+
+PROTOCOL = "research-kingdom/taste-desk/1"
+LIBRARY = Path(__file__).resolve().parents[1] / "references" / "core-ideas.json"
+STEPS = ("expected", "change", "response", "whole", "follows")
+GROUNDS = {"PHENOMENON": 1, "BROKEN": 2}  # the least number of quotations
+
+
+def library():
+    return json.loads(LIBRARY.read_text(encoding="utf-8"))["ideas"]
+
+
+def card(source):
+    entry = {"run": "", "model": "", "idea": "", "chain": dict.fromkeys(STEPS, ""),
+             "nearest": [{"id": "", "shares": "", "lacks": ""} for _ in range(3)], "decision": "", "faults": []}
+    return {"protocol": PROTOCOL, "source": agent_review.descriptor(source), "editors": [entry]}
+
+
+def said(record, name, where):
+    value = record.get(name) if isinstance(record, dict) else None
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{where} needs `{name}`.")
+    return value.strip()
+
+
+def rows(record, name, where):
+    value = record.get(name)
+    if not isinstance(value, list) or not all(isinstance(row, dict) for row in value):
+        raise ValueError(f"{where} needs the list `{name}`.")
+    return value
+
+
+def editor(entry, text, known, where):
+    """Return the decision of one editor and the grounds of a rejection."""
+    for name in ("run", "model", "idea"):
+        said(entry, name, where)
+
+    def found(quote, place):
+        if not isinstance(quote, str) or not plain(quote).strip() or not quoted(quote, text):
+            raise ValueError(f"{place}: this passage does not stand in the manuscript: {quote!r}")
+
+    chain = entry.get("chain")
+    if not isinstance(chain, dict) or set(chain) != set(STEPS):
+        raise ValueError(f"{where} needs the five steps of the chain. A missing step stays empty.")
+    for name, quote in chain.items():
+        if quote != "":
+            found(quote, f"{where}, step {name}")
+    nearest = rows(entry, "nearest", where)
+    names = [said(row, "id", where) for row in nearest]
+    if len(set(names)) != 3 or len(names) != 3 or not set(names) <= known:
+        raise ValueError(f"{where} compares with three different works of the list. See `taste_desk.py ideas`.")
+    for row in nearest:
+        said(row, "shares", where)
+        said(row, "lacks", where)
+    faults = rows(entry, "faults", where)
+    decision = entry.get("decision")
+    if decision not in ("SEND", "REJECT") or (decision == "REJECT") != bool(faults):
+        raise ValueError(f"{where} decides SEND without a fault or REJECT with at least one.")
+    for fault in faults:
+        ground = fault.get("ground")
+        if ground not in GROUNDS:
+            raise ValueError(f"{where}: the grounds are {' and '.join(GROUNDS)}.")
+        quotes = fault.get("quotes")
+        if not isinstance(quotes, list) or len({q for q in quotes if isinstance(q, str)}) < GROUNDS[ground]:
+            raise ValueError(f"{where}: {ground} needs {GROUNDS[ground]} quoted passage(s) at the exact place.")
+        for quote in quotes:
+            found(quote, f"{where}, fault")
+        for name in ("step", "searched", "opens"):
+            said(fault, name, f"{where}, fault")
+    return decision, {fault["ground"] for fault in faults}
+
+
+def check(record, folder):
+    """Apply the rules of the desk to a filled record."""
+    if not isinstance(record, dict) or record.get("protocol") != PROTOCOL:
+        raise ValueError("Use the record that `taste_desk.py card` writes.")
+    source, _ = agent_review.quality_file(record.get("source"), folder)
+    paragraphs = manuscript_paragraphs(Path(source))
+    if paragraphs is None:
+        raise ValueError("The desk needs a manuscript whose text can be read, such as Word or Markdown.")
+    text, known = plain(" ".join(paragraphs)), {row["id"] for row in library()}
+    editors = rows(record, "editors", "The record")
+    if not 1 <= len(editors) <= 2:
+        raise ValueError("One editor can send a work on. A rejection takes two.")
+    found = [editor(entry, text, known, f"Editor {n}") for n, entry in enumerate(editors, 1)]
+    if len({entry["run"].strip() for entry in editors}) != len(editors):
+        raise ValueError("The second editor reads alone in a run of its own.")
+    wants = [decision for decision, _ in found]
+    if wants == ["REJECT"]:
+        raise ValueError("A rejection takes a second editor who reads alone.")
+    if wants == ["REJECT", "REJECT"]:
+        shared = sorted(found[0][1] & found[1][1])
+        if shared:
+            faults = [{"editor": n, **fault} for n, entry in enumerate(editors, 1) for fault in entry["faults"]
+                      if fault["ground"] in shared]
+            return {"decision": "REJECT", "taste_score": 0, "grade": None, "grounds": shared, "faults": faults}
+    return {"decision": "SEND", "taste_score": None, "agreed": len(set(wants)) == 1 and wants[0] == "SEND"}
+
+
+def admit(path, source):
+    """Return the descriptor of a desk record that sends exactly this manuscript to the review."""
+    record = json.loads(Path(path).read_text(encoding="utf-8"))
+    result = check(record, Path(path).resolve().parent)
+    if record["source"]["sha256"] != agent_review.digest(source):
+        raise ValueError("The desk has read another version. A changed manuscript gets a new desk reading.")
+    if result["decision"] == "REJECT":
+        raise ValueError("The Taste desk has rejected this work with a Taste score of 0. No review follows.")
+    return agent_review.descriptor(path)
+
+
+def show(result):
+    if result["decision"] == "SEND":
+        print("SEND | the review may begin" + ("" if result["agreed"] else ". The editors did not agree on a rejection"))
+        return
+    print(f"REJECT | Taste score 0 | {', '.join(result['grounds'])} | no review and no grade")
+    for fault in result["faults"]:
+        print(f"\nEditor {fault['editor']} · {fault['ground']}")
+        for quote in fault["quotes"]:
+            print(f"  passage: {quote}")
+        print(f"  step:    {fault['step']}\n  opens:   {fault['opens']}")
+
+
+def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    actions = parser.add_subparsers(dest="action", required=True)
+    find = actions.add_parser("ideas")
+    find.add_argument("words", nargs="*")
+    make = actions.add_parser("card")
+    make.add_argument("--source", type=Path, required=True)
+    make.add_argument("--out", type=Path, required=True)
+    verify = actions.add_parser("check")
+    verify.add_argument("record", type=Path)
+    args = parser.parse_args(argv)
+    try:
+        if args.action == "ideas":
+            for row in library():
+                if all(word.casefold() in " ".join(row.values()).casefold() for word in args.words):
+                    print(f"{row['id']} | {row['work']}\n  expected: {row['expected']}\n  idea:     {row['idea']}")
+            return 0
+        if args.action == "card":
+            with args.out.open("x", encoding="utf-8", newline="\n") as file:
+                json.dump(card(args.source), file, ensure_ascii=False, indent=2)
+            return 0
+        result = check(json.loads(args.record.read_text(encoding="utf-8")), args.record.resolve().parent)
+        show(result)
+        return result["decision"] == "REJECT"
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f"INVALID: {error}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

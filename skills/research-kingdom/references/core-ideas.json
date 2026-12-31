@@ -1,0 +1,356 @@
+{
+ "id": "core-ideas-1",
+ "read": "Each idea was written from the abstract or the table of contents of the work, or from the source named in the economics benchmark, on 2026-12-31. The full texts were not read again for this list.",
+ "ideas": [
+  {
+   "id": "akerlof-1970",
+   "work": "Akerlof, The Market for \"Lemons\", 1970",
+   "link": "https://econpapers.repec.org/RePEc:oup:qjecon:v:84:y:1970:i:3:p:488-500.",
+   "expected": "Bad goods sell at a lower price beside good ones.",
+   "idea": "When buyers cannot tell good from bad, the price they offer drives the good ones away, and the market can vanish although both sides would gain from trade."
+  },
+  {
+   "id": "coase-1960",
+   "work": "Coase, The Problem of Social Cost, 1960",
+   "link": "https://doi.org/10.1086/466560",
+   "expected": "Whoever causes a harm should always be the one to stop it.",
+   "idea": "A harm between neighbours runs both ways, and if bargaining costs nothing the use of the resource does not depend on who holds the right. What matters is therefore the cost of bargaining."
+  },
+  {
+   "id": "lucas-1976",
+   "work": "Lucas, Econometric Policy Evaluation, 1976",
+   "link": "https://ideas.repec.org/a/eee/crcspp/v1y1976ip19-46.html",
+   "expected": "A relation that held in the past shows what a new policy will do.",
+   "idea": "People form their plans with the policy in mind, so the relations measured under one policy change when the policy changes."
+  },
+  {
+   "id": "diamond-dybvig-1983",
+   "work": "Diamond and Dybvig, Bank Runs, 1983",
+   "link": "https://doi.org/10.1086/261155",
+   "expected": "Only an unsound bank is run.",
+   "idea": "The contract that lets everybody withdraw at will is useful and for the same reason fragile, because each person withdraws once they expect the others to do so."
+  },
+  {
+   "id": "ostrom-1990",
+   "work": "Ostrom, Governing the Commons, 1990",
+   "link": "https://www.cambridge.org/core/books/governing-the-commons/7AB7AE11BADA84409C34815CC288CD79",
+   "expected": "Shared resources need an owner or a state to survive.",
+   "idea": "People who depend on a shared resource can make and enforce their own rules, and whether they succeed depends on how well these rules fit the place and the people."
+  },
+  {
+   "id": "sen-1981",
+   "work": "Sen, Poverty and Famines, 1981",
+   "link": "https://econpapers.repec.org/RePEc:oxp:obooks:9780198284635",
+   "expected": "People starve because there is too little food.",
+   "idea": "People starve when what they own or earn no longer commands food, which can happen while there is enough of it."
+  },
+  {
+   "id": "schelling-1971",
+   "work": "Schelling, Dynamic Models of Segregation, 1971",
+   "link": "https://doi.org/10.1080/0022250X.1971.9989794",
+   "expected": "A divided city shows that people want to live apart.",
+   "idea": "Mild individual preferences can interact until the whole is sharply divided, so the pattern of the whole says little about what anybody wanted."
+  },
+  {
+   "id": "granovetter-1978",
+   "work": "Granovetter, Threshold Models of Collective Behavior, 1978",
+   "link": "https://doi.org/10.1086/226707",
+   "expected": "A crowd that acts differently consists of different people.",
+   "idea": "Each person joins when enough others have joined, so two almost identical groups can end in opposite outcomes."
+  },
+  {
+   "id": "bikhchandani-1992",
+   "work": "Bikhchandani, Hirshleifer and Welch, Informational Cascades, 1992",
+   "link": "https://doi.org/10.1086/261849",
+   "expected": "When everybody does the same, they must know something.",
+   "idea": "Once people sensibly follow those before them they stop revealing what they know, so agreement is wide, badly informed and easily overturned."
+  },
+  {
+   "id": "banerjee-1992",
+   "work": "Banerjee, A Simple Model of Herd Behavior, 1992",
+   "link": "https://doi.org/10.2307/2118364",
+   "expected": "Learning from others improves the decision of a group.",
+   "idea": "It is reasonable to copy others who may know more, and exactly this makes the outcome of the group worse."
+  },
+  {
+   "id": "arthur-1989",
+   "work": "Arthur, Competing Technologies, 1989",
+   "link": "https://doi.org/10.2307/2234208",
+   "expected": "The better technology wins in the end.",
+   "idea": "When each choice makes the same choice more attractive for the next person, small accidents at the start can lock everybody into an inferior path."
+  },
+  {
+   "id": "krugman-1991",
+   "work": "Krugman, Increasing Returns and Economic Geography, 1991",
+   "link": "https://doi.org/10.1086/261763",
+   "expected": "Cheaper transport spreads production more evenly.",
+   "idea": "Producers go where the customers are and bring customers with them, so beyond a threshold of falling transport costs everything can gather in one place."
+  },
+  {
+   "id": "murphy-1989",
+   "work": "Murphy, Shleifer and Vishny, Industrialization and the Big Push, 1989",
+   "link": "https://doi.org/10.1086/261641",
+   "expected": "If industry paid, somebody would already have started it.",
+   "idea": "Each investment creates the demand on which the others rely, so all together can pay although none pays alone."
+  },
+  {
+   "id": "kremer-1993",
+   "work": "Kremer, The O-Ring Theory, 1993",
+   "link": "https://doi.org/10.2307/2118400",
+   "expected": "Small differences in skill lead to small differences in income.",
+   "idea": "Where one mistake spoils the work of all, careful people are matched with careful people, and small differences grow into large ones."
+  },
+  {
+   "id": "kiyotaki-moore-1997",
+   "work": "Kiyotaki and Moore, Credit Cycles, 1997",
+   "link": "https://doi.org/10.1086/262072",
+   "expected": "A small and brief shock has a small and brief effect.",
+   "idea": "When the things that secure loans are also used in production, falling prices tighten credit, and tighter credit lowers the prices further."
+  },
+  {
+   "id": "shleifer-vishny-1992",
+   "work": "Shleifer and Vishny, Liquidation Values and Debt Capacity, 1992",
+   "link": "https://doi.org/10.1111/j.1540-6261.1992.tb04661.x",
+   "expected": "A firm in distress can sell its assets for what they are worth.",
+   "idea": "Those who could use the asset best are in trouble at the same time, so assets are cheapest exactly when they have to be sold, and this limits how much anybody should borrow."
+  },
+  {
+   "id": "allen-gale-2000",
+   "work": "Allen and Gale, Financial Contagion, 2000",
+   "link": "https://doi.org/10.1086/262109",
+   "expected": "Mutual insurance makes every member safer.",
+   "idea": "The links that share small risks also carry a shock from one place to all the others, and an incomplete web of links carries it further than a complete one."
+  },
+  {
+   "id": "acemoglu-2015",
+   "work": "Acemoglu, Ozdaglar and Tahbaz-Salehi, Systemic Risk, 2015",
+   "link": "https://doi.org/10.1257/aer.20130456",
+   "expected": "Dense links make a system either safer or more fragile.",
+   "idea": "The same links that absorb small shocks spread large ones, so a system turns from robust to fragile at a certain size of the shock."
+  },
+  {
+   "id": "acemoglu-2012",
+   "work": "Acemoglu and others, Network Origins of Aggregate Fluctuations, 2012",
+   "link": "https://doi.org/10.3982/ECTA9623",
+   "expected": "Many small independent shocks cancel out.",
+   "idea": "They do not cancel when many parts depend on the same few suppliers, so the shape of the network decides how much the whole fluctuates."
+  },
+  {
+   "id": "gabaix-2011",
+   "work": "Gabaix, Granular Origins of Aggregate Fluctuations, 2011",
+   "link": "https://doi.org/10.3982/ECTA8769",
+   "expected": "What happens to one firm does not matter for a whole economy.",
+   "idea": "When sizes are very unequal the fortunes of a few do not average out and move the whole."
+  },
+  {
+   "id": "brunnermeier-pedersen-2009",
+   "work": "Brunnermeier and Pedersen, Market Liquidity and Funding Liquidity, 2009",
+   "link": "https://doi.org/10.1093/rfs/hhn098",
+   "expected": "A market dries up because of bad news about what is traded there.",
+   "idea": "Traders need funds to keep a market liquid, and lenders ask for a liquid market before they give funds, so both can disappear together in a spiral."
+  },
+  {
+   "id": "haldane-may-2011",
+   "work": "Haldane and May, Systemic Risk in Banking Ecosystems, 2011",
+   "link": "https://doi.org/10.1038/nature09659",
+   "expected": "If every member lowers its own risk, the system becomes safer.",
+   "idea": "What reduces the risk of each part can make the parts alike and closely tied, which raises the risk of the whole."
+  },
+  {
+   "id": "braess-1968",
+   "work": "Braess, On a Paradox of Traffic Planning, 1968, translated 2005",
+   "link": "https://doi.org/10.1287/trsc.1050.0127",
+   "expected": "One more road makes traffic faster.",
+   "idea": "When everybody takes the best route for themselves, an additional route can make every journey longer."
+  },
+  {
+   "id": "duranton-turner-2011",
+   "work": "Duranton and Turner, The Fundamental Law of Road Congestion, 2011",
+   "link": "https://doi.org/10.1257/aer.101.6.2616",
+   "expected": "More capacity relieves congestion.",
+   "idea": "New capacity draws in new use until the old congestion is back."
+  },
+  {
+   "id": "peltzman-1975",
+   "work": "Peltzman, The Effects of Automobile Safety Regulation, 1975",
+   "link": "https://doi.org/10.1086/260352",
+   "expected": "A safety device saves the lives that engineers calculate.",
+   "idea": "People who are better protected take more risk, so part or all of the protection is spent on something else."
+  },
+  {
+   "id": "kydland-prescott-1977",
+   "work": "Kydland and Prescott, Rules Rather than Discretion, 1977",
+   "link": "https://doi.org/10.1086/260580",
+   "expected": "Whoever always chooses the best action does best.",
+   "idea": "Others foresee the choice and act on it beforehand, so a decision maker who is free to choose best at every moment can end worse than one bound by a rule."
+  },
+  {
+   "id": "morris-shin-2002",
+   "work": "Morris and Shin, Social Value of Public Information, 2002",
+   "link": "https://doi.org/10.1257/000282802762024610",
+   "expected": "More public information is always better.",
+   "idea": "People who want to act alike lean too heavily on what everybody can see, so a public signal can crowd out what they know themselves and leave all worse off."
+  },
+  {
+   "id": "spence-1973",
+   "work": "Spence, Job Market Signaling, 1973",
+   "link": "https://doi.org/10.2307/1882010",
+   "expected": "Education is rewarded because of what it teaches.",
+   "idea": "A costly step that is easier for the able can be rewarded for what it reveals, even if it adds nothing to what they can do."
+  },
+  {
+   "id": "diamond-1982",
+   "work": "Diamond, Aggregate Demand Management in Search Equilibrium, 1982",
+   "link": "https://doi.org/10.1086/261099",
+   "expected": "An economy has one natural level of activity.",
+   "idea": "Producing pays only if one meets others who have produced, so the same economy can rest at a high or at a low level."
+  },
+  {
+   "id": "kirman-1993",
+   "work": "Kirman, Ants, Rationality, and Recruitment, 1993",
+   "link": "https://doi.org/10.2307/2118498",
+   "expected": "Swings between two camps have a cause outside.",
+   "idea": "People who recruit each other produce long majorities and sudden reversals although nothing outside has changed."
+  },
+  {
+   "id": "young-1993",
+   "work": "Young, The Evolution of Conventions, 1993",
+   "link": "https://doi.org/10.2307/2951778",
+   "expected": "A lasting custom was chosen by somebody.",
+   "idea": "People who learn from a few past cases and sometimes err settle on a convention, and chance decides slowly which conventions survive."
+  },
+  {
+   "id": "axelrod-hamilton-1981",
+   "work": "Axelrod and Hamilton, The Evolution of Cooperation, 1981",
+   "link": "https://doi.org/10.1126/science.7466396",
+   "expected": "Among selfish parties cooperation cannot begin.",
+   "idea": "Where parties are likely to meet again, answering like with like can take hold, spread and resist those who exploit it."
+  },
+  {
+   "id": "rochet-tirole-2003",
+   "work": "Rochet and Tirole, Platform Competition in Two-Sided Markets, 2003",
+   "link": "https://doi.org/10.1162/154247603322493212",
+   "expected": "Each customer pays for what it costs to serve them.",
+   "idea": "Where one group comes only because of the other, the split of the price between them decides how much trade there is, and one side may be served below cost."
+  },
+  {
+   "id": "bulow-1985",
+   "work": "Bulow, Geanakoplos and Klemperer, Multimarket Oligopoly, 1985",
+   "link": "https://doi.org/10.1086/261312",
+   "expected": "A gain in one market is a gain.",
+   "idea": "An advantage in one place changes what rivals do elsewhere, and their answer can make the advantage a loss."
+  },
+  {
+   "id": "dornbusch-1976",
+   "work": "Dornbusch, Expectations and Exchange Rate Dynamics, 1976",
+   "link": "https://doi.org/10.1086/260506",
+   "expected": "Violent price swings show that traders behave irrationally.",
+   "idea": "When some prices move slowly, the fast ones have to go beyond their final level, even if everybody foresees the outcome."
+  },
+  {
+   "id": "melitz-2003",
+   "work": "Melitz, The Impact of Trade on Intra-Industry Reallocations, 2003",
+   "link": "https://doi.org/10.1111/1468-0262.00467",
+   "expected": "Openness raises productivity by making each firm better.",
+   "idea": "A whole can become more productive although no part of it improves, because openness lets the best parts grow and forces the weakest out."
+  },
+  {
+   "id": "hsieh-klenow-2009",
+   "work": "Hsieh and Klenow, Misallocation and Manufacturing TFP, 2009",
+   "link": "https://doi.org/10.1162/qjec.2009.124.4.1403",
+   "expected": "Poor countries produce little because their firms lack technology.",
+   "idea": "Much can be lost although every firm does its best, when resources sit in the wrong places."
+  },
+  {
+   "id": "romer-1990",
+   "work": "Romer, Endogenous Technological Change, 1990",
+   "link": "https://doi.org/10.1086/261725",
+   "expected": "Growth comes from discoveries that fall from the sky.",
+   "idea": "An idea can be used by all at once, so people who seek profit create something whose use grows with the size of the market, and price competition alone cannot pay for it."
+  },
+  {
+   "id": "aghion-howitt-1992",
+   "work": "Aghion and Howitt, Growth Through Creative Destruction, 1992",
+   "link": "https://doi.org/10.2307/2951599",
+   "expected": "More innovation tomorrow encourages innovation today.",
+   "idea": "Every innovation destroys the gain of the previous one, so the prospect of much innovation later discourages it now."
+  },
+  {
+   "id": "banerjee-newman-1993",
+   "work": "Banerjee and Newman, Occupational Choice and Development, 1993",
+   "link": "https://doi.org/10.1086/261876",
+   "expected": "Economies with the same people and technology end alike.",
+   "idea": "Who can afford to become an employer depends on the distribution of wealth, and the jobs that follow shape this distribution again, so the start can decide the end."
+  },
+  {
+   "id": "balboni-2022",
+   "work": "Balboni and others, Why Do People Stay Poor?, 2022",
+   "link": "https://doi.org/10.1093/qje/qjab045",
+   "expected": "People stay poor because of their talent or motivation.",
+   "idea": "Below a threshold of wealth people cannot take up the work that would lift them, and the same people keep rising once they are above it."
+  },
+  {
+   "id": "miguel-kremer-2004",
+   "work": "Miguel and Kremer, Worms, 2004",
+   "link": "https://doi.org/10.1111/j.1468-0262.2004.00481.x",
+   "expected": "Comparing treated with untreated people shows what a treatment is worth.",
+   "idea": "Treating some also protects the others, so a comparison between them misses the larger part of the gain and people alone buy too little of it."
+  },
+  {
+   "id": "jensen-2007",
+   "work": "Jensen, The Digital Provide, 2007",
+   "link": "https://doi.org/10.1162/qjec.122.3.879",
+   "expected": "Prices differ between nearby places because goods or tastes differ.",
+   "idea": "When sellers can learn prices before they choose a market, differences shrink, waste ends, and both sides can gain."
+  },
+  {
+   "id": "salganik-2006",
+   "work": "Salganik, Dodds and Watts, Artificial Cultural Market, 2006",
+   "link": "https://doi.org/10.1126/science.1121066",
+   "expected": "What succeeds is better.",
+   "idea": "When people see what others choose, success becomes both more unequal and less predictable, and quality explains only part of it."
+  },
+  {
+   "id": "hidalgo-hausmann-2009",
+   "work": "Hidalgo and Hausmann, The Building Blocks of Economic Complexity, 2009",
+   "link": "https://doi.org/10.1073/pnas.0900943106",
+   "expected": "A country grows by doing more of what it does.",
+   "idea": "What a whole can make next depends on which abilities it already combines, so the mix of its products foretells growth that its present income does not show."
+  },
+  {
+   "id": "bak-1987",
+   "work": "Bak, Tang and Wiesenfeld, Self-Organized Criticality, 1987",
+   "link": "https://doi.org/10.1103/PhysRevLett.59.381",
+   "expected": "A system is at a critical point only if somebody tunes it.",
+   "idea": "Slow pressure and sudden release can bring a system to the edge by themselves, where events of every size occur."
+  },
+  {
+   "id": "watts-2002",
+   "work": "Watts, Global Cascades on Random Networks, 2002",
+   "link": "https://doi.org/10.1073/pnas.082090499",
+   "expected": "A large event has a large cause.",
+   "idea": "Whether a small push spreads depends on how many neighbours each part listens to, and very dense links make large cascades rare and hard to foresee."
+  },
+  {
+   "id": "buldyrev-2010",
+   "work": "Buldyrev and others, Interdependent Networks, 2010",
+   "link": "https://doi.org/10.1038/nature08932",
+   "expected": "Two robust networks stay robust when they support each other.",
+   "idea": "When each network needs the other, a small failure returns enlarged, and the pair can break down at once."
+  },
+  {
+   "id": "barabasi-albert-1999",
+   "work": "Barabási and Albert, Emergence of Scaling, 1999",
+   "link": "https://doi.org/10.1126/science.286.5439.509",
+   "expected": "A few giants need a special explanation.",
+   "idea": "When newcomers attach to what is already well connected, a few very large hubs arise from growth alone."
+  },
+  {
+   "id": "scheffer-2001",
+   "work": "Scheffer and others, Catastrophic Shifts in Ecosystems, 2001",
+   "link": "https://doi.org/10.1038/35098000",
+   "expected": "Gradual change has gradual effects.",
+   "idea": "A slow loss of resilience stays invisible until an ordinary disturbance tips the whole into another lasting state."
+  }
+ ]
+}

@@ -4,7 +4,7 @@ description: Evaluate research against the greatest works of its field and filte
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "3.8.0"
+  version: "3.9.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -12,15 +12,15 @@ metadata:
 
 ## Order of work
 
-**First ask what the work teaches about how the world runs**, in every task. It may begin with a tiny phenomenon and has to prove the [system](references/system-thinking.md) behind it, as [real papers](references/system-papers.md) do. A work that only touches it is filtered out. Then ask what it means [for the future and the world](references/future-and-world.md). Encourage most the work that lets evidence decide a dispute.
+**[Taste comes first](references/taste-first.md).** Ask in every task what the work teaches about how the world runs. A survey is no scholarship. A work may begin with a tiny phenomenon and has to prove the [system](references/system-thinking.md) behind it, as [real papers](references/system-papers.md) do. Then ask what it means [for the future and the world](references/future-and-world.md). Encourage most the work that lets evidence decide a dispute.
 
-Use [argument attribution](references/argument-review.md) in assessment, writing and clearance. Credit only supported author reasoning. Check why every paragraph belongs.
+Use [argument attribution](references/argument-review.md) in assessment, writing and clearance. Credit only supported author reasoning.
 
 1. Identify the requested deliverable, discipline, audience and version. Lock the inputs. Keep private material in the authorized workspace. Editing, new research, sending and publication have separate authority.
 2. When explaining, follow the [mechanism](references/mechanism.md) from aim to conclusion. Trace [claims and premises](references/claim-support.md) to evidence. Ask what could change the answer. Explain uncertainty, counterexamples and inconclusive results that bear on it.
 3. Record the [proposition](references/core-proposition-record.md) as approved, candidate or absent. Review the work even without approval. Only the author can activate exact wording. Settle the abstract before rewriting the body around it.
 4. Use only the matching route and the records it calls for. With independent reviewers, protect manuscript-only first readings before sharing expected answers or other opinions. See [assignments](references/agent-handoff.md). Apply the [authority rules](references/review-rules.md) and preserve pinned historical reviews under their original versions and scope.
-5. State what was checked, where it appears and which inference it changes. Verify the assembled version. Keep scientific support, approval and delivery status separate. Replace defensive prose with its analysis. Never keep a claim and doubt it. **Say [why a test failed and what follows](references/paragraph-review.md#no-result-is-left-at-its-verdict). An abstract never reports a failed or open test.**
+5. State what was checked, where it appears and which inference it changes. Verify the assembled version. Keep support, approval and delivery status separate. Replace defensive prose with its analysis. Never keep a claim and doubt it. **Say [why a test failed and what follows](references/paragraph-review.md#no-result-is-left-at-its-verdict). An abstract never reports a failed or open test.**
 
 **Before any internal manuscript clearance**, use the [strict six-question review](references/readiness.md). Every reviewer independently gives Yes or Can be improved on all six questions with located evidence. One Must be improved, a missing judgment, an unsupported necessary inference or a work without a proven system prevents clearance.
 
@@ -39,7 +39,7 @@ Combine routes in task order. `python scripts/guide.py route reply` lists files 
 - `revision` External comments or minimal changes. Bind the [revision decisions and four questions](references/revision-opinions.md#check-each-highlight). Check [earlier decisions](references/revision-scope.md) when an analysis might return or disappear. Use [surgical-revision](https://github.com/CPYMSU/research-kingdom/tree/main/skills/surgical-revision) for minimal Word edits.
 - `writing` Joint interpretation, revision plans or authorized writing. Use the [Chair, seven experts and liaison](references/writing-work.md). Save edits in a new file. Use authorial **we** in English manuscripts. Check [every sentence](references/sentence-check.md) and the [assembled work](references/delivery-review.md).
 - `readiness` 逐人六項審核. Lock the roster, claim maps, rendering and evidence for the [six decisions](references/readiness.md). Recheck after changes.
-- `assessment` 評估論文. Default to read-only [assessment](references/assessment-work.md) by [three independent institutes](references/three-institutes.md) on one locked source. Lock the [benchmark](references/benchmark.md) of the field first. If none fits, have agents build one that is extremely high. [Count](references/institute-scores.md) every score from 0 to 100 and compare with the [ruler](references/ruler.md). Estimate the [expected influence](references/expected-influence.md). Use the [economics capacity rules](references/comprehensive-research-score.md) for full economics scores and [governance](references/governance.md) for portfolios. Use [scoped assignments](references/agent-reviews.md) for a named section, institute or unscored question.
+- `assessment` 評估論文. An editor of the [Taste desk](references/taste-desk.md) reads first, and two can reject with 0. Then follows read-only [assessment](references/assessment-work.md) by [three institutes](references/three-institutes.md). Lock the [benchmark](references/benchmark.md) of the field first. If none fits, have agents build one. [Count](references/institute-scores.md) every score from 0 to 100 and compare with the [ruler](references/ruler.md). Estimate [influence](references/expected-influence.md). Use the [economics capacity rules](references/comprehensive-research-score.md) for full economics scores and [governance](references/governance.md) for portfolios. Use [scoped assignments](references/agent-reviews.md) for a section or unscored question.
 - `language` Readability, argument or closeout. Inspect [openings](references/reading-path.md) and use the [paragraph pass](references/paragraph-review.md), [sentence check](references/sentence-check.md) and [L/Q/W guidance](references/language.md). Locate minimal repairs.
 - `english` Full English quality audit or submission preparation. Use [ELQA](references/english-language-quality.md) with A07, apart from scientific scores.
 - `fields` Aim, object, subject, tasks, hypotheses, results or novelty. Check [academic records](references/academic-records.md) and the [relevant standards](references/academic-fields/INDEX.md). Calibrate [field profiles](references/discipline-calibration.md).

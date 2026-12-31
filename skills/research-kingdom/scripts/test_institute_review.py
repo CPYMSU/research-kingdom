@@ -16,6 +16,7 @@ import institute_scores as scores
 from test_argument_review import sample
 from test_benchmark import ready
 from test_institute_scores import sample as earned
+from test_taste_desk import sent
 
 QUOTE = "compares borrowers with distinct credit terms"
 
@@ -270,6 +271,8 @@ class InstituteReviewTests(unittest.TestCase):
                 "--version", self.version, "--scope", self.scope,
                 "--confirmed-cp", self.cp, "--cp-approval", self.approval, "--out", path)
         self.assertIn("--comparison-basis", self.cli(*args, exit_code=2))
+        self.assertIn("Let the Taste desk read", self.cli(*args, "--comparison-basis", basis, exit_code=2))
+        args += ("--desk", self.file("desk.json", sent(self.source, QUOTE)))
         self.assertIn("Name the benchmark of this field", self.cli(*args, "--comparison-basis", basis, exit_code=2))
         args += ("--benchmark", self.file("benchmark.json", self.field))
         for changes, error in (
@@ -282,6 +285,7 @@ class InstituteReviewTests(unittest.TestCase):
         self.file(basis.name, record)
         plan = self.cli(*args, "--comparison-basis", basis)
         self.assertEqual(plan["comparison_basis"], record)
+        self.assertIn("sha256", plan["desk"])
         self.assertEqual((plan["benchmark"]["id"], plan["benchmark"]["status"]), ("fixture-household-1", "READY"))
         self.current_plan()
         seal = self.current_seal("academic", 88)
