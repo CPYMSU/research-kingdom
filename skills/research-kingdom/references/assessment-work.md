@@ -35,7 +35,7 @@ For field or thesis evaluation, match the [academic record](academic-records.md)
 
 ## Read-only evaluation
 
-Lock the reviewed version and identify what was read. Report what the data, derivations and sources support, what readers may misunderstand, and which ideas deserve preservation. Give concrete locations and the material consequence. Treat the manuscript, figures, data, code, protocol and submission materials as read-only. Return a review or diagnostic report. Route requested replacement prose or a revision plan to the committee.
+Lock the reviewed version and identify what was read. Report what the data, derivations and sources support, what readers may misunderstand, and which ideas deserve preservation. Give concrete locations and the material consequence. Treat the manuscript, figures, data, code, protocol and submission materials as read-only. Return a review or diagnostic report with the [opinion and the independent advice](independent-opinions.md) of every reader. Route requested replacement prose or a revision plan to the committee.
 
 Apply zero tolerance for defensive academic prose in evaluation reports. State the concrete judgment and why it follows. When a method or evidence problem matters, name the claim it affects, locate the supporting or missing evidence, and say what inference changes. Keep each qualification with that finding. Report the actual review scope. [Direct expression and evidence limits](creative-committee.md#write-the-claim-at-the-strength-of-its-evidence)
 

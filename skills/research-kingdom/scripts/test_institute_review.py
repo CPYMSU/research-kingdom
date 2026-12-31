@@ -16,9 +16,15 @@ import institute_scores as scores
 from test_argument_review import sample
 from test_benchmark import ready
 from test_institute_scores import sample as earned
-from test_taste_desk import sent
+from test_taste_desk import advise, sent
 
 QUOTE = "compares borrowers with distinct credit terms"
+
+
+def view(institute, quote=QUOTE):
+    return {"view": f"For {institute} the fixture shows how terms and repayment move together.",
+            "stands": {"what": "The comparison is stated plainly.", "quote": quote},
+            "advice": advise(quote, f"Show for {institute} who chose the credit terms.")}
 
 
 class InstituteReviewTests(unittest.TestCase):
@@ -516,6 +522,8 @@ class InstituteReviewTests(unittest.TestCase):
             ]
         if "argument_policy" in record:
             judgments["argument_review"] = sample(academic.digest(initial))
+        if "opinions" in record:
+            judgments["opinion"] = view(institute)
         if "score_policy" in record and value is not None:
             judgments["score_review"] = earned(institute, value, QUOTE, science, record["score_policy"])
         return handoff, second, report, self.file(f"{institute}-judgment.json", judgments)
@@ -554,6 +562,28 @@ class InstituteReviewTests(unittest.TestCase):
                 self.native_seal("taste", 80, inputs=inputs)
         self.native_seal("taste", 80)
 
+    def test_every_institute_owes_its_own_opinion_and_advice(self):
+        self.native_plan()
+        for value in (80, None):
+            inputs = self.native_inputs("taste", value)
+            data = joint.read(inputs[-1])
+            for change, message in ((None, "needs `opinion`"), (dict(view("taste"), advice=[]), "pieces of advice"),
+                                    (dict(view("taste"), stands={"what": "Nothing.", "quote": "Nobody wrote this passage"}), "does not stand")):
+                self.file(inputs[-1].name, dict(data, opinion=change))
+                with self.subTest(value=value, message=message), self.assertRaisesRegex(ValueError, message):
+                    self.native_seal("taste", value, inputs=inputs)
+        self.assertIn("references/independent-opinions.md", dispatch.review_instruction(joint.read(self.joint), "output"))
+        seals = [self.native_seal(institute, 80) for institute in joint.INSTITUTES]
+        out = self.folder / "exchange.json"
+        self.cli("prepare-exchange", self.joint, *(part for seal in seals for part in ("--seal", seal)), "--out", out)
+        text = out.with_suffix(".opinions.md").read_text(encoding="utf-8")
+        for institute in joint.INSTITUTES:
+            self.assertIn(f"Show for {institute} who chose", text)
+        self.assertIn("Raised by more than one institute", text)
+        same = {name: view("taste") for name in ("academic", "taste")}
+        with self.assertRaisesRegex(ValueError, "writes its own opinion"):
+            joint.opinion.own(same)
+
     def test_thesis_taste_needs_paragraph_review(self):
         self.native_plan(thesis=True)
         with self.assertRaisesRegex(ValueError, "paragraph_logic"):
@@ -570,7 +600,7 @@ class InstituteReviewTests(unittest.TestCase):
 
     def test_prior_plan_retains_seal_behavior(self):
         plan = self.native_plan()
-        del plan["argument_policy"], plan["score_policy"], plan["benchmark"]
+        del plan["argument_policy"], plan["score_policy"], plan["benchmark"], plan["opinions"]
         self.file(self.joint.name, plan)
         self.native_seal("taste", 85)
 
@@ -726,6 +756,7 @@ class InstituteReviewTests(unittest.TestCase):
         ]
         for perspective in perspectives:
             perspective["argument_review"] = sample()
+            perspective["opinion"] = view(perspective["institute"])
             perspective["score_review"] = earned(perspective["institute"], perspective["score"], QUOTE)
         perspectives[0]["scientific_check"] = {"status": "PASS", "location": "Paragraph 1",
                                                "reason": "The stated repayment claim is supported."}

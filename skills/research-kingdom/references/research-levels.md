@@ -41,7 +41,7 @@ These are the editor's tools. Carry them through the first reading, before any l
 | 4 | the turning point, and the distance between what happened and what was noticed | X to XII |
 | 5 | what the finding lets us see in the present | the rule of II, carried forward |
 
-Say in the report which question the work answers best and which one it should ask next. **A work about the past that answers the fifth question has found something that still matters.** The answer has to come from the mechanism that the work has proven, and it names the choice, who makes it and what could be observed now. A general warning at the end does not count. Nobody is rejected for leaving the second, the fourth or the fifth question open, and here as well the [reviewer never answers for the author](taste-desk.md#never-answer-for-the-author).
+The report shows for each question what the work answers and what it should ask next. **A work about the past that answers the fifth question has found something that still matters.** The answer has to come from the mechanism that the work has proven, and it names the choice, who makes it and what could be observed now. A general warning at the end does not count. Nobody is rejected for leaving the second, the fourth or the fifth question open, and here as well the [reviewer never answers for the author](taste-desk.md#never-answer-for-the-author).
 
 ## 1. Which levels does the work contain?
 
@@ -56,7 +56,7 @@ A level is contained when the work answers its question. Quote the passage. [Nev
 | III | excludes the strongest other cause | shows that two things move together |
 | IV | follows the steps from the cause to the result and tests or derives one of them | names a channel |
 | V | shows with evidence what people took to be true at the time | says what they should have known, or supposes a mistaken person |
-| VI | explains a choice that was observed from aims, knowledge and limits that these people demonstrably had | calls it irrational, assumes a choice that nobody made, or gives only the motive that a model needs |
+| VI | explains a choice that was observed from aims, knowledge and limits that these people demonstrably had | calls it irrational, assumes a choice that nobody made, or gives only the motive that a model needs. Behaviour in the data counts when its pattern tells this reason from another one |
 | VII | shows how one choice changed the reasons for another | adds up separate choices |
 | VIII | derives or measures a whole and shows from the aims of those involved that nobody had wanted or planned it | calls the sum of the parts emergent |
 | IX | names the force that had held the old order, and explains with it why the change had not come earlier | explains the change by a cause that had been there for years |
@@ -104,7 +104,7 @@ The work stops at the last level that the chain reaches. Quote the passage in wh
 
 Works in which no person has a part are judged without the limit at level V. The ground `BROKEN` applies beside this table, and a rejection takes two editors. **The level is no score.** A certain and useful work can stop early, and Scientific Assessment and Research Advancement say so in their own numbers.
 
-The report to the author opens with one sentence of this kind: "The work contains levels I, III, IV and VI. Each grows out of the last. It stops at VI, because it asks how the choices of the others would change and brings no evidence on them."
+**The author receives a [complete report](taste-desk.md#every-reading-ends-in-a-complete-report) every time.** It opens with one sentence of this kind: "The work contains levels I, III, IV and VI. Each grows out of the last. It stops at VI, because it asks how the choices of the others would change and brings no evidence on them."
 
 ## A real case, with its open levels
 

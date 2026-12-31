@@ -27,6 +27,8 @@
 
 **Why each number** [For each institute show how many of the four statements in each of its five tests were proved, and name the most important one that was not. Say what the lead did itself and where the work stands beside the three works chosen for comparison. From 70 upwards give the second reader's attack and the passage that answers it. [Institute scores](../../references/institute-scores.md)]
 
+**Three opinions and three sets of advice** [Attach the file `.opinions.md` whole. Keep the institutes apart, name passages that more than one raised, and show advice that points in opposite directions with both reasons. [Independent opinions](../../references/independent-opinions.md)]
+
 **Execution** [Independent recorded, partial, unverified or shared-runtime perspectives. Name the actual inputs and missing assignments.]
 
 **Scientific status and grade** [PASS, HOLD or FAIL, evidence depth, affected claim and grade if eligible.]

@@ -92,6 +92,10 @@ The editor answers eight questions. [Phenomena and judgment](skills/research-kin
 | **XI** | Irreversibility | When did the system lose the ability to return, and when did people notice? |
 | **XII** | The making and the loss of possibilities | Why did history realise this possibility in the end, while others that had really existed disappeared step by step? |
 
+**Every reading ends in a [complete report](skills/research-kingdom/references/taste-desk.md#every-reading-ends-in-a-complete-report),** whether the work goes on or is rejected. It says what stands, where the thinking stopped, which question comes next, what would answer it, and what the author would learn if the explanation turned out to be wrong.
+
+**Every reader gives an [opinion and advice of its own](skills/research-kingdom/references/independent-opinions.md).** Each editor and each of the three institutes writes them before seeing the others, names the passage, and says what to change and how to tell that it has been done.
+
 [System dynamics](skills/research-kingdom/references/system-dynamics.md) shows how to find the force that moves a system, the force that holds it and the point of no return. These pages are a standard of taste and a way of writing. Their terms stay out of the paper.
 
 **When did people lose their choice, and when did they notice?** The easy choices go first, while the figures still look good. A study dates [both moments](skills/research-kingdom/references/system-dynamics.md#the-choices-that-disappear) and explains the distance between them. Evidence may also overturn the point of no return. To show [which force protects a system that always returns](skills/research-kingdom/references/system-dynamics.md#when-the-system-always-returns) can be just as deep a discovery.

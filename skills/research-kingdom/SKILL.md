@@ -4,7 +4,7 @@ description: Evaluate research against the greatest works of its field and filte
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "4.3.0"
+  version: "4.4.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -28,18 +28,18 @@ Use [argument attribution](references/argument-review.md) in assessment, writing
 
 ## Choose the mode
 
-Combine routes in task order. `python scripts/guide.py route reply` lists files and `guide.py read reviewer-responses.md` gives bounded text. To defend a contested claim, see [reviewer-acceptance](https://github.com/CPYMSU/research-kingdom/tree/main/skills/reviewer-acceptance).
+`python scripts/guide.py route reply` lists files and `guide.py read reviewer-responses.md` gives bounded text. To defend a contested claim, see [reviewer-acceptance](https://github.com/CPYMSU/research-kingdom/tree/main/skills/reviewer-acceptance).
 
 - `argument` 核心論點、逐段理由與跨章推理. [Check authorship, reasoning and abstract content](references/argument-review.md).
 - `claim` Trace [premises and evidence](references/claim-support.md). Explain the core proposition in [seven moves](references/core-proposition-record.md#seven-sentence-core-proposition).
 - `mechanism` 機制與全文主線. [Explain why](references/mechanism.md) the outcome follows, when it changes and how the [system](references/system-thinking.md) runs.
 - `mind-map` 思維導圖 / 思维导图. Draw the [mechanism](references/mechanism.md) from the [record](references/mind-map.md) in [Mermaid](references/mermaid.md).
-- `public-reviews` 公開審稿與多輪修回. [Trace a review history](references/public-peer-review.md) through replies, later decisions and the paper.
-- `reply` 回覆審稿人或編輯，為論文辯護. Use the actual [reports and checked draft](references/reviewer-responses.md). Thank courteously and argue the authors' case. Opening-only work leaves all other text alone.
+- `public-reviews` 公開審稿與多輪修回. [Trace reviews](references/public-peer-review.md) through replies, decisions and the paper.
+- `reply` 回覆審稿人或編輯，為論文辯護. Use the actual [reports and checked draft](references/reviewer-responses.md). Thank courteously and argue the authors' case. 
 - `revision` External comments or minimal changes. Bind the [revision decisions and four questions](references/revision-opinions.md#check-each-highlight). Check [earlier decisions](references/revision-scope.md) when an analysis might return or disappear. Use [surgical-revision](https://github.com/CPYMSU/research-kingdom/tree/main/skills/surgical-revision) for minimal Word edits.
 - `writing` Joint interpretation, revision plans or authorized writing. Use the [Chair, seven experts and liaison](references/writing-work.md). Save edits in a new file. Use authorial **we** in English manuscripts. Check [every sentence](references/sentence-check.md) and the [assembled work](references/delivery-review.md).
 - `readiness` 逐人六項審核. Lock the roster, claim maps, rendering and evidence for the [six decisions](references/readiness.md). Recheck after changes.
-- `assessment` 評估論文. The [Taste desk](references/taste-desk.md) finds the [level](references/research-levels.md), and two editors can reject with 0. Then [assess](references/assessment-work.md) by [three institutes](references/three-institutes.md). Lock the [benchmark](references/benchmark.md) of the field first. If none fits, have agents build one. [Count](references/institute-scores.md) every score from 0 to 100 and compare with the [ruler](references/ruler.md). Estimate [influence](references/expected-influence.md). Use the [economics capacity rules](references/comprehensive-research-score.md) for economics scores and [governance](references/governance.md) for portfolios. Use [scoped assignments](references/agent-reviews.md) for a section or unscored question.
+- `assessment` 評估論文. The [Taste desk](references/taste-desk.md) finds the [level](references/research-levels.md). Two editors can reject. Then [assess](references/assessment-work.md) by [three institutes](references/three-institutes.md). Every editor and institute gives an [opinion and its own advice](references/independent-opinions.md). Lock the [benchmark](references/benchmark.md) of the field first. If none fits, have agents build one. [Count](references/institute-scores.md) every score from 0 to 100 and compare with the [ruler](references/ruler.md). Estimate [influence](references/expected-influence.md). Use the [economics capacity rules](references/comprehensive-research-score.md) for economics scores and [governance](references/governance.md) for portfolios. Use [scoped assignments](references/agent-reviews.md) for a section or unscored question.
 - `language` Readability, argument or closeout. Inspect [openings](references/reading-path.md) and use the [paragraph pass](references/paragraph-review.md), [sentence check](references/sentence-check.md) and [L/Q/W guidance](references/language.md). Locate minimal repairs.
 - `english` Full English quality audit or submission preparation. Use [ELQA](references/english-language-quality.md) with A07, apart from scientific scores.
 - `fields` Aim, object, subject, tasks, hypotheses, results or novelty. Check [academic records](references/academic-records.md) and the [relevant standards](references/academic-fields/INDEX.md). Calibrate [field profiles](references/discipline-calibration.md).

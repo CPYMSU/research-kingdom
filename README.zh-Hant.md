@@ -92,6 +92,10 @@
 | Ⅺ | 不可逆性 | 系統何時失去了返回原有狀態的能力？人們何時才意識到這一點？ |
 | Ⅻ | 可能性的形成與消失 | 為什麼歷史最終實現了這一種可能性，而其他曾經真實存在的可能性逐漸消失？ |
 
+**每次審讀都會給出[完整的編輯報告](skills/research-kingdom/references/taste-desk.md#every-reading-ends-in-a-complete-report)，** 送審和退稿都一樣。報告寫明哪些部分站得住、思考停在哪裡、下一個問題是什麼、用什麼來回答，以及如果解釋是錯的，作者能從中學到什麼。
+
+**每位編輯和三個學院都要給出[自己的審閱意見和獨立的修改建議](skills/research-kingdom/references/independent-opinions.md)。** 他們在看到別人的意見之前就寫好，並且指明原文位置、怎樣修改，以及做到什麼程度才算完成。
+
 [系統動力學](skills/research-kingdom/references/system-dynamics.md)說明怎樣找出推動系統的力量、維持系統的力量和不可逆的臨界點。這些是評判品味的標準，也是寫作的思路，相關名稱不必出現在論文裡。
 
 **人何時失去了選擇權，又是何時才意識到的？** 最容易的選擇最先消失，而那時各項數字往往還很好看。一項研究要確定[這兩個時刻](skills/research-kingdom/references/system-dynamics.md#the-choices-that-disappear)，並解釋兩者之間的距離。證據也可以推翻不可逆的假設。如果系統始終能夠恢復，說清楚[究竟是哪種力量保護了這種能力](skills/research-kingdom/references/system-dynamics.md#when-the-system-always-returns)，同樣可以是非常深刻的發現。

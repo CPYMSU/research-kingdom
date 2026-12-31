@@ -2,7 +2,7 @@
 
 ideas  prints the core ideas of good works, or those that contain the given words.
 card   locks the manuscript and writes the empty record.
-check  verifies the quotations and the rules. Exit 0 is SEND, 1 is REJECT, 2 is a faulty record.
+check  verifies the quotations and the rules and writes the editor's report. Exit 0 is SEND, 1 is REJECT, 2 is a faulty record.
 """
 import argparse
 import json
@@ -10,14 +10,17 @@ from pathlib import Path
 import sys
 
 import agent_review
+import desk_report
+import opinion
 from chair_quotes import manuscript_paragraphs
 from institute_scores import plain, quoted
 
-PROTOCOL = "research-kingdom/taste-desk/3"
+PROTOCOL = "research-kingdom/taste-desk/4"
 LIBRARY = Path(__file__).resolve().parents[1] / "references" / "core-ideas.json"
 LINKS = {"Fact": ("01", "02"), "Judgment": ("03", "04", "05"), "System": ("06", "07"), "Evidence": ("08",)}
 NUMBERS = tuple(number for numbers in LINKS.values() for number in numbers)
 LEVELS = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII")
+STEP = ("question", "evidence", "right", "wrong", "changes")
 REASONS = ("QUESTION", "EVIDENCE", "REASONING", "SUBJECT", "COMPLETE")
 WHOLE = 8000  # signs without spaces. A shorter text is an abstract or a summary.
 GROUNDS = {"PHENOMENON": 1, "BROKEN": 2, "ORIGIN": 1, "EVIDENCE": 1}  # the least number of quotations
@@ -27,12 +30,14 @@ def library():
     return json.loads(LIBRARY.read_text(encoding="utf-8"))["ideas"]
 
 
-def card(source):
+def card(source, language="en"):
     entry = {"run": "", "model": "", "idea": "", "questions": {number: {"answer": "", "quote": "", "missing": ""} for number in NUMBERS}, "outside": "",
-             "levels": {level: {"answer": "", "quote": "", "from": "", "missing": ""} for level in LEVELS},
+             "strength": {"what": "", "quote": ""}, "five": [{"answer": "", "quote": "", "ask": ""} for _ in range(5)],
+             "levels": {level: {"answer": "", "quote": "", "from": "", "missing": "", "ask": ""} for level in LEVELS},
              "stop": {"level": "", "reason": "", "why": "", "quote": ""},
+             "next": {"level": "", **{name: "" for name in STEP}}, "advice": [dict(opinion.ADVICE)],
              "nearest": [{"id": "", "shares": "", "lacks": ""} for _ in range(3)], "decision": "", "faults": []}
-    return {"protocol": PROTOCOL, "source": agent_review.descriptor(source), "editors": [entry]}
+    return {"protocol": PROTOCOL, "language": language, "source": agent_review.descriptor(source), "editors": [entry]}
 
 
 def said(record, name, where):
@@ -47,6 +52,51 @@ def rows(record, name, where):
     if not isinstance(value, list) or not all(isinstance(row, dict) for row in value):
         raise ValueError(f"{where} needs the list `{name}`.")
     return value
+
+
+def guide(entry, found, where):
+    """Verify the part of the report that leads the author on. It asks and never answers."""
+    strength = entry.get("strength")
+    said(strength, "what", f"{where}, strength")
+    found(strength.get("quote"), f"{where}, strength")
+    asks = []
+
+    def ask(row, name, place):
+        value = said(row, name, place)
+        if not value.endswith(("?", "？")):
+            raise ValueError(f"{place}: `{name}` is a question to the author and ends with a question mark.")
+        if any(value == question for language in desk_report.LEVELS.values() for _, question in language) or \
+                any(value in language for language in desk_report.FIVE.values()):
+            raise ValueError(f"{place}: ask about this work. The general question alone leads nobody on.")
+        asks.append(value)
+
+    five = rows(entry, "five", where)
+    if len(five) != 5:
+        raise ValueError(f"{where} reads with five questions.")
+    for n, row in enumerate(five, 1):
+        place = f"{where}, reading question {n}"
+        if not isinstance(row.get("answer"), str):
+            raise ValueError(f"{place} needs `answer`, which stays empty when the work does not answer it.")
+        if row["answer"].strip():
+            found(row.get("quote"), place)
+        ask(row, "ask", place)
+    levels = entry["levels"]
+    lacks = [level for level in LEVELS if levels[level]["answer"] == "no"]
+    for level in lacks:
+        ask(levels[level], "ask", f"{where}, level {level}")
+    if len(set(asks)) != len(asks):
+        raise ValueError(f"{where} asks the same question twice. Each level and each reading question opens something of its own.")
+    step = entry.get("next")
+    beside = [level for level in LEVELS[1:] if levels[level]["answer"] == "yes" and not str(levels[level].get("from") or "").strip()]
+    if not lacks and not beside:
+        if step:
+            raise ValueError(f"{where}: all twelve levels are reached. Leave `next` empty as {{}}.")
+        return
+    if not isinstance(step, dict) or step.get("level") not in lacks + beside:
+        raise ValueError(f"{where}: `next` names a level that the work does not contain yet: {', '.join(lacks + beside)}.")
+    for name in STEP:
+        said(step, name, f"{where}, next step")
+    ask(step, "question", f"{where}, next step")
 
 
 def chain(levels):
@@ -106,6 +156,8 @@ def editor(entry, text, known, where):
     said(stop, "why", f"{where}, stop")
     found(stop.get("quote"), f"{where}, stop")
     early = top < 5 and not outside.strip()
+    guide(entry, found, where)
+    opinion.advice(entry.get("advice"), text, where)
     cut = [] if outside.strip() else [link for link, numbers in LINKS.items() if not yes & set(numbers)]
     nearest = rows(entry, "nearest", where)
     names = [said(row, "id", where) for row in nearest]
@@ -144,6 +196,8 @@ def check(record, folder):
     """Apply the rules of the desk to a filled record."""
     if not isinstance(record, dict) or record.get("protocol") != PROTOCOL:
         raise ValueError("Use the record that `taste_desk.py card` writes.")
+    if record.get("language") not in desk_report.WORDS:
+        raise ValueError(f"`language` is one of {', '.join(desk_report.WORDS)}. The editors write in it, and the report uses it.")
     source, _ = agent_review.quality_file(record.get("source"), folder)
     paragraphs = manuscript_paragraphs(Path(source))
     if paragraphs is None:
@@ -155,13 +209,17 @@ def check(record, folder):
     found = [editor(entry, text, known, f"Editor {n}") for n, entry in enumerate(editors, 1)]
     if len({entry["run"].strip() for entry in editors}) != len(editors):
         raise ValueError("The second editor reads alone in a run of its own.")
+    if len(editors) == 2:
+        first, second = ({plain(row["do"]).casefold() for row in entry["advice"]} for entry in editors)
+        if first & second:
+            raise ValueError("The two editors give the same advice in the same words. Each one writes its own.")
     wants = [row[0] for row in found]
     if "REJECT" in wants and len(text) < WHOLE:
         raise ValueError("A rejection needs the whole manuscript. This text is as short as an abstract.")
     if wants == ["REJECT"]:
         raise ValueError("A rejection takes a second editor who reads alone.")
     lowest = min(range(len(found)), key=lambda n: found[n][5])
-    climbed = {"contains": [level for level in LEVELS if all(row[4][level]["answer"] == "yes" for row in found)],
+    climbed = {"lead": lowest, "contains": [level for level in LEVELS if all(row[4][level]["answer"] == "yes" for row in found)],
                "stop": {name: editors[lowest]["stop"][name] for name in ("level", "reason", "why")}}
     if wants == ["REJECT", "REJECT"]:
         shared = sorted(found[0][1] & found[1][1])
@@ -174,12 +232,20 @@ def check(record, folder):
             "open": sorted({number for row in found for number in row[2]})}
 
 
+def report(path, record, result):
+    """Write the complete report beside the record. No reading of the desk ends without one."""
+    out = Path(path).with_suffix(".report.md")
+    out.write_text(desk_report.render(record, result, {row["id"]: row for row in library()}), encoding="utf-8", newline="\n")
+    return out
+
+
 def admit(path, source):
     """Return the descriptor of a desk record that sends exactly this manuscript to the review."""
     record = json.loads(Path(path).read_text(encoding="utf-8"))
     result = check(record, Path(path).resolve().parent)
     if record["source"]["sha256"] != agent_review.digest(source):
         raise ValueError("The desk has read another version. A changed manuscript gets a new desk reading.")
+    report(path, record, result)
     if result["decision"] == "REJECT":
         raise ValueError("The Taste desk has rejected this work with a Taste score of 0. No review follows.")
     return agent_review.descriptor(path)
@@ -212,6 +278,7 @@ def main(argv=None):
     make = actions.add_parser("card")
     make.add_argument("--source", type=Path, required=True)
     make.add_argument("--out", type=Path, required=True)
+    make.add_argument("--language", choices=tuple(desk_report.WORDS), default="en", help="the language of the author's report")
     verify = actions.add_parser("check")
     verify.add_argument("record", type=Path)
     args = parser.parse_args(argv)
@@ -223,10 +290,12 @@ def main(argv=None):
             return 0
         if args.action == "card":
             with args.out.open("x", encoding="utf-8", newline="\n") as file:
-                json.dump(card(args.source), file, ensure_ascii=False, indent=2)
+                json.dump(card(args.source, args.language), file, ensure_ascii=False, indent=2)
             return 0
-        result = check(json.loads(args.record.read_text(encoding="utf-8")), args.record.resolve().parent)
+        record = json.loads(args.record.read_text(encoding="utf-8"))
+        result = check(record, args.record.resolve().parent)
         show(result)
+        print(f"report: {report(args.record, record, result)}")
         return result["decision"] == "REJECT"
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f"INVALID: {error}", file=sys.stderr)

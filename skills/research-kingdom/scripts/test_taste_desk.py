@@ -15,21 +15,34 @@ TEXT = ("Passengers rose by a half after the bridge closed. The ferry company bo
 FIRST, LAST = "Passengers rose by a half after the bridge closed", "We therefore recommend a subsidy for new piers"
 
 
+def advise(quote, do="Compare orders of boats before and after the bridge closed."):
+    return [{"kind": "RESEARCH", "where": "Paragraph 1", "quote": quote, "problem": "Nobody is seen to decide.",
+             "why": "The reader cannot tell a choice from an accident.", "do": do, "done": "The dates of the orders stand in the text."}]
+
+
 def climb(entry, quote, top, gaps=(2,), beside=()):
     """Let the work contain the levels up to `top` without the `gaps`. Levels in `beside` do not grow out of the others."""
     for place, level in enumerate(desk.LEVELS, 1):
         entry["levels"][level] = {"answer": "yes", "quote": quote, "from": "" if place in (1, *beside) else "It answers the last one."} \
-            if place <= top and place not in gaps else {"answer": "no", "missing": "The work does not ask."}
+            if place <= top and place not in gaps else {"answer": "no", "missing": "The work does not ask.", "ask": f"What would show level {level} of the ferry?"}
     end = desk.chain(entry["levels"])
     entry["stop"] = {"level": desk.LEVELS[end - 1] if end else "", "reason": "COMPLETE" if end == 12 else "EVIDENCE",
                      "why": "It brings no evidence on the next level.", "quote": quote}
+    lacks = [level for level in desk.LEVELS if entry["levels"][level]["answer"] == "no"]
+    entry["next"] = {"level": lacks[-1], "question": "When does the second boat lose its worth?", "evidence": "Orders of boats by date.",
+                     "right": "Orders end before the queue does.", "wrong": "Orders follow the queue, so nobody looked ahead.",
+                     "changes": "Why a full boat can stop the next one."} if lacks else {}
 
 
 def sent(source, quote):
     record = desk.card(source)
     entry = record["editors"][0]
     entry.update(run="editor-1", model="model-a", idea="New capacity can draw in new use until it is full.", decision="SEND")
+    entry["strength"] = {"what": "The jump in passengers is recorded.", "quote": quote}
+    entry["five"] = [{"answer": "The bridge closed." if n == 0 else "", "quote": quote if n == 0 else "", "ask": f"What does the ferry show for question {n + 1}?"}
+                     for n in range(5)]
     climb(entry, quote, 7)
+    entry["advice"] = advise(quote)
     for number, row in entry["questions"].items():
         row.update({"answer": "yes", "quote": quote} if number not in ("04", "07") else {"answer": "no", "missing": "No record."})
     for row, idea in zip(entry["nearest"], desk.library()):
@@ -43,7 +56,7 @@ def rejected(source, ground="BROKEN", quotes=(FIRST, LAST)):
         "ground": ground, "quotes": list(quotes), "step": "It does not follow that a company with more passengers needs help.",
         "searched": "the whole manuscript", "opens": "Ask when more passengers make a second boat worthless."}])
     second = copy.deepcopy(record["editors"][0])
-    second.update(run="editor-2", model="model-b")
+    second.update(run="editor-2", model="model-b", advice=advise(FIRST, "Ask the owner why no boat was bought."))
     record["editors"].append(second)
     return record
 
@@ -94,7 +107,7 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.decide(other)["decision"], "SEND")
         other = rejected(self.source)
         other["editors"][1].update(decision="SEND", faults=[])
-        self.assertEqual(self.decide(other), {"decision": "SEND", "taste_score": None, "agreed": False, "open": ["04", "07"],
+        self.assertEqual(self.decide(other), {"decision": "SEND", "taste_score": None, "agreed": False, "open": ["04", "07"], "lead": 0,
                           "contains": ["I", "III", "IV", "V", "VI", "VII"],
                           "stop": {"level": "VII", "reason": "EVIDENCE", "why": "It brings no evidence on the next level."}})
 
@@ -184,6 +197,50 @@ class DeskTests(unittest.TestCase):
         record = sent(self.source, FIRST)
         record["editors"][0]["nearest"][1]["id"] = "unknown-1900"
         with self.assertRaisesRegex(ValueError, "three different works"):
+            self.decide(record)
+
+    def test_every_reading_ends_in_a_complete_report(self):
+        for record, decision in ((sent(self.source, FIRST), 0), (rejected(self.source), 1)):
+            for language, parts in (("en", ("The next step", "The road from there", "Five questions", "The twelve levels", "The eight questions", "nearest great")),
+                                    ("zh-Hant", ("下一步研究", "再往上走的路", "五個問題", "十二個研究層次", "八個學術准入問題", "最接近的三個"))):
+                record["language"] = language
+                path = self.folder / f"desk-{decision}-{language}.json"
+                path.write_text(json.dumps(record), encoding="utf-8")
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(desk.main(["check", str(path)]), decision)
+                self.assertIn("report:", out.getvalue())
+                text = path.with_suffix(".report.md").read_text(encoding="utf-8")
+                for part in (*parts, FIRST, "When does the second boat lose its worth?", "Orders end before the queue does."):
+                    self.assertIn(part, text)
+                self.assertEqual("It does not follow that" in text, bool(decision))
+                self.assertIn("Compare orders of boats", text)
+                self.assertEqual("Ask the owner why" in text, bool(decision))
+                self.assertEqual(("Editor 2: " in text or "編輯 2: " in text), bool(decision))
+                self.assertNotIn(str(self.folder), text)
+
+    def test_a_reading_that_leads_nobody_on_is_refused(self):
+        def change(name, value):
+            def act(entry):
+                entry[name] = value
+            return act
+        cases = ((change("strength", {"what": "", "quote": FIRST}), "strength"),
+                 (lambda e: e["levels"]["IX"].update(ask="Study the forces."), "question mark"),
+                 (lambda e: e["levels"]["IX"].update(ask="What happened?"), "about this work"),
+                 (lambda e: e["levels"]["IX"].update(ask=e["levels"]["X"]["ask"]), "twice"),
+                 (lambda e: e["five"].pop(), "five questions"), (lambda e: e["five"][4].update(ask=""), "needs `ask`"),
+                 (lambda e: e["advice"].clear(), "pieces of advice"), (lambda e: e["advice"][0].update(quote="Nobody wrote this passage"), "does not stand"),
+                 (lambda e: e["advice"][0].update(kind="MAYBE"), "TEXT when"),
+                 (lambda e: e["next"].update(level="I"), "does not contain yet"), (lambda e: e["next"].update(wrong=""), "needs `wrong`"))
+        for act, error in cases:
+            record = sent(self.source, FIRST)
+            act(record["editors"][0])
+            with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                self.decide(record)
+
+    def test_two_editors_advise_on_their_own(self):
+        record = rejected(self.source)
+        record["editors"][1]["advice"] = record["editors"][0]["advice"]
+        with self.assertRaisesRegex(ValueError, "same advice"):
             self.decide(record)
 
     def test_a_rejected_or_changed_work_gets_no_review(self):

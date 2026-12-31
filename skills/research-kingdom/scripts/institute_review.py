@@ -13,9 +13,11 @@ import argument_review
 import benchmark
 import taste_desk
 import institute_scores
+import opinion
 import paragraph_logic
 import committee_review
 import institute_dispatch
+from chair_quotes import manuscript_paragraphs
 from personnel import PERSONNEL_VERSION, identity_card
 
 LEGACY_PROTOCOL = "research-kingdom/three-institute-review/1"
@@ -128,7 +130,7 @@ def verify_inputs(record, folder):
 
 
 def plan(source, version, scope, cp=None, approval=None, evidence=(), *, protocol=PROTOCOL, comparison=None,
-         work_id=None, candidate_cp=None, discipline=None, thesis=False, field_benchmark=None, desk=None):
+         work_id=None, candidate_cp=None, discipline=None, thesis=False, field_benchmark=None, desk=None, language="en"):
     record = {
         "protocol": protocol,
         "framework_version": agent_review.FRAMEWORK_VERSION,
@@ -146,6 +148,7 @@ def plan(source, version, scope, cp=None, approval=None, evidence=(), *, protoco
     if protocol == PROTOCOL:
         record["argument_policy"] = argument_review.POLICY
         record["score_policy"] = institute_scores.POLICY
+        record["opinions"] = {"policy": opinion.POLICY, "language": audit.option(language, tuple(opinion.WORDS), "language")}
         if field_benchmark is None:
             raise ValueError("Name the benchmark of this field. `benchmark.py list` shows the presets. For another field "
                              "build one before anybody scores, as references/benchmark.md explains.")
@@ -397,9 +400,28 @@ def lead_judgment(joint, institute, entry, folder, lead, report_hash, original_f
             record, joint["comparison_basis"]["required_evidence"], state, scientific["status"],
             full_scope=current and entry["assessed_scope"] == joint["scope"],
         )
-    institute_scores.attach(joint, institute, record, result, evidence_label,
-                            agent_review.quality_file(joint["source"], folder)[0])
+    source = agent_review.quality_file(joint["source"], folder)[0]
+    institute_scores.attach(joint, institute, record, result, evidence_label, source)
+    attach_opinion(joint, institute, record, result, source)
     return result
+
+
+def attach_opinion(joint, institute, record, result, source):
+    """Every institute owes the author its own opinion and advice, with a number or without one."""
+    if "opinions" not in joint:
+        return
+    if joint["opinions"].get("policy") != opinion.POLICY:
+        raise ValueError("Unknown opinion policy")
+    paragraphs = manuscript_paragraphs(source)
+    result["opinion"] = opinion.check(record.get("opinion"), institute_scores.plain("".join(paragraphs)) if paragraphs else None,
+                                      identity_card(INSTITUTES[institute][0])["display_name"])
+
+
+def write_opinions(joint, scores, path):
+    """Write the opinions of all institutes side by side next to the record."""
+    results = {institute: scores[key] for institute, (_, key) in INSTITUTES.items() if "opinion" in scores[key]}
+    if "opinions" in joint and results:
+        path.with_suffix(".opinions.md").write_text(opinion.render(results, joint["opinions"]["language"]), encoding="utf-8", newline="\n")
 
 
 def evaluate_entry(joint, institute, entry, folder):
@@ -581,9 +603,11 @@ def role_perspectives(joint_path, views_path):
                 result["scientific_check"]["status"], full_scope=result["assessed_scope"] == joint["scope"],
             )
         argument_review.attach(joint, entry, result, evidence_label)
-        institute_scores.attach(joint, institute, entry, result, evidence_label,
-                                agent_review.quality_file(joint["source"], joint_path.parent)[0])
+        source = agent_review.quality_file(joint["source"], joint_path.parent)[0]
+        institute_scores.attach(joint, institute, entry, result, evidence_label, source)
+        attach_opinion(joint, institute, entry, result, source)
         results[institute] = result
+    opinion.own({institute: row["opinion"] for institute, row in results.items() if "opinion" in row})
     missing = [institute for institute in INSTITUTES if institute not in results]
     return {
         "protocol": "research-kingdom/institute-role-perspectives/1",
@@ -636,6 +660,7 @@ def check(joint_path, seal_paths):
         readings.update(new_readings)
         results[institute] = judgment
         seals[institute] = agent_review.descriptor(seal_path)
+    opinion.own({institute: row["opinion"] for institute, row in results.items() if "opinion" in row})
     missing = [institute for institute in INSTITUTES if institute not in results]
     scores = {
         key: results.get(institute, {"status": "PENDING", "value": None,
@@ -691,6 +716,7 @@ def main():
                                               "gets one from agents, see references/benchmark.md")
     prepare.add_argument("--desk", type=Path, help="record of the Taste desk that sends this manuscript to the review, see "
                                                    "references/taste-desk.md")
+    prepare.add_argument("--language", choices=tuple(opinion.WORDS), default="en", help="the language of the opinions for the author")
     prepare.add_argument("--evidence", type=Path, action="append", default=[])
     prepare.add_argument("--out", type=Path, required=True)
     card = commands.add_parser("first-read-card", help="print or retain the manuscript-only lead assignment")
@@ -745,7 +771,7 @@ def main():
             result = plan(args.source, args.version, args.scope, args.confirmed_cp, args.cp_approval,
                           args.evidence, comparison=read(args.comparison_basis), work_id=args.work_id,
                           candidate_cp=args.candidate_cp, discipline=args.discipline, thesis=args.thesis,
-                          field_benchmark=args.benchmark, desk=args.desk)
+                          field_benchmark=args.benchmark, desk=args.desk, language=args.language)
         elif args.action in ("first-read-card", "seal-first-read", "prepare-turn-2"):
             joint = read(args.review)
             verify_inputs(joint, args.review.parent)
@@ -785,6 +811,8 @@ def main():
                 result["status"] = "EXCHANGE_VERIFIED"
         if getattr(args, "out", None) is not None:
             write(args.out, result)
+            if args.action in ("prepare-exchange", "role-perspectives"):
+                write_opinions(read(args.review), result["scores"], args.out)
     except (OSError, RuntimeError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2, ensure_ascii=False))

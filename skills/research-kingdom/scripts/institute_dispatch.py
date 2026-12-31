@@ -19,6 +19,11 @@ SPECIALISTS = {
     "output": tuple(f"research_quality_{slot}" for slot in agent_review.QUALITY_SLOTS if slot != "lead"),
 }
 REQUIRED = {**SPECIALISTS, "academic": ACADEMIC, "taste": TASTE}
+OPINION_INSTRUCTION = (
+    " Whatever the number, write your institute's own opinion and its own advice for the author in {language} with "
+    "references/independent-opinions.md, before you see any other institute. Put it into the judgment as opinion: the view, "
+    "what stands with its passage, and one to five pieces of advice, the most important first."
+)
 PROPOSITION_REVIEW_INSTRUCTION = (
     "Assess the submitted manuscript and registered evidence in every proposition state. Treat ABSENT or "
     "CANDIDATE as author-record status only. Base any numeric judgment, provisional scope or NE on the "
@@ -51,7 +56,9 @@ def first_card(joint, institute):
 
 def review_instruction(joint, institute):
     return (PROPOSITION_REVIEW_INSTRUCTION + (argument_review.SECOND if "argument_policy" in joint else "")
-            + (institute_scores.instruction(institute, joint["score_policy"]) if "score_policy" in joint else ""))
+            + (institute_scores.instruction(institute, joint["score_policy"]) if "score_policy" in joint else "")
+            + (OPINION_INSTRUCTION.format(language=joint["opinions"]["language"])
+               if "opinions" in joint else ""))
 
 
 def receipt(item, folder):

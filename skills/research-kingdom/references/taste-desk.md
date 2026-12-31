@@ -46,8 +46,9 @@ How to decide in doubt:
 - **01** asks for something that was observed. "If a pier tilted" is a supposition, and a value that only a model produced is no observation.
 - **03 to 05** ask for somebody who really judged so. A practice, a standard, a record, a statement or behaviour in the data shows it. A mistaken user whom the author invents in order to correct them does not count.
 - **04** is also answered when the work shows that everybody judged correctly and each answered for their own part only. Then the distance lies in [interests and not in information](phenomena-and-judgment.md#two-worlds-and-the-distance-between-them).
+- **05** follows the same rule as level VI. The reason has to belong to a choice that somebody really made. Records show it, and so does behaviour in the data whose pattern tells this reason from another one. A motive that only the model supplies is a no.
 - **06** is a no when only loads, parts or factors change each other.
-- **08** concerns the mechanism that the work puts first. Evidence for a side result is a no, and so is a main mechanism that shows up only in the model. The rule of general meaning has to follow from the same evidence. A simulation checked against another simulation is no experience. A documented case is.
+- **08** concerns the mechanism that the work puts first. Evidence for a side result is a no, and so is a main mechanism that shows up only in the model. When the mechanism has several parts, name the one without which the conclusion falls, and answer for that part. The rule of general meaning has to follow from the same evidence. A simulation checked against another simulation is no experience. A documented case is.
 - **For a method,** the phenomenon is the error that people really make, and the judgment is why it seemed right to them.
 
 ## The four grounds
@@ -80,9 +81,36 @@ A rejection without a location is no rejection. Each fault needs
 
 Name one fault, the one on which everything depends. A second one is welcome only if it stands by itself.
 
+## Every reading ends in a complete report
+
+**The author always receives the whole report, whether the work goes on or is rejected.** A verdict alone teaches nothing. The report shows what stands, where the thinking stopped, and how it can go deeper. `check` writes it from the record and refuses a record that leaves a part empty.
+
+| Part | What the author learns |
+| --- | --- |
+| Decision, levels and end of the chain | how far the work goes and why it stops there |
+| The idea, and what stands | what is worth keeping, with its passage |
+| Where exactly the argument stops | after a fault, the passage, the missing step and what would open the door |
+| **The next step** | one question, what would answer it, what one will see if the explanation is right, **what one will see if it is wrong and what that teaches**, and what people would then understand |
+| **Advice** | one to five changes to this version, the most important first, from each editor alone ([rules](independent-opinions.md#the-advice)) |
+| The road from there | one question of its own for every level that is still missing |
+| The five questions, the twelve levels, the eight questions | the reading in full, each answer with its passage or with what is missing |
+| The nearest great ideas | what they have that this work still lacks |
+| The second editor | every point on which the two read differently |
+
+**The next step and the advice are two things.** The next step says where the thinking goes from here and may take a new study. The advice says what to change in this version. Do not write the next step a second time under the advice. Each editor gives both alone and without the advice of the other.
+
+How to write the parts that lead on:
+
+- **Ask about this work.** "What about irreversibility?" helps nobody. "On which day could the first buyer no longer have come back, and who still planned with the return?" sends the author to a record.
+- **Choose the next step by its use and not by its height.** Fill the gap on which the rest depends first. Often this is a missing level below the end of the chain.
+- **Leave the answer open.** The step must be able to refute the author's explanation. When the other outcome would teach nothing, choose another question.
+- **Ask for what can be found.** Name the record, the comparison, the case or the derivation. "More data" is no step.
+- **Never send the author to collect more cases of the same kind.** The next step goes deeper, from the fact to the judgment, from the choice to the whole, from the change to its limit.
+- **The levels are the editor's words.** The author answers the questions in the paper and leaves the names of the levels out.
+
 ## Two editors for a rejection
 
-One editor can send a work on. **A rejection takes a second editor** who reads alone, if possible on another AI model, and comes to the same ground. When the two disagree, the work goes to the review. In doubt it goes on as well, because a wrong rejection costs an idea, and a wrong `SEND` costs one review.
+One editor can send a work on. **A rejection takes a second editor** who reads alone, if possible on another AI model, and comes to the same ground. When the two disagree, the work goes to the review. An editor who remains in doubt after the whole reading sends it on as well, because a wrong rejection costs an idea, and a wrong `SEND` costs one review.
 
 The editors do not know the author, earlier scores or what the user hopes for. The user's own works get the same treatment.
 
@@ -106,29 +134,33 @@ On 31 December 2026 two AI models answered the eight questions for fourteen publ
 
 **The last group is why an abstract is never enough for a rejection.** A short text often leaves out who decided and why, and the editors rightly refused to fill the gap from their own knowledge. The rule was added after this trial. The trial shows that two readers agree. It does not show how the desk treats whole manuscripts of each kind.
 
-The twelve levels were tried the same day on two whole manuscripts. The two editors named the same end of the chain and the same reason for both. They also found places in which the rules contradicted each other or could be abused, and these rules were rewritten afterwards. The rewritten rules have not been tried again.
+The twelve levels were tried the same day on two whole manuscripts. The two editors named the same end of the chain and the same reason for both. They also found places in which the rules contradicted each other or could be abused, and these rules were rewritten afterwards. The rewritten rules were then tried on one of the two manuscripts. Both editors again named the same end of the chain and the same reason, this time at an earlier level, because the rules for judgment and choice had become stricter. Each wrote a complete report with advice of its own. Both asked first what the people had expected when they decided. The rules for the questions 05 and 08 were made clearer after this reading.
 
 ## Record
 
 ```sh
-python scripts/taste_desk.py card --source paper.docx --out desk.json
+python scripts/taste_desk.py card --source paper.docx --out desk.json --language en
 python scripts/taste_desk.py check desk.json
 ```
 
-`card` writes the empty record and locks the manuscript. Every editor fills one entry in `editors`.
+`card` writes the empty record and locks the manuscript. `--language` sets the language of the report, `en` or `zh-Hant`, and the editors write in it. Quotations stay in the language of the manuscript. Every editor fills one entry in `editors`.
 
 | Field | Content |
 | --- | --- |
 | `run`, `model` | the actual run and the AI model |
 | `idea` | the idea without its names |
 | `questions` | `01` to `08`, each with `answer` (`yes` or `no`), `quote` for a yes and `missing` for a no |
-| `levels` | `I` to `XII`, each with `answer`, `quote` for a yes and `missing` for a no. From II on a yes also has `from`, one sentence on how this level grows out of the last one. Leave `from` empty when it merely stands beside it |
+| `levels` | `I` to `XII`, each with `answer`, `quote` for a yes, and for a no `missing` and `ask`, a question about this work. From II on a yes also has `from`, one sentence on how this level grows out of the last one. Leave `from` empty when it merely stands beside it |
 | `stop` | `level` at which the chain ends, empty when even I is missing, `reason` (`QUESTION`, `EVIDENCE`, `REASONING`, `SUBJECT` or `COMPLETE`), `why` in one sentence, and `quote`, the passage in which it stops |
+| `strength` | `what` stands and should be kept, and its `quote` |
+| `five` | the five reading questions in order, each with `answer` and `quote` (both empty when the work leaves it open) and `ask`, the question that this work should ask next |
+| `next` | the next step: `level`, `question`, `evidence`, `right`, `wrong` and `changes`. Write `{}` when all twelve levels are reached |
+| `advice` | one to five entries with `kind`, `where`, `quote`, `problem`, `why`, `do` and `done`, as [independent opinions](independent-opinions.md#the-advice) explain |
 | `outside` | empty, or the reason why no person has a part in the subject |
 | `nearest` | three entries with the `id` from the list, `shares` and `lacks` |
 | `decision` | `SEND` or `REJECT` |
 | `faults` | for a rejection: `ground`, `quotes`, `step`, `searched` and `opens` |
 
-`check` finds every quotation in the manuscript and applies the rules above. It exits 0 for `SEND`, 1 for `REJECT` and 2 for a faulty record. `institute_review.py plan --desk desk.json` starts a review only after `SEND`. The program cannot tell whether an idea is good. That stays with the editors.
+`check` finds every quotation in the manuscript, applies the rules above and writes the report beside the record as `desk.report.md`. It exits 0 for `SEND`, 1 for `REJECT` and 2 for a faulty record. `institute_review.py plan --desk desk.json` starts a review only after `SEND`. The program cannot tell whether an idea is good. That stays with the editors.
 
-A rejected author may return with a new version, which gets a new desk reading. The reply says in plain words where the idea stopped and what would carry it on.
+A rejected author may return with a new version, which gets a new desk reading. The report is the reply. Hand it over whole.
