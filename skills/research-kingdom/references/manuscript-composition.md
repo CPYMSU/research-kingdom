@@ -30,6 +30,8 @@ Use natural academic English. Prefer direct verbs, identifiable subjects and spe
 
 ## Organize the argument for the reader
 
+**Let the argument move as the system moved.** It goes from what should not have happened to those who decided and what they knew, from their sensible steps to the changed ground, and from the closed way back to the rule. [System dynamics](system-dynamics.md#a-way-of-judging-and-a-way-of-writing) shows this movement. Its terms stay out of the paper.
+
 The central idea is the organizing principle of the paper; research tools and procedural records serve the reasoning. Preserve the verified scientific contribution in full, including results that narrow or challenge the original proposition. Decide the order by what the intended reader needs to understand next, rather than by the chronological order of the research or the administrative order of the tests.
 
 | Section | Reader-facing intellectual job | Editorial action |

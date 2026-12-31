@@ -2,6 +2,24 @@
 
 A system can absorb pressure for years and look the same. Then one more push of ordinary size moves it to another state, and taking the push back does not bring the old state back. **A study of a complex system finds the force that moves it, the force that holds it, and the point at which the second one loses.** This page shows how. It also asks the question behind it: when did people lose their choice, and when did they notice?
 
+## A way of judging and a way of writing
+
+**These pages say what a complex system is and how to think about one.** They are no form to be filled in. The layers, forces and clocks below are questions that a mind carries into the material, and the material decides which of them matter. A work can answer all of them in one plain story, and a work with a heading for each of them can answer none.
+
+**As a standard of taste** they ask one thing: does the reader understand better how people, with what they knew, brought about a world that they had not chosen? The names of the concepts earn nothing. The tables help a reviewer to see what is missing and to point to the place.
+
+**As a way of writing** they give the argument its movement.
+
+| The reader | The text |
+| --- | --- |
+| sees something that should not have happened | opens with the contradiction and not with the concept |
+| stands beside those who decided, and would have done the same | tells what they knew, wanted and feared, before it says what they missed |
+| watches the ground move under them | shows how each sensible step changed the conditions for the next one |
+| notices the day on which the way back closed, and that nobody in the story noticed it | brings the two moments together. This is the turning point of the text as well. |
+| recognises another place in which the same thing is happening now | ends with the rule, freed of its case |
+
+Never write "layer 6" or "the slow push" in a paper. Whoever has read it well can name the layers afterwards, and whoever is told their names has learned a scheme.
+
 ## Eight layers
 
 Every study goes down through these layers. [Phenomena and judgment](phenomena-and-judgment.md) explains the first five, and this page the last three.
