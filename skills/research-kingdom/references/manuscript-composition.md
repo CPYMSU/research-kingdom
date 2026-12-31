@@ -58,6 +58,8 @@ State the main result and its meaning in the body. Give a material condition whe
 
 ## Coordinate a dissertation, autoreferat and presentation
 
+Settle first how the studies [grow out of each other and what only the whole proves](long-form.md). The three artifacts then carry the same chain at different lengths.
+
 Use the same active academic field versions across the artifacts in scope. The dissertation develops the proofs, methods and evidence. The formal autoreferat gives a self-contained account of the contribution and its claims. The presentation explains the same scientific argument at a suitable level for the audience. Settle abstracts and formal propositions before extending the revision to the body and presentation. Preserve the author's numerical-detail convention. For a number-free abstract, state the main empirical contrast in words and keep exact estimates and dates in the appropriate formal result, table or appendix. Respect each artifact's formal requirements and intended use.
 
 Give recurring ideas a reason to appear in each section. An introduction makes the question and contribution clear. A theory or argument section explains the premises, mechanisms or conditions from which the result follows. An evidence section establishes what was found and its scope. A synthesis chapter explains what the results mean together for the research problem. A conclusion states what people now understand about how the system behind the case runs. Where an institution requires separate statements of relevance, novelty, formal propositions and main results, organize those passages by their different functions. Keep necessary overlap and remove repetition that adds little at its location.

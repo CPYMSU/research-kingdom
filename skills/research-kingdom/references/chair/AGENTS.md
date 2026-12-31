@@ -67,6 +67,8 @@ Retain the most general insight the argument can defend. It can explain an obser
 
 ### Check a synthesis across studies
 
+For a whole thesis or book use the [long form](../long-form.md) with its record and report.
+
 When several findings support a single proposition, work out their connection before drafting. Explain how the results, premises or readings lead to a joint conclusion at the level of the research question. If they concern different settings, sources or objects, explain the condition that makes the connection valid. In economics, trace changes in the actors' feasible choices and incentives, how their responses affect one another, and which outcome this changes. For questions about national development or external economic security, explain how firm or household decisions can change productive capacity, income, adjustment costs or exposure to a shared disruption. Distinguish observations and identified effects from implications under stated assumptions.
 
 Use each material finding for a specific step. Try omitting it or substituting a plausible competing result. Ask which explanation, inference or evidence changes. A finding can corroborate a step or mark its limits. A list of related results gives the reader little help in reaching the conclusion. Check that the ending answers the opening question and says which judgment changes, for whom and under what conditions. If an important connection is missing or the ending gives only a general principle, revisit the proposition and its support before refining the wording. Let the number of sentences follow the reasoning.

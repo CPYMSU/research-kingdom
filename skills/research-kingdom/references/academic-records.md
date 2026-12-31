@@ -26,6 +26,8 @@ Locate the existing work directory and stable work ID. In `DISCIPLINE_SCOPE`, id
 
 ## Develop and revise the scientific meaning
 
+A thesis built from several studies takes its tasks and defence claims from the [chain of the whole](long-form.md).
+
 At the start, connect the discipline, relevance, object and literature to the problem, aim and subject. Make the tasks resolve the aim and state what evidence or reasoning can answer each question, test each hypothesis or decide each conjecture. Where the design uses hypotheses or prospective tests, maintain their original wording and classifications alongside actual results. A rejected hypothesis or counterexample can support a different interpretation or motivate a new candidate. Record when the new interpretation was developed and preserve the original test, specification or derivation and its result.
 
 Develop the core proposition and novelty using the findings, their supporting reasoning and the closest literature. The result identifies the evidence or derivation and what follows. The novelty identifies the prior understanding and what the finding adds. A defence provision states the precise claim the author will defend and links to its evidence, reasoning and novelty. The conclusion answers the aim and draws the strongest supported inference from the work as a whole. Where applicable, state what the research changes in theory or in an identifiable decision.

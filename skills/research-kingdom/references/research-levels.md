@@ -89,6 +89,8 @@ The work stops at the last level that the chain reaches. Quote the passage in wh
 | `SUBJECT` | The subject has no next level, for example because no person has a part in it. | Say so. This is no fault. |
 | `COMPLETE` | The work has reached level XII. | Compare it with the greatest works. |
 
+**A thesis or a book is read as one work.** Its studies may carry different levels, and the joins between them have to be [derived](long-form.md).
+
 ## 4. The decision
 
 **A work goes on when its chain reaches level V and each of the [four links](taste-desk.md#the-eight-questions) has a yes.** Both are needed. A work can climb high in a model, and question 08 still sends it back when nothing observed supports the mechanism that it puts first. The desk asks whether there is such support. How strong it is belongs to Scientific Assessment.

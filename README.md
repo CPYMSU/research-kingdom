@@ -2,6 +2,8 @@
 
 **Why does each paragraph belong?** [Trace the argument](skills/research-kingdom/references/argument-review.md) across paragraphs and chapters. Reviewers separate author findings from their own ideas before scoring. Abstracts lead with scientific reasoning and qualitative meaning. Run `python skills/research-kingdom/scripts/guide.py route argument`.
 
+**How do several studies become a thesis or a book?** Placed one after another they stay separate papers. The [long form](skills/research-kingdom/references/long-form.md) draws the whole system first and puts each study on the arrow that it carries. Every join is then derived. The earlier finding leaves two explanations open, the next study decides between them, and its answer changes how the earlier one is read. In the end the work has to prove something that nobody can learn from any of its studies alone. The record compares every quotation with its source, and the report says which missing step to close first. Keynes's *General Theory* shows how a book states its own joins. Run `python skills/research-kingdom/scripts/guide.py route thesis` or `route monograph`.
+
 [Traditional Chinese](README.zh-Hant.md) · [Architecture](ARCHITECTURE.md) · [Try a case](#the-first-case) · [Install](#install-the-skill) · [Author and research](#author-and-research) · [Discussions](https://github.com/CPYMSU/research-kingdom/discussions)
 
 **An open-source workflow for doctoral research, peer review and revision.**
