@@ -11,7 +11,7 @@ Write the main idea in one sentence without a country, firm, product, year or nu
 | With its names | Without them | What a scholar does |
 | --- | --- | --- |
 | "Two of the four ferry companies with spare boats opened a second pier." | Some firms with spare capacity expanded. | stops reading, because nothing follows |
-| "Once its rival had left, the ferry company won the passengers without building the pier it had planned." | Losing a rival can make it easier to sell and less worthwhile to invest. | asks when this holds, and thinks of other markets |
+| "The second ferry filled up until the queue was as long as before." | New capacity can draw in new use until the old congestion is back. | asks when this holds, and thinks of roads, hospitals and power lines |
 
 A good idea passes three questions.
 

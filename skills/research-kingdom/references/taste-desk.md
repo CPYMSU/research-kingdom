@@ -45,13 +45,13 @@ The editors do not know the author, earlier scores or what the user hopes for. T
 
 ## Examples
 
-These sentences are invented and only show how to decide.
+The sentences about ferries are invented and only show how to decide.
 
 | The work says | Without its names | Decision |
 | --- | --- | --- |
 | "Of four ferry companies, the two with more spare boats opened a new pier." | Some parts with spare capacity expanded. | `REJECT`, `PHENOMENON`. The work never says why spare capacity would make anybody build. |
 | "Passengers rose by 40% after the bridge closed. Ferry companies should therefore receive a subsidy for new piers." | Demand rose, so investment needs support. | `REJECT`, `BROKEN`. It does not follow that a company with more passengers needs help to invest. |
-| "After its rival left, the company won the passengers without the pier that it had planned." | Losing a rival can make it easier to sell and less worthwhile to invest. | `SEND`. There is a choice, a surprise and a condition to test. |
+| "The second ferry filled up until the queue was as long as before, because people who had stayed at home now travelled." | New capacity can draw in new use until the old congestion is back. | `SEND`. There is a choice, a surprise and a condition to test. Duranton and Turner (2011) show it for roads. |
 
 ## Trial
 

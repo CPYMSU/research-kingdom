@@ -4,7 +4,7 @@ description: Evaluate research against the greatest works of its field and filte
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "3.9.0"
+  version: "3.9.1"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
