@@ -4,7 +4,7 @@ description: Compare research with leading works and test its system claims. Exp
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "4.6.0"
+  version: "4.7.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 

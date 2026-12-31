@@ -4,7 +4,7 @@
 
 **How do several studies become a thesis or a book?** Placed one after another they stay separate papers. The [long form](skills/research-kingdom/references/long-form.md) draws the whole system first and puts each study on the arrow that it carries. Every join is then derived. The earlier finding leaves two explanations open, the next study decides between them, and its answer changes how the earlier one is read. In the end the work has to prove something that nobody can learn from any of its studies alone. The record compares every quotation with its source, and the report says which missing step to close first. Keynes's *General Theory* shows how a book states its own joins. Run `python skills/research-kingdom/scripts/guide.py route thesis` or `route monograph`.
 
-[Two dissertations and two books](skills/research-kingdom/references/narrative-benchmarks.md) show how a finding becomes a premise, how a case changes roles and how an exception limits a conclusion.
+The [chapter atlas](skills/research-kingdom/references/narrative-atlas.md) separates 13 doctoral records by access and edition and maps 11 books. [Compare chapters](skills/research-kingdom/references/narrative-benchmarks.md) independently of the evidence graph. Check a defence claim or a change in reader judgment.
 
 [Traditional Chinese](README.zh-Hant.md) · [Architecture](ARCHITECTURE.md) · [Try a case](#the-first-case) · [Install](#install-the-skill) · [Author and research](#author-and-research) · [Discussions](https://github.com/CPYMSU/research-kingdom/discussions)
 

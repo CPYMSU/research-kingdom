@@ -192,6 +192,83 @@ class LongFormTests(unittest.TestCase):
         row["readers"]["next"].pop()
         self.assertIn("**nothing in the final proposition**", lf.render(row, lf.check(row, self.folder)))
 
+    def mapped(self, form="thesis"):
+        row = self.record(form, "zh-Hant")
+        primary = "krugman-d" if form == "thesis" else "friedman-b"
+        item = lf.narrative.template(form, 3, primary, "north-b")
+        row["narrative"] = item
+        item.update(why="two scales", difference="investment is endogenous")
+        for chapter, name, sentence in zip(item["chapters"], "ABC", BOOK.split(". ")):
+            chapter.update(title=name, task="explain", gain="premise", remove="lose one comparison",
+                           studies=[name], passage=sentence)
+        for link, key in zip(item["links"], (primary, "north-b")):
+            link.update(question="why " + key, kind="parallel", step=1, example=key,
+                        test="compare", reread="limited", limit="different population")
+        if form == "thesis":
+            item["closing"].update(defence=row["provisions"][0]["claim"], objection="rival", reply="test")
+        else:
+            item["closing"].update(initial="always", revised="only sometimes", new_case="another region")
+        return row
+
+    def test_corpus_and_both_forms(self):
+        atlas = lf.narrative.catalogue()
+        self.assertGreaterEqual(len(atlas), 24)
+        self.assertGreaterEqual(sum(len(x["steps"])-1 for x in atlas.values() if x["scope"]=="text"), 168)
+        for form in lf.FORMS:
+            row = self.mapped(form)
+            result = lf.check(row, self.folder)
+            self.assertEqual(result["decision"], "WHOLE")
+            self.assertIn("north-b · 1 → 2", lf.render(row, result))
+            row["narrative"]["links"].pop()
+            self.refuses(row, "adjacent")
+
+    def test_source_scope(self):
+        for key in ("buchanan-d", "simon-d", "sen-d", "north-d", "unknown"):
+            with self.assertRaisesRegex(ValueError, "cannot establish"):
+                lf.narrative.template("thesis", 3, key, "north-b")
+        with self.assertRaisesRegex(ValueError, "same form"):
+            lf.narrative.template("monograph", 3, "nash-d", "north-b")
+
+    def test_chapter_order_and_evidence(self):
+        row = self.mapped()
+        item = row["narrative"]
+        item["chapters"].reverse()
+        self.refuses(row, "chapter order")
+        item["chapters"].reverse()
+        item["links"][0]["step"] = 3
+        self.refuses(row, "transition")
+        item["links"][0]["step"] = 1
+        item["closing"]["defence"] = "Invented"
+        self.refuses(row, "defence")
+        row = self.mapped("monograph")
+        row["narrative"]["closing"]["initial"] = "only sometimes"
+        self.refuses(row, "judgment")
+
+    def test_map_handles_distant_returns_and_plans(self):
+        row = self.mapped("monograph")
+        item = row["narrative"]
+        item["links"].append(dict(item["links"][1], start=1, kind="return", question="What changed?"))
+        self.assertIn("1 → 3 · return", lf.render(row, lf.check(row, self.folder)))
+        with self.assertRaisesRegex(ValueError, "absent"):
+            lf.narrative.audit(row, None)
+        for chapter in item["chapters"]:
+            chapter["passage"] = ""
+        self.assertEqual(len(lf.narrative.audit(row, None)), 2)
+        item["chapters"][0]["studies"] = ["missing"]
+        with self.assertRaisesRegex(ValueError, "Unknown study"):
+            lf.narrative.audit(row, None)
+
+    def test_optional_map_and_strict_check(self):
+        out = self.folder / "map.json"
+        self.assertEqual(lf.main(["card", "thesis", "--study", f"A={self.folder / 'A.md'}",
+                                 "--out", str(out), "--chapters", "4", "--primary", "nash-d",
+                                 "--contrast", "north-b"]), 0)
+        self.assertEqual(len(json.loads(out.read_text(encoding="utf8"))["narrative"]["links"]), 3)
+        out.write_text(json.dumps(self.record()), encoding="utf8")
+        self.assertEqual(lf.main(["check", str(out), "--require-map"]), 2)
+        out.write_text(json.dumps(self.mapped()), encoding="utf8")
+        self.assertEqual(lf.main(["check", str(out), "--require-map"]), 0)
+
     def test_command_line(self):
         out = self.folder / "plan.json"
         self.assertEqual(lf.main(["card", "thesis", "--study", f"A={self.folder / 'A.md'}", "--study", f"B={self.folder / 'B.md'}", "--out", str(out)]), 0)

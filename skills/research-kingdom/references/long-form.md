@@ -57,9 +57,11 @@ A study is a finding with its own evidence. One paper can hold two of them, and 
 
 ## 3. Derive every join
 
-After independent first readings, use the [four narrative benchmarks](narrative-benchmarks.md). Choose by form and by the question the manuscript cannot yet answer. Compare each major transition and the ending with the selected passages. Deliver the comparison beside the report, including one limit of the analogy. Only the manuscript can supply its own evidence.
+After independent first readings, use the [narrative benchmarks and chapter map](narrative-benchmarks.md). Choose by form and by the question the manuscript cannot yet answer. Compare each major transition and the ending with the selected passages. Deliver the comparison beside the report, including one limit of the analogy. Only the manuscript can supply its own evidence.
 
-The next study is there because the last one forces its question. "The next chapter turns to" is no reason.
+Map every adjacent chapter and any distant return, distinguishing premises, parallel cases, rival explanations, changes of scale, returns and boundaries. Use the [atlas](narrative-atlas.md) for the intended form. A chapter can contribute several studies and a study can recur. Apply the table below to claims of inference. For independent chapters compare the predictions they contribute to a common synthesis. Keep the reading order separate from the order of proof.
+
+For dependent studies show exactly how the earlier result forces the next question. "The next chapter turns to" is no reason.
 
 | Step | What to write |
 | --- | --- |
@@ -136,7 +138,7 @@ Keynes argued far more than he measured, and economists still dispute much of it
 
 ## The record and its report
 
-Keep the record with the private material. From the skill directory:
+Keep the record with the private material. For a full chapter review add `--chapters N --primary ID --contrast ID` to the card command and `--require-map` to the check command. Follow the [worked commands and field definitions](narrative-benchmarks.md#build-a-map-for-the-new-work). Use the study-only workflow below while the chapter list is still open. A study-only WHOLE leaves the chapter review pending.
 
 `python scripts/long_form.py card thesis --study A=first.docx --study B=second.docx --manuscript thesis.docx --out whole.json --language zh-Hant`
 

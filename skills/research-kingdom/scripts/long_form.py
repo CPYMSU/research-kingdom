@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 
 import agent_review
+import narrative
 from chair_quotes import manuscript_paragraphs
 from desk_report import FIVE, LEVELS as NAMES, ROMAN, cell, quote as marked
 from institute_scores import plain, quoted
@@ -295,7 +296,8 @@ def check(record, folder):
             known([row.get("after")], texts, "The reader")
             if plain(said(row, "before", "The reader")) == plain(said(row, "now", "The reader")):
                 raise ValueError(f"After {row['after']} the reader has learnt nothing.")
-    return {"decision": decision, "waiting": waiting, "idle": idle, "blocks": blocks, "circle": circle(carried), "halfcircle": circle(arrows), "bare": [row for row in record["system"] if not row.get("study")],
+    comparison = narrative.audit(record, book) if "narrative" in record else None
+    return {"comparison": comparison, "decision": decision, "waiting": waiting, "idle": idle, "blocks": blocks, "circle": circle(carried), "halfcircle": circle(arrows), "bare": [row for row in record["system"] if not row.get("study")],
             "loose": [name for name in order if name not in {end for pair in joins + optional for end in pair}], "free": [(a, b) for n, a in enumerate(order) for b in order[n + 1:] if b not in reached([a], joins + optional)], "shared": [pair for pair in evidence.values() if len(pair[1]) > 1],
             "falls": falls, "top": chain(levels), "alone": max(alone.values()), "readers": readers}
 
@@ -429,6 +431,7 @@ def render(record, result):
     out.append("\n".join(table))
     out += [f"## {w['five']}", "\n".join([w["fivehead"], "| --- | --- | --- |"] + [
         f"| {text} | {cell(row['answer']) or w['open']} | {cell(row['ask'])} |" for text, row in zip(FIVE[language], record["five"])])]
+    out.append(narrative.report(record, result.get("comparison")))
     return "\n\n".join(out) + "\n"
 
 
@@ -443,7 +446,11 @@ def main(argv=None):
     make.add_argument("--manuscript", type=Path, help="the thesis or the book, as far as it is written")
     make.add_argument("--out", type=Path, required=True)
     make.add_argument("--language", choices=tuple(WORDS), default="en", help="the language of the report")
+    make.add_argument("--chapters", type=int, help="number of chapters for the narrative comparison")
+    make.add_argument("--primary", help="same-form atlas ID")
+    make.add_argument("--contrast", help="second atlas ID")
     verify = actions.add_parser("check")
+    verify.add_argument("--require-map", action="store_true", help="require chapter comparison as well as study checks")
     verify.add_argument("record", type=Path)
     args = parser.parse_args(argv)
     try:
@@ -452,11 +459,15 @@ def main(argv=None):
             if not all(name and path for name, _, path in studies):
                 raise ValueError("Name every study as ID=FILE.")
             record = card(args.form, [(name, Path(path)) for name, _, path in studies], args.manuscript, args.language)
+            if any(arg is not None for arg in (args.chapters, args.primary, args.contrast)):
+                record["narrative"] = narrative.template(args.form, args.chapters, args.primary, args.contrast)
             with args.out.open("x", encoding="utf-8", newline="\n") as stream:
                 json.dump(record, stream, ensure_ascii=False, indent=2)
             print(args.out)
             return 0
         record = json.loads(args.record.read_text(encoding="utf-8-sig"))
+        if args.require_map and "narrative" not in record:
+            raise ValueError("Chapter comparison pending. Add the narrative map to the record.")
         result = check(record, args.record.resolve().parent)
         out = args.record.with_suffix(".report.md")
         out.write_text(render(record, result), encoding="utf-8", newline="\n")
