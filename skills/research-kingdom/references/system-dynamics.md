@@ -4,7 +4,7 @@ A system can absorb pressure for years and look the same. Then one more push of 
 
 ## A way of judging and a way of writing
 
-**These pages say what a complex system is and how to think about one.** They are no form to be filled in. The layers, forces and clocks below are questions that a mind carries into the material, and the material decides which of them matter. A work can answer all of them in one plain story, and a work with a heading for each of them can answer none.
+**These pages say what a complex system is and how to think about one.** They are no form to be filled in. The levels, forces and clocks are questions that a mind carries into the material, and the material decides which of them matter. A work can answer all of them in one plain story, and a work with a heading for each of them can answer none.
 
 **As a standard of taste** they ask one thing: does the reader understand better how people, with what they knew, brought about a world that they had not chosen? The names of the concepts earn nothing. The tables help a reviewer to see what is missing and to point to the place.
 
@@ -18,50 +18,15 @@ A system can absorb pressure for years and look the same. Then one more push of 
 | notices the day on which the way back closed, and that nobody in the story noticed it | brings the two moments together. This is the turning point of the text as well. |
 | recognises another place in which the same thing is happening now | ends with the rule, freed of its case |
 
-Never write "layer 6" or "the slow push" in a paper. Whoever has read it well can name the layers afterwards, and whoever is told their names has learned a scheme.
+Never write "level X" or "the slow push" in a paper. Whoever has read it well can name the levels afterwards, and whoever is told their names has learned a scheme.
 
-## Eight layers
+## Where the dynamics begin
 
-Every study goes down through these layers. [Phenomena and judgment](phenomena-and-judgment.md) explains the first five, and this page the last three.
+The [twelve levels of research](research-levels.md) lead from what happened to why history took this way. This page serves the last four, the balance of forces, the critical change, irreversibility and the possibilities that were lost. **They rest on the levels before them.** A limit without the judgments that led to it is a curve, and a warning for others without the limit is a guess.
 
-| Layer | Question |
-| --- | --- |
-| 1 | What happened? |
-| 2 | Why did it happen? |
-| 3 | Which conditions and which judgments brought it about together? |
-| 4 | How did the judgments change the conditions from which they had started? |
-| 5 | Why did sensible choices add up to something that nobody had expected? |
-| 6 | Which force took away the ability of the system to return, and when? |
-| 7 | Why did nobody act while the outcome could still be changed? |
-| 8 | Can we recognise the same mechanism in other systems before they pass their limit? |
+The examples come from the [northern cod](research-levels.md#a-real-case-with-its-open-levels), whose fishery off Newfoundland was closed in 1992. The figure that agreed with the hopes of the time was believed, and the figures that disagreed received an explanation. Nobody had to lie for this. The catch rate was a reward of fishing and at the same time an instrument with which people measured the sea, and better boats improved its reading.
 
-**A layer rests on the ones above it.** A limit without the judgments that led to it is a curve, and a warning for others without the limit is a guess.
-
-How to decide whether a work reaches a layer:
-
-- **"It" is the phenomenon that the work itself puts first.** Name it before you begin and keep it through all eight layers.
-- **Layer 1 needs an observation.** When only a model shows the phenomenon, the work stands at layer 0, however deep its other parts go.
-- **Layers 2 to 7 need evidence or a derivation that explains this observation.** What a model shows alone, or a passing mention, is a proposal and no answer.
-- **A system that always returns also has layers 6 and 7.** Then layer 6 names the force that brings it back and what would destroy this force, and layer 7 asks who relies on the return and whether they know what it rests on.
-
-## A real case: the northern cod
-
-Cod had been fished off Newfoundland for centuries. In 1992 Canada closed the fishery. The records of the time lead through most of the layers, and they show where the study is still open.
-
-| Layer | What the sources show |
-| --- | --- |
-| 1 | The fishery closed in July 1992. Some 19,000 fishermen and plant workers in 400 communities were directly affected ([Library of Parliament](https://publications.gc.ca/Collection-R/LoPBdP/BP/bp313-e.htm), note 4). |
-| 2 | The cause is disputed. Hutchings and Myers trace the collapse [to overfishing alone](https://doi.org/10.1139/f94-214). The [assessment of 2019](https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40872142.pdf) assigns much of the loss in the early 1990s to natural mortality and calls this controversial, because catches that nobody reported would look the same. |
-| 3 | The stock was judged by the catch rates of trawlers and by research surveys. From 1978 to 1985 the catch rates rose more than threefold, "partly due to changes in fleet efficiency". Low surveys in 1984 and 1985 were put down to cold water, and a very high one in 1986 was believed. The biomass of 1986 was later put at only about 60 percent of the estimate made in 1987 ([Baird and others, 1991](https://www.nafo.int/Portals/0/PDFs/Studies/s16/baird.pdf), pages 111 to 119). |
-| 4 | Confidence raised the permitted catch from 135,000 tonnes in 1978 to 266,000 in 1984 to 1988, and the industry was restructured in the same years (Library of Parliament). Walters and Maguire describe the general step. Optimistic forecasts lead ["to the build-up of overcapacity"](https://doi.org/10.1007/BF00182340). |
-| 5 | Our reading of these sources: a better boat was good for its owner, and a high catch rate looked like a rich sea. The better the fleet became at finding fish, the less its catch rate said about how many were left. |
-| 6 | In early 1989 the rule in force implied a catch of 125,000 tonnes. The catch was set at 235,000 (Baird and others). In 2005 the spawning stock stood at 3 percent of the limit below which a stock [suffers serious harm](https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40872142.pdf), after a smaller fishery had been open again from 1998 to 2002. By 2019 it had risen to 48 percent. **None of these sources dates the point of no return, so this layer is open.** |
-| 7 | The warning existed. In 1986 a scientist of the department wrote that the stock had been overestimated since 1977 because of the trawler figures. Another critical report was "not taken very seriously", as a leading adviser recalled, "because the analysis was somewhat naive. It was easy for us to discount it" ([Hutchings and others, 1997](https://www.mun.ca/serg/Hutchings-infocontrol.pdf), pages 1200 to 1202). In 1989 the minister explained that the higher catch would "minimize job losses and maintain the stock close to its present size" (Library of Parliament). |
-| 8 | [Walters and Maguire](https://doi.org/10.1007/BF00182340) carry the lesson to other stocks. Overestimation is "a major risk" wherever the commercial catch per unit of effort serves as the measure of what is left. |
-
-**Look at layer 3 again.** The figure that agreed with the catch rates was believed, and the figures that disagreed received an explanation. Nobody had to lie for this. The catch rate was a reward of fishing and at the same time an instrument with which people measured the sea, and better boats improved its reading.
-
-**The case also shows how careful the word "irreversible" has to be.** The stock was far below its old size for a generation, it then recovered in part, and in 2024 Canada [reopened the commercial fishery](https://www.canada.ca/en/fisheries-oceans/news/2024/06/the-government-of-canada-announces-the-historic-return-of-the-commercial-northern-cod-fishery-in-newfoundland-and-labrador.html) with 18,000 tonnes. Always say irreversible for whom, by which means and within which time.
+**The case also shows how careful the word "irreversible" has to be.** The stock was far below its old size for a generation, it then recovered in part, and in 2024 Canada reopened the commercial fishery. Always say irreversible for whom, by which means and within which time.
 
 ## Four parts of the dynamics
 
@@ -127,6 +92,8 @@ It teaches four things about judgment.
 
 ## The choices that disappear
 
+This is the subject of the last two [levels](research-levels.md).
+
 **The deepest subject may be neither the collapse nor the limit. It is how choices disappear, and when people notice that they are gone.** A choice seldom ends with a decision to end it. It ends while everybody still counts on it.
 
 Two clocks run beside each other. One belongs to the facts and the other to judgment.
@@ -187,7 +154,7 @@ Let the force end after one month, after half a year, after two years and after 
 
 ## Why nobody acted
 
-Layer 7 asks about the time between the first sign and the last useful day. Go through it with the documents of that time and never with what everybody knows afterwards.
+The time between the first sign and the last useful day joins the levels V and VI to level XI. Go through it with the documents of that time and never with what everybody knows afterwards.
 
 | Question | What it separates |
 | --- | --- |
@@ -208,7 +175,7 @@ The last row often holds the deepest answer. A rescue seems too dear while it is
 
 ## Recognise it elsewhere in time
 
-Layer 8 makes a case into knowledge. **What travels is the mechanism, and never the number.**
+A rule that holds beyond its case makes it into knowledge. **What travels is the mechanism, and never the number.**
 
 1. **Write the signature without names.** For the cod: a measure of what is left comes from those who use it up, and it improves as they become better at using it up.
 2. **Say where to look and what to measure there,** so that somebody could find the signature in a system that still seems healthy.
@@ -240,4 +207,4 @@ A market that settles at one equilibrium from wherever it starts has a strong ho
 
 ## What it does to a review
 
-The third [statement on the system](institute-scores.md#the-statements-of-scholarly-taste) asks for this proof. A proven return counts as much as a proven point of no return. Without it a work reaches the verdict `HALF` at best, and its Taste score stays below 70. At the [Taste desk](taste-desk.md) the editors record the deepest layer that a work reaches without a gap, so that its author sees where the next study begins. What the author did not study is [never supplied by the reviewer](taste-desk.md#never-answer-for-the-author).
+The third [statement on the system](institute-scores.md#the-statements-of-scholarly-taste) asks for this proof. A proven return counts as much as a proven point of no return. Without it a work reaches the verdict `HALF` at best, and its Taste score stays below 70. At the [Taste desk](taste-desk.md) the editors record the [levels](research-levels.md) that a work contains, where its chain ends and why, so that its author sees where the next study begins. What the author did not study is [never supplied by the reviewer](taste-desk.md#never-answer-for-the-author).

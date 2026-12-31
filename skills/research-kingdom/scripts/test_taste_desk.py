@@ -15,11 +15,21 @@ TEXT = ("Passengers rose by a half after the bridge closed. The ferry company bo
 FIRST, LAST = "Passengers rose by a half after the bridge closed", "We therefore recommend a subsidy for new piers"
 
 
+def climb(entry, quote, top, gaps=(2,), beside=()):
+    """Let the work contain the levels up to `top` without the `gaps`. Levels in `beside` do not grow out of the others."""
+    for place, level in enumerate(desk.LEVELS, 1):
+        entry["levels"][level] = {"answer": "yes", "quote": quote, "from": "" if place in (1, *beside) else "It answers the last one."} \
+            if place <= top and place not in gaps else {"answer": "no", "missing": "The work does not ask."}
+    end = desk.chain(entry["levels"])
+    entry["stop"] = {"level": desk.LEVELS[end - 1] if end else "", "reason": "COMPLETE" if end == 12 else "EVIDENCE",
+                     "why": "It brings no evidence on the next level.", "quote": quote}
+
+
 def sent(source, quote):
     record = desk.card(source)
     entry = record["editors"][0]
     entry.update(run="editor-1", model="model-a", idea="New capacity can draw in new use until it is full.", decision="SEND")
-    entry.update(layer=5, layer_quote=quote)
+    climb(entry, quote, 7)
     for number, row in entry["questions"].items():
         row.update({"answer": "yes", "quote": quote} if number not in ("04", "07") else {"answer": "no", "missing": "No record."})
     for row, idea in zip(entry["nearest"], desk.library()):
@@ -84,7 +94,9 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.decide(other)["decision"], "SEND")
         other = rejected(self.source)
         other["editors"][1].update(decision="SEND", faults=[])
-        self.assertEqual(self.decide(other), {"decision": "SEND", "taste_score": None, "agreed": False, "open": ["04", "07"], "layer": 5})
+        self.assertEqual(self.decide(other), {"decision": "SEND", "taste_score": None, "agreed": False, "open": ["04", "07"],
+                          "contains": ["I", "III", "IV", "V", "VI", "VII"],
+                          "stop": {"level": "VII", "reason": "EVIDENCE", "why": "It brings no evidence on the next level."}})
 
     def test_a_fault_names_its_exact_place(self):
         for change, error in (
@@ -112,8 +124,17 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(self.decide(record)["decision"], "SEND")
         result = self.decide(answer(rejected(self.source, "ORIGIN", [FIRST]), ("03", "04", "05")))
         self.assertEqual((result["grounds"], result["cut"]), (["ORIGIN"], ["Judgment"]))
-        with self.assertRaisesRegex(ValueError, "without any yes"):
+        with self.assertRaisesRegex(ValueError, "ends before level V"):
             self.decide(rejected(self.source, "ORIGIN", [FIRST]))
+
+    def test_a_mechanism_that_only_the_model_shows(self):
+        record = rejected(self.source, "EVIDENCE", [FIRST])
+        with self.assertRaisesRegex(ValueError, "question 08"):
+            self.decide(record)
+        for entry in record["editors"]:
+            entry["questions"]["08"] = {"answer": "no", "quote": "", "missing": "Only the model shows it."}
+        result = self.decide(record)
+        self.assertEqual((result["grounds"], result["stop"]["level"]), (["EVIDENCE"], "VII"))
 
     def test_a_yes_needs_a_passage_and_a_no_its_reason(self):
         for row, error in (({"answer": "yes", "quote": "A passage that nobody wrote"}, "does not stand"),
@@ -127,12 +148,37 @@ class DeskTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "eight questions"):
             self.decide(record)
 
-    def test_the_deepest_layer_needs_a_passage(self):
-        for change, error in (({"layer": 9}, "deepest of the eight"), ({"layer": None}, "deepest of the eight"), ({"layer_quote": "Nobody wrote this passage"}, "does not stand")):
+    def test_the_chain_of_levels(self):
+        def ends(*shape, **more):
+            entry = {"levels": {}, "stop": {}}
+            climb(entry, FIRST, *shape, **more)
+            return entry["stop"]["level"]
+        self.assertEqual(ends(12, gaps=()), "XII")
+        self.assertEqual(ends(8), "VIII")
+        self.assertEqual(ends(12, gaps=(5, 6)), "IV")
+        self.assertEqual(ends(12, gaps=(1,)), "")
+        self.assertEqual(ends(12, gaps=(2,), beside=(9,)), "VIII")
+
+    def test_the_stop_is_checked(self):
+        for change, error in (({"level": "XII"}, "chain ends at VII"), ({"reason": "COMPLETE"}, "belongs to XII"),
+                              ({"why": ""}, "why"), ({"quote": "Nobody wrote this passage"}, "does not stand")):
             record = sent(self.source, FIRST)
-            record["editors"][0].update(change)
+            record["editors"][0]["stop"].update(change)
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, error):
                 self.decide(record)
+
+    def test_a_work_without_people_is_not_sent_on(self):
+        record = sent(self.source, FIRST)
+        climb(record["editors"][0], FIRST, 4)
+        with self.assertRaisesRegex(ValueError, "before level V"):
+            self.decide(record)
+        record["editors"][0]["outside"] = "The subject is a star."
+        self.assertEqual(self.decide(record)["stop"]["level"], "IV")
+        record = rejected(self.source, "ORIGIN", [FIRST])
+        for entry in record["editors"]:
+            climb(entry, FIRST, 4)
+        result = self.decide(record)
+        self.assertEqual((result["decision"], result["stop"]["level"], result["contains"]), ("REJECT", "IV", ["I", "III", "IV"]))
 
     def test_three_neighbours(self):
         record = sent(self.source, FIRST)

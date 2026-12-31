@@ -13,12 +13,14 @@ import agent_review
 from chair_quotes import manuscript_paragraphs
 from institute_scores import plain, quoted
 
-PROTOCOL = "research-kingdom/taste-desk/2"
+PROTOCOL = "research-kingdom/taste-desk/3"
 LIBRARY = Path(__file__).resolve().parents[1] / "references" / "core-ideas.json"
 LINKS = {"Fact": ("01", "02"), "Judgment": ("03", "04", "05"), "System": ("06", "07"), "Evidence": ("08",)}
 NUMBERS = tuple(number for numbers in LINKS.values() for number in numbers)
+LEVELS = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII")
+REASONS = ("QUESTION", "EVIDENCE", "REASONING", "SUBJECT", "COMPLETE")
 WHOLE = 8000  # signs without spaces. A shorter text is an abstract or a summary.
-GROUNDS = {"PHENOMENON": 1, "BROKEN": 2, "ORIGIN": 1}  # the least number of quotations
+GROUNDS = {"PHENOMENON": 1, "BROKEN": 2, "ORIGIN": 1, "EVIDENCE": 1}  # the least number of quotations
 
 
 def library():
@@ -27,7 +29,8 @@ def library():
 
 def card(source):
     entry = {"run": "", "model": "", "idea": "", "questions": {number: {"answer": "", "quote": "", "missing": ""} for number in NUMBERS}, "outside": "",
-             "layer": None, "layer_quote": "",
+             "levels": {level: {"answer": "", "quote": "", "from": "", "missing": ""} for level in LEVELS},
+             "stop": {"level": "", "reason": "", "why": "", "quote": ""},
              "nearest": [{"id": "", "shares": "", "lacks": ""} for _ in range(3)], "decision": "", "faults": []}
     return {"protocol": PROTOCOL, "source": agent_review.descriptor(source), "editors": [entry]}
 
@@ -46,8 +49,20 @@ def rows(record, name, where):
     return value
 
 
+def chain(levels):
+    """Return how many levels the work climbs before two in a row are missing or one merely stands beside the others."""
+    top = 0
+    for place, level in enumerate(LEVELS, 1):
+        row = levels[level]
+        if row["answer"] == "yes":
+            if place > 1 and not (top and place - top <= 2 and str(row.get("from") or "").strip()):
+                break
+            top = place
+    return top
+
+
 def editor(entry, text, known, where):
-    """Return the decision, the grounds of a rejection, the open questions, the links without a yes and the layer."""
+    """Return the decision, the grounds, the open questions, the links without a yes, the levels and where they end."""
     for name in ("run", "model", "idea"):
         said(entry, name, where)
 
@@ -71,11 +86,26 @@ def editor(entry, text, known, where):
     outside = entry.get("outside")
     if not isinstance(outside, str):
         raise ValueError(f"{where} needs `outside`, which stays empty when people have a part in the subject.")
-    layer = entry.get("layer")
-    if type(layer) is not int or not 0 <= layer <= 8:
-        raise ValueError(f"{where} needs `layer`, from 0 to 8, the deepest of the eight layers that the work reaches without a gap.")
-    if layer:
-        found(entry.get("layer_quote"), f"{where}, layer {layer}")
+    levels = entry.get("levels")
+    if not isinstance(levels, dict) or set(levels) != set(LEVELS):
+        raise ValueError(f"{where} answers the twelve levels I to XII.")
+    for level in LEVELS:
+        row, place = levels[level], f"{where}, level {level}"
+        if not isinstance(row, dict) or row.get("answer") not in ("yes", "no"):
+            raise ValueError(f"{place}: answer yes or no.")
+        if row["answer"] == "yes":
+            found(row.get("quote"), place)
+        else:
+            said(row, "missing", place)
+    top, stop = chain(levels), entry.get("stop")
+    end = LEVELS[top - 1] if top else ""
+    if not isinstance(stop, dict) or stop.get("level") != end:
+        raise ValueError(f"{where}: by these answers the chain ends at {end or 'no level at all'}. Record this in `stop`.")
+    if stop.get("reason") not in REASONS or (stop["reason"] == "COMPLETE") != (top == len(LEVELS)):
+        raise ValueError(f"{where}: the reason of the stop is one of {', '.join(REASONS)}, and COMPLETE belongs to XII.")
+    said(stop, "why", f"{where}, stop")
+    found(stop.get("quote"), f"{where}, stop")
+    early = top < 5 and not outside.strip()
     cut = [] if outside.strip() else [link for link, numbers in LINKS.items() if not yes & set(numbers)]
     nearest = rows(entry, "nearest", where)
     names = [said(row, "id", where) for row in nearest]
@@ -90,8 +120,12 @@ def editor(entry, text, known, where):
         raise ValueError(f"{where} decides SEND without a fault or REJECT with at least one.")
     if decision == "SEND" and cut:
         raise ValueError(f"{where} finds no yes for {', '.join(cut)}. The circle is cut there, so the work is not sent on.")
-    if any(fault.get("ground") == "ORIGIN" for fault in faults) and not cut:
-        raise ValueError(f"{where}: ORIGIN needs a link without any yes.")
+    if decision == "SEND" and early:
+        raise ValueError(f"{where}: the chain ends before level V, where people judge and choose, so the work is not sent on.")
+    if any(fault.get("ground") == "ORIGIN" for fault in faults) and not (set(cut) - {"Evidence"} or early):
+        raise ValueError(f"{where}: ORIGIN needs a link without any yes or a chain that ends before level V.")
+    if any(fault.get("ground") == "EVIDENCE" for fault in faults) and "Evidence" not in cut:
+        raise ValueError(f"{where}: EVIDENCE needs a no to question 08.")
     for fault in faults:
         ground = fault.get("ground")
         if ground not in GROUNDS:
@@ -103,7 +137,7 @@ def editor(entry, text, known, where):
             found(quote, f"{where}, fault")
         for name in ("step", "searched", "opens"):
             said(fault, name, f"{where}, fault")
-    return decision, {fault["ground"] for fault in faults}, sorted(set(NUMBERS) - yes), cut, layer
+    return decision, {fault["ground"] for fault in faults}, sorted(set(NUMBERS) - yes), cut, levels, top
 
 
 def check(record, folder):
@@ -126,15 +160,18 @@ def check(record, folder):
         raise ValueError("A rejection needs the whole manuscript. This text is as short as an abstract.")
     if wants == ["REJECT"]:
         raise ValueError("A rejection takes a second editor who reads alone.")
+    lowest = min(range(len(found)), key=lambda n: found[n][5])
+    climbed = {"contains": [level for level in LEVELS if all(row[4][level]["answer"] == "yes" for row in found)],
+               "stop": {name: editors[lowest]["stop"][name] for name in ("level", "reason", "why")}}
     if wants == ["REJECT", "REJECT"]:
         shared = sorted(found[0][1] & found[1][1])
         if shared:
             faults = [{"editor": n, **fault} for n, entry in enumerate(editors, 1) for fault in entry["faults"]
                       if fault["ground"] in shared]
-            return {"decision": "REJECT", "taste_score": 0, "grade": None, "grounds": shared, "faults": faults,
+            return {**climbed, "decision": "REJECT", "taste_score": 0, "grade": None, "grounds": shared, "faults": faults,
                     "cut": [link for link in LINKS if all(link in row[3] for row in found)]}
-    return {"decision": "SEND", "taste_score": None, "agreed": len(set(wants)) == 1 and wants[0] == "SEND",
-            "open": sorted({number for row in found for number in row[2]}), "layer": min(row[4] for row in found)}
+    return {**climbed, "decision": "SEND", "taste_score": None, "agreed": len(set(wants)) == 1 and wants[0] == "SEND",
+            "open": sorted({number for row in found for number in row[2]})}
 
 
 def admit(path, source):
@@ -149,9 +186,10 @@ def admit(path, source):
 
 
 def show(result):
+    print(f"levels: {', '.join(result['contains']) or 'none'}")
+    print(f"the chain ends at {result['stop']['level'] or 'no level'} | {result['stop']['reason']} | {result['stop']['why']}")
     if result["decision"] == "SEND":
         print("SEND | the review may begin" + ("" if result["agreed"] else ". The editors did not agree on a rejection"))
-        print(f"deepest layer without a gap: {result['layer']} of 8")
         print(f"open questions: {', '.join(result['open']) or 'none, all eight are answered'}")
         return
     print(f"REJECT | Taste score 0 | {', '.join(result['grounds'])} | no review and no grade")

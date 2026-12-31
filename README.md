@@ -65,18 +65,34 @@ The editor answers eight questions. [Phenomena and judgment](skills/research-kin
 
 **No reviewer may answer for the author.** What the author did not study earns nothing, even when every reviewer can easily imagine it.
 
-**Where does the system stop returning?** A study goes down through eight layers. [System dynamics](skills/research-kingdom/references/system-dynamics.md) shows how to find the force that moves a system, the force that holds it and the point of no return. It follows the collapse of the northern cod, in which the growing skill of the fleet made the stock look richer than it was.
+**Five questions to read with.**
 
-| Layer | Question |
-| --- | --- |
-| 1 | What happened? |
-| 2 | Why did it happen? |
-| 3 | Which conditions and which judgments brought it about together? |
-| 4 | How did the judgments change the conditions from which they had started? |
-| 5 | Why did sensible choices add up to something that nobody had expected? |
-| 6 | Which force took away the ability of the system to return, and when? |
-| 7 | Why did nobody act while the outcome could still be changed? |
-| 8 | Can we recognise the same mechanism in other systems before they pass their limit? |
+1. **Why is the world as it is today?**
+2. **How else could the world have been?**
+3. **Who, with what understanding and under what constraints, led the world to today, and through which choices?**
+4. **At which moment were the other possibilities destroyed, and did the people of the time know that they were destroying them?**
+5. **Which futures, still unnoticed, are we destroying today through choices that seem sensible?**
+
+> We study the history that happened in order to understand why the histories that did not happen lost their chance, and to recognise the future that can still be changed today.
+
+**How far does a work go, and why does it stop there?** The editor finds out which of [twelve levels](skills/research-kingdom/references/research-levels.md) a work contains, whether each grows out of the one before, where the chain ends and for which reason. Then the editor decides. A work that ends before anybody judges or chooses goes no further.
+
+| | Level | Its question |
+| --- | --- | --- |
+| **I** | Observation | What happened? |
+| **II** | Regularity | Which phenomena follow a common rule? |
+| **III** | Cause | What brought these phenomena about? |
+| **IV** | Mechanism | Through which process did the cause lead to the result? |
+| **V** | Understanding and judgment | How did people understand the world as it was then? |
+| **VI** | Choice and constraint | Why did they choose as they did, with what they knew and under the conditions of the time? |
+| **VII** | Interaction | How did the choices of different people change, offset and amplify each other? |
+| **VIII** | Emerging order | Why did countless individuals together create a result that none of them had designed? |
+| **IX** | Balance of forces | Which forces kept the existing order, and why had the change not come before? |
+| **X** | Critical change | Which growing push or which fading resistance made the system change direction at this moment? |
+| **XI** | Irreversibility | When did the system lose the ability to return, and when did people notice? |
+| **XII** | The making and the loss of possibilities | Why did history realise this possibility in the end, while others that had really existed disappeared step by step? |
+
+[System dynamics](skills/research-kingdom/references/system-dynamics.md) shows how to find the force that moves a system, the force that holds it and the point of no return. These pages are a standard of taste and a way of writing. Their terms stay out of the paper.
 
 **When did people lose their choice, and when did they notice?** The easy choices go first, while the figures still look good. A study dates [both moments](skills/research-kingdom/references/system-dynamics.md#the-choices-that-disappear) and explains the distance between them. Evidence may also overturn the point of no return. To show [which force protects a system that always returns](skills/research-kingdom/references/system-dynamics.md#when-the-system-always-returns) can be just as deep a discovery.
 

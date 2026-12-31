@@ -32,22 +32,23 @@ The two lower arrows matter most. The outcome changes the experience and the rul
 
 ## From the broken part to the system
 
-The question "why did it happen?" has a different answer at each of the [eight layers](system-dynamics.md#eight-layers). The right column follows the [report on the loss of the space shuttle Challenger](https://www.nasa.gov/history/rogersrep/v1ch6.htm) (1986) as far as it goes.
+The question "why did it happen?" has a different answer at each of the [twelve levels](research-levels.md). The table follows the [report on the loss of the space shuttle Challenger](https://www.nasa.gov/history/rogersrep/v1ch6.htm) (1986) as far as it goes.
 
-| Layer | The question | The answer in the case |
-| --- | --- | --- |
-| 1 | What happened? | The shuttle was lost through "the failure of the pressure seal in the aft field joint of the right Solid Rocket Motor" (chapter IV). |
-| 2 | Why did it happen? | "A faulty design unacceptably sensitive to a number of factors", among them temperature (chapter IV). A cold rubber ring is slow to return to its shape. |
-| 3 | Which conditions and which judgments brought it about together? | A cold morning met people who "were unaware of the recent history of problems concerning the O-rings" (chapter V). Earlier damage counted as "within the data base" of experience (chapter VI). |
-| 4 | How did the judgments change the conditions? | "The reaction by both NASA and Thiokol was to increase the amount of damage considered 'acceptable'" (chapter VI). |
-| 5 | Why did sensible choices add up to this? | At the Marshall center the "safety, reliability and quality assurance work force was decreasing" while flights increased (chapter VII), and the accelerated flight rate strained people and material (chapter VIII). |
-| 6 | Which force took away the ability to return, and when? | "NASA and Thiokol accepted escalating risk apparently because they 'got away with it last time'" (chapter VI). Our reading: every safe return weakened the check that could have stopped the next flight. The report gives no date for a limit. |
-| 7 | Why did nobody act in time? | Engineers advised against the launch the evening before, and their management reversed the advice. Those who decided did not know of the first recommendation (chapter V). |
-| 8 | Can we recognise it elsewhere? | The report stays with its case. Later research took this step. Dillon and Tinsley showed in [experiments](https://doi.org/10.1287/mnsc.1080.0869) that people take a disaster averted by luck for a success and then accept more risk. |
+| Level | The answer in the case |
+| --- | --- |
+| I | The shuttle was lost after launch in January 1986. |
+| III | The cause was "the failure of the pressure seal in the aft field joint of the right Solid Rocket Motor" (chapter IV). |
+| IV | The design was "unacceptably sensitive to a number of factors", among them temperature (chapter IV). A cold rubber ring is slow to return to its shape. |
+| V | Those who decided "were unaware of the recent history of problems concerning the O-rings" (chapter V). Earlier damage counted as "within the data base" of experience (chapter VI). |
+| VI | An accelerated flight rate strained people and material (chapter VIII). At the Marshall center the "safety, reliability and quality assurance work force was decreasing" while flights increased (chapter VII). |
+| VII | Engineers advised against the launch the evening before, and their management reversed the advice. Those who decided did not know of the first recommendation (chapter V). |
+| VIII | "The reaction by both NASA and Thiokol was to increase the amount of damage considered 'acceptable'" (chapter VI). The standard moved with the damage, flight by flight. That nobody had planned this is our reading, and a study would have to show it. |
+| IX to XII | Mostly open. "NASA and Thiokol accepted escalating risk apparently because they 'got away with it last time'" (chapter VI). Our reading: every safe return weakened the check that could have stopped the next flight. The report gives no date at which the way back was lost. |
+| II | The report stays with its case. Later research looked for the rule. Dillon and Tinsley showed in [experiments](https://doi.org/10.1287/mnsc.1080.0869) that people take a disaster averted by luck for a success and then accept more risk. |
 
-**Layers 1 and 2 explain the object, and a study that ends there is mechanics.** Layers 3 to 5 explain how the system makes such an outcome. Layers 6 to 8 belong to the [dynamics of the system](system-dynamics.md): the force, the limit, the time in which acting still helped, and the next system. A work may enter at any layer and has to go down to the last. Nobody can jump from the second to the eighth, because a warning without the judgments in between is a guess.
+**Levels I to IV explain the object, and a study that ends there is mechanics.** Levels V to VIII explain how the system makes such an outcome. Levels IX to XII belong to the [dynamics of the system](system-dynamics.md). Nobody can jump from the mechanism to the point of no return, because a warning without the judgments in between is a guess.
 
-The eighth layer has to say something new. That a long time without accidents makes people careless is known since at least these works. A new study would show when this happens, how fast, to whom, or what stops it.
+A rule for other systems has to say something new. That a long time without accidents makes people careless is known since at least these works. A new study would show when this happens, how fast, to whom, or what stops it.
 
 ## Measure the distance
 

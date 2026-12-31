@@ -9,10 +9,11 @@ The desk judges the idea. It never judges the topic, the author, the language, t
 Read the title, the abstract, the introduction and the conclusion. Leave tables and robustness checks alone. Go into the body only to look for something that seems to be missing.
 
 1. **Write the idea without its names.** One sentence without a country, firm, product, year or number, as [taste comes first](taste-first.md#say-the-idea-without-its-names) shows.
-2. **Answer the eight questions** below. A yes needs the passage, word for word. A no says in one sentence what is missing.
-3. **Lay the idea beside the best.** `python scripts/taste_desk.py ideas` prints the [core ideas](core-ideas.json) of more than fifty works on economics and complex systems, each with what people expected before. Choose the three nearest. Say what the work shares with each and what it lacks. The list shows ideas and passes no judgment on the works. Some of the older ones brought less evidence than this desk asks for.
-4. **Find the deepest layer.** Go down the [eight layers](system-dynamics.md#eight-layers) from what happened to the next system and stop at the first one that the author did not study. This rejects nobody. It tells the author where the next study begins.
-5. **Decide.** `SEND` or `REJECT`.
+2. **Read with the [five questions](research-levels.md#five-questions-to-read-with),** from why the world is as it is to the futures that are being closed today.
+3. **Answer the eight questions** below. A yes needs the passage, word for word. A no says in one sentence what is missing.
+4. **Lay the idea beside the best.** `python scripts/taste_desk.py ideas` prints the [core ideas](core-ideas.json) of more than fifty works on economics and complex systems, each with what people expected before. Choose the three nearest. Say what the work shares with each and what it lacks. The list shows ideas and passes no judgment on the works. Some of the older ones brought less evidence than this desk asks for.
+5. **Find the [levels](research-levels.md).** Which of the twelve does the work contain? Does each grow out of the one before? Where does the chain end, and for which reason?
+6. **Decide** `SEND` or `REJECT` from the [end of the chain](research-levels.md#4-the-decision), the four links and the four grounds.
 
 ## The eight questions
 
@@ -29,7 +30,7 @@ A complex system runs on facts and judgments that [drive each other](system-thin
 | **07** | Does the author study how the outcome acts back on later judgments? | System |
 | **08** | Do real data and experience support this mechanism, and does it reveal a rule of general meaning? | Evidence |
 
-**Each of the four links needs at least one yes.** A link without any is where the circle is cut, and the work is rejected with the ground `ORIGIN`. **A complete work answers all eight with yes.** A work that passes with open questions goes to the review together with the list of them, because they are what its author should do next.
+**Each of the four links needs at least one yes.** A link without any is where the circle is cut, and the work is rejected. **A complete work answers all eight with yes.** A work that passes with open questions goes to the review together with the list of them, because they are what its author should do next.
 
 ### Never answer for the author
 
@@ -49,13 +50,14 @@ How to decide in doubt:
 - **08** concerns the mechanism that the work puts first. Evidence for a side result is a no, and so is a main mechanism that shows up only in the model. The rule of general meaning has to follow from the same evidence. A simulation checked against another simulation is no experience. A documented case is.
 - **For a method,** the phenomenon is the error that people really make, and the judgment is why it seemed right to them.
 
-## The three grounds
+## The four grounds
 
 | Ground | It holds when | It does not hold when |
 | --- | --- | --- |
 | `PHENOMENON` | the widest claim, freed of its names, only says that something exists, rises, differs or is linked with something else, and no step says why anybody or anything responds | the work measures a regularity that would overturn what people expect, settles by measurement what people dispute, or derives or tests a mechanism anywhere in it |
 | `BROKEN` | two steps that the work itself takes do not fit. The conclusion answers another question than the introduction, a step does not follow from the one before, or two claims exclude each other | the step is only weakly supported. That is a matter for Scientific Assessment. |
-| `ORIGIN` | one of the four links has no yes. The work follows how parts, loads or factors produced a result and never asks who chose, checked or trusted them, or no real event stands behind its derivation. | every link has at least one yes, even if the rest is thin |
+| `ORIGIN` | the link of fact, judgment or system has no yes. The work follows how parts, loads or factors produced a result and never asks who chose, checked or trusted them, or no real event stands behind its derivation. The chain of levels then ends before V. | every link has at least one yes and the chain reaches level V, even if the rest is thin |
+| `EVIDENCE` | question 08 is a no. The mechanism that the work puts first appears only in its model, or its evidence concerns something else. | something observed supports this mechanism, however weakly. The strength is a matter for Scientific Assessment. |
 
 **`ORIGIN` is the difference between a broken part and an accident.** Whoever explains only what broke cannot say why it will break again. A sentence in the introduction about human error does not answer it, and neither does a recommendation at the end. The answer has to be a step of the argument.
 
@@ -71,7 +73,7 @@ How to decide in doubt:
 
 A rejection without a location is no rejection. Each fault needs
 
-- the **quotation**, word for word. For `BROKEN` quote both passages that do not fit. For `ORIGIN` quote the passage in which the explanation stops;
+- the **quotation**, word for word. For `BROKEN` quote both passages that do not fit. For `ORIGIN` quote the passage in which the explanation stops, and for `EVIDENCE` the passage that puts the mechanism first;
 - the **missing or false step**, written as one sentence that begins "It does not follow that" or "The work never says why";
 - **where you looked for it.** Search the whole manuscript for the missing step before you reject. **An abstract alone is never enough for a rejection,** because it often leaves out who decided and why. If it stands in Section 5, the idea was buried and the work goes on with this note;
 - **what would open the door.** Name the question, the comparison or the derivation that would turn it into an idea. Never propose a closing sentence.
@@ -104,6 +106,8 @@ On 31 December 2026 two AI models answered the eight questions for fourteen publ
 
 **The last group is why an abstract is never enough for a rejection.** A short text often leaves out who decided and why, and the editors rightly refused to fill the gap from their own knowledge. The rule was added after this trial. The trial shows that two readers agree. It does not show how the desk treats whole manuscripts of each kind.
 
+The twelve levels were tried the same day on two whole manuscripts. The two editors named the same end of the chain and the same reason for both. They also found places in which the rules contradicted each other or could be abused, and these rules were rewritten afterwards. The rewritten rules have not been tried again.
+
 ## Record
 
 ```sh
@@ -118,7 +122,8 @@ python scripts/taste_desk.py check desk.json
 | `run`, `model` | the actual run and the AI model |
 | `idea` | the idea without its names |
 | `questions` | `01` to `08`, each with `answer` (`yes` or `no`), `quote` for a yes and `missing` for a no |
-| `layer`, `layer_quote` | the deepest of the [eight layers](system-dynamics.md#eight-layers) that the work reaches without a gap, and the passage that reaches it. Write 0 and no passage when even the first is missing |
+| `levels` | `I` to `XII`, each with `answer`, `quote` for a yes and `missing` for a no. From II on a yes also has `from`, one sentence on how this level grows out of the last one. Leave `from` empty when it merely stands beside it |
+| `stop` | `level` at which the chain ends, empty when even I is missing, `reason` (`QUESTION`, `EVIDENCE`, `REASONING`, `SUBJECT` or `COMPLETE`), `why` in one sentence, and `quote`, the passage in which it stops |
 | `outside` | empty, or the reason why no person has a part in the subject |
 | `nearest` | three entries with the `id` from the list, `shares` and `lacks` |
 | `decision` | `SEND` or `REJECT` |

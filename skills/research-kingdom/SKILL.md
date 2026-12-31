@@ -4,7 +4,7 @@ description: Evaluate research against the greatest works of its field and filte
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "4.2.1"
+  version: "4.3.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -39,14 +39,14 @@ Combine routes in task order. `python scripts/guide.py route reply` lists files 
 - `revision` External comments or minimal changes. Bind the [revision decisions and four questions](references/revision-opinions.md#check-each-highlight). Check [earlier decisions](references/revision-scope.md) when an analysis might return or disappear. Use [surgical-revision](https://github.com/CPYMSU/research-kingdom/tree/main/skills/surgical-revision) for minimal Word edits.
 - `writing` Joint interpretation, revision plans or authorized writing. Use the [Chair, seven experts and liaison](references/writing-work.md). Save edits in a new file. Use authorial **we** in English manuscripts. Check [every sentence](references/sentence-check.md) and the [assembled work](references/delivery-review.md).
 - `readiness` 逐人六項審核. Lock the roster, claim maps, rendering and evidence for the [six decisions](references/readiness.md). Recheck after changes.
-- `assessment` 評估論文. Two editors of the [Taste desk](references/taste-desk.md) can reject a work with 0. Then follows read-only [assessment](references/assessment-work.md) by [three institutes](references/three-institutes.md). Lock the [benchmark](references/benchmark.md) of the field first. If none fits, have agents build one. [Count](references/institute-scores.md) every score from 0 to 100 and compare with the [ruler](references/ruler.md). Estimate [influence](references/expected-influence.md). Use the [economics capacity rules](references/comprehensive-research-score.md) for full economics scores and [governance](references/governance.md) for portfolios. Use [scoped assignments](references/agent-reviews.md) for a section or unscored question.
+- `assessment` 評估論文. The [Taste desk](references/taste-desk.md) finds the [level](references/research-levels.md), and two editors can reject with 0. Then [assess](references/assessment-work.md) by [three institutes](references/three-institutes.md). Lock the [benchmark](references/benchmark.md) of the field first. If none fits, have agents build one. [Count](references/institute-scores.md) every score from 0 to 100 and compare with the [ruler](references/ruler.md). Estimate [influence](references/expected-influence.md). Use the [economics capacity rules](references/comprehensive-research-score.md) for economics scores and [governance](references/governance.md) for portfolios. Use [scoped assignments](references/agent-reviews.md) for a section or unscored question.
 - `language` Readability, argument or closeout. Inspect [openings](references/reading-path.md) and use the [paragraph pass](references/paragraph-review.md), [sentence check](references/sentence-check.md) and [L/Q/W guidance](references/language.md). Locate minimal repairs.
 - `english` Full English quality audit or submission preparation. Use [ELQA](references/english-language-quality.md) with A07, apart from scientific scores.
 - `fields` Aim, object, subject, tasks, hypotheses, results or novelty. Check [academic records](references/academic-records.md) and the [relevant standards](references/academic-fields/INDEX.md). Calibrate [field profiles](references/discipline-calibration.md).
 - `journal` Target-journal fit or simulated screening. Use [JOM](references/journal-submission-strategy.md) with the journal specialist and review [referee objections](references/referee-objections.md). Keep venue input out of independent scoring.
-- `quality` Requested deep review of a locked result. Use the [six-role team](references/result-quality-review.md).
+- `quality` Deep review of a locked result. Use the [six-role team](references/result-quality-review.md).
 - `explore` 探索數據找選題. [Find a question in data](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-exploration).
 - `figures` 論文插圖. [Plan and draw them](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-figures).
 - `study` New or resumed studies use [Research Protocol](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-protocol).
 - `compute` 多语言科研计算. See [authorized calculations](references/research-compute.md).
-- `hosting` A requested hosted page uses the [BIU quickstart](scripts/biu_quickstart.py). Keep credentials local.
+- `hosting` A hosted page uses the [BIU quickstart](scripts/biu_quickstart.py). Keep credentials local.
