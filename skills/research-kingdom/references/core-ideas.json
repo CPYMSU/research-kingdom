@@ -1,6 +1,6 @@
 {
- "id": "core-ideas-1",
- "read": "Each idea was written from the abstract or the table of contents of the work, or from the source named in the economics benchmark, on 2026-12-31. The full texts were not read again for this list.",
+ "id": "core-ideas-2",
+ "read": "Each idea was written from the abstract or the table of contents of the work, or from the source named in the economics benchmark, on 2026-12-31. Rasmussen was described from a published review of the article, and Merton from an article on self-fulfilling prophecies. The full texts were not read again for this list.",
  "ideas": [
   {
    "id": "akerlof-1970",
@@ -318,25 +318,11 @@
    "idea": "What a whole can make next depends on which abilities it already combines, so the mix of its products foretells growth that its present income does not show."
   },
   {
-   "id": "bak-1987",
-   "work": "Bak, Tang and Wiesenfeld, Self-Organized Criticality, 1987",
-   "link": "https://doi.org/10.1103/PhysRevLett.59.381",
-   "expected": "A system is at a critical point only if somebody tunes it.",
-   "idea": "Slow pressure and sudden release can bring a system to the edge by themselves, where events of every size occur."
-  },
-  {
    "id": "watts-2002",
    "work": "Watts, Global Cascades on Random Networks, 2002",
    "link": "https://doi.org/10.1073/pnas.082090499",
    "expected": "A large event has a large cause.",
    "idea": "Whether a small push spreads depends on how many neighbours each part listens to, and very dense links make large cascades rare and hard to foresee."
-  },
-  {
-   "id": "buldyrev-2010",
-   "work": "Buldyrev and others, Interdependent Networks, 2010",
-   "link": "https://doi.org/10.1038/nature08932",
-   "expected": "Two robust networks stay robust when they support each other.",
-   "idea": "When each network needs the other, a small failure returns enlarged, and the pair can break down at once."
   },
   {
    "id": "barabasi-albert-1999",
@@ -351,6 +337,55 @@
    "link": "https://doi.org/10.1038/35098000",
    "expected": "Gradual change has gradual effects.",
    "idea": "A slow loss of resilience stays invisible until an ordinary disturbance tips the whole into another lasting state."
+  },
+  {
+   "id": "challenger-1986",
+   "work": "Presidential Commission on the Space Shuttle Challenger Accident, chapters V and VI, 1986",
+   "link": "https://www.nasa.gov/history/rogersrep/v1ch5.htm",
+   "expected": "An accident is explained when the broken part has been found.",
+   "idea": "Each time a warning passes without harm, people take it as proof of safety and accept a little more, until the accepted damage destroys the whole."
+  },
+  {
+   "id": "rasmussen-1997",
+   "work": "Rasmussen, Risk Management in a Dynamic Society, 1997",
+   "link": "https://doi.org/10.1016/S0925-7535(97)00052-0",
+   "expected": "Accidents come from errors of single people or parts.",
+   "idea": "Many people save cost and effort, each within what they can see, and together they move the whole to the edge of what is safe without anybody noticing."
+  },
+  {
+   "id": "merton-1948",
+   "work": "Merton, The Self-Fulfilling Prophecy, 1948",
+   "link": "https://doi.org/10.2307/4609267",
+   "expected": "A false belief is corrected by the facts.",
+   "idea": "A false picture of the facts can lead people to act in a way that makes it true."
+  },
+  {
+   "id": "sterman-1989",
+   "work": "Sterman, Misperceptions of Feedback, 1989",
+   "link": "https://doi.org/10.1287/mnsc.35.3.321",
+   "expected": "Swings in a chain of supply come from the customers.",
+   "idea": "People who do not see how their own decisions come back to them create the swings against which they then act."
+  },
+  {
+   "id": "lee-1997",
+   "work": "Lee, Padmanabhan and Whang, The Bullwhip Effect, 1997",
+   "link": "https://doi.org/10.1287/mnsc.43.4.546",
+   "expected": "Orders tell a producer what customers want.",
+   "idea": "When each person sees only the order of the next one, a sensible answer to it distorts the news, and small changes in demand grow larger at every step."
+  },
+  {
+   "id": "dietz-2003",
+   "work": "Dietz, Ostrom and Stern, The Struggle to Govern the Commons, 2003",
+   "link": "https://doi.org/10.1126/science.1091015",
+   "expected": "Good rules for a shared resource stay good.",
+   "idea": "Rules that people made from close knowledge of their place can last for centuries, and they fail when the facts change faster than the rules or are decided far away."
+  },
+  {
+   "id": "dillon-tinsley-2008",
+   "work": "Dillon and Tinsley, How Near-Misses Influence Decision Making Under Risk, 2008",
+   "link": "https://doi.org/10.1287/mnsc.1080.0869",
+   "expected": "People grow more careful after a disaster has nearly happened.",
+   "idea": "When luck averts a disaster people count the event as a success, feel safer and take a greater risk the next time."
   }
  ]
 }

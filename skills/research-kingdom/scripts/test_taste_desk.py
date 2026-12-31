@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest import mock
 
 import taste_desk as desk
 
@@ -17,8 +18,9 @@ FIRST, LAST = "Passengers rose by a half after the bridge closed", "We therefore
 def sent(source, quote):
     record = desk.card(source)
     entry = record["editors"][0]
-    entry.update(run="editor-1", model="model-a", idea="Losing a rival can make investment less worthwhile.", decision="SEND")
-    entry["chain"]["change"] = quote
+    entry.update(run="editor-1", model="model-a", idea="New capacity can draw in new use until it is full.", decision="SEND")
+    for number, row in entry["questions"].items():
+        row.update({"answer": "yes", "quote": quote} if number not in ("04", "07") else {"answer": "no", "missing": "No record."})
     for row, idea in zip(entry["nearest"], desk.library()):
         row.update(id=idea["id"], shares="a response of others", lacks="the way back")
     return record
@@ -42,6 +44,9 @@ class DeskTests(unittest.TestCase):
         self.folder = Path(folder.name)
         self.source = self.folder / "paper.md"
         self.source.write_text(TEXT, encoding="utf-8")
+        short = mock.patch.object(desk, "WHOLE", 0)
+        short.start()
+        self.addCleanup(short.stop)
 
     def decide(self, record):
         return desk.check(record, self.folder)
@@ -68,13 +73,17 @@ class DeskTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "run of its own"):
             self.decide(alone)
 
+    def test_an_abstract_is_never_rejected(self):
+        with mock.patch.object(desk, "WHOLE", 8000), self.assertRaisesRegex(ValueError, "whole manuscript"):
+            self.decide(rejected(self.source))
+
     def test_a_disagreement_sends_the_work_on(self):
         other = rejected(self.source)
         other["editors"][1]["faults"][0].update(ground="PHENOMENON", quotes=[FIRST])
         self.assertEqual(self.decide(other)["decision"], "SEND")
         other = rejected(self.source)
         other["editors"][1].update(decision="SEND", faults=[])
-        self.assertEqual(self.decide(other), {"decision": "SEND", "taste_score": None, "agreed": False})
+        self.assertEqual(self.decide(other), {"decision": "SEND", "taste_score": None, "agreed": False, "open": ["04", "07"]})
 
     def test_a_fault_names_its_exact_place(self):
         for change, error in (
@@ -87,17 +96,41 @@ class DeskTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, error):
                     self.decide(record)
 
-    def test_three_neighbours_and_a_whole_chain(self):
+    def test_every_link_needs_a_yes(self):
+        def answer(record, numbers):
+            for entry in record["editors"]:
+                for number in numbers:
+                    entry["questions"][number] = {"answer": "no", "quote": "", "missing": "Nobody decides."}
+            return record
+        with self.assertRaisesRegex(ValueError, "no yes for Judgment"):
+            self.decide(answer(sent(self.source, FIRST), ("03", "04", "05")))
+        with self.assertRaisesRegex(ValueError, "no yes for Evidence"):
+            self.decide(answer(sent(self.source, FIRST), ("08",)))
+        record = answer(sent(self.source, FIRST), ("03", "04", "05"))
+        record["editors"][0]["outside"] = "The subject is a star."
+        self.assertEqual(self.decide(record)["decision"], "SEND")
+        result = self.decide(answer(rejected(self.source, "ORIGIN", [FIRST]), ("03", "04", "05")))
+        self.assertEqual((result["grounds"], result["cut"]), (["ORIGIN"], ["Judgment"]))
+        with self.assertRaisesRegex(ValueError, "without any yes"):
+            self.decide(rejected(self.source, "ORIGIN", [FIRST]))
+
+    def test_a_yes_needs_a_passage_and_a_no_its_reason(self):
+        for row, error in (({"answer": "yes", "quote": "A passage that nobody wrote"}, "does not stand"),
+                           ({"answer": "no", "missing": " "}, "missing"), ({"answer": ""}, "yes or no")):
+            record = sent(self.source, FIRST)
+            record["editors"][0]["questions"]["04"] = row
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError, error):
+                self.decide(record)
+        record = sent(self.source, FIRST)
+        del record["editors"][0]["questions"]["08"]
+        with self.assertRaisesRegex(ValueError, "eight questions"):
+            self.decide(record)
+
+    def test_three_neighbours(self):
         record = sent(self.source, FIRST)
         record["editors"][0]["nearest"][1]["id"] = "unknown-1900"
         with self.assertRaisesRegex(ValueError, "three different works"):
             self.decide(record)
-        record = sent(self.source, FIRST)
-        del record["editors"][0]["chain"]["whole"]
-        with self.assertRaisesRegex(ValueError, "five steps"):
-            self.decide(record)
-        with self.assertRaisesRegex(ValueError, "does not stand"):
-            self.decide(sent(self.source, "A passage that nobody wrote"))
 
     def test_a_rejected_or_changed_work_gets_no_review(self):
         path = self.folder / "desk.json"

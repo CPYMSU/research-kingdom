@@ -13,10 +13,12 @@ import agent_review
 from chair_quotes import manuscript_paragraphs
 from institute_scores import plain, quoted
 
-PROTOCOL = "research-kingdom/taste-desk/1"
+PROTOCOL = "research-kingdom/taste-desk/2"
 LIBRARY = Path(__file__).resolve().parents[1] / "references" / "core-ideas.json"
-STEPS = ("expected", "change", "response", "whole", "follows")
-GROUNDS = {"PHENOMENON": 1, "BROKEN": 2}  # the least number of quotations
+LINKS = {"Fact": ("01", "02"), "Judgment": ("03", "04", "05"), "System": ("06", "07"), "Evidence": ("08",)}
+NUMBERS = tuple(number for numbers in LINKS.values() for number in numbers)
+WHOLE = 8000  # signs without spaces. A shorter text is an abstract or a summary.
+GROUNDS = {"PHENOMENON": 1, "BROKEN": 2, "ORIGIN": 1}  # the least number of quotations
 
 
 def library():
@@ -24,7 +26,7 @@ def library():
 
 
 def card(source):
-    entry = {"run": "", "model": "", "idea": "", "chain": dict.fromkeys(STEPS, ""),
+    entry = {"run": "", "model": "", "idea": "", "questions": {number: {"answer": "", "quote": "", "missing": ""} for number in NUMBERS}, "outside": "",
              "nearest": [{"id": "", "shares": "", "lacks": ""} for _ in range(3)], "decision": "", "faults": []}
     return {"protocol": PROTOCOL, "source": agent_review.descriptor(source), "editors": [entry]}
 
@@ -44,7 +46,7 @@ def rows(record, name, where):
 
 
 def editor(entry, text, known, where):
-    """Return the decision of one editor and the grounds of a rejection."""
+    """Return the decision of one editor, the grounds of a rejection, the open questions and the links without a yes."""
     for name in ("run", "model", "idea"):
         said(entry, name, where)
 
@@ -52,12 +54,23 @@ def editor(entry, text, known, where):
         if not isinstance(quote, str) or not plain(quote).strip() or not quoted(quote, text):
             raise ValueError(f"{place}: this passage does not stand in the manuscript: {quote!r}")
 
-    chain = entry.get("chain")
-    if not isinstance(chain, dict) or set(chain) != set(STEPS):
-        raise ValueError(f"{where} needs the five steps of the chain. A missing step stays empty.")
-    for name, quote in chain.items():
-        if quote != "":
-            found(quote, f"{where}, step {name}")
+    questions = entry.get("questions")
+    if not isinstance(questions, dict) or set(questions) != set(NUMBERS):
+        raise ValueError(f"{where} answers the eight questions 01 to 08.")
+    yes = set()
+    for number, row in sorted(questions.items()):
+        place = f"{where}, question {number}"
+        if not isinstance(row, dict) or row.get("answer") not in ("yes", "no"):
+            raise ValueError(f"{place}: answer yes or no.")
+        if row["answer"] == "yes":
+            found(row.get("quote"), place)
+            yes.add(number)
+        else:
+            said(row, "missing", place)
+    outside = entry.get("outside")
+    if not isinstance(outside, str):
+        raise ValueError(f"{where} needs `outside`, which stays empty when people have a part in the subject.")
+    cut = [] if outside.strip() else [link for link, numbers in LINKS.items() if not yes & set(numbers)]
     nearest = rows(entry, "nearest", where)
     names = [said(row, "id", where) for row in nearest]
     if len(set(names)) != 3 or len(names) != 3 or not set(names) <= known:
@@ -69,6 +82,10 @@ def editor(entry, text, known, where):
     decision = entry.get("decision")
     if decision not in ("SEND", "REJECT") or (decision == "REJECT") != bool(faults):
         raise ValueError(f"{where} decides SEND without a fault or REJECT with at least one.")
+    if decision == "SEND" and cut:
+        raise ValueError(f"{where} finds no yes for {', '.join(cut)}. The circle is cut there, so the work is not sent on.")
+    if any(fault.get("ground") == "ORIGIN" for fault in faults) and not cut:
+        raise ValueError(f"{where}: ORIGIN needs a link without any yes.")
     for fault in faults:
         ground = fault.get("ground")
         if ground not in GROUNDS:
@@ -80,7 +97,7 @@ def editor(entry, text, known, where):
             found(quote, f"{where}, fault")
         for name in ("step", "searched", "opens"):
             said(fault, name, f"{where}, fault")
-    return decision, {fault["ground"] for fault in faults}
+    return decision, {fault["ground"] for fault in faults}, sorted(set(NUMBERS) - yes), cut
 
 
 def check(record, folder):
@@ -98,7 +115,9 @@ def check(record, folder):
     found = [editor(entry, text, known, f"Editor {n}") for n, entry in enumerate(editors, 1)]
     if len({entry["run"].strip() for entry in editors}) != len(editors):
         raise ValueError("The second editor reads alone in a run of its own.")
-    wants = [decision for decision, _ in found]
+    wants = [row[0] for row in found]
+    if "REJECT" in wants and len(text) < WHOLE:
+        raise ValueError("A rejection needs the whole manuscript. This text is as short as an abstract.")
     if wants == ["REJECT"]:
         raise ValueError("A rejection takes a second editor who reads alone.")
     if wants == ["REJECT", "REJECT"]:
@@ -106,8 +125,10 @@ def check(record, folder):
         if shared:
             faults = [{"editor": n, **fault} for n, entry in enumerate(editors, 1) for fault in entry["faults"]
                       if fault["ground"] in shared]
-            return {"decision": "REJECT", "taste_score": 0, "grade": None, "grounds": shared, "faults": faults}
-    return {"decision": "SEND", "taste_score": None, "agreed": len(set(wants)) == 1 and wants[0] == "SEND"}
+            return {"decision": "REJECT", "taste_score": 0, "grade": None, "grounds": shared, "faults": faults,
+                    "cut": [link for link in LINKS if all(link in row[3] for row in found)]}
+    return {"decision": "SEND", "taste_score": None, "agreed": len(set(wants)) == 1 and wants[0] == "SEND",
+            "open": sorted({number for row in found for number in row[2]})}
 
 
 def admit(path, source):
@@ -124,8 +145,11 @@ def admit(path, source):
 def show(result):
     if result["decision"] == "SEND":
         print("SEND | the review may begin" + ("" if result["agreed"] else ". The editors did not agree on a rejection"))
+        print(f"open questions: {', '.join(result['open']) or 'none, all eight are answered'}")
         return
     print(f"REJECT | Taste score 0 | {', '.join(result['grounds'])} | no review and no grade")
+    if result["cut"]:
+        print(f"no answer in the link: {', '.join(result['cut'])}")
     for fault in result["faults"]:
         print(f"\nEditor {fault['editor']} · {fault['ground']}")
         for quote in fault["quotes"]:

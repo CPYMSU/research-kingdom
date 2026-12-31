@@ -48,7 +48,22 @@ The **V2.6 workflow** starts with scope and evidence, locks the relevant records
 
 **A doubt needs its explanation.** “The result should be interpreted with caution” gives readers the authors' worry and withholds its cause. [Replace the sentence with the analysis](skills/research-kingdom/references/paragraph-review.md#remove-defensive-prose) of what the result measures, what produces it, how large the difference is and what still holds. When two methods disagree, [test the explanation](skills/reviewer-acceptance/references/claim-and-evidence.md#explain-a-discrepancy) before writing it down. The sentence check and the reply check list common defensive phrases, each with the question it leaves open.
 
-**Is it worth reading?** An editor asks this before any review. The [Taste desk](skills/research-kingdom/references/taste-desk.md) writes the idea without its names, follows it step by step and lays it beside [fifty core ideas](skills/research-kingdom/references/core-ideas.json) of economics and complex systems. A work that only reports a phenomenon, or whose steps do not fit, receives a Taste score of 0 and no review. A rejection takes two editors who read alone, and it has to quote the exact place where the argument stops.
+**Is it worth reading?** An editor asks this before any review. The [Taste desk](skills/research-kingdom/references/taste-desk.md) writes the idea without its names, follows it step by step and lays it beside [more than fifty core ideas](skills/research-kingdom/references/core-ideas.json) of economics and complex systems. A work receives a Taste score of 0 and no review when it only reports a phenomenon, when its steps do not fit, or when it explains how the parts behaved and never asks what the people behind them took to be true. Finding the seal that failed does not explain [the loss of the shuttle Challenger](skills/research-kingdom/references/system-thinking.md#every-link-joins-a-fact-and-a-judgment). A rejection takes two editors who read alone, and it has to quote the exact place where the argument stops.
+
+The editor answers eight questions. [Phenomena and judgment](skills/research-kingdom/references/phenomena-and-judgment.md) shows how a study can answer them.
+
+| | Question |
+| --- | --- |
+| 01 | Has the author found an objective phenomenon in the real world that is worth explaining? |
+| 02 | Does the author trace the historical and actual causes that brought it about? |
+| 03 | Does the author identify the people or bodies whose decisions shape the system? |
+| 04 | Does the author study what they knew, what they had experienced and what they could not see at the time? |
+| 05 | Does the author explain why they judged and chose as they did? |
+| 06 | Does the author prove how these choices together change the objective system? |
+| 07 | Does the author study how the outcome acts back on later judgments? |
+| 08 | Do real data and experience support this mechanism, and does it reveal a rule of general meaning? |
+
+**No reviewer may answer for the author.** What the author did not study earns nothing, even when every reviewer can easily imagine it.
 
 **Where does a score come from?** Each institute answers one question of its own and decides [twenty statements about the work](skills/research-kingdom/references/institute-scores.md) with yes or no. A yes needs a quoted passage. What nearly every text can show earns 2 points, and what few works achieve earns 8, so a score can lie anywhere from 0 to 100. Earlier versions used one table of general quality for all three institutes. A careful but ordinary paper could receive 80 points, and a failed check did not lower the number. Good work elsewhere can no longer balance an error in the central result. The upper end is set by [works that changed what people know or do](skills/research-kingdom/references/ruler.md), from Snow's two water companies to Akerlof's used cars.
 

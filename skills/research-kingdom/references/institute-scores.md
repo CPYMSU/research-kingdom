@@ -16,7 +16,7 @@ The three numbers often differ. A careful measurement can be certain and useful 
 
 ## A score is counted, from 0 to 100
 
-Each institute decides twenty statements about the work with yes or no and adds up the points. **A yes needs a passage of the work that proves it.** In doubt the answer is no. Nobody chooses a number. The [statement guide](statement-guide.md) settles the doubtful cases, so that different readers give the same answers.
+Each institute decides twenty statements about the work with yes or no and adds up the points. **A yes needs a passage of the work that proves it.** In doubt the answer is no. **What the author did not study earns nothing, even when a reviewer can easily imagine it.** Nobody chooses a number. The [statement guide](statement-guide.md) settles the doubtful cases, so that different readers give the same answers.
 
 The four statements in each row run from common to rare, and they earn 2, 4, 6 and 8 points. What nearly every text can show earns little. What few works achieve earns most. A row can bring 20 points and a work 100.
 

@@ -29,6 +29,30 @@ The data and the mathematics may be as particular as the case requires. One clin
 
 The television was the window. Behind it the reader sees poverty as a system in which sensible choices keep each other in place. Two papers show how [one circle of this system is proven](system-papers.md#from-a-television-to-poverty).
 
+## Every link joins a fact and a judgment
+
+**Complex systems run on two things that drive each other: what is the case, and what people take to be the case.** Somebody sees a part of the facts, late, or through the report of somebody else. They want something, and they decide on this picture. Their decision becomes a new fact, and the next person judges that one. A study of a system explains every link in this way, and it goes back until it reaches the place where the problem began.
+
+| In every link | The question |
+| --- | --- |
+| **Fact** | What was the case, and which record shows it? |
+| **Judgment** | Who decided, and what did they take to be true, want or expect? |
+| **Gap** | What could they not see, what did they misread, or what had they no reason to count? |
+| **Return** | Which new fact did the decision make, and who judged on it next? |
+
+**An accident shows the difference.** In 1986 the space shuttle Challenger broke apart after launch, because the seal of a rocket joint had failed. A study of the seal explains how the parts behaved. The [presidential commission](https://www.nasa.gov/history/rogersrep/v1ch5.htm) also "examined the chain of decisions" and found a launch "based on incomplete and sometimes misleading information". Its next chapter is called [An Accident Rooted in History](https://www.nasa.gov/history/rogersrep/v1ch6.htm). Earlier flights had come back with damaged seals, and "the reaction by both NASA and Thiokol was to increase the amount of damage considered 'acceptable'". Every flight that ended well turned the damage into evidence of safety. Damage led to a judgment, the judgment to the next flight, and the flight to more damage. Whoever repairs only the seal leaves this circle running.
+
+[Phenomena and judgment](phenomena-and-judgment.md) follows this case through seven depths and shows how to measure the distance between the facts and a judgment. The [Taste desk](taste-desk.md#the-eight-questions) asks eight questions along this circle before any review.
+
+**What follows for a study**
+
+- **A derivation from physical formulas alone is no study of a system,** however many parts are coupled. It says how the parts moved. Somebody chose, approved, inspected, paid for or trusted them, and the work has to ask why this seemed right.
+- **Both sides need evidence from real life.** Facts stand in measurements, failure records, prices and quantities. Judgments stand in standards, reports, minutes, inspection forms, orders, forecasts, contracts and interviews. A model may carry the reasoning when it says what each person knows and wants and explains something that really happened.
+- **A list of causes is not an origin.** It names what contributed to one problem. The origin says which circle keeps producing the problem.
+- **Nobody has to be foolish.** The strongest works show that each judgment was sensible for the person who made it.
+
+Other sciences also call a sand pile or a forest without people a complex system. This Skill asks for more, because it wants to know how the world that people make runs.
+
 ## Two proofs
 
 ### In the analysis
@@ -87,7 +111,7 @@ For either kind of whole ask four questions.
 
 | Verdict | The work | What follows |
 | --- | --- | --- |
-| `SYSTEM` | proves the whole circle, and its whole argument rests on this proof | Every score is open. |
+| `SYSTEM` | proves the whole circle, answers all [eight questions](taste-desk.md#the-eight-questions) with yes, and its whole argument rests on this proof | Every score is open. |
 | `HALF` | has an argument that rests on the system and proves one direction, either from the parts to the whole or back | The Taste score stays below 70. |
 | `PHENOMENON` | does anything less. It describes, predicts, selects, designs, treats or repairs its object, and it may touch a system on the way. | The sum of the Taste score is divided by two and stays below 50. The joint report opens with this finding, and the work receives no formal grade. |
 
@@ -129,6 +153,7 @@ The first and the last sentence are of a common kind and belong to no particular
 
 ## What does not count
 
+- **A chain of physical causes** that never reaches the people who chose, checked or trusted the parts.
 - **A touch.** The others matter in one table, one example, one figure or one section, and the question, the main result and the advice would stand without them.
 - **A last sentence about systems,** however wise it is.
 - **The words** system, network, coupling, feedback, resilience and ecosystem.
@@ -142,7 +167,7 @@ The first and the last sentence are of a common kind and belong to no particular
 
 ## Six moves from the phenomenon to the system
 
-1. **Look for its relatives.** Which other phenomena could come from the same mechanism? A single one may be an accident.
+1. **Ask where it comes from, and look for its relatives.** Who decided what before it happened, and on which picture of the facts? Which other phenomena could come from the same mechanism? A single one may be an accident.
 2. **Name the parts and what each of them answers to.** Say what it wants or obeys, what it can notice and what limits it.
 3. **Follow one response to the next.** Who or what has to adjust because of it? Go on until you return to the first part or reach something that gives way.
 4. **Go out to the whole.** What does it come to for the network, the market or the town? Assess this whole twice, and find the rule behind the difference.
@@ -174,7 +199,7 @@ A careful study can answer every question in the second column and never meet th
 | a great subject with a diagram of the whole economy | the arrows, which no evidence carries | `PHENOMENON` |
 | a clean measurement of what a policy did | whether it measures how the others answered the policy and what became of the whole | `PHENOMENON` unless it does |
 | a great work, because everybody uses its method | whether it proves which interaction makes the method work and what this reveals about such systems | `PHENOMENON` when it only shows that the method works, with a very high expected influence beside it |
-| an abstract exercise, because it is a proof | the step in which a local condition decides a property of the whole | `SYSTEM` when the proof shows why |
+| an abstract exercise, because it is a proof | whether it is about people who know, want and choose something, and the step in which a local condition decides a property of the whole | `SYSTEM` when the proof shows why and the work ties it to something that really happened |
 
 ## Parts, whole and return in different fields
 

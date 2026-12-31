@@ -19,6 +19,8 @@ A good idea passes three questions.
 2. **Does it rest on a choice?** Name who decides, what they compare at the margin and which limit binds. Then follow how the others answer.
 3. **Does it travel?** Name another setting in which the same reasoning would hold, and the condition under which it turns round.
 
+Then ask **where the problem comes from**. A crash is not explained by the part that broke. Somebody had chosen, checked and trusted that part, and saw less than there was to see. Facts and judgments drive each other in [every link of a system](system-thinking.md#every-link-joins-a-fact-and-a-judgment).
+
 ## A fact has to earn its place
 
 A fact belongs in the argument when it **decides between two explanations**, fixes a magnitude on which the reasoning turns or shows the surprise itself. Write down beside each fact which explanation would be in trouble if it had come out otherwise. If the answer is "none", move it to the appendix or delete it.
