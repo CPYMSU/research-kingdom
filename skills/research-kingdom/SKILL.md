@@ -1,10 +1,10 @@
 ---
 name: research-kingdom
-description: Evaluate research against the greatest works of its field and filter out work that proves no system. Explain mechanisms, draw Mermaid mind maps, trace claims to evidence, plan or verify revisions, analyse public peer review, reply to reviewers and assess journal fit. Join studies into a thesis or book. Use for papers, slides and portfolios.
+description: Compare research with leading works and test its system claims. Explain mechanisms, draw Mermaid mind maps, trace claims to evidence, plan or verify revisions, analyse public peer review, reply to reviewers and assess journal fit. Join studies into a thesis or book. Use for papers, slides and portfolios.
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "4.5.0"
+  version: "4.7.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -30,8 +30,8 @@ Use [argument attribution](references/argument-review.md) in assessment, writing
 
 `python scripts/guide.py route reply` lists files and `guide.py read reviewer-responses.md` gives bounded text. To defend a contested claim, see [reviewer-acceptance](https://github.com/CPYMSU/research-kingdom/tree/main/skills/reviewer-acceptance).
 
-- `thesis` 學位論文. [Derive](references/long-form.md) each study from the last. Prove what only the whole can.
-- `monograph` 學術著作. [Change](references/long-form.md) what a reader understands.
+- `thesis` 學位論文. [Derive](references/long-form.md) the [joins](references/narrative-benchmarks.md).
+- `monograph` 學術著作. [Plan](references/long-form.md) with [cases](references/narrative-benchmarks.md).
 - `argument` 核心論點、逐段理由與跨章推理. [Check authorship, reasoning and abstract content](references/argument-review.md).
 - `claim` Trace [premises and evidence](references/claim-support.md). State the core proposition in [seven moves](references/core-proposition-record.md#seven-sentence-core-proposition).
 - `mechanism` 機制與全文主線. [Explain why](references/mechanism.md) the outcome follows, when it changes and how the [system](references/system-thinking.md) runs.

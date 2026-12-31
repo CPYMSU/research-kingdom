@@ -4,6 +4,8 @@
 
 **怎樣把幾項研究寫成學位論文或學術著作？** 一篇接一篇放在一起，它們仍然只是幾篇論文。[學位論文與著作模式](skills/research-kingdom/references/long-form.md)先畫出整個系統，再把每項研究放到它所支撐的那條箭頭上，然後逐一推導每次連接：前一項發現留下兩種都說得通的解釋，後一項研究判斷哪一種成立，它的答案又改變讀者對前一項發現的理解。最後，整部作品必須證明一個讀完任何單篇都學不到的命題。程式會把每段引文與原文核對，報告會指出最先要補哪一步。Keynes 的《通論》示範了一本書怎樣交代自己的連接。執行 `python skills/research-kingdom/scripts/guide.py route thesis` 或 `route monograph`。
 
+[章際推演庫](skills/research-kingdom/references/narrative-atlas.md)分列 13 位得主的博士研究及 11 本專著，標明原文、提綱、版本與書目證據。[逐章對照](skills/research-kingdom/references/narrative-benchmarks.md)分開檢查閱讀順序與證明依賴，分別回到答辯命題或讀者判斷。
+
 [English](README.md) · [完整架構與設計理由](ARCHITECTURE.zh-Hant.md) · [試審第一案](#科研議會第一案) · [開始試用](#開始試用) · [加入討論](https://github.com/CPYMSU/research-kingdom/discussions)
 
 **為博士研究、同行評審與稿件修訂設計的開源流程。**
