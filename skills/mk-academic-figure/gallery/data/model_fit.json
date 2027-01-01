@@ -1,0 +1,60 @@
+{
+  "id": "model_fit",
+  "synthetic": true,
+  "source": "Constructed teaching example",
+  "title": "Homeownership in the model and the data",
+  "note": "Dots are sample moments. The curve is a supplied model prediction.",
+  "panels": [
+    {
+      "x": [
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75
+      ],
+      "xlabel": "Age (years)",
+      "ylabel": "Ownership rate (%)",
+      "series": [
+        {
+          "name": "Data",
+          "y": [
+            22.86151,
+            38.67451,
+            52.138,
+            54.00537,
+            59.9232,
+            68.27219,
+            73.99584,
+            64.57141,
+            71.85256,
+            75.82455,
+            72.19748
+          ]
+        },
+        {
+          "name": "Model",
+          "y": [
+            24.0,
+            38.74037,
+            49.30231,
+            56.87027,
+            62.29295,
+            66.17847,
+            68.96257,
+            70.95746,
+            72.38686,
+            73.41107,
+            74.14495
+          ]
+        }
+      ]
+    }
+  ]
+}

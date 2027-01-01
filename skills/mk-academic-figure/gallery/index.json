@@ -1,0 +1,202 @@
+{
+  "aligned": {
+    "journal": "AER",
+    "source": 0,
+    "figure": "1",
+    "label": "異量綱同步趨勢",
+    "question": "Import exposure and employment",
+    "guard": "原圖雙軸改為並列時間軸。同步變動須另行排除共同趨勢。"
+  },
+  "iv_pair": {
+    "journal": "AER",
+    "source": 0,
+    "figure": "2 A–B",
+    "label": "工具變量 IV 殘差圖",
+    "question": "First stage and reduced form",
+    "guard": "兩面板須用同樣控制變量與權重。第一階段強度、排除限制另驗。"
+  },
+  "bunching": {
+    "journal": "AER",
+    "source": 5,
+    "figure": "1",
+    "label": "折點聚集 Bunching",
+    "question": "Density near a tax kink",
+    "guard": "檢查組距與取整。聚集超額需要獨立的反事實分布。"
+  },
+  "distribution": {
+    "journal": "AER",
+    "source": 5,
+    "figure": "6",
+    "label": "前後分布比較",
+    "question": "Earnings before and after a first birth",
+    "guard": "固定組界、樣本與權重。總體分布不能辨識個人流動。"
+  },
+  "placebo": {
+    "journal": "AER",
+    "source": 7,
+    "figure": "2",
+    "label": "真實與安慰劑門檻",
+    "question": "Legal and placebo cutoffs",
+    "guard": "借用真實與虛擬門檻對照。未檢驗操縱前不可作因果解讀。"
+  },
+  "rank": {
+    "journal": "QJE",
+    "source": 1,
+    "figure": "II",
+    "label": "百分位分箱散點 Binscatter",
+    "question": "Parent and child income ranks",
+    "guard": "事先鎖定排名母體與分箱方式。分箱均值隱藏箱內變異。"
+  },
+  "sensitivity": {
+    "journal": "QJE",
+    "source": 1,
+    "figure": "III A",
+    "label": "測量年齡敏感度",
+    "question": "Sensitivity to age at measurement",
+    "guard": "年齡改變時檢查可用世代是否也改變。"
+  },
+  "gradients": {
+    "journal": "QJE",
+    "source": 1,
+    "figure": "V",
+    "label": "區域異質性梯度",
+    "question": "Income gradients across regions",
+    "guard": "統一排名基準。交叉點並非已識別的結構臨界值。"
+  },
+  "mobility_map": {
+    "journal": "QJE",
+    "source": 1,
+    "figure": "VI",
+    "label": "區域分級設色圖",
+    "question": "Local mobility by region",
+    "guard": "原文地理區改為虛構等面積格網。不得將格網當成真實行政邊界。"
+  },
+  "forest": {
+    "journal": "QJE",
+    "source": 1,
+    "figure": "VIII",
+    "label": "相關係數森林圖 Forest",
+    "question": "Correlates of upward mobility",
+    "guard": "改用有符號相關值與區間。逐項區間不代表聯合顯著。"
+  },
+  "boundary": {
+    "journal": "Econometrica",
+    "source": 2,
+    "figure": "1",
+    "label": "地理處理邊界",
+    "question": "Assignment on either side of a boundary",
+    "guard": "改用二元格網。邊界附近仍需驗證樣本平衡與跨界效應。"
+  },
+  "spatial_points": {
+    "journal": "Econometrica",
+    "source": 2,
+    "figure": "2",
+    "label": "地理斷點觀察值",
+    "question": "Observed outcomes along a boundary",
+    "guard": "點位代表區域中心。距離、聚類、人口權重須另行處理。"
+  },
+  "surface": {
+    "journal": "Econometrica",
+    "source": 2,
+    "figure": "3",
+    "label": "空間預測曲面",
+    "question": "Predicted outcomes by location",
+    "guard": "以俯視圖顯示預測曲面。標記外推區域，區分預測和觀察。"
+  },
+  "spatial_specs": {
+    "journal": "Econometrica",
+    "source": 2,
+    "figure": "3",
+    "label": "空間模型規格對照",
+    "question": "How spatial specifications change fitted values",
+    "guard": "比較同一格網、色階與估計樣本。曲面差異不等於因果效應。"
+  },
+  "policy_weights": {
+    "journal": "Econometrica",
+    "source": 6,
+    "figure": "1",
+    "label": "政策邊際權重 MPRTE",
+    "question": "Policy weights across resistance ranks",
+    "guard": "用簡化密度比較邊際人群。權重函數與邊際處理效果須分開。"
+  },
+  "life_cycle": {
+    "journal": "JPE",
+    "source": 3,
+    "figure": "2 A",
+    "label": "生命週期剖面",
+    "question": "Income and spending across the life cycle",
+    "guard": "跨年齡剖面須區分世代、時期與年齡。"
+  },
+  "model_fit": {
+    "journal": "JPE",
+    "source": 3,
+    "figure": "2 C",
+    "label": "模型擬合與觀察值",
+    "question": "Homeownership in the model and the data",
+    "guard": "分辨校準目標和樣本外驗證。接近校準矩未必驗證模型。"
+  },
+  "counterfactual": {
+    "journal": "JPE",
+    "source": 3,
+    "figure": "6 A",
+    "label": "反事實路徑",
+    "question": "Consumption under alternative model inputs",
+    "guard": "逐項開啟模型輸入。若有交互作用，禁止將單項路徑相加作貢獻率。"
+  },
+  "pricing": {
+    "journal": "JPE",
+    "source": 3,
+    "figure": "8",
+    "label": "非線性定價曲線",
+    "question": "Mortgage pricing under two credit regimes",
+    "guard": "須固定借款條件及期限。報價表與成交利率分布分開。"
+  },
+  "mechanisms": {
+    "journal": "JPE",
+    "source": 3,
+    "figure": "9",
+    "label": "競爭機制判別",
+    "question": "Two mechanisms with similar price paths",
+    "guard": "用第二個結果區分機制。先列出可否定每種解釋的觀測。"
+  },
+  "identification": {
+    "journal": "ReStud",
+    "source": 4,
+    "figure": "1",
+    "label": "動態模型識別",
+    "question": "Staggered timing and alternative decompositions",
+    "guard": "原例延伸。共同線性漂移可由單位與時間項吸收，路徑需額外限制。"
+  },
+  "event_study": {
+    "journal": "ReStud",
+    "source": 4,
+    "figure": "2",
+    "label": "事件研究 DID 與前趨勢",
+    "question": "Dynamic estimates around treatment",
+    "guard": "須記錄基準期、處理世代、有效樣本與同時區間。前期不顯著不等於平行趨勢。"
+  },
+  "cumulative": {
+    "journal": "ReStud",
+    "source": 4,
+    "figure": "3",
+    "label": "累積估計權重",
+    "question": "Cumulative weight by response horizon",
+    "guard": "累積權重可能超過一。用相鄰差值檢查負權重。"
+  },
+  "horizons": {
+    "journal": "ReStud",
+    "source": 4,
+    "figure": "4",
+    "label": "估計方法與長期窗口",
+    "question": "Estimator comparisons across horizons",
+    "guard": "比較相同估計對象與時間窗。方法差異須另計聯合不確定性。"
+  },
+  "precision": {
+    "journal": "ReStud",
+    "source": 4,
+    "figure": "6 B",
+    "label": "相對區間長度與效率",
+    "question": "Relative interval lengths by horizon",
+    "guard": "先核對覆蓋率與估計對象。區間短並不保證覆蓋正確。"
+  }
+}

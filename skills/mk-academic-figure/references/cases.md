@@ -1,5 +1,7 @@
 # Select by question and design
 
+Search [25 executable Top Five cases](../gallery/README.md) with `python gallery/engine.py --search KEYWORD` from the skill root. Compare the candidate’s source figure, guard, actual preview and data layout. [Reuse instructions](../gallery/USAGE.md) cover conversion and blind screening.
+
 Search this index by estimand, unit and dependence structure. Shortlist two alternatives, write why one could mislead, then choose exact data reuse, structural adaptation, style only or a new design. Never import illustrative data as evidence.
 
 | Search | Primary view | Rival and reason to reject |

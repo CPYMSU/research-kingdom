@@ -1,0 +1,67 @@
+{
+  "id": "cumulative",
+  "synthetic": true,
+  "source": "Constructed teaching example",
+  "title": "Cumulative weight by response horizon",
+  "note": "Both weighting schemes sum to one. Intermediate weights can be negative.",
+  "panels": [
+    {
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "xlabel": "Horizon (weeks)",
+      "ylabel": "Cumulative weight",
+      "series": [
+        {
+          "name": "Specification A",
+          "y": [
+            0.0,
+            0.26339,
+            0.4863,
+            0.67005,
+            0.81629,
+            0.92707,
+            1.005,
+            1.05323,
+            1.07555,
+            1.0763,
+            1.06037,
+            1.03307,
+            1.0
+          ]
+        },
+        {
+          "name": "Specification B",
+          "y": [
+            0.0,
+            0.08333,
+            0.16667,
+            0.25,
+            0.33333,
+            0.41667,
+            0.5,
+            0.58333,
+            0.66667,
+            0.75,
+            0.83333,
+            0.91667,
+            1.0
+          ]
+        }
+      ],
+      "hline": 1
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "forest",
+  "synthetic": true,
+  "source": "Constructed teaching example",
+  "title": "Correlates of upward mobility",
+  "note": "Signed correlations with illustrative 95% intervals. Each row is a separate comparison.",
+  "panels": [
+    {
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "xlabel": "Correlation",
+      "ylabel": "Covariate",
+      "series": [
+        {
+          "name": "Pearson",
+          "y": [
+            -0.45,
+            -0.21,
+            -0.06,
+            0.12,
+            0.25,
+            0.41
+          ],
+          "lo": [
+            -0.53,
+            -0.32,
+            -0.2,
+            0.02,
+            0.12,
+            0.32
+          ],
+          "hi": [
+            -0.37,
+            -0.1,
+            0.08,
+            0.22,
+            0.38,
+            0.5
+          ]
+        }
+      ],
+      "labels": [
+        "Segregation",
+        "Inequality",
+        "Migration",
+        "Employment",
+        "Schooling",
+        "Social ties"
+      ]
+    }
+  ]
+}

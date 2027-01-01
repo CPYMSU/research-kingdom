@@ -1,0 +1,77 @@
+{
+  "id": "counterfactual",
+  "synthetic": true,
+  "source": "Constructed teaching example",
+  "title": "Consumption under alternative model inputs",
+  "note": "Index at period zero = 100. Single-input paths need not add up to the benchmark.",
+  "panels": [
+    {
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "xlabel": "Period",
+      "ylabel": "Consumption index",
+      "series": [
+        {
+          "name": "Benchmark",
+          "y": [
+            100.0,
+            103.77064,
+            106.56077,
+            107.89976,
+            107.62805,
+            105.90683,
+            103.16529,
+            100.0,
+            97.0487,
+            94.86485,
+            93.81682
+          ]
+        },
+        {
+          "name": "Credit only",
+          "y": [
+            100.0,
+            101.25688,
+            102.18692,
+            102.63325,
+            102.54268,
+            101.96894,
+            101.0551,
+            100.0,
+            99.01623,
+            98.28828,
+            97.93894
+          ]
+        },
+        {
+          "name": "Beliefs only",
+          "y": [
+            100.0,
+            101.67584,
+            102.9159,
+            103.51101,
+            103.39025,
+            102.62526,
+            101.4068,
+            100.0,
+            98.68831,
+            97.71771,
+            97.25192
+          ]
+        }
+      ],
+      "hline": 100
+    }
+  ]
+}

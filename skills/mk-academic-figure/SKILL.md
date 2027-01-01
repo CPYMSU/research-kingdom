@@ -13,6 +13,10 @@ Use the researcher's language. Run independently. Resolve files relative to this
 4. For a requested calculation resolve installed `$mk-research-compute` and its protocol. Send locked units, keys, split, seed, design, tolerances and authorized paths. Keep expectations out of discovery. Accept existing evidence when no new run is authorized. For complex layout, vector placement or equilibria optionally delegate to `$research-figures`. Neither companion is required. Do not loop back to a parent.
 5. Return a per-panel evidence ledger, exported files and editable source, caption, exact rerun and environment, reader records, defects and disposition. Separate visual legibility, numerical fidelity, interpretation, identification and replication. Say what remains unverified. In Research Kingdom send the report to research_visuals with claim IDs and locations. Preserve negative findings and contrary readings. A blind match carries no academic points.
 
+## Economics gallery
+
+For journal examples, visual references or reusable economics templates, open the [Top Five gallery](gallery/README.md). Search `python gallery/engine.py --search DID` or read gallery/index.json by question. Follow [reuse and isolation](gallery/USAGE.md). Select by estimand, inspect only matching previews and note the source figure and adaptation. Treat all supplied numbers as synthetic. Transfer verified results through a documented conversion. Render with the chosen module and inspect at print size. Use external mode for screened blind packets. Keep the gallery and paper references away from readers.
+
 Quick start with Python 3.10+, Matplotlib 3.7+ and Pillow. From this folder run
 `python scripts/figure.py build examples/estimates.csv examples/estimates.json /tmp/new-figure-run`
 with a fresh destination. The example is synthetic. See [replay](references/replay.md) for compute, external plots and tests.
