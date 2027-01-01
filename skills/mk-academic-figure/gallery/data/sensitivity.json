@@ -1,0 +1,44 @@
+{
+  "id": "sensitivity",
+  "synthetic": true,
+  "source": "Constructed teaching example",
+  "title": "Sensitivity to age at measurement",
+  "note": "Each point changes the age used to measure the outcome.",
+  "panels": [
+    {
+      "x": [
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42
+      ],
+      "xlabel": "Age at observation",
+      "ylabel": "Rank slope",
+      "series": [
+        {
+          "name": "Slope",
+          "y": [
+            0.16,
+            0.21934,
+            0.25912,
+            0.28579,
+            0.30366,
+            0.31564,
+            0.32367,
+            0.32905,
+            0.33266,
+            0.33508,
+            0.3367
+          ]
+        }
+      ]
+    }
+  ]
+}

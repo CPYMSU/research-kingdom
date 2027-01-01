@@ -1,0 +1,60 @@
+{
+  "id": "gradients",
+  "synthetic": true,
+  "source": "Constructed teaching example",
+  "title": "Income gradients across regions",
+  "note": "The same national ranks are used in both regions.",
+  "panels": [
+    {
+      "x": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "xlabel": "Parent percentile",
+      "ylabel": "Mean child percentile",
+      "series": [
+        {
+          "name": "Region A",
+          "y": [
+            38.0,
+            40.3,
+            42.6,
+            44.9,
+            47.2,
+            49.5,
+            51.8,
+            54.1,
+            56.4,
+            58.7,
+            61.0
+          ]
+        },
+        {
+          "name": "Region B",
+          "y": [
+            27.0,
+            31.7,
+            36.4,
+            41.1,
+            45.8,
+            50.5,
+            55.2,
+            59.9,
+            64.6,
+            69.3,
+            74.0
+          ]
+        }
+      ]
+    }
+  ]
+}

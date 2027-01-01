@@ -1,0 +1,111 @@
+{
+  "id": "mechanisms",
+  "synthetic": true,
+  "source": "Constructed teaching example",
+  "title": "Two mechanisms with similar price paths",
+  "note": "Indices start at 100. Compare the second outcome before choosing a mechanism.",
+  "panels": [
+    {
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "xlabel": "Period",
+      "ylabel": "House price index",
+      "series": [
+        {
+          "name": "Beliefs",
+          "y": [
+            100.0,
+            108.79817,
+            115.30847,
+            118.43278,
+            117.79879,
+            113.78259,
+            107.38569,
+            100.0,
+            93.11363,
+            88.01799,
+            85.57258
+          ]
+        },
+        {
+          "name": "Preferences",
+          "y": [
+            100.0,
+            107.96025,
+            113.85052,
+            116.67728,
+            116.10367,
+            112.46996,
+            106.68229,
+            100.0,
+            93.76948,
+            89.15913,
+            86.94662
+          ]
+        }
+      ]
+    },
+    {
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "xlabel": "Period",
+      "ylabel": "Consumption index",
+      "series": [
+        {
+          "name": "Beliefs",
+          "y": [
+            100.0,
+            103.35168,
+            105.8318,
+            107.02201,
+            106.78049,
+            105.25051,
+            102.81359,
+            100.0,
+            97.37662,
+            95.43542,
+            94.50384
+          ]
+        },
+        {
+          "name": "Preferences",
+          "y": [
+            100.0,
+            97.9052,
+            96.35513,
+            95.61124,
+            95.76219,
+            96.71843,
+            98.2415,
+            100.0,
+            101.63961,
+            102.85286,
+            103.4351
+          ]
+        }
+      ]
+    }
+  ]
+}

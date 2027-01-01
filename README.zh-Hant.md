@@ -44,6 +44,8 @@
 
 **數據裡的意外規律站得住嗎？** [探索研究](skills/research-exploration/SKILL.md)在題目確定之前搜尋規律。每條線先寫下機制和放棄的條件再計算，試過的全部記錄，然後逐一檢查：這是不是數據口徑、選樣方式或少數單位造成的？兩支腳本負責記錄和檢查。[虛構的漁港案例](skills/research-exploration/references/worked-example.md)從四條看似驚人的規律開始，最後只留下一條。
 
+**[經濟學五大期刊圖形案例庫](skills/mk-academic-figure/gallery/README.md)** 收錄 25 個案例。每例附原文圖號、Python 程式、合成數據、渲染預覽和科學審查提示。
+
 **圖形能否獨立傳達論點？** [MK Academic Figure](skills/mk-academic-figure/SKILL.md) 可獨立安裝。使用 `$mk-academic-figure` 或 Research Kingdom 的 `figures`，對照 MK Research Compute 結果，封存命題後交兩位讀者盲讀。分開報告統計核對、讀者理解和因果識別。
 
 **讓插圖撐起整篇論證。** [論文插圖](skills/research-figures/SKILL.md)先由論證推出一組圖，再用同一套設計語言按印刷欄寬繪製。數字全部來自分析結果，機制畫成從一個均衡移到另一個均衡。文字互相碰到、座標軸切掉數據或有人手填數字時，腳本會停下來。它也能把向量圖放進 Word 稿件的副本。[圖庫](skills/research-figures/assets/gallery.png)是一篇虛構論文的九張圖。

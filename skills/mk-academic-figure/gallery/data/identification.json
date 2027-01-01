@@ -1,0 +1,88 @@
+{
+  "id": "identification",
+  "synthetic": true,
+  "source": "Constructed teaching example",
+  "title": "Staggered timing and alternative decompositions",
+  "note": "Panel A shows outcomes. Panel B shows candidate effect paths under alternative normalizations.",
+  "panels": [
+    {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "xlabel": "Calendar period",
+      "ylabel": "Observed value",
+      "series": [
+        {
+          "name": "Early",
+          "y": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "Late",
+          "y": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "x": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "xlabel": "Relative period",
+      "ylabel": "Candidate effect",
+      "series": [
+        {
+          "name": "Path A",
+          "y": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "Path B",
+          "y": [
+            1.8,
+            1.2,
+            0.6,
+            0.0,
+            0.4,
+            0.8,
+            1.2
+          ]
+        }
+      ],
+      "vline": 0
+    }
+  ]
+}

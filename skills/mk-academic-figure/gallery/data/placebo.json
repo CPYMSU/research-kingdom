@@ -1,0 +1,58 @@
+{
+  "id": "placebo",
+  "synthetic": true,
+  "source": "Constructed teaching example",
+  "title": "Legal and placebo cutoffs",
+  "note": "Group means on either side. Lines stop at the cutoff.",
+  "panels": [
+    {
+      "x": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "xlabel": "Distance to cutoff",
+      "ylabel": "Approval score",
+      "series": [
+        {
+          "name": "Legal",
+          "y": [
+            0.35,
+            0.28,
+            0.21,
+            0.14,
+            0.07,
+            -0.72,
+            -0.79,
+            -0.86,
+            -0.93,
+            -1.0
+          ]
+        },
+        {
+          "name": "Placebo",
+          "y": [
+            0.345,
+            0.28,
+            0.215,
+            0.15,
+            0.085,
+            -0.045,
+            -0.11,
+            -0.175,
+            -0.24,
+            -0.305
+          ]
+        }
+      ],
+      "vline": 0
+    }
+  ]
+}

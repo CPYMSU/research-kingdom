@@ -1,0 +1,87 @@
+{
+  "id": "aligned",
+  "synthetic": true,
+  "source": "Constructed teaching example",
+  "title": "Import exposure and employment",
+  "note": "Common years, separate units. Compare turning dates before interpreting co-movement.",
+  "panels": [
+    {
+      "x": [
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012
+      ],
+      "xlabel": "Year",
+      "ylabel": "Imports / sales (%)",
+      "series": [
+        {
+          "name": "Penetration",
+          "y": [
+            2.0,
+            2.69451,
+            3.11825,
+            3.24939,
+            3.33512,
+            3.66438,
+            4.3022,
+            5.02995,
+            5.54628,
+            5.74424,
+            5.80959,
+            6.05,
+            6.6122
+          ]
+        }
+      ]
+    },
+    {
+      "x": [
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012
+      ],
+      "xlabel": "Year",
+      "ylabel": "Employment share (%)",
+      "series": [
+        {
+          "name": "Manufacturing",
+          "y": [
+            25.0,
+            24.0403,
+            22.58385,
+            21.51001,
+            21.34636,
+            21.78366,
+            21.96017,
+            21.2539,
+            19.8545,
+            18.58887,
+            18.16093,
+            18.50443,
+            18.84385
+          ]
+        }
+      ]
+    }
+  ]
+}

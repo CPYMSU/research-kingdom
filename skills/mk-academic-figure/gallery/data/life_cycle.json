@@ -1,0 +1,76 @@
+{
+  "id": "life_cycle",
+  "synthetic": true,
+  "source": "Constructed teaching example",
+  "title": "Income and spending across the life cycle",
+  "note": "Age profiles use one price base and common annual units.",
+  "panels": [
+    {
+      "x": [
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75
+      ],
+      "xlabel": "Age (years)",
+      "ylabel": "Annual amount (thousands)",
+      "series": [
+        {
+          "name": "Income",
+          "y": [
+            47.137,
+            56.772,
+            64.057,
+            68.992,
+            71.577,
+            71.812,
+            69.697,
+            65.232,
+            58.417,
+            49.252,
+            37.737
+          ]
+        },
+        {
+          "name": "Consumption",
+          "y": [
+            33.42,
+            38.32,
+            42.22,
+            45.12,
+            47.02,
+            47.92,
+            47.82,
+            46.72,
+            44.62,
+            41.52,
+            37.42
+          ]
+        },
+        {
+          "name": "Housing",
+          "y": [
+            9.128,
+            10.688,
+            11.848,
+            12.608,
+            12.968,
+            12.928,
+            12.488,
+            11.648,
+            10.408,
+            8.768,
+            6.728
+          ]
+        }
+      ]
+    }
+  ]
+}
