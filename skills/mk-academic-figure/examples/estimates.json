@@ -1,0 +1,23 @@
+{
+  "claim": "Output rose relative to baseline in the synthetic panel.",
+  "question": "How did output change?",
+  "comparison": "Output versus pre-event mean",
+  "observation": "Plant",
+  "sample": "balanced",
+  "unit": "Change (%)",
+  "uncertainty": "95% pointwise interval",
+  "method": "Synthetic teaching fixture",
+  "script": "examples/estimates.csv (constructed)",
+  "alternative": "Sector composition",
+  "removal": "Magnitude and precision would be hidden",
+  "mechanism": "No identified channel",
+  "neutral": "Synthetic example. Each row compares year one with the pre-event mean for the same 180 plants. Whiskers show pointwise 95% intervals. Dashed line marks zero.",
+  "direction": "higher",
+  "level": "description",
+  "interval": "excludes",
+  "n": 180,
+  "width_mm": 105,
+  "null": 0,
+  "source_sha256": "e18b89ae0a6e3c830223b081411641d6305bbb9ee0f2cd56e34744e706f5ffcf",
+  "focal": "Output"
+}
