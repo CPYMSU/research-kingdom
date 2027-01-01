@@ -48,7 +48,7 @@ Use [argument attribution](references/argument-review.md) in assessment, writing
 - `journal` Target-journal fit or simulated screening. Use [JOM](references/journal-submission-strategy.md) with the journal specialist and review [referee objections](references/referee-objections.md). Keep venue input out of scoring.
 - `quality` [Six-role review](references/result-quality-review.md).
 - `explore` 探索數據找選題. [Find one in data](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-exploration).
-- `figures` 論文插圖. [Plan and draw them](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-figures).
+- `figures` 論文插圖與盲測. [Use $mk-academic-figure](references/academic-figure.md).
 - `study` New or resumed study. [Research Protocol](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-protocol).
 - `compute` 多语言科研计算. [Calculate](references/research-compute.md).
 - `hosting` A hosted page uses the [BIU quickstart](scripts/biu_quickstart.py). Keep credentials local.

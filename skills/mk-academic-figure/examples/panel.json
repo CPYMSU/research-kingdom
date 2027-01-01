@@ -1,0 +1,22 @@
+{
+  "claim": "Increases outnumber decreases among eligible observations.",
+  "question": "Which direction is more frequent?",
+  "comparison": "Increase count versus decrease count",
+  "observation": "Exporter-importer-product-year",
+  "sample": "Adjacent observed years",
+  "unit": "Observations",
+  "uncertainty": "Complete counts in fixture only",
+  "method": "Sign of adjacent annual change",
+  "script": "mk-research-compute/scripts/panel.py --demo",
+  "alternative": "Excluded pairs may differ",
+  "removal": "Lose the directional distribution",
+  "mechanism": "No identified mechanism",
+  "neutral": "Counts of exporter-importer-product-years by change in trade value from the preceding year. Only adjacent observed pairs enter. No inference beyond this sample.",
+  "direction": "higher",
+  "level": "description",
+  "interval": "none",
+  "n": 4,
+  "width_mm": 89,
+  "null": 0,
+  "source_sha256": "99a565e1ff497c0901c3c99fe9cdd7b0acca6d3691c299a72de8190393c58d6c"
+}
