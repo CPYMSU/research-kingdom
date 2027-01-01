@@ -20,3 +20,5 @@ For journal examples, visual references or reusable economics templates, open th
 Quick start with Python 3.10+, Matplotlib 3.7+ and Pillow. From this folder run
 `python scripts/figure.py build examples/estimates.csv examples/estimates.json /tmp/new-figure-run`
 with a fresh destination. The example is synthetic. See [replay](references/replay.md) for compute, external plots and tests.
+
+For $mk-research-synthesis handoffs, inspect competing mechanisms under identical axes and preserve disputed edges and uncertainty. Return separate display findings to its coordinator. Never share theory keys or use the same reader sessions across the two protocols.

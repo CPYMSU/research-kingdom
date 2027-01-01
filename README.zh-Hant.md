@@ -1,5 +1,7 @@
 # 科研王國 Research Kingdom
 
+**多篇研究能共同證明什麼？** [MK Research Synthesis](skills/mk-research-synthesis/SKILL.md) 可獨立安裝。用 `$mk-research-synthesis` 或 `python skills/research-kingdom/scripts/guide.py route synthesis` 比較共同機制、核對模型、安排四組盲讀與留出預測，再交給學位論文或專著流程。
+
 **論文的每一段為什麼存在？** [逐段檢查論證](skills/research-kingdom/references/argument-review.md)，再核對各章如何共同支持核心論點。評審補出的解釋與未來研究不能替作者加分。摘要優先交代科學主體、科學問題、科學創新、科學貢獻、科學邏輯與定性分析。
 
 **怎樣把幾項研究寫成學位論文或學術著作？** 一篇接一篇放在一起，它們仍然只是幾篇論文。[學位論文與著作模式](skills/research-kingdom/references/long-form.md)先畫出整個系統，再把每項研究放到它所支撐的那條箭頭上，然後逐一推導每次連接：前一項發現留下兩種都說得通的解釋，後一項研究判斷哪一種成立，它的答案又改變讀者對前一項發現的理解。最後，整部作品必須證明一個讀完任何單篇都學不到的命題。程式會把每段引文與原文核對，報告會指出最先要補哪一步。Keynes 的《通論》示範了一本書怎樣交代自己的連接。執行 `python skills/research-kingdom/scripts/guide.py route thesis` 或 `route monograph`。

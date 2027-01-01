@@ -1,0 +1,60 @@
+{
+  "synthetic": true,
+  "seed": 87,
+  "claim": "Local demand sustains a delayed recovery loop.",
+  "rival": "External finance alone drives repairs.",
+  "assumptions": "No concurrent subsidies",
+  "joint_gain": "An income change feeds back into later production.",
+  "falsifier": "Repairs are insensitive to sales after exogenous changes in pay.",
+  "cards": [
+    {
+      "id": "F1",
+      "text": "Available capacity raises staffing under the fixed hiring rule."
+    },
+    {
+      "id": "F2",
+      "text": "Staffing raises earned income under a fixed pay schedule."
+    },
+    {
+      "id": "F3",
+      "text": "Earned income supports subsequent capacity if local sales finance repairs."
+    },
+    {
+      "id": "F4",
+      "text": "In the other cohort staffing and earned income move in opposite directions."
+    },
+    {
+      "id": "F5",
+      "text": "The prediction of full income recovery after repairs failed in the test cohort."
+    }
+  ],
+  "omitted": "F3",
+  "dependencies": [
+    [
+      "F1",
+      "F2"
+    ],
+    [
+      "F2",
+      "F3"
+    ]
+  ],
+  "margin": 1,
+  "unit": "index",
+  "split": "later cohort",
+  "holdout_sha256": "2f99fe040821c876c7e28f022a9ce6ae35c6026bc0b6132a6a584aa5a550b75e",
+  "forecasts": [
+    {
+      "id": "A",
+      "theory": 35,
+      "rival": 38
+    },
+    {
+      "id": "B",
+      "theory": 40,
+      "rival": 38
+    }
+  ],
+  "portfolio_sha256": "fb40dc44039687c1ac36cb5a721bb21b07b6340d148dec072dc19fbf55b4e480",
+  "theory_sha256": "5246362ec0d189a35a1bffcdc50e3c79cd8773a28d9634a65061f1f7cc3abefe"
+}

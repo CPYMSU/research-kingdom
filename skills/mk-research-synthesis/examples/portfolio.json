@@ -1,0 +1,206 @@
+{
+  "version": "demo-v1",
+  "synthetic": true,
+  "question": "When can restored capacity sustain itself?",
+  "variables": [
+    {
+      "id": "capacity",
+      "meaning": "available capacity",
+      "unit": "index",
+      "units": {
+        "index": 1,
+        "hundred_index": 100
+      },
+      "transformation": "level",
+      "level": "plant"
+    },
+    {
+      "id": "work",
+      "meaning": "staffing",
+      "unit": "index",
+      "units": {
+        "index": 1,
+        "hundred_index": 100
+      },
+      "transformation": "level",
+      "level": "plant"
+    },
+    {
+      "id": "income",
+      "meaning": "earned income",
+      "unit": "index",
+      "units": {
+        "index": 1,
+        "hundred_index": 100
+      },
+      "transformation": "level",
+      "level": "plant"
+    }
+  ],
+  "studies": [
+    {
+      "id": "P1",
+      "version": "v1",
+      "witness": "alpha",
+      "file": "P1.txt",
+      "sha256": "6bd5449aec9a97f5f36d25022c430f4ded0dceba918a1bbf3377d37ce5db8b42"
+    },
+    {
+      "id": "P2",
+      "version": "v1",
+      "witness": "alpha",
+      "file": "P2.txt",
+      "sha256": "a66f6dea03f70ff710c961f57ff4adfaf8bb071762b41d0e60bc884a0fab0a1e"
+    },
+    {
+      "id": "P3",
+      "version": "v1",
+      "witness": "beta",
+      "file": "P3.txt",
+      "sha256": "f0e90557aef222bcfc5010d711434aeb1349bd722a669c170fe78b3c93a1e097"
+    },
+    {
+      "id": "P4",
+      "version": "v1",
+      "witness": "gamma",
+      "file": "P4.txt",
+      "sha256": "faa2230d30edeb33154768cfd7c9bbb4d3c0f8dbb3963f2282a7edf6c9e82c0f"
+    },
+    {
+      "id": "P5",
+      "version": "v1",
+      "witness": "delta",
+      "file": "P5.txt",
+      "sha256": "62b8f7fd2ffad2c96e76a74e68d870a8176a1deaddb3c384845bc3b531d5dd05"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "study": "P1",
+      "quote": "Available capacity raises staffing under the fixed hiring rule.",
+      "locator": "line 2",
+      "kind": "DERIVED",
+      "x": "capacity",
+      "y": "work",
+      "sign": 1,
+      "lag": 1,
+      "population": "factories",
+      "period": "t0-t8",
+      "frequency": "quarter",
+      "design": "system A",
+      "condition": "hiring fixed",
+      "model": {
+        "form": "affine",
+        "role": "structural",
+        "regime": "local recovery",
+        "derivation": "Illustrative assumption only",
+        "input_unit": "index",
+        "output_unit": "index",
+        "slope": 0.8,
+        "lower": 0.6400000000000001,
+        "upper": 0.96,
+        "intercept": 10
+      }
+    },
+    {
+      "id": "F2",
+      "study": "P2",
+      "quote": "Staffing raises earned income under a fixed pay schedule.",
+      "locator": "line 2",
+      "kind": "DERIVED",
+      "x": "work",
+      "y": "income",
+      "sign": 1,
+      "lag": 1,
+      "population": "factories",
+      "period": "t0-t8",
+      "frequency": "quarter",
+      "design": "system A",
+      "condition": "pay fixed",
+      "model": {
+        "form": "affine",
+        "role": "structural",
+        "regime": "local recovery",
+        "derivation": "Illustrative assumption only",
+        "input_unit": "index",
+        "output_unit": "hundred_index",
+        "slope": 0.01,
+        "lower": 0.008,
+        "upper": 0.012,
+        "intercept": 0
+      }
+    },
+    {
+      "id": "F3",
+      "study": "P3",
+      "quote": "Earned income supports subsequent capacity if local sales finance repairs.",
+      "locator": "line 2",
+      "kind": "CONDITIONAL",
+      "x": "income",
+      "y": "capacity",
+      "sign": 1,
+      "lag": 1,
+      "population": "factories",
+      "period": "t0-t8",
+      "frequency": "quarter",
+      "design": "system A",
+      "condition": "local financing",
+      "model": {
+        "form": "affine",
+        "role": "structural",
+        "regime": "local recovery",
+        "derivation": "Illustrative assumption only",
+        "input_unit": "hundred_index",
+        "output_unit": "index",
+        "slope": 50,
+        "lower": 40.0,
+        "upper": 60.0,
+        "intercept": 20
+      }
+    },
+    {
+      "id": "F4",
+      "study": "P4",
+      "quote": "In the other cohort staffing and earned income move in opposite directions.",
+      "locator": "line 2",
+      "kind": "REGULARITY",
+      "x": "work",
+      "y": "income",
+      "sign": -1,
+      "lag": 1,
+      "population": "workshops",
+      "period": "t0-t8",
+      "frequency": "quarter",
+      "design": "case series",
+      "condition": "hours variable"
+    },
+    {
+      "id": "F5",
+      "study": "P5",
+      "quote": "The prediction of full income recovery after repairs failed in the test cohort.",
+      "locator": "line 2",
+      "kind": "FAILED",
+      "x": "capacity",
+      "y": "income",
+      "sign": 0,
+      "lag": 1,
+      "population": "workshops",
+      "period": "t0-t8",
+      "frequency": "quarter",
+      "design": "case series",
+      "condition": "full restoration"
+    }
+  ],
+  "paths": [
+    [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    [
+      "F1",
+      "F4"
+    ]
+  ]
+}

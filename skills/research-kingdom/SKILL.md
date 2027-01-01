@@ -1,6 +1,6 @@
 ---
 name: research-kingdom
-description: Compare research with leading works and test its system claims. Explain mechanisms, draw Mermaid mind maps, trace claims to evidence, plan or verify revisions, analyse public peer review, reply to reviewers and assess journal fit. Join studies into a thesis or book. Use for papers, slides and portfolios.
+description: Compare research with leading works and test its system claims. Explain mechanisms, draw Mermaid mind maps, trace claims to evidence, plan or verify revisions, analyse public peer review, reply to reviewers and assess journal fit. Synthesize studies into a thesis or book. Use for papers, slides and portfolios.
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
@@ -28,8 +28,9 @@ Use [argument attribution](references/argument-review.md) in assessment, writing
 
 ## Choose the mode
 
-`python scripts/guide.py route reply` lists files and `guide.py read reviewer-responses.md` gives bounded text.
+`python scripts/guide.py route reply` lists files.
 
+- `synthesis` 跨论文理论整合. [Synthesize](references/synthesis.md).
 - `thesis` 學位論文. [Derive](references/long-form.md) the [joins](references/narrative-benchmarks.md). [Theory leads](references/theory-leads.md).
 - `monograph` 學術著作. [Plan](references/long-form.md) with [cases](references/narrative-benchmarks.md).
 - `argument` 核心論點、逐段理由與跨章推理. [Check authorship, reasoning and abstract content](references/argument-review.md).

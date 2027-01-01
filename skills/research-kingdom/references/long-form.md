@@ -6,6 +6,8 @@ Studies that are bound together one after another remain what they were. **Whoev
 
 Work in this order. Draw the system, place the studies in it, derive every join, and prove what only the whole can prove. The table of contents comes last.
 
+For multi-study theory discovery, model compatibility or blinded prediction checks, use [synthesis](synthesis.md) before ordering chapters. Reuse an existing version-matched synthesis. Keep candidates, conflicts and missing bridges in view. Its readers cannot replace the two fresh readings of the whole manuscript.
+
 ## Choose the form
 
 A single question with its own evidence stays an article. When the form is open, offer the other two.
