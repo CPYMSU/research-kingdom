@@ -1,0 +1,151 @@
+{
+  "status": "unreviewed",
+  "input_sha256": "fb40dc44039687c1ac36cb5a721bb21b07b6340d148dec072dc19fbf55b4e480",
+  "question": "When can restored capacity sustain itself?",
+  "mechanism": "Local sales recycle earnings into repairs.",
+  "rival": "Outside funding alone pays for repairs.",
+  "assumptions": [
+    "Fixed hiring and pay schedule",
+    "Plant-level local financing rule"
+  ],
+  "disconfirming_case": "Independent pay variation leaves later repairs unchanged at fixed external financing.",
+  "tests": [
+    {
+      "path": [
+        "F1",
+        "F2"
+      ],
+      "retained_conditions": [
+        "hiring fixed",
+        "pay fixed"
+      ],
+      "bridge": [],
+      "contrast": [],
+      "observation": "Compare subsequent repairs under a payroll shift holding grants and input prices fixed.",
+      "theory_predicts": "More spending leads to more repairs.",
+      "rival_predicts": "No response at fixed external grants.",
+      "decision": "open",
+      "reason": "Verify financing channel in independent data."
+    },
+    {
+      "path": [
+        "F1",
+        "F4"
+      ],
+      "retained_conditions": [
+        "hiring fixed",
+        "hours variable"
+      ],
+      "bridge": [
+        "population",
+        "design"
+      ],
+      "contrast": [],
+      "observation": null,
+      "theory_predicts": null,
+      "rival_predicts": null,
+      "decision": "exclude",
+      "reason": "Workshop cohort changes the pay rule. Keep as a boundary case."
+    },
+    {
+      "path": [
+        "F2",
+        "F3"
+      ],
+      "retained_conditions": [
+        "pay fixed",
+        "local financing"
+      ],
+      "bridge": [],
+      "contrast": [],
+      "observation": "Compare subsequent repairs under a payroll shift holding grants and input prices fixed.",
+      "theory_predicts": "More spending leads to more repairs.",
+      "rival_predicts": "No response at fixed external grants.",
+      "decision": "open",
+      "reason": "Verify financing channel in independent data."
+    },
+    {
+      "path": [
+        "F3",
+        "F1"
+      ],
+      "retained_conditions": [
+        "local financing",
+        "hiring fixed"
+      ],
+      "bridge": [],
+      "contrast": [],
+      "observation": "Compare subsequent repairs under a payroll shift holding grants and input prices fixed.",
+      "theory_predicts": "More spending leads to more repairs.",
+      "rival_predicts": "No response at fixed external grants.",
+      "decision": "open",
+      "reason": "Verify financing channel in independent data."
+    },
+    {
+      "path": [
+        "F4",
+        "F3"
+      ],
+      "retained_conditions": [
+        "hours variable",
+        "local financing"
+      ],
+      "bridge": [
+        "population",
+        "design"
+      ],
+      "contrast": [],
+      "observation": null,
+      "theory_predicts": null,
+      "rival_predicts": null,
+      "decision": "exclude",
+      "reason": "Workshop cohort changes the pay rule. Keep as a boundary case."
+    }
+  ],
+  "loops": [
+    {
+      "edges": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "nodes": [
+        "capacity",
+        "work",
+        "income",
+        "capacity"
+      ],
+      "differences": [],
+      "conditions": [
+        "hiring fixed",
+        "pay fixed",
+        "local financing"
+      ],
+      "sign_product": 1
+    },
+    {
+      "edges": [
+        "F4",
+        "F3",
+        "F1"
+      ],
+      "nodes": [
+        "work",
+        "income",
+        "capacity",
+        "work"
+      ],
+      "differences": [
+        "design",
+        "population"
+      ],
+      "conditions": [
+        "hours variable",
+        "local financing",
+        "hiring fixed"
+      ],
+      "sign_product": -1
+    }
+  ],
+  "whole_only": "The conditional three-quarter map is 25 + 0.4 times initial capacity. The feedback gain cannot be read from any one study."
+}

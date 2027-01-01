@@ -1,0 +1,14 @@
+{
+  "split": "later cohort",
+  "unit": "index",
+  "observations": [
+    {
+      "id": "A",
+      "value": 34
+    },
+    {
+      "id": "B",
+      "value": 41
+    }
+  ]
+}
