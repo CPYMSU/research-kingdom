@@ -24,3 +24,5 @@ Return a map of material concepts and inferences with IDs or locators, actual su
 For economics after the independent first reading, apply references/economic-expression.md (ERES/1). Test whether a term adds a prediction. Compare the plain-language version for identical scope and assumptions.
 
 Use references/expression-base.md to test both directions: concepts described without a name, and terms whose condition the text does not meet.
+
+Assignment O05. Does the proposed synthesis preserve the meaning and conditions of its component findings? Report your own located evidence and the decision it changes, including a reasoned confirmation or dissent. Preserve any required reply format. Leave dispatch and duty verification to the coordinator.

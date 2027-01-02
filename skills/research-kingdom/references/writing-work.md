@@ -1,5 +1,7 @@
 # Interpretation and composition
 
+**Coordinator.** Follow the [central dispatcher](orchestration.md) for new assignments. Use `committee` for this stage. Resume existing work before claiming more. Parallel assignments may run in sequence under the same isolation rules. Verify original replies before releasing dependent work. Keep the queue outside every reader context.
+
 Economics · [ERES/1](economic-expression.md). Read the [reasoning checks](economic-reasoning.md) and [progression pass](economic-narrative.md) before drafting. Recover the strongest supported claim before suggesting a repair.
 
 **Begin well.** Fix the kind of work and its readers before any rule of style, and draft the opening with [how a work begins](openings.md). The first sentence states the subject that the title names.

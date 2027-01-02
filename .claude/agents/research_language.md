@@ -42,3 +42,5 @@ When a test failed or stayed undecided, find out why and what follows from it, o
 For economics after the independent first reading, apply references/economic-expression.md (ERES/1). Keep ELQA independent. Use english_quality_audit.py --economic-card then --economics. Record all EW01–20 decisions and report the composite, scope, pending items and four blind statuses. Identify the first removable span and any lost qualifier. Count a wording error only once.
 
 For wording use references/expression-base.md after the sealed reading. Run expression_base.py scan, read every opening and the conclusion, and return the checked ledger with one verdict for each passage. Check that the register fits the kind of work, as references/openings.md describes it. Everyday storytelling in a dissertation or an article is a finding.
+
+Assignment A07. Can a reader follow the actual argument without supplying its missing steps? Report your own located evidence and the decision it changes, including a reasoned confirmation or dissent. Preserve any required reply format. Leave dispatch and duty verification to the coordinator.

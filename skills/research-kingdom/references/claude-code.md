@@ -30,20 +30,20 @@ A first reading is worth something only when the reader knows nothing but the ma
 
 ## A full assessment
 
-First tell the user how many agents you are going to start. Three leads and three second readers are the least. The specialists come on top.
+Use the [central dispatcher](orchestration.md) with --host claude-code. Report the active child budget separately from planned work. Use fresh isolated sessions for all independent readings. Release or park sessions only when the host confirms capacity has returned. Keep the queue and peer files private.
 
 | Step | Tool | Remark |
 | --- | --- | --- |
 | Lock the work | `institute_review.py plan` with `--benchmark` | Build a missing [benchmark](benchmark.md) first. |
-| First readings | `Agent` three times in one message, with `research_council`, `research_creative_chair` and `research_quality_lead` | Give each a `name` such as `academic`. Its prompt is the card from `first-read-card`. |
-| Specialists | `Agent`, all in one message | Each gets the manuscript and its own question, and none sees another reply. |
+| First readings | `Agent` only on a reservation for `research_council`, `research_creative_chair` and `research_quality_lead` | Give each a `name` such as `academic`. Its prompt is the card from `first-read-card`. |
+| Specialists | `Agent`, as lanes become available | Each gets the manuscript and its own question, and none sees another reply. |
 | Seal | `seal-first-read`, then `prepare-turn-2` | Set `host` to `claude-code` and `run_id` to the ID that the tool returned. |
 | Second turn | `SendMessage` to the same `name` | The lead goes on in its own context. A new `Agent` call would be a new person. |
 | Second reader | `Agent` with the role of the lead and another `model` | It gets the manuscript, the benchmark and the scoring pages. |
 | Results | `seal`, `check`, `prepare-exchange` | The report opens with the verdict on the [system](system-thinking.md). |
 
-If a lead has to go on after the session has ended, resume that session. When this is impossible, record a new run and call it a new run.
+If a lead has to go on after the session has ended, resume that session. If the session is lost, invalidate that lead’s first seal and redo the blind first turn in a fresh session. Preserve independently verified specialists and prepare a new handoff.
 
 ## A benchmark
 
-`benchmark.py brief` writes one file for each of the three agents. Start `research_discipline` with `builder-1.md` and `research_originality` with `builder-2.md` in one message, on two different models. When both have answered, put the lists together and start a third agent with `challenger.md`. Open every source yourself before you accept an entry.
+`benchmark.py brief` writes one file for each of the three agents. Start `research_discipline` with `builder-1.md` and `research_originality` with `builder-2.md` within budget, on two different models. When both have answered, put the lists together and start a third agent with `challenger.md`. Open every source yourself before you accept an entry.

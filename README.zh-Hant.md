@@ -1,5 +1,7 @@
 # 科研王國 Research Kingdom
 
+**三個並行名額能完成三學院評審嗎？** [中央智能調度中心](skills/research-kingdom/references/orchestration.md)按依賴逐項派工，院長保留原會話，專家釋出名額後立即補位。中斷後先對帳再續作。每項工作記錄原始回覆、證據位置和判斷的變化。47 個現役角色按需要出場，另有 1 個歷史角色。
+
 **價格競爭能否維持自身存在所需要的競爭者？** 品味學院下的[經濟學問題發現研究所](skills/research-kingdom/references/question-discovery.md)改為八種方法各自提出問題，封存後再篩選，六項盲測接著檢驗每個候選問題。初審退稿也要獨立交付報告。原始問法與淘汰理由均保留，評審的建議不計入作者得分。[閱讀四個標準案例及二十部諾獎得主代表作](skills/research-kingdom/references/question-atlas.md)。另設[經典理論延伸盲測](skills/research-kingdom/references/theory-frontier.md)，先給已知結論，再看讀者能否提出新問題。執行 `python skills/research-kingdom/scripts/guide.py route discovery`。
 
 **怎樣寫得專業，又不顯得油膩？** 讀者能多推論出什麼，才是知識密度。[專業表達庫](skills/research-kingdom/references/expression-base.md)為每個概念寫明含義、使用條件、最容易混淆的鄰近概念，並附上已發表作品的原句。作者先確定關係，再選用詞。文中已經滿足條件的概念，用來換掉原本冗長的描述；條件不足的術語就不用。評審據此找出三種問題：講了概念卻沒有點名、用了術語卻沒有依據、用故事代替分析。修改後再用 `compare` 找出術語擁擠的句子、反覆出現的句式和遺失的數字。[怎樣開頭](skills/research-kingdom/references/openings.md)收錄諾貝爾經濟學獎得主 69 部學位論文、論文、著作與演講的真實開頭，並分清學位論文與大眾讀物的寫法。經濟學已經可以使用，其他學科用同一套模板建立自己的庫。執行 `python skills/research-kingdom/scripts/guide.py route expression`。

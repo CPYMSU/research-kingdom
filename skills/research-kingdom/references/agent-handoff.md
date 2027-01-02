@@ -1,5 +1,7 @@
 # Independent assignments
 
+**Coordinator.** Follow the [central dispatcher](orchestration.md) for new assignments. Resume existing work before claiming more. Parallel assignments may run in sequence under the same isolation rules. Verify original replies before releasing dependent work. Keep the queue outside every reader context.
+
 [Research opportunity report](question-discovery.md) · Seal eight independent idea approaches before selecting candidates for the six blind tests. Assign discovery in new sessions after locking the judgment. Keep its packets, source keys and replies outside all grading runs.
 
 Economics · [ERES/1](economic-expression.md). Give [blind readers](economic-blind-tests.md) only their individual packet and preserve receipts. Send the lens instructions only after sealing the first reading.

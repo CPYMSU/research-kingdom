@@ -4,7 +4,7 @@ description: Review papers, theses, slides and portfolios. Discover economics qu
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "5.2.0"
+  version: "5.3.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -16,10 +16,10 @@ metadata:
 
 Credit [supported author reasoning](references/argument-review.md). In economics apply [ERES](references/economic-expression.md) to writing and review.
 
-1. Identify the deliverable, discipline, audience and version. Lock the inputs. Keep private material in its workspace. Editing, new research, sending and publication have separate authority.
-2. Follow the [mechanism](references/mechanism.md) from aim to conclusion. Trace [claims and premises](references/claim-support.md) to evidence. Ask what could change the answer. Explain uncertainty, counterexamples and inconclusive results that bear on it.
+1. Lock deliverable, field, audience and version privately. Editing, research, sending and publication need separate authority.
+2. Follow the [mechanism](references/mechanism.md) from aim to conclusion. Trace [claims and premises](references/claim-support.md) to evidence. Explain what uncertainty, counterexamples or open tests change.
 3. Record the [proposition](references/core-proposition-record.md) as approved, candidate or absent. Review the work even without approval. Only the author can activate exact wording. Settle the abstract before rewriting the body around it.
-4. Select the matching route. Protect manuscript-only [first readings](references/agent-handoff.md). Respect [authority](references/review-rules.md) and pinned historical versions.
+4. Use `dispatch` for all new Agent work. Resume before dispatch. Verify duties before delivery. Protect [first readings](references/agent-handoff.md), [authority](references/review-rules.md) and pinned versions.
 5. State what was checked, where, and which inference it changes. Verify the final version. Separate support, approval and delivery. Resolve doubts. **Say [why a test failed and what follows](references/paragraph-review.md#no-result-is-left-at-its-verdict). An abstract never reports a failed or open test.**
 
 6. After every new review, including rejection, seal the judgment. Require a separate independent opportunity report via `discovery` before delivery. No score changes.
@@ -32,6 +32,7 @@ Credit [supported author reasoning](references/argument-review.md). In economics
 
 `python scripts/guide.py route reply` lists files.
 
+- `dispatch` [中央智能調度中心](references/orchestration.md).
 - `synthesis` 跨论文理论整合. [Synthesize](references/synthesis.md).
 - `thesis` 學位論文. 5.2.5 [預答辯](references/defence.md). [Derive](references/long-form.md) the [joins](references/narrative-benchmarks.md). [Theory leads](references/theory-leads.md).
 - `monograph` 學術著作. [Plan](references/long-form.md) with [cases](references/narrative-benchmarks.md).

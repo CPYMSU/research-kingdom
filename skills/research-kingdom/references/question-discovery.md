@@ -1,6 +1,8 @@
 # 經濟學問題發現研究所 · Institute for Economic Question Discovery
 
-**RK-QD/2 · Research Kingdom 5.2.** The institute is a non-voting unit of Taste. T01 oversees delivery. Use fresh sessions outside the original review. Q01 locates the phenomenon, eight specialists independently open questions, Q19 develops and consolidates them, and only then do blind readers and Q03 examine them. Their conclusions belong in a separate **研究機會報告 / Research opportunity report** in the author's requested language. The unit has no manuscript, authorship, grading, submission or new-data collection authority.
+**Coordinator.** Follow the [central dispatcher](orchestration.md) for new assignments. A full review opens its own rounds. Use `opportunity` for a separate review record. Resume existing work before claiming more. Parallel assignments may run in sequence under the same isolation rules. Verify original replies before releasing dependent work. Keep the queue outside every reader context.
+
+**RK-QD/2 · Research Kingdom 5.3.** The institute is a non-voting unit of Taste. T01 oversees delivery. Use fresh sessions outside the original review. Q01 locates the phenomenon, eight specialists independently open questions, Q19 develops and consolidates them, and only then do blind readers and Q03 examine them. Their conclusions belong in a separate **研究機會報告 / Research opportunity report** in the author's requested language. The unit has no manuscript, authorship, grading, submission or new-data collection authority.
 
 ## What triggers a report
 
@@ -87,6 +89,8 @@ A single adverse verdict means DROP **as a new economic question**. A replicatio
 
 ## Private execution
 
+For a new dispatched round, use the coordinator’s `advance` command to perform each generation, pooling, preparation, collection and finalization step below once. Use the manual forms at the corresponding barriers. Require `deliver --dispatch-db` with every record for that ledger. The low-level commands remain available for direct validation and replay.
+
 Work outside the repository. The coordinator runs commands from the Skill folder. New Taste desk checks and admission, current institute exchange and role perspectives, completed scoped and quality checks, committee checks, readiness decisions and delivery seals open a private sibling directory automatically. Their scientific exit codes stay unchanged. The host sees its path on stderr. For an English review use the saved `english-review.<digest>.json` snapshot. For stdout-only readiness use the saved `*.readiness.<digest>.json` review snapshot. For any other route, including a manual or companion review, lock its actual review record and use `open`. For a multi-file review preserve the full input manifest and verify it with the originating workflow. The discovery binding uses the primary source and exact review record.
 
 ```sh
@@ -112,6 +116,8 @@ Pause between steps. Automatic requests start at the frame step. Use release 5.1
 - **Finish.** Generate `research-opportunities.md` plus a receipt. The file identifies the scope, author finding, overlooked implication, anomaly, killed leads, candidate mechanism, rivals, predictions, literature difference, decisive evidence, feasibility, limits and next action. Translate reader-facing explanations as needed while retaining original replies. Check the original source and supporting files again. Use `deliver` with every registered review via repeated `--also`. An absent or altered report, stale source or repeated run blocks complete delivery. When blocked, share the original finding with the separate PENDING notice and name the missing evidence. Never invent an independent opinion.
 
 ## Reverse calibration
+
+Use the `reverse` queue after `prepare`. Its barriers collect, reveal and score once. Keep this exercise separate from the `frontier` queue and from live reviews.
 
 **RK-RD/1** tests reconstruction. [RK-TF/1](theory-frontier.md) separately tests whether a reader who already knows the result can discover a new question. Keep the sessions, inputs, answers and metrics apart. Use the [coordinator-only key](reverse-discovery.json) for training, regression tests and periodic calibration. Perform calibration in separate sessions before deploying new prompts and after changing role instructions. A review does not rerun the public bank or expose it to readers. The published exercises are synthetic economic settings. Their outcomes, contrasts and limits are instructional reconstructions. Each key links the original work. They are neither quotations nor tests that the original authors ran.
 

@@ -6,6 +6,8 @@ Research Kingdom applies the logic of doctoral research to collaboration with AI
 
 The public architecture combines versioned research records, independent scholarly judgment and authorized revision. A reviewer works from specific evidence toward a general finding. A writer starts from the strongest author-approved finding and develops its reasoning for the intended reader. Each direction has its own responsibilities and handoffs.
 
+**Three slots for a full review.** The [central dispatcher](skills/research-kingdom/references/orchestration.md) reserves native sessions within the live budget, resumes from a private checkpoint and audits each contribution. It uses the existing coordinator. The roster covers 47 current roles and one historical role. The research question determines which duties apply.
+
 ## 1. Choose the route
 
 | Author's task | Route | Main output |

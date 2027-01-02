@@ -21,7 +21,7 @@ class GuideTests(unittest.TestCase):
         tasks = guide.routes()
         self.assertEqual(set(tasks), {"thesis", "monograph", "argument", "claim", "reply", "revision", "writing", "assessment", "readiness",
                          "language", "english", "fields", "journal", "quality", "study", "hosting", "public-reviews",
-                         "mechanism", "mind-map", "explore", "figures", "compute", "synthesis", "expression", "discovery", "frontier", "cases"})
+                         "mechanism", "mind-map", "explore", "figures", "compute", "synthesis", "expression", "discovery", "frontier", "cases", "dispatch"})
         self.assertEqual(tasks["synthesis"][1], ["references/synthesis.md"])
         for form in ("thesis", "monograph"):
             self.assertIn("references/narrative-benchmarks.md", tasks[form][1])
@@ -32,7 +32,7 @@ class GuideTests(unittest.TestCase):
             for link in paths:
                 if "://" not in link:
                     self.assertTrue((root/link.split("#")[0]).is_file(), link)
-        for name in ["question-discovery", "question-atlas", "theory-frontier", "assessment-work", "writing-work", "agent-handoff", "claim-support",
+        for name in ["orchestration", "question-discovery", "question-atlas", "theory-frontier", "assessment-work", "writing-work", "agent-handoff", "claim-support",
                      "revision-scope", "reviewer-responses", "revision-opinions", "readiness",
                      "public-peer-review", "referee-objections", "mechanism", "mind-map"]:
             path = guide.guide_path(name+".md")

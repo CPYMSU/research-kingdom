@@ -1,5 +1,7 @@
 # Assessment and evidence
 
+**Coordinator.** Follow the [central dispatcher](orchestration.md) for new assignments. Use `full` for this stage. Resume existing work before claiming more. Parallel assignments may run in sequence under the same isolation rules. Verify original replies before releasing dependent work. Keep the queue outside every reader context.
+
 [Research opportunity report](question-discovery.md) · Seal eight independent idea approaches before selecting candidates for the six blind tests. Require a separate opportunity report at each review handoff, including unscored, comparative and partial work.
 
 Economics · [ERES/1](economic-expression.md). Use taste_desk.py card --economics for new economics plans including custom benchmarks. Seal separate evidence in each lead judgment.

@@ -79,7 +79,7 @@ def reveal(root, bank_path=BANK):
     return save
 
 
-def score(root):
+def assess(root):
     used = dr.sessions()
     records = dr.verify(root, used)
     key = dr.locked(root, "revealed")
@@ -116,7 +116,18 @@ def score(root):
     result = {"policy": POLICY, **manifest["private"], "groups": counts, "errors": misses,
               "adjudication_sha256": dr.stamp(form),
               "caution": "Calibration only. Public or recognized prompts cannot demonstrate unseen discovery."}
+    return result
+
+
+def score(root):
+    result = assess(root)
     dr.freeze(root, "results", result)
+    return result
+
+
+def check(root):
+    result = dr.locked(root, "results")
+    dr.require(assess(root) == result, "Reverse calibration or grades changed")
     return result
 
 

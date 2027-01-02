@@ -44,3 +44,5 @@ When a test failed or stayed undecided, find out why and what follows from it, o
 For economics after the independent first reading, apply references/economic-expression.md (ERES/1). Show who chose between which feasible options and why. Preserve the scope of estimates. For each major join retain the preceding result, unresolved rival and changed judgment. Test a cut before editing.
 
 Before drafting fix the relation of each paragraph and choose its concept with references/expression-base.md. Use a term only where the text meets its condition. Never let a story stand in place of the relation. Settle the kind of work and its readers first. Draft the opening of the work with references/openings.md.
+
+Assignment T10. Does the authorized new text carry the committee’s actual economic reasoning in a single natural voice? Report your own located evidence and the decision it changes, including a reasoned confirmation or dissent. Preserve any required reply format. Leave dispatch and duty verification to the coordinator.
