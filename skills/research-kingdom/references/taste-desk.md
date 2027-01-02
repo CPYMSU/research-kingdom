@@ -1,5 +1,7 @@
 # The Taste desk: is this worth reading?
 
+[Research opportunity report](question-discovery.md) · Both SEND and REJECT trigger a separate research opportunity report. A rejection still ends the scoring path. Never pass discovery material to subsequent reviewers.
+
 Economics · [ERES/1](economic-expression.md). For new economics cards add --economics. Fill the six answers per editor after independent reading. Tags guide repairs and cannot add grounds for rejection.
 
 An editor reads the first pages before anybody reviews the work. The task is simple and decides everything. **Is there an idea, does it hold together, and does it reach the place where the problem began?** The Institute of Scholarly Taste may reject a work at this desk. Its Taste score is then **0**, no review follows, and the work receives no other score and no grade.

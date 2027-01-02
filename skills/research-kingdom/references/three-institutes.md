@@ -1,5 +1,7 @@
 # Three Institutes Charter · Scholarly Judgment
 
+[Research opportunity report](question-discovery.md) · After sealing, use the exchange record. Keep the three votes, scores and their mean unchanged. Send no suggestions to the voting sessions.
+
 Economics · [ERES/1](economic-expression.md). Use an economics desk (--economics) and complete each lead’s economic_expression after first read. Do not award extra points.
 
 Apply the [argument and attribution review](argument-review.md) to current work. Trace why each paragraph belongs and what each chapter establishes. Credit only supported reasoning the manuscript supplies. Keep reader deductions and proposed improvements separate. Lead abstracts with the scientific subject, problem, innovation, contribution, logic and qualitative interpretation. Numerical density carries no credit. For theses use `plan --thesis`. Include `argument_review` in every new judgment and record the Taste paragraph review before a final thesis grade.

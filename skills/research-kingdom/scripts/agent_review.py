@@ -2,6 +2,7 @@
 """Plan a Skill-led review and verify the local records of actual Agent work."""
 
 import argparse
+import opportunities
 import hashlib
 import json
 import sys
@@ -816,6 +817,12 @@ def main():
             record = json.loads(args.record.read_text(encoding="utf-8-sig"))
             result = validate(record, args.record.resolve().parent, args.require_final, args.require_narrative,
                               inputs_only=args.inputs_only)
+        if args.action == "quality-check" and result["status"] not in ("INVALID", "PARTIAL"):
+            opportunities.handoff(args.record, record["deliverable"]["files"][0]["sha256"],
+                                  record["scope"], result["status"])
+        if (args.action == "check" and not args.inputs_only and result["workflow"] == "COMPLETE"
+                and record.get("evaluation_policy") == EVALUATION_POLICY and record.get("sources")):
+            opportunities.handoff(args.record, record["sources"][0]["sha256"], record["profile"], result["workflow"])
         if args.action in ("plan", "quality-plan") and args.out:
             with args.out.open("x", encoding="utf-8") as stream:
                 json.dump(result, stream, indent=2, ensure_ascii=False)

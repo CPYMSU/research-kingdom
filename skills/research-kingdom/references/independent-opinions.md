@@ -1,5 +1,7 @@
 # Every reader gives an opinion and advice
 
+[Research opportunity report](question-discovery.md) · After these opinions and advice, require a separate opportunity report. Retain each editor's own advice even when the new institute finds no research opportunity.
+
 **A decision or a number alone teaches the author nothing.** Each editor of the Taste desk and each of the three institutes therefore writes two things of its own every time: an opinion on the work, and advice on how to change it. Nobody is excused, whether the work is sent on, rejected, filtered, scored or left without a number.
 
 | Who | Its question | Where it stands |

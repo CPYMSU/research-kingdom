@@ -232,6 +232,9 @@ class DeskTests(unittest.TestCase):
                 with contextlib.redirect_stdout(io.StringIO()) as out:
                     self.assertEqual(desk.main(["check", str(path)]), decision)
                 self.assertIn("report:", out.getvalue())
+                root = desk.opportunities.paths(path)
+                self.assertIn("PENDING", (root / desk.opportunities.REPORT).read_text(encoding="utf-8"))
+                self.assertEqual(desk.opportunities.binding(path)["decision"], "REJECT" if decision else "SEND")
                 text = path.with_suffix(".report.md").read_text(encoding="utf-8")
                 for part in (*parts, FIRST, "When does the second boat lose its worth?", "Orders end before the queue does."):
                     self.assertIn(part, text)

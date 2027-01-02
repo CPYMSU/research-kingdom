@@ -175,3 +175,63 @@ The second sentence sets the world in which every failure stands alone beside th
 **Assignment.** In a synthetic target-journal review of the bundled rain-garden bench study, identify the real audience-relevant contribution without broadening its evidence. A hypothetical venue publishes both laboratory methods and field planning articles. This is not evidence about an actual journal.
 
 **Example result.** Foreground the paired-cell comparison for the laboratory-method audience. The field-planning audience might value flood-risk implications, but Table 1 cannot establish in-service flood reduction. Title and abstract clarification is EXPRESS; missing field validation is RESEARCH; demanding field-scale causal claims can be VENUE_MISMATCH or CP_CANDIDATE, not a wording fix. Preserve the observed comparison and limitations. Without actual official sources and adequate recent-paper coverage, the JFS total is NE and readiness HOLD. A fresh editorial simulation independently recovers the bench result and evidence boundary; it never establishes actual acceptance.
+
+## research_discovery_anomaly
+
+Which documented comparison resists the ordinary account?
+
+Two plants shipped the same volume. Only one restored its local orders. Check plant composition and timing before treating the gap as unexplained.
+
+## research_discovery_baseline
+
+What follows without introducing a new mechanism?
+
+Pay rising at a fixed piece rate when workers produce more follows from the contract. Look for residual pay differences at equal output.
+
+## research_discovery_rivals
+
+Would the accounts disagree about one observable comparison?
+
+Compare order renewal after a temporary fee ends. A switching cost predicts persistence. A pure temporary price effect predicts reversion. Check that both address the same customers.
+
+## research_discovery_strategy
+
+How would the next actor alter the original incentive?
+
+A guarantee may induce a rival to suspend service. Check exit where providers share customers against otherwise comparable unconnected markets.
+
+## research_discovery_information
+
+Who knows which fact at the moment a decision is made?
+
+An inspection after payment cannot inform that bid. Compare transactions with a credible inspection before bidding.
+
+## research_discovery_equilibrium
+
+Which privately sensible action can change what everyone can obtain?
+
+One household can draw on emergency stocks. Joint withdrawals change availability for the next household only when replenishment lags.
+
+## research_discovery_dynamics
+
+Which state changes the next round of decisions?
+
+Idle machinery can return immediately. Dispersed teams may require retraining. Observe whether the gap survives a return of orders.
+
+## research_discovery_history
+
+Which earlier result comes closest to answering this question?
+
+An earlier model already predicts exit after a fall in demand. A new location alone changes no implication. Check whether a new constraint alters who exits first.
+
+## research_discovery_triviality
+
+Does the question already give away the answer?
+
+With a fixed premium and loss, less risk reduces the gain from insurance. Calling the result a paradox adds no unresolved choice.
+
+## research_discovery_design
+
+Where else should the mechanism work and where should it fail?
+
+To transfer a rationing argument from machines to appointments, identify capacity, reservation priority and unused slots. It fails with unlimited simultaneous service.

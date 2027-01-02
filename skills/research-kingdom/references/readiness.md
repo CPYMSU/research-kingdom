@@ -1,5 +1,7 @@
 # Strict six-question manuscript review
 
+[Research opportunity report](question-discovery.md) · After the readiness decision require a separate opportunity report. The six discovery tests never change these six answers.
+
 **Before the six questions, ask whether the work proves a system.** A manuscript that explains or repairs its object, or touches a system on the way, is on HOLD, even when all six answers are favourable. Every reviewer applies the [two decisive tests](system-thinking.md#two-decisive-tests) alone, and one `PHENOMENON` stops the clearance.
 
 Apply [argument review](argument-review.md) alongside D1–D6. Trace unsupported central steps to the affected design, evidence or conclusion. A missing reader record stays open. Examine the scientific content of an abstract without rewarding numerical density.

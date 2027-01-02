@@ -1,5 +1,7 @@
 # Four independent diagnostics · ERES/1
 
+[Research opportunity report](question-discovery.md) · The four expression tests remain independent. After the review, route proposed research questions to their own six tests.
+
 Use the [expression standard](economic-expression.md) after the manuscript-only reads. The coordinator stores everything privately, freezes the text and answer key before dispatch, and sends one packet to each fresh reader. Hide identity, scores, examiner preferences, order cues, citations that give away the case, version names and prior feedback. Keep economic constraints and necessary measurements. Check for latent identifiers manually. A reader who recognizes the work, saw the key or participated in editing is ineligible. Use separate runs, preferably more than one model. Do not present simulated reactions as independent.
 
 | Packet | Coordinator prepares | Reader returns | Adjudicator checks |

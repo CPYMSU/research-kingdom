@@ -5,6 +5,7 @@ card   locks the manuscript and writes the empty record.
 check  verifies the quotations and the rules and writes the editor's report. Exit 0 is SEND, 1 is REJECT, 2 is a faulty record.
 """
 import argparse
+import opportunities
 import json
 from pathlib import Path
 import sys
@@ -291,6 +292,7 @@ def admit(path, source):
     if record["source"]["sha256"] != agent_review.digest(source):
         raise ValueError("The desk has read another version. A changed manuscript gets a new desk reading.")
     report(path, record, result)
+    opportunities.handoff(path, record["source"]["sha256"], "Taste desk", result["decision"])
     if result["decision"] == "REJECT":
         raise ValueError("The Taste desk has rejected this work with a Taste score of 0. No review follows.")
     return agent_review.descriptor(path)
@@ -345,6 +347,8 @@ def main(argv=None):
         result = check(record, args.record.resolve().parent)
         show(result)
         print(f"report: {report(args.record, record, result)}")
+        if record["protocol"] == PROTOCOL:
+            opportunities.handoff(args.record, record["source"]["sha256"], "Taste desk", result["decision"])
         return result["decision"] == "REJECT"
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f"INVALID: {error}", file=sys.stderr)

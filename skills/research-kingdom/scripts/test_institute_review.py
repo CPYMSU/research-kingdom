@@ -398,6 +398,7 @@ class InstituteReviewTests(unittest.TestCase):
         self.assertNotIn("comparison_limit", result)
         self.assertNotIn("evidence_checks", result["scores"]["academic_score"])
         self.assertNotIn("fit", result["scores"]["academic_score"]["comparators"][0])
+        self.assertFalse(joint.opportunities.paths(exchange).exists())
         self.assertEqual(result["composite"]["value"], 88.33)
         self.assertEqual(self.cli("check", *args, "--exchange", exchange)["status"], "EXCHANGE_VERIFIED")
 
@@ -683,6 +684,9 @@ class InstituteReviewTests(unittest.TestCase):
         exchange = self.folder / "native-exchange.json"
         result = self.cli("prepare-exchange", *args, "--out", exchange)
         self.assertEqual(result["review_execution"]["status"], "INDEPENDENT_RECORDED")
+        root = joint.opportunities.paths(exchange)
+        self.assertTrue((root / "research-opportunities.md").exists())
+        self.assertEqual(joint.opportunities.binding(exchange)["source_sha256"], plan["source"]["sha256"])
         self.assertEqual(result["composite"]["value"], 88.33)
         self.assertEqual(result["composite"]["grade"], 3)
         self.assertEqual(self.cli("check", *args, "--exchange", exchange)["status"], "EXCHANGE_VERIFIED")

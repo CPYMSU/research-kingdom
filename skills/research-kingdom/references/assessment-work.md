@@ -1,5 +1,7 @@
 # Assessment and evidence
 
+[Research opportunity report](question-discovery.md) · Require a separate opportunity report at each review handoff, including unscored, comparative and partial work.
+
 Economics · [ERES/1](economic-expression.md). Use taste_desk.py card --economics for new economics plans including custom benchmarks. Seal separate evidence in each lead judgment.
 
 Apply the [argument and attribution review](argument-review.md) to current work. Trace why each paragraph belongs and what each chapter establishes. Credit only supported reasoning the manuscript supplies. Keep reader deductions and proposed improvements separate. Lead abstracts with the scientific subject, problem, innovation, contribution, logic and qualitative interpretation. Numerical density carries no credit. For theses use `plan --thesis`. Include `argument_review` in every new judgment and record the Taste paragraph review before a final thesis grade.

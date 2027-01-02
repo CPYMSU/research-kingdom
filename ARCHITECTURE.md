@@ -158,6 +158,10 @@ flowchart TB
 
 The Advancement lead receives the index and all specialist interpretations for the final report. A standalone output review ends in a qualitative disposition. In the comprehensive assessment, the lead also owns the Advancement score. [Output review handoffs](skills/research-kingdom/references/result-quality-review.md) · [Economics companion roles](https://github.com/CPYMSU/econ-research-evaluation/blob/main/ARCHITECTURE.md)
 
+### Independent opportunity report
+
+The [Institute for Economic Question Discovery](skills/research-kingdom/references/question-discovery.md) reports to Taste after every sealed review, including a desk rejection. The host freezes the question and conjecture, distributes restricted packets, locks replies and commissions a separate challenge. The delivery verifier checks the review and the external report together. Scientific scores and author credit never depend on a proposal. Calibration uses separate synthetic cases and a separate key.
+
 ## 4. Adapt the evidence to the discipline
 
 | Layer | What the reviewer uses it for |
