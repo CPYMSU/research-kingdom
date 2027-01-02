@@ -223,6 +223,7 @@ flowchart TB
 | [科研評審驗收](skills/research-kingdom/scripts/agent_review.py) | 檢查文件、執行識別、評審覆蓋及成果覆核紀錄 |
 | [委員會驗收](skills/research-kingdom/scripts/committee_review.py) | 檢查主席首讀、第二輪交接、可核對原句以及授權寫作條件 |
 | [三院驗收](skills/research-kingdom/scripts/institute_review.py) | 驗證共用計畫和封存紀錄，執行系統門檻，按規則計算可用平均 |
+| [專業表達庫](skills/research-kingdom/scripts/expression_base.py) | 為建庫者寫出中立的說明，核對每一條引文，列出值得細讀的段落，檢查讀者的記錄，並比較新舊兩版。意義由人判斷 |
 | [基準檢查](skills/research-kingdom/scripts/benchmark.py) | 為建立者寫出中立的說明，列出基準還缺什麼，並把它的指紋鎖進計畫 |
 | [Claude Code 角色](skills/research-kingdom/scripts/claude_agents.py) | 由同一份角色文件生成 Claude Code 的 Agent，內容不一致時會停下來 |
 | [學科檔案驗收](skills/research-kingdom/scripts/discipline_profile.py) | 檢查學科標準版本及批准紀錄 |

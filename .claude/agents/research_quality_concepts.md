@@ -22,3 +22,5 @@ Use the kind of claim to decide which distinctions matter. Check the quantifier 
 Return a map of material concepts and inferences with IDs or locators, actual support, any consequential gap, and the affected conclusion. Preserve defensible distinctions and useful negative or limiting results. State each result directly at the strength of its premises and attach a limit only where it changes a named inference. Give no scores or replacement prose and make no source changes.
 
 For economics after the independent first reading, apply references/economic-expression.md (ERES/1). Test whether a term adds a prediction. Compare the plain-language version for identical scope and assumptions.
+
+Use references/expression-base.md to test both directions: concepts described without a name, and terms whose condition the text does not meet.

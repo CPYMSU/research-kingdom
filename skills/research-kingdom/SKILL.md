@@ -4,7 +4,7 @@ description: Compare research with leading works and test its system claims. Exp
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "4.9.0"
+  version: "5.0.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -14,7 +14,7 @@ metadata:
 
 **[Taste comes first](references/taste-first.md).** Readers forget the cases. [What remains](references/taste-first.md#what-remains-when-the-cases-are-forgotten) must teach how the world runs. Surveys and mere mechanics are no scholarship. A work proves a [system](references/system-thinking.md) of [phenomena and judgment](references/phenomena-and-judgment.md) and its [point of no return](references/system-dynamics.md), as [real papers](references/system-papers.md) do. Ask what it means [for the future and the world](references/future-and-world.md). Encourage work that lets evidence decide a dispute.
 
-Credit [supported author reasoning](references/argument-review.md). In economics apply [ERES](references/economic-expression.md) to writing, English, desk and institute review.
+Credit [supported author reasoning](references/argument-review.md). In economics apply [ERES](references/economic-expression.md) to writing and review.
 
 1. Identify the deliverable, discipline, audience and version. Lock the inputs. Keep private material in its workspace. Editing, new research, sending and publication have separate authority.
 2. Follow the [mechanism](references/mechanism.md) from aim to conclusion. Trace [claims and premises](references/claim-support.md) to evidence. Ask what could change the answer. Explain uncertainty, counterexamples and inconclusive results that bear on it.
@@ -44,7 +44,8 @@ Credit [supported author reasoning](references/argument-review.md). In economics
 - `readiness` 逐人六項審核. Lock roster, claim maps, rendering and evidence for the [six decisions](references/readiness.md). Recheck after changes.
 - `assessment` 評估論文. [Desk](references/taste-desk.md) (two to reject), [level](references/research-levels.md), [whole book](references/taste-desk.md#a-thesis-or-a-book). Lock or build the [benchmark](references/benchmark.md). [Assess](references/assessment-work.md) by [three institutes](references/three-institutes.md) with [separate advice](references/independent-opinions.md). [Count](references/institute-scores.md) every score from 0 to 100 and compare with the [ruler](references/ruler.md). Estimate [influence](references/expected-influence.md). Use [capacity rules](references/comprehensive-research-score.md) for economics scores and [governance](references/governance.md) for portfolios. For one section use [scoped assignments](references/agent-reviews.md).
 - `language` Readability, argument or closeout. Inspect [openings](references/reading-path.md) and use the [paragraph pass](references/paragraph-review.md), [sentence check](references/sentence-check.md) and [L/Q/W guidance](references/language.md).
-- `english` [ELQA](references/english-language-quality.md) and in economics [ERES](references/economic-expression.md), separate from science.
+- `expression` 專業表達與開頭. [Write and review](references/expression-base.md) with the base of the field or build one.
+- `english` [ELQA](references/english-language-quality.md) and in economics [ERES](references/economic-expression.md).
 - `fields` Aim, object, subject, tasks, hypotheses, results or novelty. Check [academic records](references/academic-records.md) and the [relevant standards](references/academic-fields/INDEX.md). Calibrate [field profiles](references/discipline-calibration.md).
 - `journal` Target-journal fit or simulated screening. Use [JOM](references/journal-submission-strategy.md) with the journal specialist and review [referee objections](references/referee-objections.md). Keep venue input out of scoring.
 - `quality` [Six-role review](references/result-quality-review.md).
@@ -52,4 +53,4 @@ Credit [supported author reasoning](references/argument-review.md). In economics
 - `figures` 論文插圖與盲測. [Use $mk-academic-figure](references/academic-figure.md).
 - `study` New or resumed study. [Research Protocol](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-protocol).
 - `compute` 多语言科研计算. [Calculate](references/research-compute.md).
-- `hosting` A hosted page uses the [BIU quickstart](scripts/biu_quickstart.py). Keep credentials local.
+- `hosting` [BIU quickstart](scripts/biu_quickstart.py). Keep credentials local.

@@ -1,5 +1,7 @@
 # V2.7 research authority
 
+For new economics work apply [ERES/1](economic-expression.md) across writing, desk, English and institute review after the independent first read. Keep one owner per finding. Withhold rubrics and answer keys from packet readers.
+
 Apply the [argument and attribution review](argument-review.md) to current work. Trace why each paragraph belongs and what each chapter establishes. Credit only supported reasoning the manuscript supplies. Keep reader deductions and proposed improvements separate. Lead abstracts with the scientific subject, problem, innovation, contribution, logic and qualitative interpretation. Numerical density carries no credit.
 
 V2.7 adds fixed-weight economics research capacity and governance while retaining the V2.6 independent three-institute academic workflow and its historical records. AQS is the holistic academic mean; CRS is a separate measure of actual completed research capacity. Reproduce historical weighted assessments only under their original pinned rules.
@@ -15,6 +17,8 @@ Give every Agent the [recorded fictional identity](personnel-registry.json), aca
 ## Fixed research capacity and anti-inflation rules
 
 In a complete economics-paper assessment or current economics portfolio assessment, apply [CRS-V1.0, ERQ-V1.0 and MRQ-V1.0](comprehensive-research-score.md). Use all six fixed dimensions; a confirmed absence of empirical results or mathematical deduction earns ZERO, never N/A or redistributed weight. NE means insufficient verification and ABSTAIN requires reassignment; neither yields a complete CRS. AQS remains discipline-appropriate and does not punish legitimately out-of-scope methods. The existing scientific gates remain binding. The three responsible leads record their exact CRS rows in their /4 lead-judgment JSON before sealing, and the calculator verifies those rows against the same source and seals. Current economics rankings, seats and strength use compatible formal capacity records, not old grades or assumed scores. Comprehensive seats apply CRS; specialist seats apply AQS plus explicit dimension minima and full verification. The owner must still approve actual appointments.
+
+For joint theory discovery, model reconciliation and independent theory tests, use [MK Research Synthesis](https://github.com/CPYMSU/research-kingdom/tree/main/skills/mk-research-synthesis) before arranging studies. Separate candidates from author claims and keep unresolved joins open.
 
 To search data for patterns before the question is fixed, use [Research Exploration](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-exploration). For protocol design, pre-manuscript research and replication, use [Research Protocol](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-protocol). Route figure questions, scientific checks and isolated readings to [$mk-academic-figure](https://github.com/CPYMSU/research-kingdom/tree/main/skills/mk-academic-figure). For drawing and placement it can use [Research Figures](https://github.com/CPYMSU/research-kingdom/tree/main/skills/research-figures). Keep working records outside the public checkout. Respect the requested stage and hand back evidence before moving to manuscript writing.
 

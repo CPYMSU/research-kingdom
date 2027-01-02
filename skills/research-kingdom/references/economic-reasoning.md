@@ -47,6 +47,8 @@ Use [ERES](economic-expression.md) for new economics work. First write the autho
 
 ### Test each technical term
 
+**Test both directions.** A concept that the text describes at length and never names is as much a fault as a term without work. The [expression base](expression-base.md) gives each term its meaning and the condition that earns it.
+
 Replace a term with its plain meaning. Keep it when it identifies a variable, assumption, equilibrium condition or difference between predictions. Ask whether reversal of one premise reverses the choice. A phrase like “endogenous optimization of heterogeneous structures” leaves the actor, action and margin unknown. “Every buyer who switches reduces the returning seller's prospective revenue” identifies all three in ordinary English. It earns no automatic proof of coordination failure. Multiple equilibria require mutually consistent best responses. Persistence alone does not establish irreversibility.
 
 In a theory paper seek the assumption carrying the result and a counterexample when relaxed. In a measurement paper look for the decision that a corrected measure changes. In economic history use contemporaneous evidence to distinguish an actor's expectation from hindsight. Do not fabricate actors or force a dynamic mechanism onto a static measurement.

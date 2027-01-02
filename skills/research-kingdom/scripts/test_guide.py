@@ -21,7 +21,7 @@ class GuideTests(unittest.TestCase):
         tasks = guide.routes()
         self.assertEqual(set(tasks), {"thesis", "monograph", "argument", "claim", "reply", "revision", "writing", "assessment", "readiness",
                          "language", "english", "fields", "journal", "quality", "study", "hosting", "public-reviews",
-                         "mechanism", "mind-map", "explore", "figures", "compute", "synthesis"})
+                         "mechanism", "mind-map", "explore", "figures", "compute", "synthesis", "expression"})
         self.assertEqual(tasks["synthesis"][1], ["references/synthesis.md"])
         for form in ("thesis", "monograph"):
             self.assertIn("references/narrative-benchmarks.md", tasks[form][1])

@@ -233,6 +233,7 @@ Current economics portfolio ranking uses verified CRS; specialist seats use AQS 
 | [Review record checker](skills/research-kingdom/scripts/agent_review.py) | Check registered files, run identifiers, review coverage and output-review records |
 | [Committee checker](skills/research-kingdom/scripts/committee_review.py) | Verify the retained first reading, second-turn handoff, source quotations and records required for an authorized draft |
 | [Institute checker](skills/research-kingdom/scripts/institute_review.py) | Check the shared plan and workflow records, validate the three seals, apply the gate on the system and calculate the eligible composite |
+| [Expression base](skills/research-kingdom/scripts/expression_base.py) | Brief the builders of a field's concepts, look up every quotation, list passages to read, check a reader's ledger and compare two versions. It never judges meaning |
 | [Benchmark checker](skills/research-kingdom/scripts/benchmark.py) | Write neutral briefs for the builders, name what a benchmark still lacks and lock its digest into the plan |
 | [Claude Code roles](skills/research-kingdom/scripts/claude_agents.py) | Turn the role files into Claude Code agents and stop when a copy differs |
 | [Discipline profile checker](skills/research-kingdom/scripts/discipline_profile.py) | Check the versioned discipline profile and approval records |

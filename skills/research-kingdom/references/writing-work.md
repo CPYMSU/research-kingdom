@@ -2,6 +2,10 @@
 
 Economics · [ERES/1](economic-expression.md). Read the [reasoning checks](economic-reasoning.md) and [progression pass](economic-narrative.md) before drafting. Recover the strongest supported claim before suggesting a repair.
 
+**Begin well.** Fix the kind of work and its readers before any rule of style, and draft the opening with [how a work begins](openings.md). The first sentence states the subject that the title names.
+
+**Write in the concepts of the field.** Before drafting, fix the relation of each paragraph and choose its concept with the [expression base](expression-base.md). A story or an image never stands in place of the relation.
+
 **Settle the idea first.** State it without names and numbers, and let every fact [earn its place](taste-first.md). Rebuild a passage that reads like a survey before polishing it.
 
 Apply the [six scientific functions of the abstract](argument-review.md) and test the purpose of every paragraph. Mark a new line of reasoning as a proposal until the author incorporates and supports it.

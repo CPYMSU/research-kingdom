@@ -1,0 +1,3124 @@
+{
+ "protocol": "research-kingdom/expression-base/1",
+ "id": "economics-1",
+ "field": "Economics",
+ "covers": [
+  "economics",
+  "international economics",
+  "international trade",
+  "world economy",
+  "industrial organization",
+  "exchange rates",
+  "political economy of trade",
+  "applied microeconomics"
+ ],
+ "language": "en",
+ "sources": [
+  {
+   "id": "krueger-1999",
+   "work": "Krueger, Anne O., Trade Creation and Trade Diversion under NAFTA, 1999",
+   "link": "https://www.nber.org/papers/w7429"
+  },
+  {
+   "id": "hummels-klenow-2002",
+   "work": "Hummels, David, and Peter J. Klenow, The Variety and Quality of a Nation's Trade, 2002",
+   "link": "https://www.nber.org/papers/w8712"
+  },
+  {
+   "id": "melitz-2002",
+   "work": "Melitz, Marc J., The Impact of Trade on Intra-Industry Reallocations and Aggregate Industry Productivity, 2002 (working paper of the 2003 article)",
+   "link": "https://www.nber.org/papers/w8881"
+  },
+  {
+   "id": "engel-2002",
+   "work": "Engel, Charles, Expenditure Switching and Exchange Rate Policy, 2002",
+   "link": "https://www.nber.org/papers/w9016"
+  },
+  {
+   "id": "redding-venables-2003",
+   "work": "Redding, Stephen, and Anthony J. Venables, Geography and Export Performance: External Market Access and Internal Supply Capacity, 2003",
+   "link": "https://www.nber.org/papers/w9637"
+  },
+  {
+   "id": "broda-limao-weinstein-2006",
+   "work": "Broda, Christian, Nuno Limão and David Weinstein, Optimal Tariffs: The Evidence, 2006",
+   "link": "https://www.nber.org/papers/w12033"
+  },
+  {
+   "id": "gopinath-2007",
+   "work": "Gopinath, Gita, Oleg Itskhoki and Roberto Rigobon, Currency Choice and Exchange Rate Pass-Through, 2007",
+   "link": "https://www.nber.org/papers/w13432"
+  },
+  {
+   "id": "arkolakis-2009",
+   "work": "Arkolakis, Costas, Arnaud Costinot and Andrés Rodríguez-Clare, New Trade Models, Same Old Gains?, 2009",
+   "link": "https://www.nber.org/papers/w15628"
+  },
+  {
+   "id": "handley-limao-2012",
+   "work": "Handley, Kyle, and Nuno Limão, Trade and Investment under Policy Uncertainty: Theory and Firm Evidence, 2012",
+   "link": "https://www.nber.org/papers/w17790"
+  },
+  {
+   "id": "amiti-itskhoki-konings-2012",
+   "work": "Amiti, Mary, Oleg Itskhoki and Jozef Konings, Importers, Exporters, and Exchange Rate Disconnect, 2012",
+   "link": "https://www.nber.org/papers/w18615"
+  },
+  {
+   "id": "baldwin-krugman-1986",
+   "work": "Baldwin, Richard, and Paul R. Krugman, Persistent Trade Effects of Large Exchange Rate Shocks, 1986",
+   "link": "https://www.nber.org/papers/w2017"
+  },
+  {
+   "id": "krugman-1986",
+   "work": "Krugman, Paul, Pricing to Market When the Exchange Rate Changes, 1986",
+   "link": "https://www.nber.org/papers/w1926"
+  },
+  {
+   "id": "amiti-redding-weinstein-2019",
+   "work": "Amiti, Mary, Stephen J. Redding and David Weinstein, The Impact of the 2018 Trade War on U.S. Prices and Welfare, 2019",
+   "link": "https://www.nber.org/papers/w25672"
+  },
+  {
+   "id": "fajgelbaum-2020",
+   "work": "Fajgelbaum, Pablo D., Pinelopi K. Goldberg, Patrick J. Kennedy and Amit K. Khandelwal, The Return to Protectionism, working paper of the 2020 article",
+   "link": "https://www.nber.org/papers/w25638"
+  },
+  {
+   "id": "fajgelbaum-2021",
+   "work": "Fajgelbaum, Pablo, Pinelopi K. Goldberg, Patrick J. Kennedy, Amit Khandelwal and Daria Taglioni, The US-China Trade War and Global Reallocations, 2021 (revised)",
+   "link": "https://www.nber.org/papers/w29562"
+  },
+  {
+   "id": "auclert-2021",
+   "work": "Auclert, Adrien, Matthew Rognlie, Martin Souchier and Ludwig Straub, Exchange Rates and Monetary Policy with Heterogeneous Agents: Sizing up the Real Income Channel, 2021 (revised 2024)",
+   "link": "https://www.nber.org/papers/w28872"
+  },
+  {
+   "id": "grossman-helpman-2021",
+   "work": "Grossman, Gene M., Elhanan Helpman and Hugo Lhuillier, Supply Chain Resilience: Should Policy Promote Diversification or Reshoring?, 2021",
+   "link": "https://www.nber.org/papers/w29330"
+  },
+  {
+   "id": "itskhoki-mukhin-2022",
+   "work": "Itskhoki, Oleg, and Dmitry Mukhin, Sanctions and the Exchange Rate, 2022",
+   "link": "https://www.nber.org/papers/w30009"
+  },
+  {
+   "id": "alviarez-2023",
+   "work": "Alviarez, Vanessa I., Michele Fioretti, Ken Kikkawa and Monica Morlacco, Two-Sided Market Power in Firm-to-Firm Trade, 2023 (revised 2026)",
+   "link": "https://www.nber.org/papers/w31253"
+  },
+  {
+   "id": "monarch-2016",
+   "work": "Monarch, Ryan, \"It's Not You, It's Me\": Breakups in U.S.-China Trade Relationships, 2016",
+   "link": "https://www.federalreserve.gov/econresdata/ifdp/2016/files/ifdp1165.pdf"
+  },
+  {
+   "id": "ricardo-1817",
+   "work": "David Ricardo, On the Principles of Political Economy, and Taxation, 1817 (Project Gutenberg edition)",
+   "link": "https://www.gutenberg.org/cache/epub/33310/pg33310.txt"
+  },
+  {
+   "id": "bastiat-1850",
+   "work": "Frédéric Bastiat, That Which Is Seen, and That Which Is Not Seen, 1850, in Essays on Political Economy (English edition of 1874)",
+   "link": "https://www.gutenberg.org/cache/epub/15962/pg15962.txt"
+  },
+  {
+   "id": "marshall-1890",
+   "work": "Alfred Marshall, Principles of Economics, 1890 (8th edition, Online Library of Liberty)",
+   "link": "https://eet.pixel-online.org/files/etranslation/original/Marshall,%20Principles%20of%20Economics.pdf"
+  },
+  {
+   "id": "coase-1960",
+   "work": "Ronald H. Coase, The Problem of Social Cost, 1960",
+   "link": "https://www.law.uchicago.edu/sites/default/files/file/coase-problem.pdf"
+  },
+  {
+   "id": "akerlof-1970",
+   "work": "George A. Akerlof, The Market for \"Lemons\": Quality Uncertainty and the Market Mechanism, 1970",
+   "link": "https://www.sfu.ca/~allen/Ackerlof.pdf"
+  },
+  {
+   "id": "kydland-prescott-1977",
+   "work": "Finn E. Kydland and Edward C. Prescott, Rules Rather than Discretion: The Inconsistency of Optimal Plans, 1977",
+   "link": "https://www.econ.puc-rio.br/mgarcia/Macro%20II%20-%20Mestrado/KydlandPrescott1977.pdf"
+  },
+  {
+   "id": "david-1985",
+   "work": "Paul A. David, Clio and the Economics of QWERTY, 1985",
+   "link": "https://econ.ucsb.edu/~tedb/Courses/Ec100C/DavidQwerty.pdf"
+  },
+  {
+   "id": "cooper-john-1988",
+   "work": "Russell Cooper and Andrew John, Coordinating Coordination Failures in Keynesian Models, 1988",
+   "link": "https://extranet.parisschoolofeconomics.eu/docs/guesnerie-roger/cooper-john88.pdf"
+  },
+  {
+   "id": "murphy-shleifer-vishny-1988",
+   "work": "Kevin M. Murphy, Andrei Shleifer and Robert Vishny, Industrialization and the Big Push, NBER Working Paper 2708, 1988",
+   "link": "https://www.nber.org/system/files/working_papers/w2708/w2708.pdf"
+  },
+  {
+   "id": "pindyck-1990",
+   "work": "Robert S. Pindyck, Irreversibility, Uncertainty, and Investment, NBER Working Paper 3307, 1990",
+   "link": "https://www.nber.org/system/files/working_papers/w3307/w3307.pdf"
+  },
+  {
+   "id": "card-krueger-1993",
+   "work": "David Card and Alan B. Krueger, Minimum Wages and Employment: A Case Study of the Fast Food Industry in New Jersey and Pennsylvania, NBER Working Paper 4509, 1993",
+   "link": "https://www.nber.org/system/files/working_papers/w4509/w4509.pdf"
+  },
+  {
+   "id": "lazear-1996",
+   "work": "Edward P. Lazear, Performance Pay and Productivity, NBER Working Paper 5672, 1996",
+   "link": "https://www.nber.org/system/files/working_papers/w5672/w5672.pdf"
+  },
+  {
+   "id": "bernanke-2005",
+   "work": "Ben S. Bernanke, The Global Saving Glut and the U.S. Current Account Deficit, speech, 2005",
+   "link": "https://www.federalreserve.gov/boarddocs/speeches/2005/200503102/default.htm"
+  },
+  {
+   "id": "hausmann-rodrik-velasco-2005",
+   "work": "Ricardo Hausmann, Dani Rodrik and Andrés Velasco, Growth Diagnostics, Growth Lab Working Paper 3, 2005",
+   "link": "https://growthlab.hks.harvard.edu/sites/projects.iq.harvard.edu/files/growthlab/files/growth-diagnostics.pdf"
+  },
+  {
+   "id": "farrell-klemperer-2007",
+   "work": "Joseph Farrell and Paul Klemperer, Coordination and Lock-In: Competition with Switching Costs and Network Effects, 2007",
+   "link": "https://www.nuff.ox.ac.uk/users/klemperer/Farrell_KlempererWP.pdf"
+  },
+  {
+   "id": "angrist-pischke-2010",
+   "work": "Joshua Angrist and Jörn-Steffen Pischke, The Credibility Revolution in Empirical Economics, NBER Working Paper 15794, 2010",
+   "link": "https://www.nber.org/system/files/working_papers/w15794/w15794.pdf"
+  },
+  {
+   "id": "acemoglu-2010",
+   "work": "Daron Acemoglu, Theory, General Equilibrium and Political Economy in Development Economics, NBER Working Paper 15944, 2010",
+   "link": "https://www.nber.org/system/files/working_papers/w15944/w15944.pdf"
+  },
+  {
+   "id": "berry-gaynor-scottmorton-2019",
+   "work": "Steven T. Berry, Martin Gaynor and Fiona Scott Morton, Do Increasing Markups Matter? Lessons from Empirical Industrial Organization, NBER Working Paper 26007, 2019",
+   "link": "https://www.nber.org/system/files/working_papers/w26007/w26007.pdf"
+  },
+  {
+   "id": "flaaen-2019",
+   "work": "Aaron Flaaen, Ali Hortaçsu and Felix Tintelnot, The Production Relocation and Price Effects of U.S. Trade Policy: The Case of Washing Machines, NBER WP 25767 (American Economic Review 2020), 2019",
+   "link": "https://www.nber.org/papers/w25767"
+  },
+  {
+   "id": "gopinath-2016",
+   "work": "Gita Gopinath, Emine Boz, Camila Casas, Federico Díez, Pierre-Olivier Gourinchas and Mikkel Plagborg-Møller, Dominant Currency Paradigm, NBER WP 22943 (American Economic Review 2020)",
+   "link": "https://www.nber.org/papers/w22943"
+  },
+  {
+   "id": "boehm-2020",
+   "work": "Christoph E. Boehm, Andrei A. Levchenko and Nitya Pandalai-Nayar, The Long and Short (Run) of Trade Elasticities, NBER WP 27064 (American Economic Review 2023), 2020",
+   "link": "https://www.nber.org/papers/w27064"
+  },
+  {
+   "id": "clayton-2023",
+   "work": "Christopher Clayton, Matteo Maggiori and Jesse Schreger, A Framework for Geoeconomics, NBER WP 31852 (Econometrica), 2023",
+   "link": "https://www.nber.org/papers/w31852"
+  },
+  {
+   "id": "alfaro-2023",
+   "work": "Laura Alfaro and Davin Chor, Global Supply Chains: The Looming 'Great Reallocation', NBER WP 31661, 2023",
+   "link": "https://www.nber.org/papers/w31661"
+  },
+  {
+   "id": "diamond-2018",
+   "work": "Rebecca Diamond, Tim McQuade and Franklin Qian, The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality: Evidence from San Francisco, NBER Working Paper 24181, 2018 (design-based and structural; published in AER).",
+   "link": "https://www.nber.org/system/files/working_papers/w24181/w24181.pdf"
+  },
+  {
+   "id": "einav-2017",
+   "work": "Liran Einav, Amy Finkelstein and Neale Mahoney, Provider Incentives and Healthcare Costs: Evidence from Long-Term Care Hospitals, NBER Working Paper 23100, 2017 (bunching evidence and dynamic model; published in Econometrica).",
+   "link": "https://www.nber.org/system/files/working_papers/w23100/w23100.pdf"
+  },
+  {
+   "id": "autor-2017",
+   "work": "David Autor, David Dorn, Lawrence Katz, Christina Patterson and John Van Reenen, The Fall of the Labor Share and the Rise of Superstar Firms, NBER Working Paper 23396, 2017 (decomposition and association; published in QJE).",
+   "link": "https://www.nber.org/system/files/working_papers/w23396/w23396.pdf"
+  },
+  {
+   "id": "deloecker-2017",
+   "work": "Jan De Loecker and Jan Eeckhout, The Rise of Market Power and the Macroeconomic Implications, NBER Working Paper 23687, 2017 (measurement and decomposition; published in QJE with a further author).",
+   "link": "https://www.nber.org/system/files/working_papers/w23687/w23687.pdf"
+  },
+  {
+   "id": "miller-2019",
+   "work": "Nathan Miller, Gloria Sheu and Matthew Weinberg, Oligopolistic Price Leadership and Mergers: The United States Beer Industry, NBER conference paper, 2019 (structural repeated game; published in AER).",
+   "link": "https://conference.nber.org/conf_papers/f125698/f125698.pdf"
+  },
+  {
+   "id": "georgiadis-2020",
+   "work": "George Georgiadis and Balazs Szentes, Optimal Monitoring Design, Econometrica 88(5), 2020, author-hosted copy (contract theory).",
+   "link": "https://www.kellogg.northwestern.edu/faculty/georgiadis/MonitoringDesign.pdf"
+  },
+  {
+   "id": "liang-2021",
+   "work": "Annie Liang, Xiaosheng Mu and Vasilis Syrgkanis, Dynamically Aggregating Diverse Information, arXiv 1910.07015, 2021 (dynamic information acquisition; published in Econometrica).",
+   "link": "https://arxiv.org/pdf/1910.07015"
+  },
+  {
+   "id": "goldsmith-pinkham-2022",
+   "work": "Paul Goldsmith-Pinkham, Peter Hull and Michal Kolesar, Contamination Bias in Linear Regressions, NBER Working Paper 30108, revised 2024 (econometric theory of identification; published in AER).",
+   "link": "https://www.nber.org/system/files/working_papers/w30108/w30108.pdf"
+  },
+  {
+   "id": "heckman-1977",
+   "work": "James J. Heckman, Sample Selection Bias as a Specification Error, NBER Working Paper 172, 1977",
+   "link": "https://www.nber.org/system/files/working_papers/w0172/w0172.pdf"
+  }
+ ],
+ "terms": [
+  {
+   "term": "trade diversion",
+   "names": [
+    "diversion of imports",
+    "貿易轉移"
+   ],
+   "says": "Discriminatory treatment of suppliers moves a buyer country from a lower-cost outside supplier to a higher-cost supplier that the policy favours. The concept relates a policy difference between suppliers, the sourcing shift, and the extra resource cost of that shift.",
+   "earns": "The text shows that the policy treats suppliers differently, that purchases from the disfavoured supplier fell relative to a counterfactual, and that the supplier who gained has higher costs before the tariff. A change in shares alone does not establish the cost side.",
+   "confused": "Trade creation, in which imports from a partner replace more expensive domestic production, and simple reallocation, in which shares move for any reason, such as a rising competitor.",
+   "cues": [
+    "bought elsewhere instead",
+    "turned to other countries",
+    "orders moved to another country",
+    "replaced by goods from",
+    "went to a different supplier"
+   ],
+   "example": {
+    "source": "krueger-1999",
+    "where": "page 13 of the working paper PDF",
+    "quote": "To the extent that declines in import volumes from third countries were associated with increasing imports from NAFTA countries, there would be a strong presumption of trade diversion."
+   }
+  },
+  {
+   "term": "third-country export creation",
+   "names": [
+    "third-country effect",
+    "第三國出口創造",
+    "net export creation for third countries"
+   ],
+   "says": "A dispute between two countries raises the total exports of a third country, and not only the share that goes to one destination. The concept relates a bilateral restriction to the sum of a bystander's sales across all markets.",
+   "earns": "The text measures the bystander's exports to the restricted market, to the restricting market and to the rest of the world for the same products, and compares targeted with untargeted products.",
+   "confused": "Reallocation across destinations, in which a bystander's extra sales to one market are matched by lost sales to another, so that its total stays the same. Trade deflection is different again: the restricted exporter itself redirects its goods to third markets.",
+   "cues": [
+    "gained from the dispute",
+    "others benefited from the tariffs",
+    "stepped into the gap",
+    "countries caught in between",
+    "winners of the trade war"
+   ],
+   "example": {
+    "source": "fajgelbaum-2021",
+    "where": "page 3 of the working paper PDF",
+    "quote": "Therefore, the trade war created net trade opportunities rather than simply shifting trade across destinations."
+   }
+  },
+  {
+   "term": "elasticity of substitution",
+   "names": [
+    "Armington elasticity",
+    "micro and macro elasticity",
+    "substitution elasticity",
+    "替代彈性"
+   ],
+   "says": "It is the percentage change in the relative quantity of two goods, sources or inputs when their relative price changes by one percent in the opposite direction, with output or utility held constant. It relates relative prices to relative purchases.",
+   "earns": "The text names the pair that is being compared (two foreign origins, foreign and home goods, or two inputs), isolates a relative price change that does not come from demand for the pair, and states the horizon and the level of detail.",
+   "confused": "The price elasticity of total import demand, which also contains the change in how much is bought overall. Foreign-to-foreign and home-to-foreign substitution are also confused, although they can differ.",
+   "cues": [
+    "easy to replace",
+    "hard to find a replacement",
+    "almost the same product",
+    "no real alternative",
+    "can be swapped for"
+   ],
+   "example": {
+    "source": "broda-limao-weinstein-2006",
+    "where": "page 20 of the working paper PDF",
+    "quote": "As we note in equation (12) we expect countries to have lower market power in goods with higher elasticity of substitution in consumption, e.g. commodities."
+   }
+  },
+  {
+   "term": "substitutes and complements",
+   "names": [
+    "cross-supplier complementarity",
+    "gross substitutes",
+    "替代品與互補品"
+   ],
+   "says": "Two goods, inputs or suppliers are substitutes if a higher price of one raises the demand for the other, and complements if it lowers that demand. The concept relates a price or cost change of one to the sales of the other.",
+   "earns": "The text shows the response of demand for one good or supplier to a price or cost change that falls on the other, with changes in overall demand and in the first seller's own supply accounted for. It says whether income is held constant.",
+   "confused": "Similarity of export baskets. Two countries may sell in the same product code and still be complements, because one delivers parts for the goods of the other.",
+   "cues": [
+    "sold alongside",
+    "both are needed together",
+    "losing one hurts the other",
+    "fills the place left by"
+   ],
+   "example": {
+    "source": "fajgelbaum-2021",
+    "where": "page 2 of the working paper PDF",
+    "quote": "Countries that operate along downward-sloping supplies whose exports substitute (complement) US and China are among the larger (smaller) beneficiaries of the trade war."
+   }
+  },
+  {
+   "term": "outside option",
+   "names": [
+    "disagreement payoff",
+    "fallback in bargaining",
+    "外部選擇"
+   ],
+   "says": "It is what each party would earn if this particular relationship ended and the party used its remaining partners. It relates the alternatives of buyer and seller to the price on which they agree.",
+   "earns": "The text identifies the alternatives open to each side, gives them a value or a proxy that is measured before the price is set, and shows that terms move when the alternatives change while production cost is held fixed.",
+   "confused": "Market share. A large buyer with no other supplier has size but a poor alternative, and a small buyer with many suppliers has a good one.",
+   "cues": [
+    "could walk away",
+    "nowhere else to go",
+    "had other buyers waiting",
+    "no other customer",
+    "if talks fail",
+    "can sell to someone else"
+   ],
+   "example": {
+    "source": "alviarez-2023",
+    "where": "page 33 of the working paper PDF",
+    "quote": "The one stable and precisely estimated coefficient is the relative outside option: importers hold less bargaining power when their supplier has a stronger outside option, that is, when the supplier's past sales to other buyers are large relative to the importer's purchases from other suppliers."
+   }
+  },
+  {
+   "term": "bargaining power",
+   "names": [
+    "bargaining weight",
+    "議價能力"
+   ],
+   "says": "It is the share of the joint gain from a transaction that one side obtains, given what both sides could earn elsewhere. It relates the division of surplus to negotiation, separately from the size of the surplus.",
+   "earns": "The text defines the joint gain, states the alternatives of both sides, and separates the division of the gain from differences in cost, quality and quantity.",
+   "confused": "The outside option, which sets the floor of each party's payoff. Bargaining power divides what lies above the two floors.",
+   "cues": [
+    "could dictate the price",
+    "forced to accept",
+    "pushed the price down",
+    "got the better deal",
+    "squeezed its supplier"
+   ],
+   "example": {
+    "source": "alviarez-2023",
+    "where": "page 4 of the working paper PDF",
+    "quote": "The markup channel depends on how bargaining power is split between importers and exporters."
+   }
+  },
+  {
+   "term": "quasi-rent",
+   "names": [
+    "relationship rent",
+    "準租金"
+   ],
+   "says": "It is the return above what is needed to keep a seller supplying once its capacity or relationship is in place. It relates a commitment that has already been made, or rising marginal cost, to a surplus that the two parties can divide.",
+   "earns": "The text shows a cost that is already committed or a marginal cost that rises with output, and states who can claim the resulting surplus.",
+   "confused": "Monopoly profit, which comes from restricting sales. A quasi-rent can exist when no party restricts output.",
+   "cues": [
+    "already invested in the partner",
+    "too much to lose by leaving",
+    "money left on the table",
+    "tied to this customer"
+   ],
+   "example": {
+    "source": "alviarez-2023",
+    "where": "page 3 of the working paper PDF",
+    "quote": "Decreasing returns imply that marginal cost rises with output, creating quasi-rents in each relationship that grow with buyer share."
+   }
+  },
+  {
+   "term": "extensive margin",
+   "names": [
+    "margin of entry",
+    "variety margin",
+    "擴展邊際"
+   ],
+   "says": "It is the part of a change or a difference in a total that comes from the number of participants, such as products, partners, firms or workers. It relates the total to participation.",
+   "earns": "The text states the unit whose participation is counted and the threshold for counting it as active, and it either decomposes the total or estimates the effect on participation itself. A decomposition also reports its weights.",
+   "confused": "The intensive margin, which is sales per continuing flow. Growth of a product that was already traded is not an extensive change, however fast it is.",
+   "cues": [
+    "started selling new products",
+    "entered for the first time",
+    "number of exporters",
+    "stopped exporting altogether",
+    "reached more countries"
+   ],
+   "example": {
+    "source": "hummels-klenow-2002",
+    "where": "page 2 of the working paper PDF",
+    "quote": "We find that the extensive margin accounts for two-thirds of the greater exports of larger economies, and one-third of the greater imports of larger economies."
+   }
+  },
+  {
+   "term": "intensive margin",
+   "names": [
+    "sales per continuing flow",
+    "集約邊際"
+   ],
+   "says": "It is the part of a change or a difference in a total that comes from larger or smaller amounts per participant, such as sales per continuing flow or hours per worker. It relates the total to the scale of continuing activity.",
+   "earns": "The text holds the set of participants fixed or corrects for selection into it, and separates price from quantity when it draws conclusions about demand or the terms of trade.",
+   "confused": "Growth in volume. The intensive margin is usually measured in value, so that it can rise because prices rose.",
+   "cues": [
+    "existing customers bought more",
+    "sold more of the same",
+    "same products, larger orders",
+    "shipments per firm"
+   ],
+   "example": {
+    "source": "hummels-klenow-2002",
+    "where": "page 3 of the working paper PDF",
+    "quote": "Expanding exports of distinct national varieties on a purely intensive margin can drive down the prices of those varieties on the world market, worsening a country's terms of trade."
+   }
+  },
+  {
+   "term": "terms of trade",
+   "names": [
+    "relative price of exports",
+    "貿易條件"
+   ],
+   "says": "They are the price of a country's exports relative to the price of its imports. They state how much import a unit of export buys, and thus relate world prices to national purchasing capacity.",
+   "earns": "The text gives both price series, measured at the border before tariffs, or argues from the slope of foreign supply that the country's purchases change the price it pays.",
+   "confused": "The trade balance, which is a difference of values, and the real exchange rate, which compares general price levels.",
+   "cues": [
+    "exports buy fewer imports",
+    "pays more for what it imports",
+    "export prices fell behind",
+    "has to sell more to buy"
+   ],
+   "example": {
+    "source": "broda-limao-weinstein-2006",
+    "where": "page 3 of the working paper PDF",
+    "quote": "If the losses due to the domestic distortion are less than the gains from the price or terms-of-trade effect, a country can gain from a tariff."
+   }
+  },
+  {
+   "term": "incidence",
+   "names": [
+    "burden of a tariff",
+    "tariff incidence",
+    "tax incidence",
+    "稅負歸宿",
+    "關稅歸宿"
+   ],
+   "says": "It is the division of the burden of a tariff or other trade cost between foreign sellers, importers and final buyers. It relates the price received by the seller and the price paid by the buyer to the price without the charge.",
+   "earns": "The text measures the price before duty and the price after duty, each against a comparison group, and names the stage of the chain and the horizon to which the division applies.",
+   "confused": "Legal liability. The importer hands the duty to customs, but the burden falls on whoever receives a worse net price.",
+   "cues": [
+    "who really pays",
+    "ended up paying",
+    "footed the bill",
+    "bears the cost",
+    "absorbed by the exporter"
+   ],
+   "example": {
+    "source": "amiti-redding-weinstein-2019",
+    "where": "page 25 of the working paper PDF",
+    "quote": "We find that the U.S. tariffs were almost completely passed through into U.S. domestic prices, so that the entire incidence of the tariffs fell on domestic consumers and importers up to now, with no impact so far on the prices received by foreign exporters."
+   }
+  },
+  {
+   "term": "pass-through",
+   "names": [
+    "exchange rate pass-through",
+    "tariff pass-through",
+    "cost pass-through",
+    "匯率傳遞",
+    "價格傳遞",
+    "成本轉嫁"
+   ],
+   "says": "It is the percentage change in a price caused by a one percent change in an exchange rate, a tariff or a cost. It relates a cost shock to a price at a named stage and a named horizon.",
+   "earns": "The text states the price concept (border or retail, buyer's or seller's currency), the horizon, the treatment of competitors' prices, and why the shock is not itself a response to demand.",
+   "confused": "Incidence, which describes who bears the burden and can need quantities and margins as well. A correlation of inflation with depreciation is also no pass-through estimate.",
+   "cues": [
+    "showed up in prices",
+    "prices barely moved",
+    "passed on to customers",
+    "only part of the increase reached",
+    "fed into shop prices"
+   ],
+   "example": {
+    "source": "amiti-itskhoki-konings-2012",
+    "where": "page 2 of the working paper PDF",
+    "quote": "A small exporter with no imported inputs has a nearly complete pass-through, while a firm at the 95th percentile of both import intensity and market share distributions has a pass-through of just above 50%, with the marginal cost and markup channels playing roughly equal roles."
+   }
+  },
+  {
+   "term": "markup",
+   "names": [
+    "price-cost ratio",
+    "mark-up",
+    "價格加成",
+    "成本加成率"
+   ],
+   "says": "It is the ratio of price to marginal cost. It relates what a buyer pays to the cost of supplying one more unit, and it depends on how easily demand leaves the seller.",
+   "earns": "The text says how the markup is recovered: from measured marginal cost, from a demand system and an assumed form of competition, from an output elasticity and the revenue share of a variable input, or from a design that holds cost constant across buyers. It states the assumption on which that method rests.",
+   "confused": "Accounting profit, unit value, or the price-cost margin, which divides the gap between price and marginal cost by the price. A high price can reflect quality or cost, and a high markup can coexist with losses when fixed costs are large.",
+   "cues": [
+    "charged far above cost",
+    "fatter margins",
+    "room to raise prices",
+    "cut their margins",
+    "squeezed profits"
+   ],
+   "example": {
+    "source": "alviarez-2023",
+    "where": "page 3 of the working paper PDF",
+    "quote": "In equilibrium, the bilateral price equals the supplier's marginal cost, common to all its buyers, times a relationship-specific markup, or price-cost ratio."
+   }
+  },
+  {
+   "term": "market power",
+   "names": [
+    "市場力量",
+    "monopoly power",
+    "monopsony power",
+    "buyer power"
+   ],
+   "says": "A seller has market power if it can hold its price above marginal cost without losing all its customers, and a buyer has it if buying less lowers the price it pays. In both cases the agent's own quantity moves the price that it faces. For an importing country, this relates the size of its purchases to the slope of foreign supply.",
+   "earns": "The text estimates a residual demand or supply elasticity, or a markup or markdown by a stated method, or shows that the price changes when this agent changes its quantity for a reason unrelated to the other side's costs or tastes.",
+   "confused": "A large share. If foreign suppliers can sell the same quantity elsewhere at the same price, a large buyer still takes the price as given.",
+   "cues": [
+    "big enough to move prices",
+    "sets the price for everyone",
+    "sellers depend on this buyer",
+    "dominates the market"
+   ],
+   "example": {
+    "source": "broda-limao-weinstein-2006",
+    "where": "page 2 of the working paper PDF",
+    "quote": "The typical country in our sample sets tariffs 9 percentage points higher in goods with high market power relative to those with low market power."
+   }
+  },
+  {
+   "term": "pricing to market",
+   "names": [
+    "destination-specific pricing",
+    "依市場定價"
+   ],
+   "says": "A seller changes the prices of the same good differently across destinations when an exchange rate moves. It relates a currency movement to the price gap between markets.",
+   "earns": "The text compares the prices that the same seller or origin charges in at least two destinations, so that common cost and world price changes cancel.",
+   "confused": "Incomplete pass-through, which can come from ordinary supply and demand when a large buyer changes the world price for all destinations.",
+   "cues": [
+    "charged different prices abroad",
+    "kept its foreign price",
+    "cheaper at home than abroad",
+    "same car costs more"
+   ],
+   "example": {
+    "source": "krugman-1986",
+    "where": "page 7 of the working paper PDF",
+    "quote": "Thus I focus instead on what seems harder to explain, pricing to market that involves divergent movements in different markets."
+   }
+  },
+  {
+   "term": "export supply elasticity",
+   "names": [
+    "slope of foreign export supply",
+    "出口供給彈性"
+   ],
+   "says": "It is the percentage change in the quantity that foreign sellers offer when the price they receive rises by one percent. It relates the seller's price to the quantity shipped, and it limits how far a tariff can lower that price.",
+   "earns": "The text traces the seller's price and quantity after a shift of demand that is unrelated to supply conditions, and reports the horizon and the uncertainty of the slope.",
+   "confused": "Supply capacity, which is the position of the supply curve. A country may have a large capacity and still be unable to add output quickly.",
+   "cues": [
+    "could not produce more quickly",
+    "factories already full",
+    "sellers refused to cut prices",
+    "output responded slowly"
+   ],
+   "example": {
+    "source": "fajgelbaum-2020",
+    "where": "page 3 of the working paper PDF",
+    "quote": "These results imply that we cannot reject horizontal foreign export supply curves."
+   }
+  },
+  {
+   "term": "supply capacity",
+   "names": [
+    "exporter capacity",
+    "internal supply capacity",
+    "供應能力"
+   ],
+   "says": "It collects the characteristics of an exporting country that raise its sales to every destination alike, such as its productive base and costs. It relates the exporter itself, separately from access to buyers, to total exports.",
+   "earns": "The text separates an exporter component common to all destinations from market size and bilateral trade costs, usually with data for many exporters and many importers.",
+   "confused": "Market access, which depends on where buyers are and what it costs to reach them. Export growth alone does not reveal which of the two changed.",
+   "cues": [
+    "able to produce enough",
+    "had the factories ready",
+    "ramped up output",
+    "could not meet the demand"
+   ],
+   "example": {
+    "source": "redding-venables-2003",
+    "where": "page 7 of the working paper PDF",
+    "quote": "Empirically, supply capacity will capture all observed and unobserved characteristics of an exporting country i which affect its bilateral trade with all importers."
+   }
+  },
+  {
+   "term": "market access",
+   "names": [
+    "foreign market access",
+    "市場准入"
+   ],
+   "says": "It is the sum of the demand of all markets, each weighted by the trade cost of reaching it; foreign market access leaves out the home market. It relates an exporter's location and barriers to its possible sales.",
+   "earns": "The text weights foreign demand by estimated bilateral trade costs, and distinguishes growth of demand from a fall in barriers.",
+   "confused": "The term of trade law, in which market access means the tariffs, quotas and rules that govern entry. Access in that sense can be complete and still add little to sales if the market is small, distant or costly to serve.",
+   "cues": [
+    "close to big buyers",
+    "far from its customers",
+    "doors opened to",
+    "surrounded by growing economies"
+   ],
+   "example": {
+    "source": "redding-venables-2003",
+    "where": "page 4 of the working paper PDF",
+    "quote": "We find that a substantial part of the differential export growth of various countries and regions since 1970 can be attributed to variations in the rate at which their foreign market access has grown."
+   }
+  },
+  {
+   "term": "sunk cost of entry",
+   "names": [
+    "irreversible entry cost",
+    "sunk cost",
+    "進入沉沒成本"
+   ],
+   "says": "It is an expense that a firm pays once to enter a market and cannot recover by leaving. It relates past presence in a market to present participation.",
+   "earns": "The text names the expense, argues that it cannot be resold or reused, and shows that firms with the same current profitability behave differently according to whether they have already entered.",
+   "confused": "A fixed cost per period, which is saved upon exit and therefore creates no dependence on the past.",
+   "cues": [
+    "cannot get the money back",
+    "already built the network",
+    "cost of getting in",
+    "too expensive to return"
+   ],
+   "example": {
+    "source": "baldwin-krugman-1986",
+    "where": "page 4 of the working paper PDF",
+    "quote": "In that paper a simple model was developed in which a foreign firm can enter a domestic market only by incurring a once-for—all sunk cost."
+   }
+  },
+  {
+   "term": "hysteresis",
+   "names": [
+    "persistence after a temporary shock",
+    "遲滯效應"
+   ],
+   "says": "A temporary shock leaves a lasting effect because it changed a state that does not return by itself, such as which firms are in the market. It relates the history of a variable, and not only its present value, to the present outcome.",
+   "earns": "The text shows that the original cause has returned to its earlier level, that the outcome has not returned, and that a change in a named state, such as participation, capacity or skills, accounts for the gap.",
+   "confused": "A lag. Slow adjustment ends at the old position, whereas hysteresis ends at a new one.",
+   "cues": [
+    "never came back",
+    "did not return to normal",
+    "stayed even after",
+    "lost the market for good",
+    "the damage was permanent"
+   ],
+   "example": {
+    "source": "baldwin-krugman-1986",
+    "where": "page 3 of the working paper PDF",
+    "quote": "Following the recent fashion in macroeconomics, we may describe this argument as the view that there is \"hysteresis\" in the response of trade to exchange rates (see in particular Blanchard and Summers 1986)."
+   }
+  },
+  {
+   "term": "option value of waiting",
+   "names": [
+    "real option",
+    "value of delay",
+    "option value",
+    "等待的期權價值"
+   ],
+   "says": "It is the gain from postponing an irreversible decision until more is known. It relates uncertainty about future conditions and the irreversibility of a cost to present entry.",
+   "earns": "The text shows that the cost cannot be recovered, that delay is possible, and that decisions respond to the spread or probability of bad outcomes while the current conditions are held constant.",
+   "confused": "Risk aversion. Waiting has value even for a firm that cares only about expected profit.",
+   "cues": [
+    "wait and see",
+    "held off investing",
+    "put plans on hold",
+    "until things become clearer",
+    "afraid the rules would change"
+   ],
+   "example": {
+    "source": "handley-limao-2012",
+    "where": "page 2 of the working paper PDF",
+    "quote": "When market entry costs are sunk, policy uncertainty can create a real option value of waiting to enter foreign markets until conditions improve or uncertainty is resolved."
+   }
+  },
+  {
+   "term": "switching cost",
+   "names": [
+    "cost of changing supplier",
+    "轉換成本"
+   ],
+   "says": "It is the cost that a buyer pays when it replaces its present supplier, beyond the difference in price. It relates past partners to present sourcing and to the price that the present supplier can keep.",
+   "earns": "The text shows that buyers stay although a cheaper comparable supplier is available, and that the persistence is not explained by lasting differences in quality or cost.",
+   "confused": "Low substitutability of the product. Two goods may be technically identical while the change of partner remains expensive.",
+   "cues": [
+    "stuck with the same supplier",
+    "stayed with its old partner",
+    "changing partners takes time",
+    "reluctant to change vendors"
+   ],
+   "example": {
+    "source": "monarch-2016",
+    "where": "page 5 of the working paper PDF",
+    "quote": "Switching costs apply to changing cities as well: one-third of switching importers remained in the same city as their original partner."
+   }
+  },
+  {
+   "term": "expenditure switching",
+   "names": [
+    "relative price channel of the exchange rate",
+    "支出轉換"
+   ],
+   "says": "A change in the exchange rate alters the relative price of home and foreign goods, and buyers move spending towards the cheaper source. It relates currency movements to the composition of spending.",
+   "earns": "The text shows that the relative price faced by the buyer moved, and that the share of spending moved with it while total spending was held constant or separated.",
+   "confused": "Expenditure reduction, in which imports fall because buyers spend less on everything.",
+   "cues": [
+    "imports became too expensive",
+    "bought domestic instead",
+    "local goods looked cheaper",
+    "cheaper currency helped exporters"
+   ],
+   "example": {
+    "source": "engel-2002",
+    "where": "page 5 of the working paper PDF",
+    "quote": "The key role of nominal exchange rate flexibility in these models is that it allows for expenditure switching."
+   }
+  },
+  {
+   "term": "income effect and substitution effect",
+   "names": [
+    "real income channel",
+    "real income effect",
+    "income effect",
+    "substitution effect",
+    "收入效應與替代效應"
+   ],
+   "says": "A price change moves purchases in two ways. It changes relative prices, which is the substitution effect, and it changes what the buyer's income can purchase, which is the income effect. The concept relates one price shock to two forces that may oppose each other.",
+   "earns": "The text separates the two components with a model, a compensated comparison, or groups with different exposure of income, and states the condition under which one exceeds the other.",
+   "confused": "A change in nominal income. The income effect of a price change occurs when money income is constant.",
+   "cues": [
+    "could afford less",
+    "tightened their belts",
+    "purchasing power shrank",
+    "cut back on everything",
+    "felt poorer"
+   ],
+   "example": {
+    "source": "auclert-2021",
+    "where": "page 2 of the working paper PDF",
+    "quote": "With plausibly lower short-term elasticities, however, the real income channel dominates, and the depreciation can be contractionary for output."
+   }
+  },
+  {
+   "term": "supply concentration",
+   "names": [
+    "sourcing concentration",
+    "concentrated supply",
+    "concentration of supply",
+    "供應集中度",
+    "concentration of suppliers"
+   ],
+   "says": "It describes how unequally purchases or sales are divided among sources. It relates the distribution of shares to exposure and, under further assumptions, to price setting.",
+   "earns": "The text defines the market and the unit that holds the share, reports an index or the leading shares, and adds evidence on substitution before it concludes anything about risk or market power.",
+   "confused": "Dependence. A concentrated source is a source of dependence only if replacement is slow or expensive.",
+   "cues": [
+    "all eggs in one basket",
+    "relies on a single country",
+    "most of it comes from one",
+    "a handful of suppliers"
+   ],
+   "example": {
+    "source": "grossman-helpman-2021",
+    "where": "page 4 of the working paper PDF",
+    "quote": "If costly shocks reflect concentration of input supplies in a few regions or countries, wouldn't it be sensible for governments to encourage firms to diversify their sourcing?"
+   }
+  },
+  {
+   "term": "private and social return",
+   "names": [
+    "social return",
+    "私人收益與社會收益",
+    "private return",
+    "social benefit"
+   ],
+   "says": "The private return is the gain to the agent who decides, and the social return adds the gains and losses of everyone else. The concept relates a decision, such as investing in research or in a backup supplier, to the gap between the two calculations.",
+   "earns": "The text names a gain or loss that falls outside the firm, gives its sign, and compares the market choice with the choice that maximises welfare.",
+   "confused": "The cost of disruption. A large loss alone gives no reason for policy if firms already take that loss into account.",
+   "cues": [
+    "companies should have prepared",
+    "keep a second supplier",
+    "firms ignore the risk",
+    "spare capacity costs money"
+   ],
+   "example": {
+    "source": "grossman-helpman-2021",
+    "where": "page 4 of the working paper PDF",
+    "quote": "But they may also have an excessive taste for resilience arising from their desire to be in a position to capitalize on extraordinary profit opportunities when their rivals are hit with supply problems of their own."
+   }
+  },
+  {
+   "term": "welfare",
+   "names": [
+    "equivalent variation",
+    "economic welfare",
+    "social welfare",
+    "compensating variation",
+    "經濟福利",
+    "福利效應"
+   ],
+   "says": "It is how well off a person or a group is under a stated criterion. A change in it is usually expressed in money, as the income that would leave people equally well off, and it counts prices, producer gains and public revenue together.",
+   "earns": "The text lists the groups and the gains and losses included, states the counterfactual, the method of valuation and the weights with which persons are added, and separates the net effect from the redistribution.",
+   "confused": "Output, exports or the trade balance. Each of these can rise while real income falls.",
+   "cues": [
+    "better off overall",
+    "worse off as a country",
+    "gains outweigh the losses",
+    "cost households",
+    "hurt ordinary consumers"
+   ],
+   "example": {
+    "source": "fajgelbaum-2020",
+    "where": "page 2 of the working paper PDF",
+    "quote": "After accounting for tariff revenue and gains to domestic producers, the aggregate real income loss was $7.2 billion, or 0.04% of GDP."
+   }
+  },
+  {
+   "term": "deadweight loss",
+   "names": [
+    "efficiency loss",
+    "無謂損失"
+   ],
+   "says": "It is the part of the buyers' and sellers' loss that no one else receives, because mutually beneficial trades no longer take place. It relates the wedge between two prices to the quantity that disappears.",
+   "earns": "The text measures the fall in quantity as well as the wedge, and subtracts the revenue that is transferred to the state.",
+   "confused": "The total cost to buyers, which also contains a transfer to the government and to protected producers.",
+   "cues": [
+    "money nobody gets",
+    "deals that no longer happen",
+    "wasted rather than transferred",
+    "lost to everyone"
+   ],
+   "example": {
+    "source": "amiti-redding-weinstein-2019",
+    "where": "page 15 of the working paper PDF",
+    "quote": "By November, these deadweight welfare losses reached $1.4 billion per month."
+   }
+  },
+  {
+   "term": "gains from trade",
+   "names": [
+    "貿易利得",
+    "welfare gains from trade"
+   ],
+   "says": "They are the real income of a country with trade compared with its real income without trade. In a class of models they follow from the share of spending on home goods and the response of imports to trade costs.",
+   "earns": "The text states the counterfactual, such as no trade or higher trade costs, and how real income in it is found. If it uses a formula, it states the class of models for which the formula holds, the home spending share and the source of the trade elasticity.",
+   "confused": "The growth of trade. Large flows with close home substitutes bring smaller gains than modest flows of goods that cannot be replaced.",
+   "cues": [
+    "benefits of opening up",
+    "cost of closing the border",
+    "without foreign goods",
+    "what trade brings a country"
+   ],
+   "example": {
+    "source": "arkolakis-2009",
+    "where": "page 3 of the working paper PDF",
+    "quote": "Put differently, within that particular, but important class of models, the mapping between trade data and welfare is independent of the micro-level details of the model we use."
+   }
+  },
+  {
+   "term": "selection among firms",
+   "names": [
+    "selection into exporting",
+    "intra-industry reallocation",
+    "reallocation among firms",
+    "企業選擇效應"
+   ],
+   "says": "Exposure to trade changes which firms export and which survive, and moves sales towards the more productive ones. It relates a common shock to unequal outcomes and then to average productivity.",
+   "earns": "The text ranks firms by productivity before the shock, and separates changes in market shares, entry and exit from changes inside each firm.",
+   "confused": "Learning by exporting, in which the same firm becomes more productive because it exports.",
+   "cues": [
+    "weaker firms closed down",
+    "only the best survived",
+    "small companies dropped out",
+    "the strong got stronger"
+   ],
+   "example": {
+    "source": "melitz-2002",
+    "where": "page 5 of the working paper PDF",
+    "quote": "This model shows how exposure to trade will induce only the more productive firms to enter the export markets (while some less productive firms continue to produce only for the domestic market) and will simultaneously force the least productive firms to exit."
+   }
+  },
+  {
+   "term": "currency of pricing",
+   "names": [
+    "producer currency pricing",
+    "local currency pricing",
+    "invoicing currency",
+    "計價貨幣"
+   ],
+   "says": "It is the currency in which a price is set and stays fixed until it is revised. It relates a movement of the exchange rate to the buyer's price before any seller decides on a new price.",
+   "earns": "The text observes the invoicing currency by transaction, firm or country pair, and it says whether the currency is taken as given or as a choice of the seller. A claim about price stickiness also needs the dates of price changes.",
+   "confused": "The currency of payment or settlement, which can differ from the currency in which the price is fixed.",
+   "cues": [
+    "priced in dollars",
+    "contract written in",
+    "quoted in foreign currency",
+    "billed in their own currency"
+   ],
+   "example": {
+    "source": "gopinath-2007",
+    "where": "page 3 of the working paper PDF",
+    "quote": "In the short run, when prices are rigid, pass-through into import prices of goods priced in the producer's currency is 100% and it is 0% for goods priced in the local currency."
+   }
+  },
+  {
+   "term": "foreign currency market",
+   "names": [
+    "currency market balance",
+    "supply of foreign currency",
+    "demand for foreign currency",
+    "外匯供求"
+   ],
+   "says": "The exchange rate balances the foreign currency earned from exports and reserves with the foreign currency wanted for imports and savings. The concept relates a restriction on trade or finance to the side of this market that it reduces.",
+   "earns": "The text states for every shock whether it reduces the supply of or the demand for foreign currency, gives the order of the shocks in time, and accounts for capital controls and export prices.",
+   "confused": "Strength of the economy. A currency can appreciate because imports were cut off, while consumption falls.",
+   "cues": [
+    "dollars became scarce",
+    "nothing left to spend dollars on",
+    "money flowed in from oil",
+    "currency recovered surprisingly"
+   ],
+   "example": {
+    "source": "itskhoki-mukhin-2022",
+    "where": "page 2 of the working paper PDF",
+    "quote": "Sanctions that limit a country's imports tend to appreciate the country's exchange rate, while sanctions that limit exports and/or freeze net foreign assets tend to depreciate it."
+   }
+  },
+  {
+   "term": "partial and general equilibrium",
+   "names": [
+    "general equilibrium",
+    "partial equilibrium",
+    "general-equilibrium effects",
+    "一般均衡與局部均衡"
+   ],
+   "says": "A partial equilibrium result holds wages, total demand and prices in other markets constant. A general equilibrium result lets them respond. The pair relates the scope of an estimate to the prices that were allowed to move.",
+   "earns": "The text lists what is held fixed by assumption or by fixed effects, and adds a model or aggregate evidence before it speaks about the whole economy.",
+   "confused": "Short run and long run. A short-run result may be general, and a long-run result may be partial.",
+   "cues": [
+    "everything else stayed the same",
+    "knock-on effects elsewhere",
+    "ripple through the economy",
+    "ignores what happens to wages"
+   ],
+   "example": {
+    "source": "alviarez-2023",
+    "where": "page 19 of the working paper PDF",
+    "quote": "Our theoretical results are derived in partial equilibrium, holding wages, aggregate demand shifters, and prices on all other links fixed."
+   }
+  },
+  {
+   "term": "opportunity cost",
+   "names": [
+    "forgone alternative",
+    "alternative cost",
+    "機會成本"
+   ],
+   "says": "The value that an agent gives up in the best alternative use of a resource when the resource is committed to one use. It relates a choice, a scarce resource and the next best use that was feasible at the moment of choice.",
+   "earns": "The text names the best alternative that was feasible, shows that the same resource could not serve both uses, and puts a value or at least a sign on the alternative.",
+   "confused": "Accounting cost is the money that was paid. A resource that the firm already owns has no new accounting cost and can still have a large opportunity cost, while money that is already sunk has an accounting cost and no opportunity cost.",
+   "cues": [
+    "could have been used for",
+    "money that could have gone",
+    "instead of spending it on",
+    "at the expense of other uses",
+    "what they gave up"
+   ],
+   "example": {
+    "source": "bastiat-1850",
+    "where": "That Which Is Seen, section I, The Broken Window",
+    "quote": "It is not seen that as our shopkeeper has spent six francs upon one thing, he cannot spend them upon another."
+   }
+  },
+  {
+   "term": "counterfactual",
+   "names": [
+    "what would have happened otherwise",
+    "comparison state",
+    "反事實"
+   ],
+   "says": "The outcome that the same unit would have had if one named condition had been different and the rest of the setting had followed from that difference. It relates an observed outcome to an unobserved one, and their difference is the effect.",
+   "earns": "The text states which condition changes, which conditions stay, and which observed group, period or model stands in for the unobserved outcome. It also says why that stand-in is acceptable.",
+   "confused": "A before and after difference is an observed change over time. It equals the effect only if nothing else would have moved the outcome in the meantime.",
+   "cues": [
+    "if it had not been for",
+    "would have happened anyway",
+    "had the policy not been introduced",
+    "without the reform"
+   ],
+   "example": {
+    "source": "bastiat-1850",
+    "where": "That Which Is Seen, section I, The Broken Window",
+    "quote": "If the window had not been broken, the shoemaker's trade (or some other) would have been encouraged to the amount of six francs"
+   }
+  },
+  {
+   "term": "binding constraint",
+   "names": [
+    "active constraint",
+    "tightest constraint",
+    "constraint binds",
+    "緊約束"
+   ],
+   "says": "A limit whose relaxation changes the choice or raises the objective, because the agent would go further if the limit were looser. In a model its shadow price is positive, and a limit that exists without being reached has a shadow price of zero.",
+   "earns": "The text shows that behaviour responds when this limit moves, or that its shadow price is high, and that relaxing another candidate limit changes little.",
+   "confused": "An obstacle is anything unfavourable in the environment. An obstacle can be severe and still fail to bind, because another limit stops the agent first.",
+   "cues": [
+    "the main bottleneck",
+    "what really holds them back",
+    "even if they had more",
+    "the real obstacle is",
+    "would not help because",
+    "running up against the limit"
+   ],
+   "example": {
+    "source": "hausmann-rodrik-velasco-2005",
+    "where": "section 2, PDF page 9",
+    "quote": "there may be very high taxes on international borrowing, yet their removal could have minuscule effect on growth if the economy is constrained not by savings but by investment demand."
+   }
+  },
+  {
+   "term": "marginal as opposed to average",
+   "names": [
+    "marginal return",
+    "marginal cost",
+    "marginal buyer",
+    "邊際量與平均量",
+    "at the margin"
+   ],
+   "says": "The change in a benefit or a cost that one more unit brings, as distinct from the total divided by the number of units. Choices and competitive prices follow the last unit, while incomes, profits and totals follow all units.",
+   "earns": "The text identifies which unit is the last one, who decides about it, and whether the evidence measures a change at that unit or only an average. If it uses an average as a proxy, it states when the two coincide.",
+   "confused": "The average describes all units together. A high average return is compatible with a zero return on the next unit, so it gives no reason to expand.",
+   "cues": [
+    "one more unit",
+    "the last buyer",
+    "the next worker hired",
+    "just worth it",
+    "on the verge of leaving",
+    "each additional unit"
+   ],
+   "example": {
+    "source": "marshall-1890",
+    "where": "Book III, chapter III, PDF page 62",
+    "quote": "That is, 2s. a pound measures the utility to him of the tea which lies at the margin or terminus or end of his purchases; it measures the marginal utility to him."
+   }
+  },
+  {
+   "term": "incentive",
+   "names": [
+    "payoff from acting",
+    "reward structure",
+    "激勵",
+    "誘因"
+   ],
+   "says": "The difference in payoff that an agent receives from one action rather than another under given rules, information and alternatives. It relates a rule to an action through the payoff of the person who chooses the action.",
+   "earns": "The text names who decides, which actions are open, how the payoff differs between them, and what the agent can observe. It then shows behaviour changing when that payoff difference changes.",
+   "confused": "A motive is a wish or an attitude of a person. An incentive belongs to the rules and exists for anyone in that position, whatever their character.",
+   "cues": [
+    "it pays to",
+    "had every reason to",
+    "there was no point in",
+    "get nothing for doing more",
+    "were rewarded for",
+    "makes it worthwhile to"
+   ],
+   "example": {
+    "source": "lazear-1996",
+    "where": "introduction, PDF page 4",
+    "quote": "More ambitious workers have less incentive to differentiate themselves when hourly wages are paid than when piece rate pay is used."
+   }
+  },
+  {
+   "term": "externality",
+   "names": [
+    "external effect",
+    "divergence of private and social return",
+    "外部性"
+   ],
+   "says": "An effect of one agent's choice on the payoff of others that the agent does not take into account, because no price or contract brings it back to the agent. It separates the private return from the social return.",
+   "earns": "The text identifies the action, the affected party and the channel, and shows that the actor neither pays for the effect nor is paid for it. It also shows why bargaining does not already settle the matter.",
+   "confused": "A side effect or a consequence is not enough. If a price, a contract or joint ownership passes the effect back to the actor, no externality remains.",
+   "cues": [
+    "others bear the cost",
+    "without paying for the damage",
+    "benefits people who did not pay",
+    "passes the cost on to neighbours",
+    "does not have to consider"
+   ],
+   "example": {
+    "source": "akerlof-1970",
+    "where": "section I, page 488",
+    "quote": "there is incentive for sellers to market poor quality merchandise, since the returns for good quality accrue mainly to the entire group whose statistic is affected rather than to the individual seller."
+   }
+  },
+  {
+   "term": "pecuniary externality",
+   "names": [
+    "demand spillover",
+    "market-size spillover",
+    "金錢外部性"
+   ],
+   "says": "An effect of one agent's choice on others that works through prices, incomes or the size of markets. In a competitive economy with complete markets it only redistributes, and it matters for efficiency when prices differ from marginal cost or markets are missing.",
+   "earns": "The text traces the effect through a price, an income or a demand. Before it claims an efficiency loss, it names the imperfection, such as a fixed cost with market power or a missing market, that turns the price effect into one.",
+   "confused": "A technological externality changes what others can produce or enjoy directly, as smoke does. A pecuniary one changes the terms on which they trade.",
+   "cues": [
+    "creates customers for other firms",
+    "drives up prices for everyone else",
+    "enlarges the market for",
+    "spending flows to other businesses"
+   ],
+   "example": {
+    "source": "murphy-shleifer-vishny-1988",
+    "where": "section 1, PDF page 5",
+    "quote": "multiple equilibria arise naturally if an industrializing firm raises the size of other firms' markets even when it itself loses money."
+   }
+  },
+  {
+   "term": "strategic complements",
+   "names": [
+    "strategic complementarity",
+    "reinforcing best responses",
+    "策略互補"
+   ],
+   "says": "Choices are strategic complements when a higher action by others raises the action that is best for each agent, so that reaction functions slope upward. The concept concerns marginal incentives, whereas the level of the payoff is a separate matter.",
+   "earns": "The text shows how the gain from doing more changes when others do more. Evidence of a payoff effect alone is insufficient, and in a symmetric game a claim of several equilibria needs a reaction slope of at least one somewhere, which is necessary but not sufficient.",
+   "confused": "Complementary goods are products that are used together. A positive spillover raises the payoff of others and may leave their best action unchanged, so it is no proof of complementarity.",
+   "cues": [
+    "the more others do it",
+    "everyone joins once others join",
+    "feeds on itself",
+    "worth doing only if others"
+   ],
+   "example": {
+    "source": "cooper-john-1988",
+    "where": "section II, PDF page 8",
+    "quote": "That is, the reaction function must somewhere have slope of at least unity, implying that agent i's action increases at least one-for-one with other agents' actions."
+   }
+  },
+  {
+   "term": "multiplier effect",
+   "names": [
+    "amplification through interaction",
+    "乘數效應"
+   ],
+   "says": "The ratio by which the response of the whole group exceeds the first response of an agent, because each response raises the best action of the others. It relates a shock, an individual reaction and the reactions that this reaction sets off.",
+   "earns": "The text separates the first response from the induced responses, gives the strength of the feedback, and shows that the sum converges.",
+   "confused": "A large effect can be large because the shock was large. A multiplier exists only if the induced part comes on top of the direct part. The fiscal multiplier is the change in output per unit of public spending; it can be below one and needs no strategic interaction.",
+   "cues": [
+    "knock-on effects",
+    "snowballed",
+    "ripples through",
+    "set off a chain reaction",
+    "more than the initial change"
+   ],
+   "example": {
+    "source": "cooper-john-1988",
+    "where": "section II, PDF page 6",
+    "quote": "Multiplier effects are present when the aggregate response exceeds the individual response."
+   }
+  },
+  {
+   "term": "multiple equilibria",
+   "names": [
+    "multiplicity",
+    "more than one self-consistent outcome",
+    "多重均衡"
+   ],
+   "says": "Two or more outcomes that are each consistent with optimal choices under the same preferences, technology and rules. Which outcome occurs then depends on expectations, on history or on coordination.",
+   "earns": "The text shows that each state sustains itself under identical fundamentals, and it gives the condition under which only one of them would remain. Two places with different outcomes are not evidence until differences in fundamentals have been excluded.",
+   "confused": "Different outcomes from different fundamentals form one equilibrium for each set of conditions. Different stages of one transition are not equilibria at all.",
+   "cues": [
+    "could have gone either way",
+    "stuck in a bad situation",
+    "similar places ended up differently",
+    "vicious circle",
+    "two stable outcomes"
+   ],
+   "example": {
+    "source": "murphy-shleifer-vishny-1988",
+    "where": "section 1, PDF page 4",
+    "quote": "Yet such multiplicity is not automatic: in section 3 we show that even where pecuniary externalities are important, equilibrium can be unique."
+   }
+  },
+  {
+   "term": "coordination failure",
+   "names": [
+    "inferior self-sustaining equilibrium",
+    "協調失靈"
+   ],
+   "says": "A state in which all agents would gain from a joint change of action, and in which no single agent gains from changing alone. It requires at least two equilibria that can be ranked, with the economy in the lower one.",
+   "earns": "The text shows that the unilateral move loses, that the joint move gains for all participants, and that the joint state would hold once it was reached.",
+   "confused": "In a prisoner's dilemma each agent wants to leave the better state, so a promise is not enough. In a coordination failure the better state holds by itself after everybody has arrived there.",
+   "cues": [
+    "nobody wants to go first",
+    "waiting for others to move",
+    "if only everyone acted together",
+    "no one dares to move alone",
+    "all would be better off if"
+   ],
+   "example": {
+    "source": "murphy-shleifer-vishny-1988",
+    "where": "abstract, PDF page 2",
+    "quote": "simultaneous industrialization of many sectors of the economy can be profitable for all of them, even when no sector can break even industrializing alone."
+   }
+  },
+  {
+   "term": "equilibrium",
+   "names": [
+    "mutually consistent choices",
+    "均衡",
+    "market clearing",
+    "Nash equilibrium"
+   ],
+   "says": "A set of prices and choices in which each agent does the best that is possible given the prices or the choices of others that it faces, and in which the plans are compatible. Prices, quantities and market structure are then joint outcomes of demand, cost and conduct.",
+   "earns": "The text lists the agents, their choices, what each takes as given, and the condition that makes the plans compatible. It says which primitives determine the outcome, and it checks that nobody would deviate.",
+   "confused": "Balance, stability or equality of two totals is a description. An equilibrium is a claim about behaviour and can be wrong, while a balance that holds by definition cannot.",
+   "cues": [
+    "nobody has a reason to change",
+    "settled at a level where",
+    "everything balances out",
+    "the market finds its level"
+   ],
+   "example": {
+    "source": "berry-gaynor-scottmorton-2019",
+    "where": "page 5, PDF page 6",
+    "quote": "no clear interpretation of the impact of concentration is possible without a clear focus on equilibrium oligopoly demand and “supply,”"
+   }
+  },
+  {
+   "term": "accounting identity",
+   "names": [
+    "definitional equality",
+    "bookkeeping relation",
+    "會計恆等式"
+   ],
+   "says": "An equality that holds for every set of data because of how its terms are defined, such as net foreign borrowing and the current account deficit. It restricts which combinations can be observed and contains no statement about cause.",
+   "earns": "The text says that the relation holds by definition, and it brings a separate behavioural argument before it says which side moved first.",
+   "confused": "An equilibrium condition equates plans through adjustment of a price or a quantity. An identity holds in every state, including states out of equilibrium, so a good fit confirms nothing.",
+   "cues": [
+    "by definition equals",
+    "must add up",
+    "the two sides always match",
+    "is simply the sum of",
+    "adds up to the total"
+   ],
+   "example": {
+    "source": "bernanke-2005",
+    "where": "first part, paragraph on net foreign borrowing",
+    "quote": "Thus, essentially by definition, in each period U.S. net foreign borrowing equals the U.S. current account deficit, which in turn is closely linked to the imbalance in U.S. international trade."
+   }
+  },
+  {
+   "term": "comparative statics",
+   "names": [
+    "comparison of equilibria",
+    "比較靜態",
+    "comparative static result"
+   ],
+   "says": "The comparison of two equilibria that differ in one parameter while the other parameters are fixed. It yields a sign, and sometimes a size, for the change in each outcome.",
+   "earns": "The text names the parameter that moves, lists what is held fixed, and derives the sign for each outcome. It claims nothing about the path or the time between the two equilibria.",
+   "confused": "A forecast describes what will happen when many things move together. A trend describes one path over time, and a comparison of equilibria describes two states.",
+   "cues": [
+    "all else unchanged",
+    "if only this changed",
+    "a rise in demand would",
+    "holding everything else the same",
+    "we would then expect"
+   ],
+   "example": {
+    "source": "acemoglu-2010",
+    "where": "PDF page 9",
+    "quote": "Given technology, this change in relative supply should have reduced the college premium."
+   }
+  },
+  {
+   "term": "reallocation effect",
+   "names": [
+    "between-firm component",
+    "between-unit component",
+    "reallocation of market share",
+    "資源再配置效應"
+   ],
+   "says": "The part of a change in an aggregate that comes from shifts of weight between units, while the units themselves stay as they were. It is distinct from the part that comes from change inside each unit.",
+   "earns": "The text decomposes the aggregate with stated weights, reports the within part and the between part, and treats entry and exit explicitly.",
+   "confused": "A change in behaviour occurs within units. An average can rise while no unit raises its own value, because units with high values gain weight.",
+   "cues": [
+    "the mix has changed",
+    "larger firms account for more",
+    "market share moved towards",
+    "the average rose because",
+    "weaker firms disappeared"
+   ],
+   "example": {
+    "source": "berry-gaynor-scottmorton-2019",
+    "where": "page 6, PDF page 7",
+    "quote": "the increase in concentration is largely due to reallocation of market share toward the pre-existing set of large and productive firms."
+   }
+  },
+  {
+   "term": "asymmetric information",
+   "names": [
+    "private information",
+    "information asymmetry",
+    "資訊不對稱"
+   ],
+   "says": "A state in which one party to a transaction knows a payoff-relevant fact, or takes an action, that the other cannot observe or verify. It relates two named parties, one fact or action, and the time at which it is hidden, before or after the agreement.",
+   "earns": "The text says who knows what and when, why the informed party cannot credibly reveal it, and how the uninformed party reacts to the gap.",
+   "confused": "Uncertainty can be shared by both sides. Shared ignorance changes risk, and only unequal knowledge lets one side act on what the other cannot see.",
+   "cues": [
+    "only the seller knows",
+    "the buyer cannot tell",
+    "knows more than the other side",
+    "hard to judge from outside",
+    "had to take their word"
+   ],
+   "example": {
+    "source": "akerlof-1970",
+    "where": "section II.A, page 489",
+    "quote": "An asymmetry in available information has developed: for the sellers now have more knowledge about the quality of a car than the buyers."
+   }
+  },
+  {
+   "term": "adverse selection",
+   "names": [
+    "lemons problem",
+    "hidden type",
+    "逆向選擇"
+   ],
+   "says": "A process in which the terms of trade change the average type of those who still wish to trade, in a direction that harms the uninformed side. A higher premium drives out good risks, and a lower price drives out good quality.",
+   "earns": "The text shows that types differ, that the terms do not reflect the difference because the uninformed side cannot observe it or may not use it, and that the average type of the participants changes with the price.",
+   "confused": "Moral hazard is a change in behaviour after the contract. Adverse selection is a change in who enters the contract.",
+   "cues": [
+    "only the worst ones remain",
+    "the good ones leave",
+    "drives away the best",
+    "attracts the wrong customers",
+    "those most likely to need it"
+   ],
+   "example": {
+    "source": "akerlof-1970",
+    "where": "section III.A, pages 492 to 493",
+    "quote": "the average medical condition of insurance applicants deteriorates as the price level rises"
+   }
+  },
+  {
+   "term": "expectations",
+   "names": [
+    "beliefs about future actions",
+    "forward-looking behaviour",
+    "預期",
+    "expected future prices",
+    "rational expectations"
+   ],
+   "says": "The beliefs about future prices, policies or actions on which current choices depend. Under rational expectations they are consistent with how the other agents will in fact behave; other assumptions, such as adaptive beliefs, allow lasting errors.",
+   "earns": "The text says whose belief it means, about which variable and over what horizon, and it gives a measure or an assumption that disciplines the belief. It shows that choices vary with the belief while the current conditions are held constant.",
+   "confused": "A hope or a forecast made by the author is not an expectation of the agents. An outcome that came later is not proof that it was expected earlier.",
+   "cues": [
+    "in anticipation of",
+    "fearing that prices would",
+    "bet that",
+    "because they believed it would",
+    "ahead of the announcement"
+   ],
+   "example": {
+    "source": "kydland-prescott-1977",
+    "where": "section I, page 474",
+    "quote": "Current decisions of economic agents depend in part upon their expectations of future policy actions."
+   }
+  },
+  {
+   "term": "time inconsistency",
+   "names": [
+    "dynamic inconsistency",
+    "時間不一致"
+   ],
+   "says": "A plan is time inconsistent when the action that is best to plan or announce in advance is no longer best when its time comes. In policy this happens because others have acted on the announcement in the meantime; for one person it can come from a preference for the present.",
+   "earns": "The text shows the optimum at both dates under the same circumstances. For a policy it shows that one objective produces both, so that a change of taste or of government is excluded; for a person it states the discounting that reverses the choice.",
+   "confused": "Breaking a promise may come from bad faith or from a change in circumstances. Time inconsistency arises even if the decision maker is benevolent and the circumstances were foreseen.",
+   "cues": [
+    "promised but later went back on",
+    "once the plants were built",
+    "no longer in its interest",
+    "everyone knew it would give in"
+   ],
+   "example": {
+    "source": "kydland-prescott-1977",
+    "where": "page 477",
+    "quote": "But the rational agent knows that, if he and others build houses there, the government will take the necessary flood-control measures."
+   }
+  },
+  {
+   "term": "credible commitment",
+   "names": [
+    "binding promise",
+    "commitment device",
+    "可信承諾"
+   ],
+   "says": "A restriction on an agent's own later choices that makes an announced action the best one, or the only one, when the time comes. It works by changing what others expect and therefore what they do now.",
+   "earns": "The text names the device, such as a law, a sunk investment or a contract, gives the cost of breaking it, and shows that others changed their behaviour because of it.",
+   "confused": "An announcement or an intention leaves later choices open. Determination is a trait of a person, while commitment is a feature of the later choice set.",
+   "cues": [
+    "tied its own hands",
+    "could not go back on",
+    "left itself no way out",
+    "a promise nobody believed",
+    "made it costly to back down"
+   ],
+   "example": {
+    "source": "kydland-prescott-1977",
+    "where": "section VI, page 487",
+    "quote": "There could be institutional arrangements which make it a difficult and time-consuming process to change the policy rules in all but emergency situations."
+   }
+  },
+  {
+   "term": "lock-in",
+   "names": [
+    "captive installed base",
+    "locked in",
+    "鎖定效應"
+   ],
+   "says": "A state in which past choices keep an agent or a market with an option although another option would now be chosen by someone who starts afresh. It relates an earlier choice, a cost of leaving and a better or cheaper alternative.",
+   "earns": "The text shows an alternative that would be chosen by someone who starts afresh, for example by comparing new and existing users who face the same offers, and it identifies the cost that keeps existing users in place.",
+   "confused": "Dominance means a high share. A product can dominate because it is the best one, and then nobody is locked in.",
+   "cues": [
+    "cannot easily get out of",
+    "stuck with the old",
+    "tied to one supplier",
+    "too late to change",
+    "dependent on a single"
+   ],
+   "example": {
+    "source": "farrell-klemperer-2007",
+    "where": "abstract, page 1970",
+    "quote": "Lock-in hinders customers from changing suppliers in response to (predictable or unpredictable) changes in efficiency, and gives vendors lucrative ex post market power"
+   }
+  },
+  {
+   "term": "path dependence",
+   "names": [
+    "history dependence of the outcome",
+    "路徑依賴"
+   ],
+   "says": "A property of a process in which the final outcome depends on the order of early events, even after those events have lost any direct influence. Different early events would have led the same fundamentals to another lasting outcome.",
+   "earns": "The text identifies the early event, shows that it was not itself the result of the fundamentals, and names the feedback that preserved its effect, such as scale economies, compatibility or learning.",
+   "confused": "The statement that history matters is true of almost everything. Slow adjustment to one and the same end point is persistence, and it is not path dependence.",
+   "cues": [
+    "because of how it started",
+    "an accident of history",
+    "early decisions still shape",
+    "a head start that lasted",
+    "the order of events mattered"
+   ],
+   "example": {
+    "source": "david-1985",
+    "where": "page 332",
+    "quote": "A path-dependent sequence of economic changes is one of which important influences upon the eventual outcome can be exerted by temporally remote events, including happenings dominated by chance elements rather than systematic forces."
+   }
+  },
+  {
+   "term": "irreversibility",
+   "names": [
+    "sunk investment",
+    "inability to disinvest",
+    "不可逆性"
+   ],
+   "says": "The property of an expenditure that it cannot be recovered when conditions turn out worse, because the asset is specific to a firm or an industry or loses value on resale. It makes the choice asymmetric, since entry is possible later and retreat is not.",
+   "earns": "The text reports resale value, specificity or exit cost, and it shows that the agent could have delayed the decision. Irreversibility without the possibility of delay does not change the investment rule.",
+   "confused": "A large expenditure is not necessarily irreversible, since an aircraft can be sold. A long-lasting asset is not necessarily irreversible either.",
+   "cues": [
+    "money cannot be recovered",
+    "there is no going back",
+    "could not be sold off",
+    "worth little to anyone else",
+    "once built it cannot"
+   ],
+   "example": {
+    "source": "pindyck-1990",
+    "where": "section 1, page 1, PDF page 3",
+    "quote": "the firm cannot disinvest, so the expenditures must be viewed as sunk costs."
+   }
+  },
+  {
+   "term": "comparative advantage",
+   "names": [
+    "relative cost advantage",
+    "比較優勢"
+   ],
+   "says": "A lower opportunity cost of producing one good in terms of another than the trading partner has. It relates two producers and two goods, so that a producer who is better at everything still gains from importing.",
+   "earns": "The text compares ratios of costs, productivities or factor supplies for at least two goods and two producers, obtains them from something other than the trade flows, and shows that trade follows the ratios.",
+   "confused": "Absolute advantage compares one good between two producers. Competitiveness and a high export share describe outcomes and do not identify the source.",
+   "cues": [
+    "better at making",
+    "should focus on what it does best",
+    "is relatively cheaper to produce",
+    "imports although it could produce"
+   ],
+   "example": {
+    "source": "ricardo-1817",
+    "where": "chapter VII, On Foreign Trade",
+    "quote": "Though she could make the cloth with the labour of ninety men, she would import it from a country where it required the labour of 100 men to produce it"
+   }
+  },
+  {
+   "term": "transaction cost",
+   "names": [
+    "cost of using the market",
+    "交易成本"
+   ],
+   "says": "The cost of finding a partner, bargaining, writing a contract and enforcing it. It determines whether rights move to the user who values them most, and therefore whether the initial assignment of rights affects the allocation.",
+   "earns": "The text names the costly step, compares its cost with the gain from the trade that fails, and shows that the trade does occur where the step is cheaper.",
+   "confused": "Transport or production cost is the cost of the good itself. Transaction cost is the cost of reaching and keeping the agreement about the good.",
+   "cues": [
+    "hard to reach an agreement",
+    "too many parties to negotiate",
+    "took months of haggling",
+    "not worth drawing up a contract",
+    "costly to enforce"
+   ],
+   "example": {
+    "source": "coase-1960",
+    "where": "section V, page 10",
+    "quote": "With costless market transactions, the decision of the courts concerning liability for damage would be without effect on the allocation of resources."
+   }
+  },
+  {
+   "term": "endogeneity and reverse causality",
+   "names": [
+    "simultaneity",
+    "joint determination",
+    "endogeneity",
+    "endogenous",
+    "reverse causality",
+    "內生性與反向因果"
+   ],
+   "says": "A regressor is endogenous when it is correlated with the unobserved determinants of the outcome, because the outcome affects it, because both respond to a third factor, or because it is measured with error.",
+   "earns": "The text names the specific path from the outcome or the hidden factor to the regressor, gives the likely sign of the bias, and shows what source of variation is free of it.",
+   "confused": "Correlation among explanatory variables lowers precision and leaves the coefficient centred. Endogeneity moves the coefficient itself, and more data do not cure it.",
+   "cues": [
+    "could be the other way round",
+    "which came first",
+    "both driven by the same",
+    "successful firms can also afford",
+    "the cause may run backwards"
+   ],
+   "example": {
+    "source": "angrist-pischke-2010",
+    "where": "page 18, PDF page 20",
+    "quote": "better institutions might be a luxury that richer countries can enjoy more easily, leading to a vexing reverse causality problem."
+   }
+  },
+  {
+   "term": "external validity",
+   "names": [
+    "transportability of an estimate",
+    "外部有效性"
+   ],
+   "says": "The extent to which an estimate from one population, scale and period predicts the effect of a similar change elsewhere. It relates the estimated parameter to the conditions on which its size depends.",
+   "earns": "The text lists the conditions that shape the effect, compares them between the studied setting and the target setting, and explains through a mechanism which differences matter.",
+   "confused": "Statistical significance concerns sampling error within the studied population. Internal validity concerns whether the effect is causal there.",
+   "cues": [
+    "the same would happen elsewhere",
+    "holds for other countries too",
+    "a lesson for other cities",
+    "may be a special case",
+    "would carry over to"
+   ],
+   "example": {
+    "source": "acemoglu-2010",
+    "where": "PDF page 3",
+    "quote": "it helps us focus on the most important economic mechanisms, but also because it provides guidance on the external validity of econometric estimates"
+   }
+  },
+  {
+   "term": "trade elasticity",
+   "names": [
+    "elasticity of trade flows to trade barriers",
+    "貿易彈性"
+   ],
+   "says": "The percentage change in bilateral trade value associated with a one percent change in trade costs, at a stated horizon and holding the stated fixed effects constant.",
+   "earns": "Variation in trade costs that is plausibly exogenous, a statement of the horizon, and whether values are measured with or without the duty.",
+   "confused": "The elasticity of substitution is a parameter of preferences or technology. In an Armington model the trade elasticity equals one minus it, and in models with heterogeneous firms or productivities it is governed by their dispersion.",
+   "cues": [
+    "how much trade responds",
+    "how sensitive imports are",
+    "trade barely reacted to",
+    "for every 1% higher tariff"
+   ],
+   "example": {
+    "source": "boehm-2020",
+    "where": "Introduction",
+    "quote": "The elasticity of trade flows to trade barriers – the “trade elasticity” – is the central parameter in international economics."
+   }
+  },
+  {
+   "term": "short-run and long-run elasticity",
+   "names": [
+    "horizon-specific elasticity",
+    "short-run elasticity",
+    "long-run elasticity",
+    "短期與長期彈性"
+   ],
+   "says": "The response of a quantity at a stated time after a one percent change in price or cost, as distinct from the response after adjustment is complete. In trade the two refer to the same change in trade costs at different horizons.",
+   "earns": "Estimates indexed by horizon from a specification that accounts for later changes in the price or cost itself, or a stated argument why the variation used is permanent. A single cross-section labelled long run is insufficient.",
+   "confused": "A lagged effect in one regression is confused with a horizon elasticity; the latter is the ratio of the trade response to the tariff response at that horizon.",
+   "cues": [
+    "takes time to adjust",
+    "eventually buyers switch",
+    "slow to respond"
+   ],
+   "example": {
+    "source": "boehm-2020",
+    "where": "Introduction",
+    "quote": "the trade elasticity in the year following the initial tariff change is −0.76, and it takes several years for it to converge to the long-run value."
+   }
+  },
+  {
+   "term": "pre-trend",
+   "names": [
+    "事前趨勢",
+    "pre-existing trend",
+    "differential pre-trends",
+    "處理前趨勢"
+   ],
+   "says": "A difference in the path of outcomes between treated and comparison units before the policy.",
+   "earns": "Event-study estimates or a regression of earlier outcomes on later treatment, shown with uncertainty, and a separate argument or check for anticipation of the policy.",
+   "confused": "Anticipation is a response to the announced policy; a pre-trend may arise for reasons unrelated to it.",
+   "cues": [
+    "was already rising before",
+    "stocked up ahead of",
+    "started before the policy"
+   ],
+   "example": {
+    "source": "flaaen-2019",
+    "where": "Event-study results",
+    "quote": "we report 48 weeks of estimates before the policy dates to illustrate the effects of any pre-trends in the estimates."
+   }
+  },
+  {
+   "term": "relative effect versus aggregate effect",
+   "names": [
+    "missing intercept",
+    "aggregate effect",
+    "相對效應與總體效應"
+   ],
+   "says": "A comparison of targeted with untargeted units identifies how much more one group changed than the other; the change common to both is not identified.",
+   "earns": "An aggregate claim needs a model or a second level of variation that accounts for spillovers onto the comparison group.",
+   "confused": "A difference-in-differences coefficient is read as the change in total imports or total income.",
+   "cues": [
+    "compared with unaffected products",
+    "overall the economy lost",
+    "relative to other goods"
+   ],
+   "example": {
+    "source": "amiti-redding-weinstein-2019",
+    "where": "Section 5",
+    "quote": "this coefficient captures the relative change in imports between targeted and untargeted countries and products. Therefore, it does not capture any effect of the tariffs on imports that is common to both."
+   }
+  },
+  {
+   "term": "production relocation",
+   "names": [
+    "country hopping",
+    "生產轉移",
+    "offshoring of production",
+    "tariff-induced relocation",
+    "生產外移"
+   ],
+   "says": "A firm moves the place of production of a good from one country to another. When a tariff is the reason, the move changes the origin of the good and so the trade barrier that applies to it.",
+   "earns": "Firm or plant information, or trade in parts and finished goods around the policy date, showing that the same firms changed location.",
+   "confused": "A change in the source country in trade data may reflect different firms, not relocation by the taxed firms.",
+   "cues": [
+    "moved their factories",
+    "moved assembly to",
+    "dodge the tariff",
+    "set up a plant in"
+   ],
+   "example": {
+    "source": "flaaen-2019",
+    "where": "Introduction",
+    "quote": "firms shifted production following each new trade policy"
+   }
+  },
+  {
+   "term": "imported varieties",
+   "names": [
+    "variety loss",
+    "進口品種",
+    "import variety"
+   ],
+   "says": "Distinct product and source pairs that are bought; their disappearance raises the effective price index beyond the price changes of the surviving goods.",
+   "earns": "Counts of entry and exit against a pre-policy baseline, and for welfare a demand system with an elasticity that values lost varieties.",
+   "confused": "A fall in quantity of continuing goods is the intensive margin.",
+   "cues": [
+    "stopped importing altogether",
+    "disappeared from the shelves",
+    "new products started to be traded"
+   ],
+   "example": {
+    "source": "amiti-redding-weinstein-2019",
+    "where": "Section 6",
+    "quote": "the imposition of the tariffs is associated with sharp drops in the number of imported varieties entering the U.S."
+   }
+  },
+  {
+   "term": "dominant currency pricing",
+   "names": [
+    "DCP",
+    "dominant currency paradigm",
+    "主導貨幣定價"
+   ],
+   "says": "Exporters set and infrequently change prices in one dominant currency, usually the dollar, so that the dollar exchange rate governs import prices and quantities between third countries.",
+   "earns": "A comparison of the dollar rate with the bilateral rate in price or quantity regressions, and a relation to invoicing shares.",
+   "confused": "Invoicing in dollars is an observation about contracts; dominant currency pricing is a claim about stickiness and price response.",
+   "cues": [
+    "billed in dollars",
+    "a strong dollar reduces trade",
+    "contracts are in US currency",
+    "the dollar matters more than the partner's currency"
+   ],
+   "example": {
+    "source": "gopinath-2016",
+    "where": "Introduction",
+    "quote": "the dollar pass-through is systematically related to the dollar invoicing shares of countries."
+   }
+  },
+  {
+   "term": "financial repression",
+   "names": [
+    "金融抑制",
+    "interest rate ceilings",
+    "repressed financial system"
+   ],
+   "says": "Policies that hold the return to domestic savers below the market level or restrict the assets they may hold, and so steer funds to the state or to favoured borrowers. Limits on foreign currency savings are one form and create a wedge with the world return.",
+   "earns": "A named instrument and the group of agents whose choice it constrains, with the effect on the allocation separated from the effect on the exchange rate.",
+   "confused": "Capital controls restrict flows across the border and can exist without a low return to savers. Foreign exchange intervention changes the official supply of currency, while limits on currency savings change the private demand for it.",
+   "cues": [
+    "forced to convert foreign earnings",
+    "limits on withdrawing dollars",
+    "restrictions on buying foreign currency"
+   ],
+   "example": {
+    "source": "itskhoki-mukhin-2022",
+    "where": "Section 3",
+    "quote": "such a policy redistributes welfare away from unconstrained (and presumably richer) agents towards hand-to-mouth (presumably poorer) agents in the economy"
+   }
+  },
+  {
+   "term": "equivalence result",
+   "names": [
+    "Lerner symmetry",
+    "等價結果"
+   ],
+   "says": "Two different policy instruments yield the same real allocation under stated conditions, although they may move nominal prices or the exchange rate differently.",
+   "earns": "A proof or a model in which the conditions are written down, and a statement of which variables differ across the equivalent policies.",
+   "confused": "Similar observed outcomes are called equivalent without a theorem.",
+   "cues": [
+    "just another way of taxing",
+    "amounts to the same thing",
+    "it makes no difference which side is taxed"
+   ],
+   "example": {
+    "source": "itskhoki-mukhin-2022",
+    "where": "Introduction",
+    "quote": "sanctions that limit export and/or freeze net foreign assets tend to depreciate it, even if they have the same effect on real allocations."
+   }
+  },
+  {
+   "term": "joint threats",
+   "names": [
+    "linkage of relationships",
+    "聯合威脅",
+    "multi-relationship threats"
+   ],
+   "says": "A punishment strategy in which deviating in one economic relationship leads to exclusion from several, which raises the cost of refusal.",
+   "earns": "A model or evidence of the separate relationships, the enforcement problem, the outside options of the target, and the value that linking adds.",
+   "confused": "Market power in one market works through one price; joint threats work through linking markets and can demand non-price actions.",
+   "cues": [
+    "cut off from everything at once",
+    "use access as a weapon",
+    "leverage over other countries",
+    "or else we stop supplying"
+   ],
+   "example": {
+    "source": "clayton-2023",
+    "where": "Introduction",
+    "quote": "Joint threats are trigger strategies in which the punishment of exclusion from multiple economic relationships is triggered by an entity’s deviation on any one of them."
+   }
+  },
+  {
+   "term": "participation constraint",
+   "names": [
+    "參與約束",
+    "individual rationality constraint"
+   ],
+   "says": "The condition that an agent's value from accepting a contract or a demand is at least its value from refusing. It bounds what the other side can extract.",
+   "earns": "A specified outside option and the payoffs on both branches.",
+   "confused": "The incentive compatibility constraint, which ensures that an agent who has accepted chooses the intended action. Observed compliance is also no proof of consent or coercion until the outside option is known.",
+   "cues": [
+    "had no choice but to",
+    "went along because",
+    "better off complying",
+    "could walk away"
+   ],
+   "example": {
+    "source": "clayton-2023",
+    "where": "Introduction",
+    "quote": "the targeted foreign entities voluntarily comply with the hegemon’s demands."
+   }
+  },
+  {
+   "term": "strategic complementarities in pricing",
+   "names": [
+    "variable markups",
+    "定價的策略互補"
+   ],
+   "says": "A firm's desired price rises with competitors' prices, so the markup adjusts and a cost shock is not passed on one for one, while untaxed rivals may raise prices.",
+   "earns": "A demand structure with non-constant elasticity, or evidence of price responses by competitors whose own costs did not change.",
+   "confused": "A cost increase from taxed inputs also raises domestic prices but is not a markup response.",
+   "cues": [
+    "domestic firms raised prices too",
+    "followed competitors' prices",
+    "took advantage of protection"
+   ],
+   "example": {
+    "source": "gopinath-2016",
+    "where": "Introduction",
+    "quote": "exporters price in markets characterized by strategic complementarities in pricing that give rise to variations in desired mark-ups."
+   }
+  },
+  {
+   "term": "multilateral resistance",
+   "names": [
+    "多邊阻力",
+    "multilateral resistance terms",
+    "inward and outward resistance",
+    "多邊阻力項"
+   ],
+   "says": "The average barrier of an exporter or an importer to trade with all partners, weighted by their economic size. A bilateral flow depends on the cost between the pair relative to these two averages.",
+   "earns": "Exporter-time and importer-time effects, by product where the data are by product, or a structural term, plus an argument about remaining pair-specific unobservables.",
+   "confused": "Bilateral fixed effects absorb stable pair traits, not a country's changing costs with third countries.",
+   "cues": [
+    "depends on the other options too",
+    "compared with all other partners",
+    "gravity controls"
+   ],
+   "example": {
+    "source": "boehm-2020",
+    "where": "Introduction",
+    "quote": "multilateral resistance terms do not absorb aggregate or product-specific bilateral taste shifters or other unobserved bilateral gravity variables."
+   }
+  },
+  {
+   "term": "identifying variation",
+   "names": [
+    "source of variation",
+    "quasi-experimental variation",
+    "識別變異"
+   ],
+   "says": "The particular differences across units or periods that move the explanatory variable and from which the estimate is computed, after fixed effects and controls.",
+   "earns": "The text must say who differs from whom and why that difference arose, and argue that it is unrelated to the other determinants of the outcome.",
+   "confused": "Sample variation is every difference in the data. Identifying variation is only the part that the design uses.",
+   "cues": [
+    "we compare those who",
+    "the estimate is driven by",
+    "thanks to the sudden change",
+    "what moves it is"
+   ],
+   "example": {
+    "source": "einav-2017",
+    "where": "section 4, model fit",
+    "quote": "This is particularly encouraging because this variation is our key source of identifying variation."
+   }
+  },
+  {
+   "term": "composition effect",
+   "names": [
+    "change in the mix",
+    "compositional change",
+    "構成效應"
+   ],
+   "says": "A change in an average or total that arises because the weights of groups or firms change, with the outcome within each unit held fixed.",
+   "earns": "A decomposition or reweighting that separates weights from within-unit values, with the level of aggregation stated.",
+   "confused": "A within-unit effect changes behaviour of the same unit. A reallocation effect is the special case in which resources or sales move between units, whereas composition also changes when the population or the sample has a new mix. Selection concerns which units a comparison contains and biases a causal reading.",
+   "cues": [
+    "more of the high ones",
+    "shift toward",
+    "not that each one changed"
+   ],
+   "example": {
+    "source": "einav-2017",
+    "where": "section 3",
+    "quote": "For example, a simple reweighting of the pre-PPS admissions to match the DRG composition of the PPS period eliminates approximately 30% of the difference"
+   }
+  },
+  {
+   "term": "decomposition",
+   "names": [
+    "within-between decomposition",
+    "Olley-Pakes decomposition",
+    "分解",
+    "growth accounting",
+    "variance decomposition"
+   ],
+   "says": "An accounting split of a total, a change or a gap into components that add up to it, such as within-unit change, reallocation, entry and exit.",
+   "earns": "State the identity, the weights, the unit and the period, and say whether the conclusion depends on the formula or the order of the components. A decomposition alone does not show a cause.",
+   "confused": "A causal attribution says what would have happened without a driver. A decomposition only says where in the accounts the change is located.",
+   "cues": [
+    "how much comes from",
+    "split the change into",
+    "is mostly due to",
+    "accounts for the bulk",
+    "breaking down the increase"
+   ],
+   "example": {
+    "source": "deloecker-2017",
+    "where": "section 3, text on Table 1",
+    "quote": "There is some change in the composition between industries, but that is relatively minor compared to the within industry change."
+   }
+  },
+  {
+   "term": "estimand",
+   "names": [
+    "target parameter",
+    "object of interest",
+    "估計目標"
+   ],
+   "says": "The population quantity that an estimator is meant to recover, including which units are averaged and with what weights.",
+   "earns": "The text must define the quantity apart from the estimator and say which subpopulation and weighting it refers to when effects differ across units.",
+   "confused": "The estimator is the rule applied to data and the estimate is its number. The estimand is what that number is about.",
+   "cues": [
+    "what we are actually measuring",
+    "the number tells us the effect for",
+    "an average over whom",
+    "what the coefficient captures",
+    "the quantity we want"
+   ],
+   "example": {
+    "source": "goldsmith-pinkham-2022",
+    "where": "section 4",
+    "quote": "Computing the EW standard errors thus reveals whether informative conclusions for any treatment effect estimand are only possible under additional assumptions or with the aid of additional data."
+   }
+  },
+  {
+   "term": "mechanism",
+   "names": [
+    "economic mechanism",
+    "機制"
+   ],
+   "says": "The chain of choices and equilibrium responses through which a change in a primitive produces the outcome, stated with who changes what and why it pays.",
+   "earns": "A model or argument that derives each link, and a prediction that would fail if the chain were absent, which is then taken to the data.",
+   "confused": "A channel is a named route through which part of an effect passes and can be measured. A mechanism explains why agents move along that route.",
+   "cues": [
+    "the reason this happens",
+    "what drives this is",
+    "this works because",
+    "how it comes about"
+   ],
+   "example": {
+    "source": "diamond-2018",
+    "where": "section 4.1",
+    "quote": "To further explore the mechanism behind this result, we now investigate these effects based on the 1990-2000 rent appreciation of their 1993 zipcodes."
+   }
+  },
+  {
+   "term": "heterogeneity",
+   "names": [
+    "heterogeneous effects",
+    "heterogeneous firms",
+    "異質性"
+   ],
+   "says": "Systematic differences across units in primitives or in responses to the same change.",
+   "earns": "The dimension of difference must be stated, chosen for a reason, and shown to change the response by more than sampling noise, or be an explicit object of the model.",
+   "confused": "Noise is unexplained dispersion in outcomes. Several subgroup estimates that differ by chance do not establish heterogeneity.",
+   "cues": [
+    "not everyone reacts the same",
+    "it depends on who",
+    "for some groups but not others",
+    "the average hides",
+    "varies a lot across"
+   ],
+   "example": {
+    "source": "diamond-2018",
+    "where": "section 4.1",
+    "quote": "These estimated overall effects mask interesting heterogeneity."
+   }
+  },
+  {
+   "term": "robustness",
+   "names": [
+    "robustness check",
+    "sensitivity analysis",
+    "穩健性"
+   ],
+   "says": "The finding that a stated conclusion survives a specified change in assumptions, measurement, sample or functional form.",
+   "earns": "Each check must be tied to a named threat, and the text must report what moved, including cases in which the result weakened.",
+   "confused": "A repetition with an irrelevant change is no test. Robustness also differs from a robust strategy in decision theory, which is optimal across decision problems.",
+   "cues": [
+    "we also tried",
+    "the result still holds when",
+    "similar with other measures"
+   ],
+   "example": {
+    "source": "einav-2017",
+    "where": "section 4, robustness",
+    "quote": "In order to assess the sensitivity of our main results to these assumptions, Table 6 reports the main results from a subset of the (many) alternative specifications that we examined."
+   }
+  },
+  {
+   "term": "economic significance",
+   "names": [
+    "economic magnitude",
+    "economically significant",
+    "經濟顯著性",
+    "economically meaningful",
+    "經濟意義上的顯著"
+   ],
+   "says": "Economic significance concerns whether the size of an estimate matters against a relevant benchmark. Statistical significance concerns whether an estimate this far from the null value would be unusual if the null were true.",
+   "earns": "Report the estimate with its uncertainty and then compare its size with a named quantity such as a mean, a total change, a cost or a policy.",
+   "confused": "A small standard error does not make an effect large, and an insignificant estimate does not show that the effect is zero.",
+   "cues": [
+    "a real difference",
+    "matters a lot",
+    "tiny but",
+    "strong effect",
+    "large enough to care"
+   ],
+   "example": {
+    "source": "diamond-2018",
+    "where": "section 5, estimates",
+    "quote": "We do find very statistically significant effects of neighborhood capital accumulation, though the economic magnitude is small."
+   }
+  },
+  {
+   "term": "back-of-the-envelope calculation",
+   "names": [
+    "simple magnitude exercise",
+    "粗略估算"
+   ],
+   "says": "A short calculation that combines an estimate with aggregate figures under explicit simplifying assumptions in order to gauge an order of magnitude.",
+   "earns": "The inputs and the assumptions must be written out, equilibrium responses that are ignored must be named, and the result is presented as approximate.",
+   "confused": "A counterfactual from an estimated model lets behaviour respond. The short calculation usually holds behaviour and prices fixed.",
+   "cues": [
+    "roughly speaking this amounts to",
+    "a rough calculation",
+    "that would add up to",
+    "if we scale up"
+   ],
+   "example": {
+    "source": "autor-2017",
+    "where": "section IV, footnote on magnitudes",
+    "quote": "The fraction of the overall decline in the labor share that is explained by rising concentration comes from a simple back of the envelope calculation."
+   }
+  },
+  {
+   "term": "reduced form",
+   "names": [
+    "reduced-form effect",
+    "reduced-form evidence",
+    "簡約式"
+   ],
+   "says": "A relation between an outcome and the exogenous source of variation, estimated without solving for the structural decision rules or primitives.",
+   "earns": "The source of variation and the comparison must be stated. The coefficient is the effect of that variation and not of every policy that moves the same variable.",
+   "confused": "A structural estimate is a primitive of preferences or technology. A raw correlation has no exogenous source and is not a reduced form in this sense.",
+   "cues": [
+    "the direct comparison shows",
+    "without a model",
+    "simply looking at who was affected",
+    "the raw effect of the rule"
+   ],
+   "example": {
+    "source": "diamond-2018",
+    "where": "section 7",
+    "quote": "We develop a dynamic, structural model of neighborhood choice to translate our reduced form impacts into welfare impacts."
+   }
+  },
+  {
+   "term": "structural model",
+   "names": [
+    "structural estimation",
+    "model primitives",
+    "結構模型"
+   ],
+   "says": "A model of objectives, constraints, information and equilibrium whose parameters are assumed not to change when the policy of interest changes.",
+   "earns": "State the primitives, the equilibrium concept, the moments that discipline each parameter, the fit, and what is assumed invariant in the counterfactual.",
+   "confused": "A theoretical illustration shows that something can happen. An estimated structural model claims how much, conditional on its assumptions.",
+   "cues": [
+    "our simulation of the industry",
+    "we build a model and fit it",
+    "we let firms respond optimally"
+   ],
+   "example": {
+    "source": "miller-2019",
+    "where": "section 1.1",
+    "quote": "The conduct parameter approach, however, abstracts from the underlying supergame and thus cannot support the counterfactual analyses conducted in the present research."
+   }
+  },
+  {
+   "term": "identifying assumption",
+   "names": [
+    "exclusion restriction",
+    "instrument validity",
+    "parallel trends",
+    "識別假設"
+   ],
+   "says": "The restriction on unobservables, not fully testable with the data, that lets observed variation be read as the effect or primitive of interest.",
+   "earns": "Write it as a statement about what does not change or is unrelated, explain which economic behaviour would violate it, and offer evidence that bears on it.",
+   "confused": "A specification choice is a functional form used for convenience. A diagnostic test can make the assumption more plausible but does not prove it.",
+   "cues": [
+    "we take it that nothing else changed",
+    "as long as the other firms",
+    "this only works if",
+    "there is no reason these would differ"
+   ],
+   "example": {
+    "source": "miller-2019",
+    "where": "section 5 and appendix C",
+    "quote": "Our identifying assumption is unchanged: the residual costs of ABI do not change, on average, relative to those of the fringe firms."
+   }
+  },
+  {
+   "term": "sufficient condition",
+   "names": [
+    "充分條件",
+    "suffices for",
+    "sufficient for the result"
+   ],
+   "says": "A condition under which the stated result is guaranteed, without the claim that the result fails when the condition does not hold.",
+   "earns": "A proof of the implication, an interpretation of the condition in economic terms, and an example or argument about what happens outside it.",
+   "confused": "A necessary condition must hold for the result. Proving sufficiency does not show that the assumption is what drives the result in the world.",
+   "cues": [
+    "this is always true if"
+   ],
+   "example": {
+    "source": "liang-2021",
+    "where": "p. 10",
+    "quote": "for the case of two attributes, Assumption 3 is not only sufficient but also necessary for our characterization to hold independently"
+   }
+  },
+  {
+   "term": "revealed preference",
+   "names": [
+    "revealed preferences",
+    "顯示偏好"
+   ],
+   "says": "Inference about what an agent prefers from the choices made when other options were available.",
+   "earns": "The choice set and the constraint must be known, and the text must say which maximisation assumption turns the choice into a preference ranking.",
+   "confused": "A stated preference is what people say. A choice made under an unobserved constraint reveals less than it appears to.",
+   "cues": [
+    "shows they value it",
+    "they must be better off",
+    "voting with their feet"
+   ],
+   "example": {
+    "source": "einav-2017",
+    "where": "section 4.4",
+    "quote": "If the LTCH change their behavior, by revealed preferences, they must be (weakly) better off."
+   }
+  },
+  {
+   "term": "price elasticity of demand",
+   "names": [
+    "demand elasticity",
+    "price elasticity",
+    "需求價格彈性"
+   ],
+   "says": "The percentage change in a quantity that follows a one per cent change in a price along a given curve. It relates two proportional changes, at a stated point and over a stated horizon.",
+   "earns": "The text names the curve, the price change that moved along it, the horizon, and the source of price variation that did not itself shift the curve.",
+   "confused": "The ratio of two observed percentage changes is an elasticity only if the other curve alone has moved. The slope has units, and the elasticity has none.",
+   "cues": [
+    "buyers hardly reacted",
+    "a small price rise cut sales",
+    "sales fell sharply when prices",
+    "people kept buying despite",
+    "very sensitive to price"
+   ],
+   "example": {
+    "source": "marshall-1890",
+    "where": "Book III, chapter IV, PDF page 66",
+    "quote": "The elasticity (or responsiveness) of demand in a market is great or small according as the amount demanded increases much or little for a given fall in price"
+   }
+  },
+  {
+   "term": "selection bias",
+   "names": [
+    "self-selection",
+    "sample selection",
+    "選擇偏誤"
+   ],
+   "says": "Agents enter a group because of traits or gains that also affect the outcome, so the group that is observed is not a random draw. A regression on the observed group then mixes the relation of interest with the rule of entry.",
+   "earns": "The text describes who enters the sample and why, compares entrants with the others, and uses an exclusion, a panel of the same units or a selection model to separate the two parts.",
+   "confused": "An omitted variable is missing for all observations. With sample selection the outcome itself is missing for the units that stayed out.",
+   "cues": [
+    "those who chose to join",
+    "only the survivors are observed",
+    "people who were already better",
+    "we only see those who",
+    "the more motivated ones signed up"
+   ],
+   "example": {
+    "source": "heckman-1977",
+    "where": "PDF page 2",
+    "quote": "such regression coefficients confound meaningful structural parameters with the parameters of the function determining the probability that an observation makes its way into the nonrandom sample."
+   }
+  },
+  {
+   "term": "economic rent",
+   "names": [
+    "經濟租"
+   ],
+   "says": "A payment to a factor beyond what is needed to keep it in its present use. It exists because a better factor is scarce relative to the marginal one, and it is therefore an effect of the price and no cause of it.",
+   "earns": "The text identifies the marginal unit that earns no surplus, measures the difference between it and the better units, and explains what prevents supply of the better units from growing.",
+   "confused": "Profit can be a normal return to capital and risk. The everyday word rent is a contractual payment for use and may contain interest and wages.",
+   "cues": [
+    "earns far more than needed",
+    "would have stayed for less",
+    "profits from a scarce position",
+    "income without extra effort",
+    "windfall for owners"
+   ],
+   "example": {
+    "source": "ricardo-1817",
+    "where": "chapter II, On Rent",
+    "quote": "Corn is not high because a rent is paid, but a rent is paid because corn is high"
+   }
+  },
+  {
+   "term": "moral hazard",
+   "names": [
+    "hidden action",
+    "道德風險"
+   ],
+   "says": "A change in an agent's behaviour after an agreement, because the agent no longer bears the full consequence of an action that the other side cannot observe or contract on.",
+   "earns": "The text names the action, shows that it is hidden or cannot be written into the contract, and shows that it changes with the share of the consequence that the agent bears, while the set of participants is held fixed.",
+   "confused": "Adverse selection, which changes who enters the agreement. Recklessness is a trait, while moral hazard disappears when the agent bears the consequence.",
+   "cues": [
+    "careless once insured",
+    "someone else pays the bill",
+    "less careful after the contract",
+    "knew they would be rescued"
+   ],
+   "example": {
+    "source": "angrist-pischke-2010",
+    "where": "section on quasi-experiments and theory",
+    "quote": "This variation is used to identify moral hazard in a sample where everyone has already committed to borrow."
+   }
+  },
+  {
+   "term": "shift of a curve",
+   "names": [
+    "demand shift",
+    "supply shift",
+    "shift in demand",
+    "shift in supply",
+    "movement along the curve",
+    "曲線移動"
+   ],
+   "says": "A shift changes the quantity demanded or supplied at every price, because something other than the price of the good has changed. A movement along the curve is the response of quantity to the price itself. A shift of one curve traces the other.",
+   "earns": "The text names the cause that moves the curve, shows that it acts on one side of the market, and compares price and quantity together: when demand shifts they move in the same direction, and when supply shifts in opposite directions.",
+   "confused": "A change in the quantity sold. It does not show which curve has moved, because every observed pair of price and quantity lies on both.",
+   "cues": [
+    "demand rose because prices fell",
+    "buyers wanted more at any price",
+    "sellers offered less at the same price",
+    "the market wanted less"
+   ],
+   "example": {
+    "source": "fajgelbaum-2020",
+    "where": "section on identification of the elasticities",
+    "quote": "shifts down the demand curve for any given price received by the exporter, tracing the supply curve."
+   }
+  },
+  {
+   "term": "economies of scale",
+   "names": [
+    "increasing returns to scale",
+    "increasing returns",
+    "scale economies",
+    "規模經濟"
+   ],
+   "says": "Average cost falls as output grows, so that one large producer needs fewer resources for a given output than several small ones. A fixed cost that is spread over more units is the simplest source.",
+   "earns": "The text shows the fixed cost or the fall of average cost over the relevant range of output, with input prices and technology held fixed.",
+   "confused": "Learning, in which cost falls with past output, and size itself, which can have other causes such as quality or protection. Returns to scale describe technology, while economies of scale describe cost.",
+   "cues": [
+    "too small to pay for the plant",
+    "the bigger the cheaper",
+    "spread the cost over more units",
+    "not enough orders to run the line"
+   ],
+   "example": {
+    "source": "murphy-shleifer-vishny-1988",
+    "where": "section on the model with a factory wage premium",
+    "quote": "increasing returns technology requires a fixed cost of F units of labor to set"
+   }
+  },
+  {
+   "term": "real exchange rate",
+   "names": [
+    "實際匯率",
+    "real and nominal"
+   ],
+   "says": "The price of a foreign consumption basket relative to a domestic one in the same currency. It is the nominal rate corrected for the price levels of both countries, and it states a relative price of goods, while the nominal rate states a relative price of currencies.",
+   "earns": "The text names both price indices, the nominal rate and the direction in which a rise is to be read, and says whether the change came from the currency or from prices.",
+   "confused": "The nominal exchange rate. The two move together while prices are sticky and can part company when inflation differs between the countries.",
+   "cues": [
+    "after allowing for inflation",
+    "prices rose faster than the currency fell",
+    "corrected for price levels"
+   ],
+   "example": {
+    "source": "auclert-2021",
+    "where": "section on the model, international prices",
+    "quote": "the real exchange rate, defined as the price of a foreign consumption basket relative to a domestic consumption basket"
+   }
+  }
+ ],
+ "moves": [
+  {
+   "id": "question-as-rival-channels",
+   "function": "question",
+   "does": "It turns a known fact into a choice between channels that would leave different traces. The reader can infer in advance which measurement will decide the question and why the answer matters.",
+   "weak": "Why did Country A export more machine tools after 2015? This is an important question for many policy makers.",
+   "strong": "Country A's machine tool exports doubled after 2015. The increase can come from new destinations, from larger sales to old ones, or from higher prices per tool. Larger sales to the same buyers would tend to lower the price they pay, higher quality would raise it, and new destinations could leave it unchanged. The unit price in old markets therefore separates the three.",
+   "example": {
+    "source": "hummels-klenow-2002",
+    "where": "page 2 of the working paper PDF",
+    "quote": "Do big countries trade larger quantities of a common set of goods (the intensive margin), a larger set of goods (the extensive margin), or higher quality goods?"
+   }
+  },
+  {
+   "id": "open-with-a-missing-adjustment",
+   "function": "question",
+   "does": "It confronts an observed fact with the adjustment that standard reasoning predicts, so the reader can see which force must be explained. The weak version announces a topic and leaves no answer that could be wrong.",
+   "weak": "Repair shops in small towns are an important and interesting topic, and little is known about their prices.",
+   "strong": "Repair shops in small towns have customers who wait three weeks, yet their prices stay within two per cent of prices in cities without a queue. A shop with such a queue could raise its price and still be fully booked. What cost does a shop incur when it raises the price that the queue does not reveal?",
+   "example": {
+    "source": "akerlof-1970",
+    "where": "section III.A, page 492",
+    "quote": "The natural question arises: why doesn't the price rise to match the risk?"
+   }
+  },
+  {
+   "id": "q-competing-forces",
+   "function": "question",
+   "does": "The reader sees a trade-off with two signs, so that the answer is not known before the evidence and each side names a quantity to measure.",
+   "weak": "We study whether a minimum delivery guarantee is good or bad for couriers.",
+   "strong": "A delivery guarantee insures couriers against quiet hours but raises the cost of each courier to the platform, which may then admit fewer of them. The question is which loss is larger and who bears it.",
+   "example": {
+    "source": "diamond-2018",
+    "where": "p. 2",
+    "quote": "Due to a lack of detailed data and natural experiments, we have little well-identified empirical evidence evaluating the relative importance of these competing effects."
+   }
+  },
+  {
+   "id": "q-gap-by-method",
+   "function": "question",
+   "does": "The reader learns why existing evidence cannot answer the question, namely which measurement forces which restriction, so the contribution is a removal of that restriction and not only a new topic.",
+   "weak": "Market power is very important today, but few people have studied it across the whole economy.",
+   "strong": "Existing markup estimates come from single industries because they need prices, quantities and an assumed form of competition. This leaves the economy-wide path unknown. The ratio of sales to variable cost in firm accounts, combined with an estimated output elasticity, can recover it without these three.",
+   "example": {
+    "source": "deloecker-2017",
+    "where": "p. 2",
+    "quote": "While there is ample evidence that market power exists for particular markets and that it is pervasive across sectors, there is surprisingly little systematic evidence of the patterns of market power across the aggregate economy, and over time."
+   }
+  },
+  {
+   "id": "setting-as-source-of-variation",
+   "function": "setting",
+   "does": "It selects from the history only the features that make a comparison possible. The reader can infer why firms had not adjusted beforehand and where the contrast comes from.",
+   "weak": "In March the government shocked everyone with a dramatic new tariff, and the markets were in turmoil for weeks.",
+   "strong": "The tariff was announced and applied within nine days, so importers had little time to build stocks. It covered 140 of the 410 steel products in the schedule, and the remaining products came from the same mills.",
+   "example": {
+    "source": "amiti-redding-weinstein-2019",
+    "where": "page 4 of the working paper PDF",
+    "quote": "Since President Trump's election was a surprise to many observers, it is unlikely that the tariffs were anticipated in the affected industries."
+   }
+  },
+  {
+   "id": "choose-the-setting-for-what-it-isolates",
+   "function": "setting",
+   "does": "It justifies the case by the variation that the case supplies and by the units that are exposed to it. The reader learns why the comparison is informative, while the weak version offers only size and fame.",
+   "weak": "We study the port of Lindahl because it is one of the largest and most famous ports in the region.",
+   "strong": "We study the port of Lindahl because its fee rose by 30 per cent on one day, while the fee at Marrow, 40 kilometres away, stayed fixed by a contract signed six years earlier. Both ports serve the same inland firms, so a change in their demand reaches both. The gap between the ports therefore shows how firms redirect cargo when relative cost changes. It does not show how much total cargo falls, because Marrow gains part of what Lindahl loses.",
+   "example": {
+    "source": "card-krueger-1993",
+    "where": "abstract, PDF page 2",
+    "quote": "Comparisons of the changes in wages, employment, and prices at stores in New Jersey relative to stores in Pennsylvania (where the minimum wage remained fixed at $4.25 per hour) yield simple estimates of the effect of the higher minimum wage."
+   }
+  },
+  {
+   "id": "setting-incentive-schedule",
+   "function": "setting",
+   "does": "The reader can compute the marginal incentive at each point and can therefore predict where behaviour should jump.",
+   "weak": "Clinics are paid in a complicated way that may encourage them to keep patients longer.",
+   "strong": "The clinic receives 200 per day up to day 10, a lump of 3,000 on day 11 and nothing afterwards. The marginal revenue of keeping a patient is therefore far higher on day 10 than on day 12.",
+   "example": {
+    "source": "einav-2017",
+    "where": "introduction",
+    "quote": "providers are reimbursed a daily amount (of approximately $1,300) up to a threshold number of days, at which point there is a large (approximately $13,000 on average) increase in payments"
+   }
+  },
+  {
+   "id": "concept-by-near-miss",
+   "function": "concept",
+   "does": "It defines a concept with a case that looks the same and is excluded. The reader can infer which observation would separate the two and why a common price change does not suffice.",
+   "weak": "Pricing to market is when companies price to the market, which is very common in global trade today.",
+   "strong": "The dollar rose by 20 percent and the dollar price of imported cheese fell by only 8 percent. If the cheese became dearer in every country, a common cause, such as large American purchases that raised its world price, is enough. Only a gap that opens between destinations for the same cheese suggests that sellers price by market.",
+   "example": {
+    "source": "krugman-1986",
+    "where": "page 6 of the working paper PDF",
+    "quote": "This is an example of a case in which the import price appears to fall \"too little\", yet we would not want to call this a case of pricing to market."
+   }
+  },
+  {
+   "id": "separate-two-neighbouring-concepts",
+   "function": "concept",
+   "does": "It assigns each of two similar words to a different object and thereby creates a distinction that later results can use. From the weak version the reader cannot infer which observation would show one without the other.",
+   "weak": "Platforms benefit from network effects and synergies, which make users interact more and more.",
+   "strong": "A new seller can raise the payoff of existing sellers, because more buyers visit the platform. This is a spillover. The new seller can also raise the gain that an existing seller obtains from one more item in its catalogue, and this is a complementarity. Taken alone, the first changes how well sellers live and leaves their best choice as it was, and the second changes what they choose.",
+   "example": {
+    "source": "cooper-john-1988",
+    "where": "section I, PDF page 3",
+    "quote": "The former refers to the interactions between agents at the level of payoffs, while the latter refers to interactions at the level of strategies."
+   }
+  },
+  {
+   "id": "concept-define",
+   "function": "concept",
+   "does": "Define the central object so that it differs from its nearest neighbour and can be found in a model or in data.",
+   "weak": "Economic power is a very important and complex phenomenon in today's world.",
+   "strong": "We call a supplier's position powerful when refusal by the buyer costs the buyer more than compliance, including losses in other relationships that the supplier controls; a large market share is neither necessary nor sufficient.",
+   "example": {
+    "source": "clayton-2023",
+    "where": "Introduction",
+    "quote": "This notion of power is broader than market power and also includes the ability to demand changes in economic activities and political concessions."
+   }
+  },
+  {
+   "id": "mechanism-step-by-step",
+   "function": "mechanism",
+   "does": "It names who changes what, along which curve, and what makes the response larger. The reader can derive a cross-sectional prediction that the data can reject.",
+   "weak": "The tariff created pressure along the supply chain, and therefore prices at the factory went down.",
+   "strong": "The tariff lowers the importer's order. The mill then produces less, and its cost of the last tonne falls because its oldest furnace is switched off. A buyer that takes half of the mill's output should therefore obtain a larger price cut than a buyer that takes one twentieth.",
+   "example": {
+    "source": "alviarez-2023",
+    "where": "page 4 of the working paper PDF",
+    "quote": "A tariff reduces the importer's purchases, and the supplier moves down its marginal cost curve, by more the larger the importer's share of its output."
+   }
+  },
+  {
+   "id": "mechanism-with-turning-point",
+   "function": "mechanism",
+   "does": "It places two opposing forces side by side and gives the condition under which the sign changes. The reader can infer where the conclusion would reverse, instead of learning only that effects are mixed.",
+   "weak": "Depreciation has both positive and negative effects, so the overall result is complex and depends on many factors.",
+   "strong": "Depreciation makes home goods relatively cheaper, which raises their sales, and it makes imports dearer, which lowers real income. When home and foreign buyers together hardly switch between goods within a year, the second force is larger, and if switching is weak enough output falls. With easier switching the sign reverses.",
+   "example": {
+    "source": "auclert-2021",
+    "where": "page 4 of the working paper PDF",
+    "quote": "When the trade elasticity χ is below 1 instead, the real income channel dominates."
+   }
+  },
+  {
+   "id": "follow-the-price-into-composition",
+   "function": "mechanism",
+   "does": "It leads from the price to the decision of each type and from there to the average that the other side faces. The reader can infer why a further price change fails to restore trade, whereas the weak version only reports that trust declined.",
+   "weak": "Lenders lost confidence in small borrowers, and the market slowly dried up.",
+   "strong": "A higher interest rate matters little to a borrower who expects to default and a great deal to one who will repay. When the rate rises from 8 to 12 per cent, the safe borrowers withdraw first, and the default rate among those who remain rises from 3 to 9 per cent. The lender therefore earns less at the higher rate and prefers to refuse loans.",
+   "example": {
+    "source": "akerlof-1970",
+    "where": "section III.A, page 492",
+    "quote": "Our answer is that as the price level rises the people who insure themselves will be those who are increasingly certain that they will need the insurance"
+   }
+  },
+  {
+   "id": "reverse-the-apparent-cause",
+   "function": "mechanism",
+   "does": "It shows which variable is determined at the margin and which one is a residual. The reader can then predict that removing the residual would leave the price unchanged, which the weak version would deny.",
+   "weak": "Coffee in the old town is expensive because café owners there have to pay very high rents.",
+   "strong": "The price of ordinary coffee in the old town covers the cost of the last café that visitors still reach, and that café pays no premium for its location. Cafés on the square save their customers ten minutes and can charge more for it, and landlords, who own the few sites there, collect this difference as rent. A cap on rents on the square would move income from landlords to café owners and leave the price of coffee where it is.",
+   "example": {
+    "source": "ricardo-1817",
+    "where": "chapter II, On Rent",
+    "quote": "The value of corn is regulated by the quantity of labour bestowed on its production on that quality of land, or with that portion of capital, which pays no rent."
+   }
+  },
+  {
+   "id": "mechanism-balance",
+   "function": "mechanism",
+   "does": "Name the market that clears, put each force on one side of it, and derive the sign of each. The reader can predict the outcome of a new combination of shocks.",
+   "weak": "Sanctions, panic and oil prices all affected the exchange rate in complicated ways.",
+   "strong": "Export receipts supply foreign currency and imports and hoarding demand it. A ban on selling equipment to the country lowers demand and appreciates the currency; a cap on its exports lowers supply and depreciates it.",
+   "example": {
+    "source": "itskhoki-mukhin-2022",
+    "where": "Introduction",
+    "quote": "sanctions that limit imports of a country tend to appreciate the country’s exchange rate, while sanctions that limit export and/or freeze net foreign assets tend to depreciate it"
+   }
+  },
+  {
+   "id": "mechanism-discriminating-prediction",
+   "function": "mechanism",
+   "does": "The chain is made testable: a competing chain implies the opposite pattern in a quantity that can be observed.",
+   "weak": "Landlords do not like rent control, so they find ways around it.",
+   "strong": "If owners used evictions they would remove the tenants likely to stay longest. If they offer payments, those with the weakest attachment leave first. Exits concentrated among recent arrivals point to payments.",
+   "example": {
+    "source": "diamond-2018",
+    "where": "section 4.1",
+    "quote": "If landlords were mostly using evictions, we’d expect them to evict those whose evictions are most profitable to the landlord: those who likely will stay a long time."
+   }
+  },
+  {
+   "id": "design-states-the-counterfactual",
+   "function": "design",
+   "does": "It says what would have happened without the shock and gives the reader a place to check that assumption. The reader can infer which events would invalidate the comparison.",
+   "weak": "We use advanced econometric methods with many controls and fixed effects to make sure that the results are reliable.",
+   "strong": "We compare taxed and untaxed steel products shipped by the same country to the same buyer. The comparison is valid if both groups would have grown alike without the tariff. Their growth differed by 0.3 percentage points a year in the four years before it.",
+   "example": {
+    "source": "fajgelbaum-2021",
+    "where": "page 11 of the working paper PDF",
+    "quote": "The identifying assumption underlying this empirical strategy is that, within origin-destination-sector, potential export growth across products would have been similar in the absence of the tariff shocks."
+   }
+  },
+  {
+   "id": "design-chooses-the-benchmark",
+   "function": "design",
+   "does": "It explains why the obvious comparison answers a different question and replaces it. The reader can infer which common influence the new benchmark removes.",
+   "weak": "The ruble price of imported pumps rose by 12 percent after the currency fell by 30 percent, so sellers absorbed the rest.",
+   "strong": "The pumps rose by 12 percent in rubles while the ruble lost 30 percent of its value in euros, so the maker received 22 percent fewer euros per pump. In the same months it also cut its euro price by 10 percent in two countries with stable currencies. Only the remaining 12 points belong to the ruble market.",
+   "example": {
+    "source": "krugman-1986",
+    "where": "page 7 of the working paper PDF",
+    "quote": "We always need to compare the price change with some measure that takes into account any effect of the exchange rate on world prices of the imported good, so that we can exclude these effects from our measure of PTM."
+   }
+  },
+  {
+   "id": "design-threat-answer",
+   "function": "design",
+   "does": "Name the specific reason the naive estimate would be wrong, the direction of the error, and the institutional feature or comparison that removes it.",
+   "weak": "We run a regression of trade on tariffs with many controls to get reliable results.",
+   "strong": "Duties are raised when imports surge, which biases the response toward zero. We therefore use sellers too small to have prompted the change and compare them with sellers exempt under a preference agreement.",
+   "example": {
+    "source": "boehm-2020",
+    "where": "Introduction",
+    "quote": "A surge in imports due to high productivity growth in the exporting country may intensify lobbying for protection and lead to higher tariffs. In this case, estimates that do not account for this reverse causality will be biased towards zero."
+   }
+  },
+  {
+   "id": "say-what-would-break-the-design",
+   "function": "design",
+   "does": "It names the assumption under which the comparison has a causal reading and a check that could contradict it. The reader can judge the design without trusting the authors, while the weak version relies on a list of controls.",
+   "weak": "We use a modern econometric method and control for many factors, so our results are reliable.",
+   "strong": "Farms on both sides of the river received the same rainfall and sold to the same mill, but the subsidy stopped at the river. The comparison is valid if farms did not move across to obtain it. In the two years before the subsidy, yields on the two banks differed by less than one per cent, and land registers show four relocations among 620 farms.",
+   "example": {
+    "source": "angrist-pischke-2010",
+    "where": "page 13, PDF page 15",
+    "quote": "The key assumption that drives regression discontinuity estimation of causal effects is that individuals are otherwise similar on either side of the discontinuity"
+   }
+  },
+  {
+   "id": "result-across-all-margins",
+   "function": "result",
+   "does": "It reports the response in each place where the quantity could have gone. The reader can infer whether the total changed or only its composition, which one destination could never reveal.",
+   "weak": "Exports of bicycles from Country B to the taxed market soared by 30 percent, making it the clear winner.",
+   "strong": "In the taxed market, Country B's sales of the taxed bicycle models grew 30 percent more than its sales of untaxed models, while its sales elsewhere did not fall. Its total exports of taxed models rose by 9 percent, so the gain was not taken from its other customers.",
+   "example": {
+    "source": "fajgelbaum-2021",
+    "where": "page 3 of the working paper PDF",
+    "quote": "The first takeaway is that, on average, bystanders increased their exports to the US, barely changed their exports to China, and increased their exports to the rest of the world in products with higher US-China tariffs."
+   }
+  },
+  {
+   "id": "split-the-total-into-channels",
+   "function": "result",
+   "does": "It divides one total between two mechanisms with an observable comparison, here the same workers before and after. The reader learns which part would return in a firm that keeps its staff, and the weak version credits everything to motivation.",
+   "weak": "After bonuses were introduced, output rose by 30 per cent, which proves that money motivates people.",
+   "strong": "Output per worker rose by 30 per cent after bonuses were introduced. Workers who were present in both years raised their own output by 18 per cent. The remaining 12 points came from the staff itself, because slower workers left and faster ones were hired. A firm that cannot change its staff should therefore expect the smaller number.",
+   "example": {
+    "source": "lazear-1996",
+    "where": "section on results, PDF page 24",
+    "quote": "A given worker installs 20% more units after the switch to PPP than he did before the switch to PPP."
+   }
+  },
+  {
+   "id": "result-horse-race",
+   "function": "result",
+   "does": "Report how the estimate on the conventional variable changes when the rival variable enters, with both numbers, so that the reader sees which one carries the relation.",
+   "weak": "The dollar rate was highly significant, confirming our theory.",
+   "strong": "On its own the bilateral rate has a coefficient of 0.70 on import prices. Adding the vehicle currency rate cuts it to 0.20, while the added rate enters at 0.65.",
+   "example": {
+    "source": "gopinath-2016",
+    "where": "Introduction",
+    "quote": "knocks the coefficient on the bilateral exchange rate from 0.76 down to 0.16."
+   }
+  },
+  {
+   "id": "result-sign-with-conditions",
+   "function": "result",
+   "does": "A theoretical result is stated as a property of the optimum under named primitives, and the reader knows what form the answer takes and where it may fail.",
+   "weak": "Our theory shows that bonuses are the best way to pay workers.",
+   "strong": "If the marginal cost of monitoring is constant and the transformed utility is concave, the least costly contract that implements the target effort pays two wages: a floor, and a bonus when the accumulated evidence crosses a line.",
+   "example": {
+    "source": "georgiadis-2020",
+    "where": "abstract",
+    "quote": "The main result of the paper is that the optimal information-acquisition strategy is a two-threshold policy and, consequently, the equilibrium contract specifies two possible wages for the Agent."
+   }
+  },
+  {
+   "id": "magnitude-against-a-benchmark",
+   "function": "magnitude",
+   "does": "It expresses an effect as the response to a change that occurs in the data and sets it beside an independent benchmark. The reader can judge economic size and the fit of the explanation, and not only whether the effect differs from zero.",
+   "weak": "The coefficient is negative and highly significant at the one percent level, which proves that buyer size matters a lot.",
+   "strong": "When a buyer's share of the mill's output is 10 percentage points higher, 4 points less of the tariff reach its price. The furnace cost schedule, which was estimated before the tariff, predicts 5 points. Moving from the median to the largest buyer changes the burden by about a third.",
+   "example": {
+    "source": "alviarez-2023",
+    "where": "page 4 of the working paper PDF",
+    "quote": "A 10 percentage point increase in the buyer share is associated with a 4.1 and 4.2 percentage point decline in pass-through in the data and in the model, respectively."
+   }
+  },
+  {
+   "id": "compare-the-size-with-a-theoretical-benchmark",
+   "function": "magnitude",
+   "does": "It computes from shares what a simple model implies and sets the estimate beside that number. The reader can tell whether the effect is complete, partial or too large for the proposed channel, which a percentage alone does not show.",
+   "weak": "Bread prices increased by 3 per cent, which is a very substantial and economically important effect.",
+   "strong": "Flour accounts for one quarter of the cost of bread, and its price rose by 20 per cent. Full transmission would therefore raise the price of bread by 5 per cent. Bakeries raised it by 3 per cent, so customers paid for about three fifths of the increase and the bakeries bore the rest during the first year.",
+   "example": {
+    "source": "card-krueger-1993",
+    "where": "section V, page 25, PDF page 27",
+    "quote": "if labor's share of total costs is 30 percent, we would expect prices to rise by about 2.2 percent (= .15 x .5 x .3) due to the minimum wage rise."
+   }
+  },
+  {
+   "id": "magnitude-denominator",
+   "function": "magnitude",
+   "does": "Convert the estimate into a money or share figure by showing the factors, each with its source, so that a reader can recompute it.",
+   "weak": "The restrictions cost the economy a huge amount of money.",
+   "strong": "Restricted goods are 10 percent of imports, imports are 20 percent of value added, and the duty-inclusive price rose 15 percent, so buyers' direct loss is about 0.3 percent of GDP.",
+   "example": {
+    "source": "fajgelbaum-2020",
+    "where": "Introduction",
+    "quote": "the average increase in tariffs among targeted varieties (14%). This decline is $51 billion, or 0.27% of GDP."
+   }
+  },
+  {
+   "id": "magnitude-share-of-change",
+   "function": "magnitude",
+   "does": "The reader gets a denominator and the assumption behind the share, and can see that most of the change is left unexplained.",
+   "weak": "Concentration has a big effect on the labour share.",
+   "strong": "With the estimated slope, the observed rise in concentration predicts a fall of 1.1 points out of a total fall of 4 points, about a quarter, if the cross-industry slope also applies over time.",
+   "example": {
+    "source": "autor-2017",
+    "where": "section IV, magnitudes",
+    "quote": "implying that about a third of the reduction in labor share is proximately explained by rising concentration—a non-trivial fraction."
+   }
+  },
+  {
+   "id": "rival-removed-by-shutting-one-channel",
+   "function": "rival",
+   "does": "It states the most natural explanation in its strong form and then removes one channel at a time. The reader can infer that the preferred channel is enough for the outcome and that the rival alone would leave a different pattern.",
+   "weak": "Some people say import competition closed the small firms, but we believe that exports are the real reason.",
+   "strong": "Import competition is the first explanation for the closure of small firms. If it acted alone, and if demand had the same elasticity for every firm, all firms would lose sales in the same proportion and their relative shares would stay as they were. The shares did change: large firms gained at the expense of small ones, and they did so only in industries where large firms began to export.",
+   "example": {
+    "source": "melitz-2002",
+    "where": "page 28 of the working paper PDF",
+    "quote": "The most obvious cause explaining the exit of the least productive domestic firms would be the new competition from the entry of the more productive firms into the domestic market. However, this intuition is incorrect."
+   }
+  },
+  {
+   "id": "rival-tested-in-an-untreated-market",
+   "function": "rival",
+   "does": "It looks for the same outcome where the policy did not apply. The reader can infer how much of the gain belongs to the supplier itself and how much is left for the policy.",
+   "weak": "After the agreement Country C's share in the partner market rose from 5 to 8 percent, which shows that the agreement worked.",
+   "strong": "Country C's share rose from 5 to 8 percent in the partner market. It also rose from 4 to 6 percent in markets that gave it no preference. Lower costs at home would raise both shares, so only the gain beyond this common rise can be credited to the agreement.",
+   "example": {
+    "source": "krueger-1999",
+    "where": "page 18 of the working paper PDF",
+    "quote": "But the fact that Mexico increased share in the rest of the world as well suggests that Mexico was generally a more attractive source for imports, especially after the l994-5 devaluation, than it had been earlier."
+   }
+  },
+  {
+   "id": "find-the-second-prediction-of-the-rival",
+   "function": "rival",
+   "does": "It grants that a rival explains the main fact and then uses another outcome on which the rival commits itself. The reader sees the rival fail on evidence, whereas the weak version merely declares it unlikely.",
+   "weak": "Some might say that customers simply became richer, but we believe that our explanation is more convincing.",
+   "strong": "Higher incomes could explain why restaurants in the district sold more meals. They would also raise sales of the other services that residents buy, and they would raise prices in restaurants with full tables. Sales at hairdressers and cinemas did not change, and restaurant prices fell by 2 per cent. An increase in the number of suppliers fits both facts, and an increase in income fits neither.",
+   "example": {
+    "source": "card-krueger-1993",
+    "where": "section VIII, page 33, PDF page 35",
+    "quote": "Although monopsonistic models provide a potential explanation for the observed employment effects of the New Jersey minimum wage, they cannot explain the observed price effects."
+   }
+  },
+  {
+   "id": "rival-predicts-within-not-between",
+   "function": "rival",
+   "does": "The rival explanation is turned into a prediction that differs from the authors’ own, so that the data can reject one of them.",
+   "weak": "Some argue that higher entry barriers explain it, but we think competition is a better story.",
+   "strong": "Higher entry costs would raise margins in all incumbents, so the labour share should fall inside firms. A shift of sales toward efficient firms with low labour shares predicts a fall between firms with little change inside them. The data show the second.",
+   "example": {
+    "source": "autor-2017",
+    "where": "section II",
+    "quote": "However, in this case, we would predict that the fall in the labor share is a within-firm phenomenon as all incumbent firms benefit from higher equilibrium prices deriving from greater entry barriers."
+   }
+  },
+  {
+   "id": "limit-says-what-the-estimate-cannot-see",
+   "function": "limit",
+   "does": "It derives the scope of a result from the comparison that produced it, and names the channel that lies outside. The reader can infer exactly which wider statement is not supported and which one still holds.",
+   "weak": "Of course, this study has some limitations, and the results should be interpreted with caution.",
+   "strong": "The estimate compares taxed and untaxed products from the same country in the same month. A fall in that country's wages would lower both prices equally and would not appear in it. The result therefore describes the relative price of taxed goods and leaves the general price level of the exporter open.",
+   "example": {
+    "source": "fajgelbaum-2020",
+    "where": "page 4 of the working paper PDF",
+    "quote": "In other words, the results do not imply that the U.S. is a small open economy unable to affect world prices, as terms-of-trade effects could have occurred through wage adjustments at the country-sector level."
+   }
+  },
+  {
+   "id": "show-when-the-mechanism-is-absent",
+   "function": "limit",
+   "does": "It derives the condition under which the effect disappears although its usual ingredients are present. The reader learns the domain of the claim, and the weak version offers a general apology instead.",
+   "weak": "Of course, our model has some limitations, and the results should be interpreted with caution.",
+   "strong": "Suppliers near a large plant gain from its orders, but this alone does not create two stable outcomes. If the plant is profitable without the suppliers, it opens in any case, and the outcome is unique. Two outcomes require that the plant loses money when it opens alone, that it earns a profit once the suppliers are there, and that the suppliers are profitable only with its orders.",
+   "example": {
+    "source": "murphy-shleifer-vishny-1988",
+    "where": "section 1, PDF page 4",
+    "quote": "Yet such multiplicity is not automatic: in section 3 we show that even where pecuniary externalities are important, equilibrium can be unique."
+   }
+  },
+  {
+   "id": "limit-data-reach",
+   "function": "limit",
+   "does": "State what the available measure records and in which direction it misstates the object of interest.",
+   "weak": "Trade data may not be perfect.",
+   "strong": "Import statistics assign the full value of a good to the country of its last substantial transformation, so the share of the restricted country is understated wherever its parts are assembled elsewhere.",
+   "example": {
+    "source": "alfaro-2023",
+    "where": "Section 2",
+    "quote": "Focusing on the gross value of direct imports alone, one is likely to understate the extent of some countries’ involvement in GVCs"
+   }
+  },
+  {
+   "id": "limit-what-cannot-be-ruled-out",
+   "function": "limit",
+   "does": "A null result is bounded: the reader learns which harms the design would detect and which it would miss.",
+   "weak": "We find no harm to patients, although more research is needed.",
+   "strong": "The interval for the jump in mortality at the threshold excludes increases larger than 0.2 percentage points. The test would miss harm that builds up slowly, harm confined to small groups and outcomes other than death.",
+   "example": {
+    "source": "einav-2017",
+    "where": "section 3",
+    "quote": "We cannot, for instance, rule out an effect for every type of patient or at each and every hospital, and we cannot rule out adverse health effects that would not manifest in higher mortality rates."
+   }
+  },
+  {
+   "id": "implication-as-the-right-policy-test",
+   "function": "implication",
+   "does": "It replaces a question about harm with a question about the decision that a policy could improve. The reader can infer what evidence would justify intervention and what evidence would not.",
+   "weak": "Shortages are harmful, so the government should urgently support companies to make supply chains more resilient.",
+   "strong": "The shortage of valves cost hospitals more than it cost the producers. Producers compare the price of a second source only with their own lost sales. A subsidy is justified by the part of the hospitals' loss that producers leave out, and not by the size of the shortage itself.",
+   "example": {
+    "source": "grossman-helpman-2021",
+    "where": "page 4 of the working paper PDF",
+    "quote": "The question for governments is not whether shortages adversely affect households, but whether firms' private incentives to avoid such shortages fall short of (or exceed) what is socially desirable."
+   }
+  },
+  {
+   "id": "compare-whole-arrangements",
+   "function": "implication",
+   "does": "It evaluates a policy by the total outcome of the feasible alternatives, including what each of them destroys. The reader can rank the alternatives, while the weak version moves directly from a harm to a prohibition.",
+   "weak": "The night market is noisy and harms residents, so the government should close it.",
+   "strong": "Closing the night market would spare 200 households the noise and would end trade worth 900,000 a year. Sound insulation would spare the same households most of the noise at a cost of 150,000 once. The comparison that matters is between these two complete outcomes and the present one, and the existence of a harm does not settle it.",
+   "example": {
+    "source": "coase-1960",
+    "where": "section VIII, page 34",
+    "quote": "When an economist is comparing alternative social arrangements, the proper procedure is to compare the total social product yielded by these different arrangements."
+   }
+  },
+  {
+   "id": "turn-the-mechanism-into-a-choice-of-instrument",
+   "function": "implication",
+   "does": "It uses the mechanism to say which instrument acts on the operative margin and which one does not. The reader obtains a conditional recommendation that evidence could overturn, and the weak version only asks for more support.",
+   "weak": "The government should support investment and create a favourable environment for business.",
+   "strong": "Firms postponed new plants because the tariff might return within a year and a plant cannot be resold. A tax credit lowers the cost of the plant and leaves the reason for waiting in place. A tariff fixed for five years removes the reason itself. If plants could be resold easily, waiting would have little value and the fixed tariff would lose this advantage over the credit.",
+   "example": {
+    "source": "pindyck-1990",
+    "where": "abstract, PDF page 2",
+    "quote": "Thus if a policy goal is to stimulate investment, stability and credibility may be more important than tax incentives or interest rates."
+   }
+  },
+  {
+   "id": "implication-indicator",
+   "function": "implication",
+   "does": "Draw a consequence for how an observable should be read, with the condition under which the reading fails.",
+   "weak": "Policymakers should therefore be careful when making decisions about sanctions.",
+   "strong": "A strong currency under restrictions does not show that they are harmless: if imports are blocked, the currency strengthens exactly when households can buy less.",
+   "example": {
+    "source": "itskhoki-mukhin-2022",
+    "where": "Abstract",
+    "quote": "We show that the exchange rate may appreciate or depreciate depending on the specific mix of sanctions imposed, even if the underlying equilibrium allocation is the same."
+   }
+  }
+ ],
+ "strength": [
+  {
+   "evidence": "Description of levels, shares and series",
+   "permits": [
+    "rose",
+    "fell",
+    "differed",
+    "coincided with",
+    "we document"
+   ],
+   "forbids": [
+    "caused",
+    "led to",
+    "the effect of",
+    "because of"
+   ]
+  },
+  {
+   "evidence": "An accounting identity or a decomposition",
+   "permits": [
+    "consists of",
+    "accounts for",
+    "contributes",
+    "the larger part lies within"
+   ],
+   "forbids": [
+    "causes",
+    "drives",
+    "explains why"
+   ]
+  },
+  {
+   "evidence": "An association without an exogenous source of variation",
+   "permits": [
+    "is associated with",
+    "varies with",
+    "is higher where",
+    "is consistent with"
+   ],
+   "forbids": [
+    "raises",
+    "reduces",
+    "leads to",
+    "the effect of"
+   ]
+  },
+  {
+   "evidence": "A design that compares treated with untreated units, with its assumption stated",
+   "permits": [
+    "raised relative to the comparison group",
+    "reduced, for the affected units",
+    "we estimate the effect of"
+   ],
+   "forbids": [
+    "raised the national total",
+    "would do the same everywhere",
+    "proves the mechanism"
+   ]
+  },
+  {
+   "evidence": "An instrument or a threshold",
+   "permits": [
+    "identifies, under the stated assumption",
+    "the local effect is",
+    "implies a response of"
+   ],
+   "forbids": [
+    "the effect for all units",
+    "holds at every horizon"
+   ]
+  },
+  {
+   "evidence": "An estimate that cannot be distinguished from zero",
+   "permits": [
+    "the interval excludes effects larger than",
+    "we cannot reject",
+    "the data cannot tell apart"
+   ],
+   "forbids": [
+    "has no effect",
+    "shows equality",
+    "confirms the hypothesis of no effect"
+   ]
+  },
+  {
+   "evidence": "A proposition proved in a model",
+   "permits": [
+    "implies, under the stated assumptions",
+    "is necessary for, if necessity is proved",
+    "is sufficient for, if sufficiency is proved",
+    "cannot occur if"
+   ],
+   "forbids": [
+    "firms do",
+    "the data confirm",
+    "in reality always"
+   ]
+  },
+  {
+   "evidence": "A calibrated or estimated model used for a counterfactual",
+   "permits": [
+    "the model predicts",
+    "would change by, holding the stated primitives fixed",
+    "is large enough to account for"
+   ],
+   "forbids": [
+    "we observe",
+    "the data show",
+    "will"
+   ]
+  },
+  {
+   "evidence": "A case history, a company report or an interview",
+   "permits": [
+    "documents",
+    "illustrates",
+    "reports as its reason",
+    "shows that it is possible"
+   ],
+   "forbids": [
+    "is typical",
+    "establishes in general",
+    "measures the effect of"
+   ]
+  },
+  {
+   "evidence": "An inference beyond the data or the theorem",
+   "permits": [
+    "suggests",
+    "would amount to, if",
+    "one possible explanation is"
+   ],
+   "forbids": [
+    "shows",
+    "demonstrates",
+    "implies necessarily"
+   ]
+  }
+ ],
+ "avoid": [
+  {
+   "habit": "Everyday storytelling in place of analysis: a sequence of dramatic events, winners and losers, without a comparison.",
+   "why": "The reader learns what came first but cannot tell what would have happened without the policy, or which adjustment produced the outcome.",
+   "instead": "Select the events that change a price, a cost or an alternative. State for each one who responds and which comparison would show the response."
+  },
+  {
+   "habit": "Technical words without work, such as elasticity, resilience or market power placed in a sentence that would say the same without them.",
+   "why": "The term promises a relation between named quantities. If no quantity is named, the reader cannot test the claim, and the prose only sounds learned.",
+   "instead": "State the objects that the term relates and the observation that earns it. If neither can be given, describe the observation in plain words."
+  },
+  {
+   "habit": "Explaining behaviour by character, such as greedy sellers or cautious investors.",
+   "why": "The trait is inferred from the behaviour that it is supposed to explain, and it does not change when the behaviour changes.",
+   "instead": "Explain the behaviour by a payoff, a constraint or an information gap that changed at the relevant time and that others in the same position also faced."
+  },
+  {
+   "habit": "Reading a large share as power over prices.",
+   "why": "A large buyer or seller that faces close alternatives cannot move the price. Share and substitutability are different facts.",
+   "instead": "Report the share as concentration, and add evidence on alternatives, on the slope of supply or on prices across buyers of the same seller."
+  },
+  {
+   "habit": "Reading an accounting identity as a cause, for example that a deficit is caused by low saving because the two sides are equal.",
+   "why": "The equality holds whatever moved first, so the same numbers support the opposite story equally well.",
+   "instead": "Say that the relation holds by definition, and then bring evidence about prices, timing or quantities that shows which plan changed."
+  },
+  {
+   "habit": "Using averages to argue about decisions, for example that a high average return calls for expansion.",
+   "why": "The next unit may differ from those already chosen, because the best uses are usually taken first.",
+   "instead": "Identify the marginal unit and measure its return, or state the condition under which the average equals the margin."
+  },
+  {
+   "habit": "Calling any persistence lock-in or path dependence.",
+   "why": "Stable preferences, superior quality and slow adjustment also produce persistence and have different implications for policy.",
+   "instead": "Show that new users choose differently from old ones, name the cost that keeps the old ones, and identify the early event that selected the outcome."
+  },
+  {
+   "habit": "Calling every change in supplier shares trade diversion.",
+   "why": "A share can move because a competitor became cheaper, because demand shifted between products or because total imports changed. Diversion also claims a higher resource cost.",
+   "instead": "Report the reallocation first. Use diversion after showing unequal policy treatment, a fall relative to a counterfactual and the cost difference before tariffs."
+  },
+  {
+   "habit": "Listing channels that all point in the same direction.",
+   "why": "A list cannot be wrong, because any outcome fits one of its items. It also hides the opposing force that determines the sign.",
+   "instead": "Set the main force against its strongest opposite, give the condition under which each is larger, and derive a pattern that distinguishes them."
+  },
+  {
+   "habit": "Using exports, output or the trade balance as evidence of national gain.",
+   "why": "Exports can rise because prices fell, and the balance can improve because households can no longer afford imports.",
+   "instead": "Say how real income changed and for whom, and include import prices, producer gains and public revenue in the account."
+  },
+  {
+   "habit": "Reading a decomposition as a causal account.",
+   "why": "The identity adds up whatever caused the change, and its shares depend on the formula and the weights.",
+   "instead": "Report where the change sits and test separately the predictions that distinguish causes."
+  },
+  {
+   "habit": "Presenting model output in the tense and verbs of observation.",
+   "why": "Readers take a conditional computation for a measured fact.",
+   "instead": "Say that the number comes from the model and name what is held fixed and what may respond."
+  },
+  {
+   "habit": "Treating an insignificant coefficient as a zero effect or as complete pass-through.",
+   "why": "The interval may include economically large effects, so that the data allow opposite conclusions.",
+   "instead": "Report the interval, translate its two ends into prices or income, and say which of them matters for the question."
+  },
+  {
+   "habit": "Reporting one elasticity with no horizon, aggregation level or price concept.",
+   "why": "Short-run, long-run, product-level and sector-level responses differ by large factors.",
+   "instead": "Attach the horizon, the level of aggregation and whether values include duties."
+  },
+  {
+   "habit": "Listing robustness checks in place of an argument for identification.",
+   "why": "A biased comparison can be stable across many specifications, so stability does not remove the bias.",
+   "instead": "Name the most serious threat, say in which direction it would move the estimate, and report the check that could reveal it."
+  },
+  {
+   "habit": "Closing with a general call for more support, more research or caution.",
+   "why": "The sentence would fit any paper, and it shows that the mechanism was not used for the conclusion.",
+   "instead": "State which margin the mechanism makes effective, which instrument reaches it, and under what condition the recommendation reverses. For a limit, name the channel that the comparison cannot see, the direction in which it would change the estimate and the measurement that would reveal it."
+  }
+ ],
+ "built": {
+  "date": "2027-01-02",
+  "builders": [
+   {
+    "role": "research_quality_concepts",
+    "run": "trade-concepts",
+    "model": "Claude Opus 5.6"
+   },
+   {
+    "role": "research_language",
+    "run": "trade-articles",
+    "model": "Claude Sonnet"
+   },
+   {
+    "role": "research_quality_concepts",
+    "run": "theory-concepts",
+    "model": "Claude Opus 5.6"
+   },
+   {
+    "role": "research_language",
+    "run": "empirical-articles",
+    "model": "Claude Sonnet"
+   }
+  ],
+  "challenger": {
+   "run": "economics-challenger",
+   "model": "Claude Opus 5.6"
+  }
+ }
+}

@@ -40,3 +40,5 @@ Test the title, relevance and problem together before relying on the aim or late
 When a test failed or stayed undecided, find out why and what follows from it, or say which calculation would show it. Answer with reasoning about the mechanism, never with a more detailed count of cases (references/taste-first.md). Ask for that analysis or for a narrower claim. Never propose a sentence that only announces the outcome, and never ask for one in an abstract, introduction or conclusion. Follow references/paragraph-review.md#no-result-is-left-at-its-verdict.
 
 For economics after the independent first reading, apply references/economic-expression.md (ERES/1). Name two plausible accounts of the same observation and the specific comparison that can change a reader’s mind.
+
+Name the concept behind the question with references/expression-base.md, and use images only after it. For the first lines use references/openings.md. Derive the subject from the title, grant the accepted reading, make the turn and then ask the question.

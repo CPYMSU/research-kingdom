@@ -6,6 +6,8 @@ For economics writing, English review, editorial screening and each institute, u
 
 A reader should recover the economic choice, the alternative forgone, the evidence and what changes in a new case. Seal the unaided first reading before showing anyone the rubric, a suggested theory, the other reviewers' views or the tests. A masked test reader receives only a packet. The coordinator keeps author identity and answers private.
 
+For the wording itself use the [expression base](expression-base.md) before drafting and after the first reading. Its ledger shows which concept a passage describes without naming it, and which term it has not earned.
+
 Use the [reasoning checks](economic-reasoning.md), [progression and compression pass](economic-narrative.md) and [four independent tests](economic-blind-tests.md). Keep the passage unchanged in the record. Write one finding with a stable ID, exact scope, location, quotation, reason, owner and smallest repair. Distinguish an author's claim from a model implication, an observed association and a reader's suggestion.
 
 ## Twenty decisions

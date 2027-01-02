@@ -1,6 +1,6 @@
 # Paragraph review in context
 
-Economics · [ERES/1](economic-expression.md). Run the [cut and recover test](economic-narrative.md) before accepting a compression. Keep the words that protect scope.
+Compare the wording with the [expression base](expression-base.md) of the field. Economics · [ERES/1](economic-expression.md). Run the [cut and recover test](economic-narrative.md) before accepting a compression. Keep the words that protect scope.
 
 For [paragraph logic](argument-review.md), name the question, the author’s answer, the warrant and the next use of every paragraph. Check the section joins and the chapter handoff again after a move or deletion.
 
