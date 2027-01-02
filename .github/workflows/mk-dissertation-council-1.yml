@@ -1,0 +1,29 @@
+name: Publish MK Dissertation Council 1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mk-dissertation-council-1.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'CPYMSU/research-kingdom'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test the standalone archive
+        run: |
+          set -eu
+          git archive --format=zip -o mk-dissertation-council-v1.0.0.zip --prefix=mk-dissertation-council/ HEAD:skills/mk-dissertation-council
+          sha256sum mk-dissertation-council-v1.0.0.zip > SHA256SUMS
+          unzip -q mk-dissertation-council-v1.0.0.zip -d "$RUNNER_TEMP"
+          python3 -B -m unittest discover -s "$RUNNER_TEMP/mk-dissertation-council/scripts" -v
+      - name: Publish only the council package and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create mk-dissertation-council-v1.0.0 mk-dissertation-council-v1.0.0.zip SHA256SUMS --target "$GITHUB_SHA" --latest=false --title 'MK Dissertation Council 1.0.0 · World Economy 5.2.5' --notes-file skills/mk-dissertation-council/RELEASE.md
+          gh release view mk-dissertation-council-v1.0.0 --json isDraft,assets --jq 'select(.isDraft==false) | .assets[].name' | grep -Fx mk-dissertation-council-v1.0.0.zip

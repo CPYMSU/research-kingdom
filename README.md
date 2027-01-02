@@ -323,3 +323,7 @@ For a workflow focused on economics papers and theses, see the [Economics Resear
 ## Contribute
 
 Use an issue or pull request to share a field-specific rubric, a correction to an evaluation rule, or a small worked example. Tell us what counts as evidence in your discipline and give a case where applying another field's assumptions would distort the assessment. Use synthetic, public, or explicitly licensed materials. [Contribution guide](CONTRIBUTING.md) · [MIT license](LICENSE)
+
+## World Economy mock defence
+
+[MK Dissertation Council](skills/mk-dissertation-council/README.md) runs independently or through the thesis route. It keeps evidence, objections and minority views separate from the three institute scores.

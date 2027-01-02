@@ -1,0 +1,4 @@
+interface:
+  display_name: "MK Dissertation Council"
+  short_description: "Simulate a World Economy dissertation defence"
+  default_prompt: "Use $mk-dissertation-council for an independent 5.2.5 mock defence and preserve dissent."

@@ -103,3 +103,7 @@ Apply zero tolerance for defensive academic prose in manuscripts and evaluation 
 An interpretation-only task delivers the joint result as a report. In an explicitly authorized writing task, keep the original as versioned evidence and use the complete joint result for a new manuscript file. Resolve a scientific error before carrying the affected claim into that version. Where evidence is limited, restrict the claim to the established scope and state the remaining uncertainty. Keep scores and governance decisions independent of the revision. Submission, publication, research changes, and later evaluation use separate user instructions.
 
 The Skill provides `references/creative-committee.md`, seven expert definitions and `references/chair/AGENTS.md` for the independent Chair.
+
+## World Economy hearings
+
+For requested 5.2.5 mock defence and dissertation committee deliberation route to [$mk-dissertation-council](skills/mk-dissertation-council/SKILL.md). Use isolated fictional seats and return evidence and dissent without changing institute scores or editing the manuscript.
