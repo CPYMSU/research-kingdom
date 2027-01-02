@@ -15,6 +15,18 @@ Every new completed review requires its own report. Include SEND and REJECT, NE,
 5. Only the host freezes and dispatches cards. Use a distinct empty runtime per slot and per candidate. After all nine answers per surviving candidate are locked, a fresh Q03 adjudicates using the actual replies. Challenge an empty screen, a promising question lost in a merger or a merely verbal contradiction. Record objections, reopen a new version and rerun affected tests when needed. T01 ensures the original questions and objections remain visible. T01 cannot rescue a failed test by vote.
 6. Deliver the original assessment and the separate report together. Never fill an author's missing inference with an examiner's suggestion. No repeated deduction for the same defect, no new rubric, no AQS, CRS, T01–T06, English, readiness, CP, gate, grade or eligibility adjustment. Keep [the four expression diagnostics](economic-blind-tests.md), [six readiness questions](readiness.md) and [independent editorial advice](independent-opinions.md) intact. New work can earn credit only in a subsequent assessed version.
 
+**When the author wants chosen questions in the text**, continue with [from a good question to the manuscript](question-weaving.md). It tests the premise before anything is written.
+
+## A short round for one question
+
+An author who asks in conversation whether a question is good needs an answer today and no council. Use this round when no review is being delivered. It is always **provisional**, earns no credit and never replaces the report that a review requires.
+
+1. **State the fact alone.** Leave the reason out. If the sentence contains its own answer, rewrite it or drop it.
+2. **Give the dull answer.** Write the cheapest explanation in one sentence. A question whose dull answer suffices is dropped at once.
+3. **Ask one fresh reader** for a forecast, with the facts and the question and nothing else. A confident and correct forecast drops it.
+4. **Test the premise on the material at hand**, with the prediction written down first. Count those who could have acted and did not.
+5. **Report** the question, the dull answer, what the check showed and the one observation that would decide it. Say which steps were left out. Novelty stays unknown until the closest earlier work has been read.
+
 ## Four research offices
 
 | Office | Members | Output |

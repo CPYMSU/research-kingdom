@@ -1,6 +1,6 @@
 # From studies to a thesis or a book
 
-[Research opportunity report](question-discovery.md) · After each thesis, book or chapter review give the independent research opportunity report for the exact reviewed scope.
+[Research opportunity report](question-discovery.md) · After each thesis, book or chapter review give the independent research opportunity report for the exact reviewed scope. Questions that the author accepts enter the text by [this route](question-weaving.md).
 
 Economics · [ERES/1](economic-expression.md). Use the [progression pass](economic-narrative.md) at chapter joins. State how a later result changes the reading of an earlier chapter.
 

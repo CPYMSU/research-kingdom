@@ -19,7 +19,7 @@ class GuideTests(unittest.TestCase):
         entry = guide.entry(root).read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
         self.assertLess(len(entry), 8000)
         tasks = guide.routes()
-        self.assertEqual(set(tasks), {"thesis", "monograph", "argument", "claim", "reply", "revision", "writing", "assessment", "readiness",
+        self.assertEqual(set(tasks), {"thesis", "weave", "monograph", "argument", "claim", "reply", "revision", "writing", "assessment", "readiness",
                          "language", "english", "fields", "journal", "quality", "study", "hosting", "public-reviews",
                          "mechanism", "mind-map", "explore", "figures", "compute", "synthesis", "expression", "discovery", "frontier", "cases", "dispatch"})
         self.assertEqual(tasks["synthesis"][1], ["references/synthesis.md"])
