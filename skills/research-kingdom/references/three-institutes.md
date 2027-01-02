@@ -1,5 +1,7 @@
 # Three Institutes Charter · Scholarly Judgment
 
+Economics · [ERES/1](economic-expression.md). Use an economics desk (--economics) and complete each lead’s economic_expression after first read. Do not award extra points.
+
 Apply the [argument and attribution review](argument-review.md) to current work. Trace why each paragraph belongs and what each chapter establishes. Credit only supported reasoning the manuscript supplies. Keep reader deductions and proposed improvements separate. Lead abstracts with the scientific subject, problem, innovation, contribution, logic and qualitative interpretation. Numerical density carries no credit. For theses use `plan --thesis`. Include `argument_review` in every new judgment and record the Taste paragraph review before a final thesis grade.
 
 For an internal manuscript clearance decision, also apply the [strict six-question review](readiness.md) to the locked version. Keep this separate from academic scores, author decisions, historical replays and any journal verdict.
@@ -108,7 +110,7 @@ Each lead judgment retains its existing `research-kingdom/institute-lead-judgmen
 The academic lead supplies `scientific_check` with `status` (PASS, HOLD or FAIL), `location` and `reason`. In /4 that lead also records `evidence_checks`, one object of `id`, `status`, `location` and `reason` for every required ID in the shared plan. Use `SUPPORTED`, `MISSING`, `UNVERIFIED` or `CONTRADICTED` as described in the [evidence status rules](score-comparability.md#diagnose-each-required-check). Each /4 lead records its `assessed_scope` in its own judgment. The exchange carries scientific status, execution, scope and comparison limits. Previously sealed /1–3 records retain their own procedures and arithmetic.
 
 ```sh
-python scripts/taste_desk.py card --source manuscript.md --out desk.json   # add --form thesis or --form monograph
+python scripts/taste_desk.py card --economics --source manuscript.md --out desk.json   # add --form thesis or --form monograph
 python scripts/taste_desk.py check desk.json
 python scripts/institute_review.py plan --work-id PAPER --source manuscript.md --version v3 --scope "Full manuscript" --comparison-basis basis.json --benchmark economics --desk desk.json --out joint.json
 python scripts/institute_review.py first-read-card joint.json academic --out academic.card.json

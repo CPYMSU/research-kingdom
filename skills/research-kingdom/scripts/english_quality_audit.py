@@ -199,9 +199,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--manuscript", required=True, type=Path, help="Exact original manuscript file used for the text snapshot")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--economic-card", type=Path, help="write an empty ERES/1 record for this ELQA inventory")
+    modes.add_argument("--economics", type=Path, help="include economic English diagnostics from this ERES/1 record")
     args = parser.parse_args()
     try:
         result = audit(args.folder, args.manuscript)
+        if args.economic_card or args.economics:
+            import economic_expression as eres
+            if args.economic_card:
+                with args.economic_card.open("x", encoding="utf-8") as out:
+                    json.dump(eres.card(args.folder, result), out, ensure_ascii=False, indent=2)
+            else:
+                record = json.loads(args.economics.read_text(encoding="utf-8"))
+                result["economic_expression"] = eres.evaluate(args.folder, result, record)
     except (OSError, ValueError, KeyError, TypeError, csv.Error) as exc:
         parser.exit(2, f"Invalid ELQA record: {exc}\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))

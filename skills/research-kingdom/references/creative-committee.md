@@ -1,5 +1,7 @@
 # Institute of Economic Thought & Scholarly Taste
 
+Economics · [ERES/1](economic-expression.md). Require the writer to show the economic decision that changes from the opening to the conclusion and the evidence responsible.
+
 **[Taste comes first](taste-first.md).** The Chair opens the discussion with the idea stated without its names, and only then turns to evidence and wording. A request for more cases or counts has to name the explanation that they would decide.
 
 The Institute convenes the Scholarly Taste Committee (MK V2.6.3 protocol) for requested collective interpretation, writing plans or authorized rewriting. It leads the study of the economic problem, the decisions that give rise to it and what the research establishes. In a [three-institute assessment](three-institutes.md), it uses the committee's independent readings and joint interpretation to assess the locked work. Start with the paper's [standalone core proposition](core-proposition-record.md) and prepare the separate [author brief](author-brief.md). The author approves the CP that governs the work. [Role authority](review-rules.md) · [Core proposition writing library](core-proposition-library.md)

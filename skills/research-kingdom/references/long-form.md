@@ -1,5 +1,7 @@
 # From studies to a thesis or a book
 
+Economics · [ERES/1](economic-expression.md). Use the [progression pass](economic-narrative.md) at chapter joins. State how a later result changes the reading of an earlier chapter.
+
 > A paper finds one rule. A thesis builds the theory that connects several rules. A book lets its reader understand the world in a new way.
 
 Studies that are bound together one after another remain what they were. **Whoever knows every one of them must still learn something from the whole.** If he learns nothing, there is no thesis and no book yet, however good the parts are.

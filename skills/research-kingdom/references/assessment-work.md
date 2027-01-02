@@ -1,5 +1,7 @@
 # Assessment and evidence
 
+Economics · [ERES/1](economic-expression.md). Use taste_desk.py card --economics for new economics plans including custom benchmarks. Seal separate evidence in each lead judgment.
+
 Apply the [argument and attribution review](argument-review.md) to current work. Trace why each paragraph belongs and what each chapter establishes. Credit only supported reasoning the manuscript supplies. Keep reader deductions and proposed improvements separate. Lead abstracts with the scientific subject, problem, innovation, contribution, logic and qualitative interpretation. Numerical density carries no credit. For theses use `plan --thesis`. Include `argument_review` in every new judgment and record the Taste paragraph review before a final thesis grade.
 
 Research Kingdom uses the V2.7 assessment and governance policy with the existing V2.6 independent scientific workflow across disciplines. Follow the [active authority rules](review-rules.md). The [Three-Institute Review](three-institutes.md) provides Academic Quality Score (AQS). For current complete economics-paper and portfolio assessments also use [CRS-V1.0, ERQ-V1.0 and MRQ-V1.0](comprehensive-research-score.md): six fixed capacity weights, verified absent results score zero, NE and abstention withhold a total. Preserve historical scores and governance records under their pinned rules.

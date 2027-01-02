@@ -1,5 +1,7 @@
 # Review the argument the author actually made
 
+Economics · [ERES/1](economic-expression.md). Trace changes to the prior, the surviving rival and the conclusion. Keep one owner per finding.
+
 The first question in a thesis review is what the author has led a reader to understand and why. Trace the answer from paragraph to section to chapter before treating technical execution as a contribution. Use this rule for assessment, writing, revision, abstract review and clearance. Historical reviews stay under their pinned rules.
 
 ## Independent first reading and attribution

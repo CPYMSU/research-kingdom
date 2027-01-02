@@ -1,5 +1,7 @@
 # Independent assignments
 
+Economics · [ERES/1](economic-expression.md). Give [blind readers](economic-blind-tests.md) only their individual packet and preserve receipts. Send the lens instructions only after sealing the first reading.
+
 Use the [evaluation dispatch record](agent-reviews.md) for assessment and the [committee plan](creative-committee.md#keep-the-source-and-new-version-separate) for the Chair, seven experts and liaison. The coordinator launches the assignments using the host's delegation tools. In Claude Code follow [these steps](claude-code.md). Use named roles when they match this Skill's bundled `agents/` definitions. If role names are unavailable or registered instructions are stale or unverified, start separate sessions with the bundled role instructions and the Skill directory as the reference root. Launch an isolated reader if that diagnostic is selected. Disclose shared-runtime specialist work and keep the Chair's independent reading and later conclusion in their own records.
 
 Give each Agent its canonical English name and academic title, institute, office, role instructions, task scope, authority and expected deliverable. For current full-paper evaluation, use `institute_review.py first-read-card`, `seal-first-read` and `prepare-turn-2` for each of the three leads. Retain each independent reply before supplying peer findings. Follow the [full-review commands](three-institutes.md#record-and-verify-a-run).

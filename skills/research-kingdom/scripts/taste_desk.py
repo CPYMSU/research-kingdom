@@ -11,6 +11,7 @@ import sys
 
 import agent_review
 import desk_audit
+import economic_expression as eres
 import desk_report
 import desk_whole
 import opinion
@@ -33,7 +34,7 @@ def library():
     return json.loads(LIBRARY.read_text(encoding="utf-8"))["ideas"]
 
 
-def card(source, language="en", form="paper"):
+def card(source, language="en", form="paper", economics=False):
     entry = {"run": "", "model": "", "idea": "", "questions": {number: {"answer": "", "quote": "", "missing": ""} for number in NUMBERS}, "outside": "",
              "strength": {"what": "", "quote": ""}, "five": [{"answer": "", "quote": "", "ask": ""} for _ in range(5)],
              "levels": {level: {"answer": "", "quote": "", "from": "", "missing": "", "ask": ""} for level in LEVELS},
@@ -43,7 +44,9 @@ def card(source, language="en", form="paper"):
              "nearest": [{"id": "", "shares": "", "lacks": ""} for _ in range(3)], "decision": "", "faults": []}
     if form != "paper":
         entry["whole"] = desk_whole.empty(form)
-    return {"protocol": PROTOCOL, "form": form, "language": language, "source": agent_review.descriptor(source), "editors": [entry]}
+    if economics:
+        entry.update(economics=eres.template(eres.DESK), expression_tags=[])
+    return {**({"expression_policy": eres.POLICY} if economics else {}), "protocol": PROTOCOL, "form": form, "language": language, "source": agent_review.descriptor(source), "editors": [entry]}
 
 
 def said(record, name, where):
@@ -237,6 +240,9 @@ def check(record, folder):
         first, second = ({plain(row["do"]).casefold() for row in entry["advice"]} for entry in editors)
         if first & second:
             raise ValueError("The two editors give the same advice in the same words. Each one writes its own.")
+    if "expression_policy" in record or any("economics" in e for e in editors):
+        eres.require(record.get("expression_policy") == eres.POLICY, "economics desk policy missing or changed")
+        eres.desk(editors, " ".join(paragraphs))
     wants = [row[0] for row in found]
     if "REJECT" in wants and len(text) < WHOLE:
         raise ValueError("A rejection needs the whole manuscript. This text is as short as an abstract.")
@@ -259,7 +265,10 @@ def check(record, folder):
 def report(path, record, result):
     """Write the complete report beside the record. No reading of the desk ends without one."""
     out = Path(path).with_suffix(".report.md")
-    out.write_text(desk_report.render(record, result, {row["id"]: row for row in library()}), encoding="utf-8", newline="\n")
+    body = desk_report.render(record, result, {row["id"]: row for row in library()})
+    if "expression_policy" in record:
+        body += "\n" + eres.report(record)
+    out.write_text(body, encoding="utf-8", newline="\n")
     return out
 
 
@@ -313,6 +322,7 @@ def main(argv=None):
     find = actions.add_parser("ideas")
     find.add_argument("words", nargs="*")
     make = actions.add_parser("card")
+    make.add_argument("--economics", action="store_true", help="include six ERES/1 desk readings")
     make.add_argument("--source", type=Path, required=True)
     make.add_argument("--out", type=Path, required=True)
     make.add_argument("--language", choices=tuple(desk_report.WORDS), default="en", help="the language of the author's report")
@@ -327,7 +337,7 @@ def main(argv=None):
                     print(f"{row['id']} | {row['work']}\n  expected: {row['expected']}\n  idea:     {row['idea']}")
             return 0
         if args.action == "card":
-            record = card(args.source, args.language, form_of(args.source, args.form))
+            record = card(args.source, args.language, form_of(args.source, args.form), economics=args.economics)
             with args.out.open("x", encoding="utf-8", newline="\n") as file:
                 json.dump(record, file, ensure_ascii=False, indent=2)
             return 0

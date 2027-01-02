@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import agent_review
 import audit
 import argument_review
+import economic_expression as eres
 import committee_review
 import institute_scores
 import personnel
@@ -57,6 +58,7 @@ def first_card(joint, institute):
 def review_instruction(joint, institute):
     return (PROPOSITION_REVIEW_INSTRUCTION + (argument_review.SECOND if "argument_policy" in joint else "")
             + (institute_scores.instruction(institute, joint["score_policy"]) if "score_policy" in joint else "")
+            + (eres.instruction(institute) if "expression_policy" in joint else "")
             + (OPINION_INSTRUCTION.format(language=joint["opinions"]["language"])
                if "opinions" in joint else ""))
 
