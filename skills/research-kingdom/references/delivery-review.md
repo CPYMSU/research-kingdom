@@ -1,5 +1,7 @@
 # Academic function and delivery review
 
+[Research opportunity report](question-discovery.md) · A sealed delivery review also needs an independent opportunity report. Keep scientific disposition, artifact checks and report delivery separate.
+
 Before handoff, [verify paragraph coverage and chapter dependencies](argument-review.md). Report unresolved gaps. Recheck the abstract without its figures and the scientific judgment it leaves with the reader.
 
 For an internal manuscript clearance decision, also apply the [strict six-question review](readiness.md) to the locked version. Keep this separate from academic scores, author decisions, historical replays and any journal verdict.

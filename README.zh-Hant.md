@@ -1,5 +1,7 @@
 # 科研王國 Research Kingdom
 
+**買方明明願意合力養活一家備援供應商，為什麼沒有一家肯先簽約？** 這個問題需要先排除總需求不足、協調成本和合約限制。品味學院下設[經濟學問題發現研究所](skills/research-kingdom/references/question-discovery.md)，十個角色負責提出與淘汰研究構想。每次評審封存後都要獨立提交研究機會報告，初審退稿也一樣。六項盲測分開核對直答、競爭解釋、教科書充分性、均衡反饋、跨情境遷移和理論重複。反向基準庫另測經典理論重建、遷移與誤報。評委的構想不計入原稿分數。執行 `python skills/research-kingdom/scripts/guide.py route discovery`。
+
 **怎樣寫得專業，又不顯得油膩？** 讀者能多推論出什麼，才是知識密度。[專業表達庫](skills/research-kingdom/references/expression-base.md)為每個概念寫明含義、使用條件、最容易混淆的鄰近概念，並附上已發表作品的原句。作者先確定關係，再選用詞。文中已經滿足條件的概念，用來換掉原本冗長的描述；條件不足的術語就不用。評審據此找出三種問題：講了概念卻沒有點名、用了術語卻沒有依據、用故事代替分析。修改後再用 `compare` 找出術語擁擠的句子、反覆出現的句式和遺失的數字。[怎樣開頭](skills/research-kingdom/references/openings.md)收錄諾貝爾經濟學獎得主 69 部學位論文、論文、著作與演講的真實開頭，並分清學位論文與大眾讀物的寫法。經濟學已經可以使用，其他學科用同一套模板建立自己的庫。執行 `python skills/research-kingdom/scripts/guide.py route expression`。
 
 **多篇研究能共同證明什麼？** [MK Research Synthesis](skills/mk-research-synthesis/SKILL.md) 可獨立安裝。用 `$mk-research-synthesis` 或 `python skills/research-kingdom/scripts/guide.py route synthesis` 比較共同機制、核對模型、安排四組盲讀與留出預測，再交給學位論文或專著流程。
@@ -213,7 +215,7 @@ V2.6 品味委員會由七位專家提供合議成果，再由獨立主席作全
 | 核對原創性、比較修訂稿 | 核心論點和最接近的文獻，或兩個明確版本 | 既有成果與新增貢獻的對照，或用同一套標準比較修訂前後 |
 | 核對投稿與發表狀態 | 作品編號與各版本的投稿或出版憑證 | 去重後的作品數、已核實狀態和待確認事項 |
 
-在 Claude Code 裡，一行指令就能裝好全部六個 Skill 和 28 個評審角色。
+在 Claude Code 裡，一行指令就能裝好全部六個 Skill 和 38 個角色，其中十個是沒有評分權的問題發現研究員。
 
 ```text
 /plugin install research-kingdom --marketplace CPYMSU/research-kingdom

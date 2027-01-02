@@ -1,5 +1,7 @@
 # Journal-Oriented Manuscript Optimization · JOM-V1.0
 
+[Research opportunity report](question-discovery.md) · For a journal review or simulated decision, deliver independent discovery separately after the decision. Venue fit remains unchanged.
+
 For an internal manuscript clearance decision, also apply the [strict six-question review](readiness.md) to the locked version. Keep this separate from academic scores, author decisions, historical replays and any journal verdict.
 
 The purpose of journal-oriented manuscript optimization is to maximize the visibility, intelligibility, and relevance of a manuscript's genuine scientific contribution to its intended scholarly audience. The Office of Journal Submission Strategy belongs to the Taste Institute. It advises the Chair and does not constitute a fourth scientific scoring institute. Its judgments are not acceptance probabilities, editorial decisions, scientific ranks, or permission to submit.

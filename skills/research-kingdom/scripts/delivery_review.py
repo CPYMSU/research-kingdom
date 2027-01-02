@@ -4,6 +4,7 @@ The verifier checks the record. The reviewers judge what the text establishes.
 Each artifact has its own history directory and stable identity.
 """
 import argparse
+import opportunities
 import hashlib
 import json
 from pathlib import Path
@@ -676,6 +677,8 @@ def main(argv=None):
             report = read(args.file)
             result = review.seal(report) if args.action == "seal" else review.verify(report)
             result["sealed"] = args.action == "seal"
+            if args.action == "seal":
+                opportunities.handoff(args.file, review.pins["artifact"], "Delivery review", result["delivery"])
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
         parser.exit(2, f"INCOMPLETE: {exc}\n")
     print(json.dumps(result, indent=2, ensure_ascii=False))

@@ -1,5 +1,6 @@
 """Per-reviewer six-question manuscript screen tied to the same sources and argument maps."""
 import argparse
+import opportunities
 from collections import Counter
 import hashlib
 import json
@@ -211,6 +212,11 @@ def main():
             print(json.dumps(dict(lock=key, agents=spec["agents"], dimensions=DIMENSIONS), indent=2))
             return 0
         result = assess(args.plan, args.votes, args.lock)
+        spec, _ = manifest(args.plan)
+        sources = [v for k, v in spec["files"].items() if k not in spec["arguments"]]
+        if result["status"] != "INCOMPLETE" and sources:
+            opportunities.snapshot(args.plan.parent, args.plan.stem + ".readiness", result,
+                                   sources[0]["sha256"], "Readiness", result["status"])
     except (ValueError, OSError, RecursionError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2))

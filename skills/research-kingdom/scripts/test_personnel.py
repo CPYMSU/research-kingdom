@@ -21,7 +21,7 @@ class PersonnelTests(unittest.TestCase):
 
     def test_registry_preserves_technical_roles_and_separates_archives(self):
         roles = registry()["roles"]
-        self.assertEqual(len(roles), 30)
+        self.assertEqual(len(roles), 40)
         self.assertEqual(identity_card("research_journal_strategy")["staff_id"], "staff:T11")
         for key in ("id", "agent_id", "english_name"):
             self.assertEqual(len({role[key] for role in roles}), len(roles))

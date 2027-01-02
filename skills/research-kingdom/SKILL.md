@@ -1,10 +1,10 @@
 ---
 name: research-kingdom
-description: Compare research with leading works and test its system claims. Explain mechanisms, draw Mermaid mind maps, trace claims to evidence, plan or verify revisions, analyse public peer review, reply to reviewers and assess journal fit. Synthesize studies into a thesis or book. Use for papers, slides and portfolios.
+description: Review papers, theses, slides and portfolios. Discover economics questions. Test mechanisms, map evidence in Mermaid, synthesize studies, check revisions, reply to reviewers and assess journals.
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "5.0.0"
+  version: "5.1.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -12,17 +12,19 @@ metadata:
 
 ## Order of work
 
-**[Taste comes first](references/taste-first.md).** Readers forget the cases. [What remains](references/taste-first.md#what-remains-when-the-cases-are-forgotten) must teach how the world runs. Surveys and mere mechanics are no scholarship. A work proves a [system](references/system-thinking.md) of [phenomena and judgment](references/phenomena-and-judgment.md) and its [point of no return](references/system-dynamics.md), as [real papers](references/system-papers.md) do. Ask what it means [for the future and the world](references/future-and-world.md). Encourage work that lets evidence decide a dispute.
+**[Taste comes first](references/taste-first.md).** [What remains](references/taste-first.md#what-remains-when-the-cases-are-forgotten) must explain a [system](references/system-thinking.md) of [phenomena and judgment](references/phenomena-and-judgment.md) and its [point of no return](references/system-dynamics.md), as [real papers](references/system-papers.md) do. Ask what it means [for the future and the world](references/future-and-world.md). Let evidence decide disputes.
 
 Credit [supported author reasoning](references/argument-review.md). In economics apply [ERES](references/economic-expression.md) to writing and review.
 
 1. Identify the deliverable, discipline, audience and version. Lock the inputs. Keep private material in its workspace. Editing, new research, sending and publication have separate authority.
 2. Follow the [mechanism](references/mechanism.md) from aim to conclusion. Trace [claims and premises](references/claim-support.md) to evidence. Ask what could change the answer. Explain uncertainty, counterexamples and inconclusive results that bear on it.
 3. Record the [proposition](references/core-proposition-record.md) as approved, candidate or absent. Review the work even without approval. Only the author can activate exact wording. Settle the abstract before rewriting the body around it.
-4. Use only the matching route and the records it calls for. With independent reviewers, protect manuscript-only first readings before sharing expected answers or other opinions. See [assignments](references/agent-handoff.md). Apply the [authority rules](references/review-rules.md) and keep pinned historical reviews under their own versions.
-5. State what was checked, where, and which inference it changes. Verify the assembled version. Keep support, approval and delivery status separate. Replace defence with analysis. Never keep a claim and doubt it. **Say [why a test failed and what follows](references/paragraph-review.md#no-result-is-left-at-its-verdict). An abstract never reports a failed or open test.**
+4. Select the matching route. Protect manuscript-only [first readings](references/agent-handoff.md). Respect [authority](references/review-rules.md) and pinned historical versions.
+5. State what was checked, where, and which inference it changes. Verify the final version. Separate support, approval and delivery. Resolve doubts. **Say [why a test failed and what follows](references/paragraph-review.md#no-result-is-left-at-its-verdict). An abstract never reports a failed or open test.**
 
-**Before any internal manuscript clearance**, use the [strict six-question review](references/readiness.md). Every reviewer independently gives Yes or Can be improved on all six questions with located evidence. One Must be improved, a missing judgment, an unsupported necessary inference or a work without a proven system prevents clearance.
+6. After every new review, including rejection, seal the judgment. Require a separate independent opportunity report via `discovery` before delivery. No score changes.
+
+**Before any internal manuscript clearance**, use the [strict six-question review](references/readiness.md). Each reviewer must independently support Yes or Can be improved on all six with located evidence. Require a proven system and support for each necessary inference.
 
 **Every delivered sentence has to work for a reader who has only that document.** Leave a point out rather than clip a sentence. A finding closes when someone who did not edit the text confirms it. Reports to the author are held to it. Run the [sentence check](references/sentence-check.md).
 
@@ -42,6 +44,7 @@ Credit [supported author reasoning](references/argument-review.md). In economics
 - `revision` External comments or minimal changes. Bind the [decisions and four questions](references/revision-opinions.md#check-each-highlight). Check [earlier decisions](references/revision-scope.md) when an analysis returns or disappears. Use [surgical-revision](https://github.com/CPYMSU/research-kingdom/tree/main/skills/surgical-revision) for minimal Word edits.
 - `writing` Joint interpretation, revision plans or authorized writing. [Chair, seven experts and liaison](references/writing-work.md). Save edits in a new file. Use authorial **we** in English. Check [each sentence](references/sentence-check.md) and the [assembled work](references/delivery-review.md).
 - `readiness` 逐人六項審核. Lock roster, claim maps, rendering and evidence for the [six decisions](references/readiness.md). Recheck after changes.
+- `discovery` [經濟學問題發現研究所 · six blind tests and reverse calibration](references/question-discovery.md).
 - `assessment` 評估論文. [Desk](references/taste-desk.md) (two to reject), [level](references/research-levels.md), [whole book](references/taste-desk.md#a-thesis-or-a-book). Lock or build the [benchmark](references/benchmark.md). [Assess](references/assessment-work.md) by [three institutes](references/three-institutes.md) with [separate advice](references/independent-opinions.md). [Count](references/institute-scores.md) every score from 0 to 100 and compare with the [ruler](references/ruler.md). Estimate [influence](references/expected-influence.md). Use [capacity rules](references/comprehensive-research-score.md) for economics scores and [governance](references/governance.md) for portfolios. For one section use [scoped assignments](references/agent-reviews.md).
 - `language` Readability, argument or closeout. Inspect [openings](references/reading-path.md) and use the [paragraph pass](references/paragraph-review.md), [sentence check](references/sentence-check.md) and [L/Q/W guidance](references/language.md).
 - `expression` 專業表達與開頭. [Write and review](references/expression-base.md) by field base.

@@ -2,6 +2,7 @@
 """Plan a read-only Three-Institute review and verify its independent reports."""
 
 import argparse
+import opportunities
 import json
 from datetime import datetime, timezone
 from fractions import Fraction
@@ -824,7 +825,11 @@ def main():
         if getattr(args, "out", None) is not None:
             write(args.out, result)
             if args.action in ("prepare-exchange", "role-perspectives"):
-                write_opinions(read(args.review), result["scores"], args.out)
+                joint = read(args.review)
+                write_opinions(joint, result["scores"], args.out)
+                if joint["protocol"] == PROTOCOL:
+                    status = result["composite"].get("status") or result["review_execution"]["status"]
+                    opportunities.handoff(args.out, joint["source"]["sha256"], joint["scope"], status)
     except (OSError, RuntimeError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2, ensure_ascii=False))

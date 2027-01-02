@@ -17,7 +17,8 @@ CALCULATE = {"research_council", "research_quality_lead", "research_methods", "r
 # These roles write into a new file once the author has authorized a revision.
 WRITE = {"research_writer", "research_language"}
 # This role answers from the manuscript alone, so it cannot look anything up.
-TEXT_ONLY = {"research_reader"}
+PACKET = {p.stem for p in (SKILL / "agents").glob("research_discovery_*.toml")} - {"research_discovery_history"}
+TEXT_ONLY = {"research_reader"} | PACKET
 TOOLS = {"text": "Read, Grep, Glob", "read": READ, "calculate": READ + ", Bash", "write": READ + ", Bash, Write, Edit"}
 START = ("Paths that begin with references/, assets/ or scripts/ belong to the Research Kingdom Skill. The assignment names its folder. "
          "Otherwise it is ${{CLAUDE_PLUGIN_ROOT}}/skills/research-kingdom, skills/research-kingdom in the repository, "
@@ -40,9 +41,13 @@ def agent(path, name=None, skill="research-kingdom", start=START, more=""):
     """Return one agent file. A Skill that carries a copy of this one can name the role anew and add its own part."""
     role, description, instructions = fields(path.read_text(encoding="utf-8-sig"))
     kind = "write" if role in WRITE else "calculate" if role in CALCULATE else "text" if role in TEXT_ONLY else "read"
+    if role in PACKET:
+        tools, duty = "Read", "Read only the assigned input. Return your reply to the host."
+    else:
+        tools, duty = TOOLS[kind], DUTIES[kind]
     return (f"---\nname: {name or role}\ndescription: {description.rstrip('.')}. Assigned by the {skill} Skill.\n"
-            f"tools: {TOOLS[kind]}\nmodel: inherit\nomitClaudeMd: true\n---\n\n"
-            + start.format(duty=DUTIES[kind]) + instructions + "\n" + more)
+            f"tools: {tools}\nmodel: inherit\nomitClaudeMd: true\n---\n\n"
+            + start.format(duty=duty) + instructions + "\n" + more)
 
 
 def roles():

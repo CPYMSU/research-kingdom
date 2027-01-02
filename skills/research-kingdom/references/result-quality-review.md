@@ -1,5 +1,7 @@
 # Institute of Research Advancement
 
+[Research opportunity report](question-discovery.md) · Seal the result judgment before requesting independent discovery. Use the assessed deliverable and scope.
+
 The Institute of Research Advancement runs the Research Output Quality Review Team. Its independent lead judges the knowledge added by established findings. Excellence of expression matters here where it changes the interpretation of a finding or obscures evidence. Attribute the work to the actual AI roles and describe the materials and checks on which the judgments depend.
 
 The author, Scholarly Taste Committee, or reviewing institution may initiate an independent `result-quality-review` of a substantive deliverable. Eligible outputs include a proposition, theory, research conclusion, chapter, paper, portfolio synthesis or committee judgment. Record who initiated the review, its scope, and the intended recipients. Apply existing access and disclosure permissions. Suitable occasions include a new core proposition, a synthesis of several studies, an important thesis chapter, preparation for submission, and a concern about the quality of a deliverable. Ordinary editing, formula corrections and routine version updates stay in their own workflows.

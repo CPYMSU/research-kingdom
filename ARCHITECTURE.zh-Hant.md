@@ -154,6 +154,10 @@ flowchart TB
 
 總審查官取得研究索引及五位專家的解讀後作出全文裁決。獨立成果覆核交付定性裁決。當成果院參與三院綜合評估時，由同一位院長負責本院整體分數。 [成果質量覆核及各角色的交接](skills/research-kingdom/references/result-quality-review.md) · [經濟學孿生倉庫的角色](https://github.com/CPYMSU/econ-research-evaluation/blob/main/ARCHITECTURE.zh-Hant.md)
 
+### 獨立研究機會報告
+
+品味學院下的[經濟學問題發現研究所](skills/research-kingdom/references/question-discovery.md)在評審封存後獨立工作。初審退稿同樣需要報告。主持人鎖定問題與假說，隔離派發，封存回覆，再由獨立研究員裁決。交付前核對原評審與報告的綁定。盲測不改原稿分數或作者貢獻。經典反向測試另用合成案例和獨立答案庫。
+
 ## 4. 通用、學科和機構要求如何相接
 
 通用層判斷研究問題、方法、證據、推理與誠信。學科層用經批准的專項尺度理解研究在該領域的價值。機構與場景層核對實際期刊、學位或答辯委員會的要求。三層可以引用同一份證據，各自指向不同判斷。 [學科指南](skills/research-kingdom/references/discipline-profiles.md) · [學科校準](skills/research-kingdom/references/discipline-calibration.md)

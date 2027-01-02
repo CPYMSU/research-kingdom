@@ -213,6 +213,10 @@ def main():
             else:
                 record = json.loads(args.economics.read_text(encoding="utf-8"))
                 result["economic_expression"] = eres.evaluate(args.folder, result, record)
+        if not args.economic_card:
+            import opportunities
+            opportunities.snapshot(args.folder, "english-review", result, result["manuscript_sha256"],
+                                   result["scope_description"] or result["scope"], result["internal_language_readiness"])
     except (OSError, ValueError, KeyError, TypeError, csv.Error) as exc:
         parser.exit(2, f"Invalid ELQA record: {exc}\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))

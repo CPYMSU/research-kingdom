@@ -1,0 +1,177 @@
+{
+  "version": "RK-RD/1",
+  "cases": [
+    {
+      "id": "quality",
+      "source": "George A. Akerlof (1970), The Market for Lemons: Quality Uncertainty and the Market Mechanism",
+      "url": "https://doi.org/10.2307/1879431",
+      "kind": "theory",
+      "classic": "Owners know the service history of their own devices. Inspecting one would require dismantling it. Before paying, a buyer can see only the model and age. Owners can keep using a device. An intact device is more valuable to either side.",
+      "transfer": "A studio can keep using its archived recordings. Only the studio has heard the uncompressed audio. A licence broker sees track duration and genre. A higher fidelity track earns either user more. Rights must be bought before the masters are opened.",
+      "key": {
+        "puzzle": "How can opportunities for mutually beneficial exchange vanish when buyers rationally adjust what they pay?",
+        "default_gap": "A discount for average quality holds the set offered for sale fixed.",
+        "agents": "Sellers have private information and different reservation values. Buyers bid against the offered pool.",
+        "feedback": "Lower offers can remove high-reservation, high-quality sellers and further lower the expected value of what remains.",
+        "outcome": "Trading quality and volume can fall together, potentially to zero. No universal ranking of sale speed follows.",
+        "comparison": "Compare certified and uncertified segments conditional on quality. Track both participation by quality and bids as verification improves.",
+        "boundary": "If quality is contractible or reservation values do not sort with quality, this particular deterioration need not occur."
+      }
+    },
+    {
+      "id": "organization",
+      "source": "Ronald H. Coase (1937), The Nature of the Firm",
+      "url": "https://doi.org/10.1111/j.1468-0335.1937.tb00002.x",
+      "kind": "theory",
+      "classic": "A workshop can order each operation from a specialist or retain a worker whose duties change within agreed limits. Specifications change frequently. Getting quotes and checking individual deliveries takes time. A supervisor handles several tasks.",
+      "transfer": "A touring production can hire a local crew cue by cue or reserve a team that accepts instructions for the evening. Sequences change unexpectedly. Every booking needs negotiation. One director must also coordinate the performers.",
+      "key": {
+        "puzzle": "Why would a price-guided economy leave some transactions to managerial direction, and where would that stop?",
+        "default_gap": "Technical specialization alone need not determine the boundary of authority.",
+        "agents": "Organizers can contract repeatedly or arrange coordination internally at a cost.",
+        "feedback": "Additional internal assignments avoid some contracting costs but alter the marginal burden of direction and error.",
+        "outcome": "An organizational boundary can arise where another internal task costs as much to arrange as an outside alternative.",
+        "comparison": "Vary the cost of contracting holding technology fixed. Contrast changes in scope where managerial congestion differs.",
+        "boundary": "Negligible contracting frictions remove this particular saving. Other reasons for integration may remain."
+      }
+    },
+    {
+      "id": "sorting",
+      "source": "Thomas C. Schelling (1971), Dynamic Models of Segregation",
+      "url": "https://doi.org/10.1080/0022250X.1971.9989794",
+      "kind": "theory",
+      "classic": "Two groups of households occupy blocks with some vacant places. Many will stay where their group is a minority. Each can relocate if too few nearby households belong to its group. Moving changes two neighborhoods.",
+      "transfer": "In a shared lab two software communities occupy desks. Some desks are empty. A researcher accepts a mix if a few nearby people can troubleshoot the same tools. A desk can be changed at the end of each day.",
+      "key": {
+        "puzzle": "Can extensive sorting arise even though few people demand uniform surroundings?",
+        "default_gap": "Mapping a typical tolerance directly to the final population pattern fixes everyone else's surroundings.",
+        "agents": "Each mover assesses a local composition and a feasible alternative.",
+        "feedback": "Moves change both origin and destination compositions and can trigger new moves.",
+        "outcome": "Mild local thresholds can sustain pronounced aggregate sorting in some configurations.",
+        "comparison": "Compare small changes in the initial spatial pattern holding reported tolerances and constraints fixed. Observe sequences of secondary moves.",
+        "boundary": "No moves or thresholds unaffected by local composition shut down this channel. Multiple patterns are possible."
+      }
+    },
+    {
+      "id": "access",
+      "source": "Amartya Sen (1981), Poverty and Famines: An Essay on Entitlement and Deprivation",
+      "url": "https://academic.oup.com/book/32827",
+      "kind": "theory",
+      "classic": "A region has grain in its markets. Some households grow it and others sell labour or crafts for cash. Prices, employment and claims on public distributions vary across households and seasons.",
+      "transfer": "An island has a stock of drinking water. Fishing crews buy it out of daily sales, landholders draw a fixed allotment, and visitors can bid at a public auction. The value of the catch changes through the year.",
+      "key": {
+        "puzzle": "How can one group lose access to necessities even if total availability is little changed?",
+        "default_gap": "Per capita availability cannot establish the bundles attainable by a particular group.",
+        "agents": "Households have different endowments and ways to convert them into consumption.",
+        "feedback": "Changes in employment, relative prices or rights change attainable bundles. A self-reinforcing spiral is unnecessary.",
+        "outcome": "A group's command over necessities may collapse amid ample aggregate supply.",
+        "comparison": "Compare groups facing the same stocks but distinct wages, terms of trade and guaranteed claims. Check group consumption and feasible purchases.",
+        "boundary": "Effective guaranteed access sufficient for each household breaks this account. Aggregate shortages can also matter."
+      }
+    },
+    {
+      "id": "commons",
+      "source": "Elinor Ostrom (1990), Governing the Commons: The Evolution of Institutions for Collective Action",
+      "url": "https://www.cambridge.org/core/books/governing-the-commons/7AB7AE11BADA84409C34815CC288CD79",
+      "kind": "theory",
+      "classic": "Several villages divert water from one canal. Upstream use affects later turns. The same families return each season. They can attend meetings, observe turns and dispute reported withdrawals. Local procedures differ.",
+      "transfer": "Teams draw from one battery during a field expedition. Heavy draws shorten the remaining service time. The teams meet daily, may record withdrawals and can adjust schedules by agreement. Expeditions differ in how disputes are settled.",
+      "key": {
+        "puzzle": "When can users themselves maintain a shared resource despite a temptation to overuse it?",
+        "default_gap": "A one-shot open-access model holds rules and enforcement opportunities fixed.",
+        "agents": "Users may choose local rules, monitor, sanction and resolve disputes at a cost.",
+        "feedback": "Observed compliance and credible responses can sustain expectations of cooperation and continued investment in rules.",
+        "outcome": "Some user-governed arrangements can persist. No single institutional design guarantees success.",
+        "comparison": "Compare similar groups with different monitoring costs or rule-making rights. Trace enforcement, compliance and resource condition.",
+        "boundary": "Unobservable use, disputed boundaries or unenforceable rules may undermine this solution."
+      }
+    },
+    {
+      "id": "signal",
+      "source": "Michael Spence (1973), Job Market Signaling",
+      "url": "https://doi.org/10.2307/1882010",
+      "kind": "theory",
+      "classic": "Employers offer pay before observing output. Applicants can complete a visible course. It takes different applicants different amounts of effort. Firms later learn how recruits perform and hire again each year.",
+      "transfer": "Organizers offer contracts before seeing live performances. Applicants may complete a public endurance routine. Preparation takes different performers different amounts of time. Organizers observe later performance and hire again.",
+      "key": {
+        "puzzle": "Can a visible activity earn a premium even when it does little to raise performance?",
+        "default_gap": "A simple return to skill accumulation omits how choices convey hidden differences.",
+        "agents": "Types face different marginal costs and selectors condition offers on observable choices.",
+        "feedback": "Beliefs affect offers, offers affect investment, and observed outcomes can confirm beliefs.",
+        "outcome": "Cost differences can sustain separation even for unproductive investment. Pooling is also possible.",
+        "comparison": "Compare the premium when prior performance becomes directly observable, separately measuring any performance gain from the activity.",
+        "boundary": "Identical relevant costs or fully observed types weaken this separating account."
+      }
+    },
+    {
+      "id": "search",
+      "source": "Peter A. Diamond (1971), A Model of Price Adjustment",
+      "url": "https://doi.org/10.1016/0022-0531(71)90013-5",
+      "kind": "theory",
+      "classic": "Many shops supply an identical item at the same unit cost. Visitors see one quote on arrival. Each additional quote takes a little time. Shops can revise their posted price. Buyers have the same demand and cannot observe other offers from the first shop.",
+      "transfer": "A client sees a randomly assigned translation service's fee. Services are interchangeable and share costs. Requesting another offer takes a small fixed effort for every client. Fees cannot be advertised in advance.",
+      "key": {
+        "puzzle": "Can many sellers charge the monopoly price when comparison is only slightly costly?",
+        "default_gap": "Costless undercutting arguments presume buyers discover the cut.",
+        "agents": "A seller faces buyers who decide whether another quote is worth its cost.",
+        "feedback": "When similar quotes are expected, seeking another quote may not pay. A small price cut attracts too few extra buyers and small increases may retain visitors.",
+        "outcome": "Under symmetric conditions a positive comparison cost can support monopoly pricing despite many sellers.",
+        "comparison": "Compare adding sellers with making all offers visible together. Examine both search and markups.",
+        "boundary": "Free simultaneous comparison or a sufficiently informed segment changes the incentive to undercut."
+      }
+    },
+    {
+      "id": "herd",
+      "source": "Abhijit V. Banerjee (1992), A Simple Model of Herd Behavior",
+      "url": "https://doi.org/10.2307/2118364",
+      "kind": "theory",
+      "classic": "People choose a destination in sequence. Some receive a private clue about the best one. They can see prior choices but cannot ask what clues earlier people saw. Rewards depend on choosing the best destination.",
+      "transfer": "Expeditions choose a drilling site one at a time. Teams sometimes receive a private geological reading. Past locations are visible, logs and drilling outcomes become public only after every team commits. Payoffs concern the site chosen.",
+      "key": {
+        "puzzle": "Why might additional individually rational decisions stop improving collective information?",
+        "default_gap": "Counting each action as a fresh independent clue neglects what its maker inferred from predecessors.",
+        "agents": "Later agents infer hidden information from choices and decide how much weight to give their own clues.",
+        "feedback": "Following earlier decisions can make the next observed choice less revealing to subsequent observers.",
+        "outcome": "A chain of choices can concentrate on the wrong alternative and convey little new evidence.",
+        "comparison": "Contrast histories with the same choices but private clues disclosed versus hidden. Track responsiveness to new clues.",
+        "boundary": "Publicly observed independent clues or sufficiently decisive contrary evidence can break imitation."
+      }
+    },
+    {
+      "id": "insurance",
+      "kind": "control",
+      "setting": "A buyer can pay a fixed fee for an immediate replacement. Breakdowns have a known probability and each costs the same sum. Buyers are risk neutral. The replacement is always available. Buyers differ only in breakdown probability.",
+      "key": {
+        "ordinary_account": "Buy protection if expected avoided loss exceeds the fee. Safer equipment needs it less often.",
+        "missing_contrast": "A genuinely open issue would require an unexplained conditional pattern or an endogenous change in coverage supply."
+      }
+    },
+    {
+      "id": "inspection",
+      "kind": "control",
+      "setting": "Every unit has a verified quality grade, visible to both parties before any offer. Sellers have no extra information. For each grade there are many potential buyers and sellers. Better units have a higher use value.",
+      "key": {
+        "ordinary_account": "Grade-specific willingness to pay can vary with value. No hidden quality pool is specified.",
+        "missing_contrast": "Test what remains unobserved after grading before invoking adverse selection."
+      }
+    },
+    {
+      "id": "shortage",
+      "kind": "control",
+      "setting": "A fixed number of identical seats is sold at a regulated price. A second group arrives willing to pay that price. No seats can be added. Initially all seats were taken and buyers cannot purchase more than one.",
+      "key": {
+        "ordinary_account": "Excess demand rises by arithmetic. Allocation among individuals is unspecified.",
+        "missing_contrast": "An allocation rule and behavior under it would be needed to explain who loses access."
+      }
+    },
+    {
+      "id": "productivity",
+      "kind": "control",
+      "setting": "Workers are randomly assigned a new tool. All output is observed. The tool raises each worker's output by one unit per hour. The piece rate is fixed and hours are unchanged.",
+      "key": {
+        "ordinary_account": "The increase in pay follows directly from the contract and output change.",
+        "missing_contrast": "A premium beyond the mechanical payment could motivate a different question."
+      }
+    }
+  ]
+}

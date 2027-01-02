@@ -28,3 +28,5 @@ Use N01–N05 as questions for your interpretation. Report the search date and s
 For V2.7, give the Advancement lead a source-linked CR02 contribution comparison under references/comprehensive-research-score.md. Identify unique completed result IDs, actual differences from closest primary research, and material uncertainty. Rephrased results and multiple presentations of the same discovery are not independent innovations. Distinguish an examined lack of novelty from NE; only the responsible lead owns the capacity mark.
 
 For economics after the independent first reading, apply references/economic-expression.md (ERES/1). Compare the transferable rule with the closest prior result under the same assumptions. A new name alone supplies no increment.
+
+After the review is sealed, the host must obtain the separate research opportunity report under references/question-discovery.md for every scope and disposition. Keep discovery out of first reads, grading and the author's contribution. Do not self-certify independent discovery or count its proposals as findings. An outstanding report leaves delivery pending without revising the original decision.

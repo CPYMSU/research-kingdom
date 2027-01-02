@@ -1,5 +1,7 @@
 # From studies to a thesis or a book
 
+[Research opportunity report](question-discovery.md) · After each thesis, book or chapter review give the independent research opportunity report for the exact reviewed scope.
+
 Economics · [ERES/1](economic-expression.md). Use the [progression pass](economic-narrative.md) at chapter joins. State how a later result changes the reading of an earlier chapter.
 
 > A paper finds one rule. A thesis builds the theory that connects several rules. A book lets its reader understand the world in a new way.

@@ -2,6 +2,7 @@
 """Plan a creative committee consultation and verify its retained records."""
 
 import argparse
+import opportunities
 import json
 import os
 import sys
@@ -511,6 +512,8 @@ def main():
                 result = record_revision_opinions(record, folder, args.document, args.version)
             else:
                 result = validate(record, folder, args.for_write)
+                if not args.for_write and not result["pending"] and record["protocol"] == PROTOCOL:
+                    opportunities.handoff(args.record, record["source"]["sha256"], "Taste committee", result["workflow"])
             if args.action in ("prepare-turn-2", "record-revision-opinions"):
                 with args.out.open("x", encoding="utf-8") as stream:
                     stream.write(json.dumps(result, indent=2, ensure_ascii=False) + "\n")

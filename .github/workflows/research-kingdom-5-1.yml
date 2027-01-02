@@ -1,0 +1,72 @@
+name: Research Kingdom 5.1.0
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/research-kingdom-5-1.yml'
+      - 'skills/research-kingdom/**'
+      - '.codex/agents/research_*.toml'
+      - '.claude/agents/research_*.md'
+      - '.claude-plugin/**'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/research-kingdom-5-1.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify roles, reviewer compatibility and discovery custody
+        run: |
+          set -eu
+          python3 -B skills/research-kingdom/scripts/claude_agents.py check .claude/agents
+          for agent in skills/research-kingdom/agents/research_*.toml; do
+            cmp "$agent" ".codex/agents/$(basename "$agent")"
+          done
+          python3 -B -m unittest discover -s skills/research-kingdom/scripts
+      - name: Check the standalone distribution
+        run: |
+          set -eu
+          git archive --format=zip --prefix=research-kingdom/ -o rk.zip HEAD:skills/research-kingdom
+          unzip -q rk.zip -d "$RUNNER_TEMP/installed"
+          cd "$RUNNER_TEMP/installed/research-kingdom"
+          python3 -B scripts/guide.py route discovery
+          python3 -B -m unittest discover -s scripts -p test_discovery.py
+  publish:
+    needs: verify
+    if: github.repository == 'CPYMSU/research-kingdom' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble versioned packages
+        run: |
+          set -eu
+          grep -Fx '  version: "5.1.0"' skills/research-kingdom/SKILL.md
+          git archive --format=zip --prefix=research-kingdom/ -o research-kingdom-v5.1.0.zip HEAD:skills/research-kingdom
+          git archive --format=zip --prefix=research-kingdom-plugin/ -o research-kingdom-plugin-v5.1.0.zip HEAD .claude-plugin .claude/agents .codex/agents skills LICENSE README.md README.zh-Hant.md AGENTS.md
+          unzip -tq research-kingdom-plugin-v5.1.0.zip
+          sha256sum research-kingdom-v5.1.0.zip research-kingdom-plugin-v5.1.0.zip > SHA256SUMS
+      - name: Publish and verify both downloadable archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = public
+          gh release create v5.1.0 research-kingdom-v5.1.0.zip research-kingdom-plugin-v5.1.0.zip SHA256SUMS \
+            --title 'Research Kingdom 5.1.0 · Institute for Economic Question Discovery' \
+            --target "$GITHUB_SHA" --latest --notes-file skills/research-kingdom/RELEASE-5.1.0.md
+          gh release view v5.1.0 --json url,isDraft,isPrerelease,assets --jq 'select(.isDraft==false and .isPrerelease==false and (.assets | length)==3) | .url' | grep -Fx "https://github.com/$GITHUB_REPOSITORY/releases/tag/v5.1.0"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v5.1.0" --jq .sha)" = "$GITHUB_SHA"
+          gh release download v5.1.0 -D "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          sha256sum -c SHA256SUMS
