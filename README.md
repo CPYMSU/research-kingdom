@@ -1,5 +1,7 @@
 # Research Kingdom
 
+**4.9.0 · Economics.** Use [ERES](skills/research-kingdom/references/economic-expression.md) to check how each finding changes the argument, diagnose removable prose and run [four blind tests](skills/research-kingdom/references/economic-blind-tests.md). For a new economics review start the desk with `--economics`. ELQA and the three institute scores retain their scales.
+
 **What can several studies establish together?** [MK Research Synthesis](skills/mk-research-synthesis/SKILL.md) compares mechanisms, tests model compatibility and plans isolated readings plus a held-out prediction test. Install with `npx skills add CPYMSU/research-kingdom --skill mk-research-synthesis`. Run `python skills/research-kingdom/scripts/guide.py route synthesis` or use `$mk-research-synthesis`. See the [worked example](skills/mk-research-synthesis/references/replay.md).
 
 **Why does each paragraph belong?** [Trace the argument](skills/research-kingdom/references/argument-review.md) across paragraphs and chapters. Reviewers separate author findings from their own ideas before scoring. Abstracts lead with scientific reasoning and qualitative meaning. Run `python skills/research-kingdom/scripts/guide.py route argument`.

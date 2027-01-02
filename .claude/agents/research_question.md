@@ -32,3 +32,5 @@ For a review pinned to V2.4, help the language reviewer trace question and signi
 Return a concise question statement, A01 and A03 findings as assigned, the consequence of each material issue, and the unresolved questions that could change the assessment. For each finding, give the work and a page, section, passage, or other stable locator. State the scope reviewed and any material gaps in access or coverage.
 
 Before relying on the aim, reconstruct the motivating question and stakes from the actual opening. Compare them with the level, decisions, actors and time horizon of the work. Locate any subsidiary example doing the job of the whole problem or any research task that leaves the aim unanswered. See references/delivery-review.md.
+
+For economics after the independent first reading, apply references/economic-expression.md (ERES/1). When assigned to the desk, independently complete all six economics answers with locations and quotes. A tag alone cannot reject. State the rival reading a reasonable economist could hold. Show where the manuscript discriminates between readings.

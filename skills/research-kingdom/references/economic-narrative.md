@@ -40,3 +40,23 @@ In a fictional trade study, the number of exported product lines rises from 36 t
 - **Practical meaning.** An analyst can monitor co-movement alongside values and counts, then test for common exposure before interpreting broader product coverage as resilience.
 
 An overclaim asserts a demonstrated decline in resilience. An underclaim mentions that the index changed and drops the contrast or economic implication. A faithful rewrite brings the observed contrast, exploratory qualification, conditional mechanism, and use for the analyst into a single connected argument.
+
+## Progression and information density
+
+Use [ERES](economic-expression.md) on the abstract, argument, chapter joins and conclusion. The order below describes functions. A short abstract can combine them. Never require five paragraphs.
+
+### A change in judgment
+
+Start from an observation under two plausible readings. Locate the comparison that separates them. Explain the incentive or constraint behind the difference and how the result changes the next question. End by applying the new condition to the opening observation. Keep figures only when they decide between interpretations or the venue requires them.
+
+Example progression for an illustrative model
+
+> Purchases recovered after a supplier left. The same volume can be restored by spreading orders or concentrating them with one seller. If emergency deliveries are proportional to ordinary sales, the second allocation leaves less capacity outside the largest seller. A buyer judging recovery therefore needs the distribution of orders as well as their sum.
+
+For every major join write “earlier result → remaining rival → next evidence → revised reading”. Quote both passages. Swapping two independent robustness checks is harmless. If a conclusion still follows after deleting a central chapter, identify the missing dependency or move the supporting material. Avoid transitions that merely announce another question. A closing aphorism earns nothing unless it changes a decision under stated conditions.
+
+### Cut and recover
+
+Classify each sentence by its contribution to evidence, concepts, inference, comparison, scope or action. Mark repetitions, empty transitions and lists of disconnected estimates. Trial-delete the suspect span and ask what a careful reader can no longer infer. Preserve denominators, direction, counterfactuals, attribution, time horizon and uncertainty. Restore a premise if deletion lets an association read as a cause. Keep a useful definition even if it reduces apparent novelty per word.
+
+Record location, exact span, trial edit, information lost, verdict and smallest repair. Compare the revised ending with the opening again. A word saving is descriptive. There is no compression target. A paragraph that cannot be shortened safely may be the densest one.

@@ -1,5 +1,7 @@
 # Institute scores
 
+Economics · [ERES/1](economic-expression.md). Keep the twenty decisions here. The four lens fields in economic_expression locate their evidence and never change the arithmetic.
+
 Use this page for every new score of the three institutes. New plans carry `score_policy` set to `earned-score/4`. Reviews under `earned-score/3`, `earned-score/2`, `earned-score/1` or an older table keep the scale they were given on, and scores from different scales cannot be compared.
 
 **A work has to prove a system.** It may begin with something very small. If it explains or repairs only this small thing, or touches a system on the way, its Taste score is divided by two and the work receives no formal grade, however well it was done. Read [from the phenomenon to the system](system-thinking.md) before you score anything.

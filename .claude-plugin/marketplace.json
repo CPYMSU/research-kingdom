@@ -10,7 +10,7 @@
       "name": "research-kingdom",
       "source": "./",
       "description": "Evaluate research against the greatest works of its field, filter out work without system thinking, and plan, write, draw, revise and defend papers.",
-      "version": "4.8.1"
+      "version": "4.9.0"
     }
   ]
 }

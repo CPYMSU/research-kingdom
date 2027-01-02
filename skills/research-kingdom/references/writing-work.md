@@ -1,5 +1,7 @@
 # Interpretation and composition
 
+Economics · [ERES/1](economic-expression.md). Read the [reasoning checks](economic-reasoning.md) and [progression pass](economic-narrative.md) before drafting. Recover the strongest supported claim before suggesting a repair.
+
 **Settle the idea first.** State it without names and numbers, and let every fact [earn its place](taste-first.md). Rebuild a passage that reads like a survey before polishing it.
 
 Apply the [six scientific functions of the abstract](argument-review.md) and test the purpose of every paragraph. Mark a new line of reasoning as a proposal until the author incorporates and supports it.

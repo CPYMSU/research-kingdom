@@ -32,3 +32,21 @@ Distinguish a measured finding, a deduction under named model conditions and an 
 Two buyers both place orders with a second supplier. One has evidence that its suppliers use the same constrained installation contractor and chooses a supplier able to use another installer. The other chooses a second supplier to obtain a better price and accepts a shared installer. If installer capacity binds, the first buyer may obtain faster delivery at a higher price. If an upstream component shortage binds both routes, the capacity arrangements may make little difference. Buyers that switch contractors can also raise demand for scarce independent capacity and increase costs for other buyers.
 
 A purchase register could show the same increase in supplier count for both buyers. Installation assignments, actual bottlenecks and delivery dates could clarify how those decisions affected deliveries. An inference about why each buyer chose its supplier would need evidence about the information or incentives facing that buyer. The economic question is when an additional contract increases independently usable capacity and what it costs to obtain it. This is a hypothetical example for reasoning, with no empirical findings attributed to it.
+
+## From a fact to an economic argument
+
+Use [ERES](economic-expression.md) for new economics work. First write the author's answer without names, figures or jargon. Restore the actors, economic margin and units. Identify the option that becomes more attractive, to whom, under which constraint, with what information and at whose expense. State what is taken as given and what the choices themselves change. If the work measures a pattern, preserve its scope and leave untested causes as proposals.
+
+### Try to break the explanation
+
+1. Construct two worlds that match the headline fact. A supplier's share can rise after a price improvement or after competing offers disappear. Which comparison distinguishes them?
+2. Follow the mechanism into the next decision. A buyer who switches today can shrink the customer base that would pay a returning seller's fixed costs. Locate the actual switching evidence or the explicit model assumption.
+3. Vary the constraint. If equipment wears out rapidly, buyers can switch back before the seller loses the value of re-entry. Identify what would overturn the proposed explanation.
+4. Check the aggregate. Concentration may follow mechanically from dropping one supplier. A welfare loss needs an unpriced effect, feasible alternative and comparison of costs and benefits. Missing welfare evidence cannot be repaired by saying “externality”.
+5. Give the transferable rule and an example outside the sample where it should fail. Label that example as a reader test unless the author established it.
+
+### Test each technical term
+
+Replace a term with its plain meaning. Keep it when it identifies a variable, assumption, equilibrium condition or difference between predictions. Ask whether reversal of one premise reverses the choice. A phrase like “endogenous optimization of heterogeneous structures” leaves the actor, action and margin unknown. “Every buyer who switches reduces the returning seller's prospective revenue” identifies all three in ordinary English. It earns no automatic proof of coordination failure. Multiple equilibria require mutually consistent best responses. Persistence alone does not establish irreversibility.
+
+In a theory paper seek the assumption carrying the result and a counterexample when relaxed. In a measurement paper look for the decision that a corrected measure changes. In economic history use contemporaneous evidence to distinguish an actor's expectation from hindsight. Do not fabricate actors or force a dynamic mechanism onto a static measurement.

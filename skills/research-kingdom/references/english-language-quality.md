@@ -1,5 +1,7 @@
 # English Language Quality Assessment · ELQA-V1.0
 
+Economics · [ERES/1](economic-expression.md). For economics run the extra card and composite commands after ELQA. Return all language scores, evidence and [blind statuses](economic-blind-tests.md) separately. Preserve ELQA readiness.
+
 ELQA measures observable English-language defects per thousand included words using a reproducible, versioned record. It is a separate diagnostic, not an academic score, not an AI-authorship detector, not a measure of scientific novelty and not an imitation of any publisher's proprietary score. The weights, penalty multiplier, grade thresholds and 95-point target are provisional internal design conventions and require calibration against independently reviewed manuscripts. Do not convert an MDPI or other publisher score into ELQA or claim that ELQA predicts it.
 
 ## 1. Four complementary layers and authority

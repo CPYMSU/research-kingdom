@@ -8,6 +8,7 @@ from fractions import Fraction
 from pathlib import Path
 
 import agent_review
+import economic_expression as eres
 import audit
 import argument_review
 import benchmark
@@ -120,7 +121,10 @@ def verify_inputs(record, folder):
         if institute_scores.has_gate(record) or "benchmark" in record:
             benchmark.verify(record.get("benchmark"), folder)
         if "desk" in record:
-            agent_review.quality_file(record["desk"], folder)
+            desk_path, _ = agent_review.quality_file(record["desk"], folder)
+            if "expression_policy" in read(desk_path) or "expression_policy" in record:
+                eres.require(read(desk_path).get("expression_policy") == record.get("expression_policy") == eres.POLICY,
+                             "plan must retain the desk policy")
     else:
         agent_review.verify_proposition(record.get("core_proposition"), folder, files)
     if protocol in (SCOPED_PROTOCOL, PROTOCOL):
@@ -153,6 +157,11 @@ def plan(source, version, scope, cp=None, approval=None, evidence=(), *, protoco
             raise ValueError("Name the benchmark of this field. `benchmark.py list` shows the presets. For another field "
                              "build one before anybody scores, as references/benchmark.md explains.")
         record["benchmark"] = benchmark.describe(benchmark.locate(field_benchmark))
+        if record["benchmark"]["id"] == "economics" or (desk is not None and "expression_policy" in read(desk)):
+            record["expression_policy"] = eres.POLICY
+            if desk is not None:
+                eres.require(read(desk).get("expression_policy") == eres.POLICY,
+                             "use taste_desk.py card --economics for a new economics plan")
         if desk is not None:
             record["desk"] = taste_desk.admit(desk, source)
             thesis = thesis or read(desk).get("form", "paper") != "paper"  # a book gets the audit of its chapters as well
@@ -402,6 +411,8 @@ def lead_judgment(joint, institute, entry, folder, lead, report_hash, original_f
             full_scope=current and entry["assessed_scope"] == joint["scope"],
         )
     source = agent_review.quality_file(joint["source"], folder)[0]
+    if "expression_policy" in joint:
+        eres.attach(joint, institute, record, result, manuscript_paragraphs(Path(source)))
     institute_scores.attach(joint, institute, record, result, evidence_label, source)
     attach_opinion(joint, institute, record, result, source)
     return result
