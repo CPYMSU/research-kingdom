@@ -1,6 +1,6 @@
 # Independent assignments
 
-[Research opportunity report](question-discovery.md) · Assign discovery in new sessions after locking the judgment. Keep its packets, source keys and replies outside all grading runs.
+[Research opportunity report](question-discovery.md) · Seal eight independent idea approaches before selecting candidates for the six blind tests. Assign discovery in new sessions after locking the judgment. Keep its packets, source keys and replies outside all grading runs.
 
 Economics · [ERES/1](economic-expression.md). Give [blind readers](economic-blind-tests.md) only their individual packet and preserve receipts. Send the lens instructions only after sealing the first reading.
 

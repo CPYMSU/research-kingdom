@@ -116,8 +116,12 @@ def inspect(root, used):
         register(row, used)
         require(type(row.get("recognized")) is bool, "Declare prior recognition")
         answer = row["answer"]
-        fields(answer, " ".join(card["return_fields"]))
-        require(set(answer) == set(card["return_fields"]), "Wrong reply schema")
+        require(isinstance(answer, dict), "Expected a structured answer")
+        expected_fields = card["return_fields"]
+        if "decline_fields" in card and answer.get("status") == "NO_OPENING":
+            expected_fields = card["decline_fields"]
+        fields(answer, " ".join(expected_fields))
+        require(set(answer) == set(expected_fields), "Wrong reply schema")
         signature = stamp({k: v.casefold().strip() for k, v in answer.items()})
         require(signature not in originals, "Duplicate answer")
         originals.add(signature)

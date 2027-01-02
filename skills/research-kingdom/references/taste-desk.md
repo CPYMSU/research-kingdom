@@ -1,6 +1,6 @@
 # The Taste desk: is this worth reading?
 
-[Research opportunity report](question-discovery.md) · Both SEND and REJECT trigger a separate research opportunity report. A rejection still ends the scoring path. Never pass discovery material to subsequent reviewers.
+[Research opportunity report](question-discovery.md) · Seal eight independent idea approaches before selecting candidates for the six blind tests. Both SEND and REJECT trigger a separate research opportunity report. A rejection still ends the scoring path. Never pass discovery material to subsequent reviewers.
 
 Economics · [ERES/1](economic-expression.md). For new economics cards add --economics. Fill the six answers per editor after independent reading. Tags guide repairs and cannot add grounds for rejection.
 

@@ -160,7 +160,7 @@ The Advancement lead receives the index and all specialist interpretations for t
 
 ### Independent opportunity report
 
-The [Institute for Economic Question Discovery](skills/research-kingdom/references/question-discovery.md) reports to Taste after every sealed review, including a desk rejection. The host freezes the question and conjecture, distributes restricted packets, locks replies and commissions a separate challenge. The delivery verifier checks the review and the external report together. Scientific scores and author credit never depend on a proposal. Calibration uses separate synthetic cases and a separate key.
+The [Institute for Economic Question Discovery](skills/research-kingdom/references/question-discovery.md) reports to Taste after every sealed review, including a desk rejection. Q01 locks neutral observations. Q11–Q18 independently develop questions. The host seals every approach before Q19 consolidates them. Only then do the six blind tests start. Q03 checks the full record. Q20 separately examines [extensions to solved theories](skills/research-kingdom/references/theory-frontier.md). The delivery verifier checks the review and the external report together. Scientific scores and author credit never depend on a proposal. Calibration uses separate synthetic cases and a separate key.
 
 ## 4. Adapt the evidence to the discipline
 

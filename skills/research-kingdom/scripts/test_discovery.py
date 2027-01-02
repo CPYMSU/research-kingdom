@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import discovery_records as dr
 import opportunities as op
 import personnel
+import idea_studio as studio
 import reverse_discovery as rd
 
 
@@ -36,6 +37,32 @@ def answer(root, slot, run, **fields):
     return path
 
 
+def frame(root):
+    amend(root / "frame.json", **identity("frame"),
+          **{k: "Reading of " + k for k in studio.FRAME.split()})
+
+
+def generate_batch(record, *, decline=False):
+    root = op.paths(record)
+    frame(root)
+    op.generate(record)
+    folder = root / "studio"
+    paths = {}
+    for token, entry in dr.locked(folder, "manifest")["index"].items():
+        method = entry["job"]["method"]
+        path = answer(folder, token, "author-" + method, status="PROPOSE")
+        if decline:
+            amend(path, answer={k: "NO_OPENING" if k == "status" else method + " explains " + k
+                                for k in studio.DECLINE.split()})
+        paths[method] = path
+    return paths
+
+
+def dispositions(used):
+    return {k: {"action": "USE" if k in used else "ARCHIVE", "reason": "Compared alternatives for " + k}
+            for k in studio.METHODS}
+
+
 class Discovery(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -48,16 +75,19 @@ class Discovery(unittest.TestCase):
         self.original = self.record.read_bytes()
         self.sha = dr.digest(self.source.read_bytes())
         self.root = op.request(self.record, self.sha, "abstract", "REJECT")
+        self.ideas = generate_batch(self.record)
+        op.pool(self.record)
         self.form = self.root / "screen.json"
         self.candidate = dict.fromkeys(op.CANDIDATE.split(), "private supporting evidence")
-        self.candidate.update(setting="A plant offers queue priority to early buyers.",
+        self.candidate.update({k: "Private reasoning about " + k for k in studio.SYNTHESIS.split()})
+        self.candidate.update(methods=["M1"], setting="A plant offers queue priority to early buyers.",
                               question="How will paid reservations respond?",
                               stripped_setting="An early participant acquires precedence.",
                               stripped_question="How does total participation change?",
                               hypothesis="Total orders may fall", mechanism="Late buyers leave the queue",
                               predicted_difference="Orders shrink only when service is rival.")
         amend(self.form, **identity("screen"), **{k: "Reading of " + k for k in op.FINDINGS.split()},
-              candidate_questions=[self.candidate])
+              candidate_questions=[self.candidate], dispositions=dispositions(["M1"]))
 
     def submit(self, overrides=None):
         op.prepare(self.record)
@@ -81,7 +111,7 @@ class Discovery(unittest.TestCase):
         return choices
 
     def test_no_find_needs_independent_check_and_cannot_move_grade(self):
-        amend(self.form, candidate_questions=[])
+        amend(self.form, candidate_questions=[], dispositions=dispositions([]))
         with self.assertRaises(ValueError):
             op.prepare(self.record)
         amend(self.form, no_candidate_reason="The fixed fee and risk explain the entire observation.")
@@ -119,7 +149,8 @@ class Discovery(unittest.TestCase):
             self.assertEqual(card["setting"] == self.candidate["stripped_setting"], slot == "D5")
         registry = personnel.registry()
         roles = registry["discovery"]["members"]
-        self.assertEqual({v[0] for v in op.JOBS.values()} | {"Q01", "Q03"}, set(roles))
+        self.assertEqual({v[0] for v in op.JOBS.values()} | {v[0] for v in studio.METHODS.values()}
+                         | {"Q01", "Q03", "Q19", "Q20"}, set(roles))
         self.assertFalse(registry["discovery"]["scoring_authority"])
         self.assertEqual({r["id"] for r in registry["roles"] if r["institution"] == "taste"
                           and r["agent_id"].startswith("research_discovery_")}, set(roles))
@@ -129,7 +160,7 @@ class Discovery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Reused"):
             op.prepare(self.record)
         self.candidate["question"] += self.candidate["hypothesis"]
-        amend(self.form, run="screen", candidate_questions=[self.candidate])
+        amend(self.form, run="screen", candidate_questions=[self.candidate], dispositions=dispositions(["M1"]))
         with self.assertRaisesRegex(ValueError, "Answer in packet"):
             op.prepare(self.record)
 
@@ -214,6 +245,60 @@ class Discovery(unittest.TestCase):
         amend(self.form, anomaly="Revised story")
         with self.assertRaisesRegex(ValueError, "Screen changed"):
             op.finish(self.record)
+
+
+    def test_distinct_reviewers_and_receipts_matter_even_if_a_role_is_renamed(self):
+        self.submit()
+        amend(self.files["D4a"], session_ref="log/author-M3", run="new-label")
+        with self.assertRaisesRegex(ValueError, "Reused session_ref"):
+            op.collect(self.record)
+
+    def test_studio_cannot_be_bypassed_or_edit_the_reading(self):
+        amend(self.form, dispositions={})
+        with self.assertRaisesRegex(ValueError, "each method"):
+            op.prepare(self.record)
+        amend(self.form, dispositions=dispositions(["M1"]), author_finding="Reassigned to the authors")
+        with self.assertRaisesRegex(ValueError, "independent source"):
+            op.prepare(self.record)
+
+    def test_eight_methods_cannot_supply_their_own_blind_votes(self):
+        self.submit()
+        amend(self.files["D2b"], **identity("author-M5"))
+        with self.assertRaisesRegex(ValueError, "Reused"):
+            op.collect(self.record)
+
+    def test_source_and_trail_are_preserved_outside_blind_cards(self):
+        self.submit()
+        for path in (self.root / "packets").glob("*.json"):
+            self.assertNotIn("Private reasoning", path.read_text())
+            self.assertNotIn("author-M", path.read_text())
+        self.decide()
+        op.finish(self.record)
+        text = op.check(self.record).read_text(encoding="utf-8")
+        self.assertIn("author-M1 explains deep_question", text)
+        self.assertIn("author-M8 explains puzzle", text)
+        self.assertIn(self.candidate["deep_question"], text)
+        amend(self.ideas["M4"], run="another-reader")
+        with self.assertRaisesRegex(ValueError, "after lock"):
+            op.check(self.record)
+
+    def test_example_question_is_quarantined(self):
+        from question_atlas import BANK
+        self.candidate["deep_question"] = dr.read(BANK)["standards"][1]["deep_question"]
+        amend(self.form, candidate_questions=[self.candidate])
+        with self.assertRaisesRegex(ValueError, "teaching question"):
+            op.prepare(self.record)
+
+    def test_archived_idea_cannot_advance_without_provenance(self):
+        amend(self.form, dispositions=dispositions([]))
+        with self.assertRaisesRegex(ValueError, "traceable"):
+            op.prepare(self.record)
+
+    def test_no_raw_prediction_leak(self):
+        self.candidate["stripped_question"] += self.candidate["force_a"]
+        amend(self.form, candidate_questions=[self.candidate])
+        with self.assertRaisesRegex(ValueError, "Answer in packet"):
+            op.prepare(self.record)
 
 
 class ReverseCalibration(unittest.TestCase):
