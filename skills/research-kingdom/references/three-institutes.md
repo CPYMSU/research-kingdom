@@ -1,6 +1,6 @@
 # Three Institutes Charter · Scholarly Judgment
 
-[Research opportunity report](question-discovery.md) · After sealing, use the exchange record. Keep the three votes, scores and their mean unchanged. Send no suggestions to the voting sessions.
+[Research opportunity report](question-discovery.md) · Seal eight independent idea approaches before selecting candidates for the six blind tests. After sealing, use the exchange record. Keep the three votes, scores and their mean unchanged. Send no suggestions to the voting sessions.
 
 Economics · [ERES/1](economic-expression.md). Use an economics desk (--economics) and complete each lead’s economic_expression after first read. Do not award extra points.
 

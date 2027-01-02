@@ -1,6 +1,6 @@
 # Running a review with research agents
 
-[Research opportunity report](question-discovery.md) · Each completed scoped profile, including a one-section review, needs the independent opportunity report on that scope.
+[Research opportunity report](question-discovery.md) · Seal eight independent idea approaches before selecting candidates for the six blind tests. Each completed scoped profile, including a one-section review, needs the independent opportunity report on that scope.
 
 Use the V2.6 evaluation workflow for current evidence-led interpretations. Record the scope, contribution type, readers, actual inputs and coordinator's host identity. Specialists provide situated research judgments without numeric marks. Use the [Three-Institute workflow](three-institutes.md) for current overall numeric assessments. Use the [V2.5 rubric](rubric.md) as an intellectual reference and reproduce pinned assessments with their original arithmetic and sources.
 

@@ -156,7 +156,7 @@ flowchart TB
 
 ### 獨立研究機會報告
 
-品味學院下的[經濟學問題發現研究所](skills/research-kingdom/references/question-discovery.md)在評審封存後獨立工作。初審退稿同樣需要報告。主持人鎖定問題與假說，隔離派發，封存回覆，再由獨立研究員裁決。交付前核對原評審與報告的綁定。盲測不改原稿分數或作者貢獻。經典反向測試另用合成案例和獨立答案庫。
+品味學院下的[經濟學問題發現研究所](skills/research-kingdom/references/question-discovery.md)在評審封存後獨立工作。初審退稿同樣需要報告。Q01 提取事實。Q11 至 Q18 各自提出問題。八份回覆封存後由 Q19 整合，才進入六項盲測並交 Q03 獨立裁決。Q20 另行評審[經典理論延伸盲測](skills/research-kingdom/references/theory-frontier.md)。交付前核對原評審與報告的綁定。盲測不改原稿分數或作者貢獻。經典反向測試另用合成案例和獨立答案庫。
 
 ## 4. 通用、學科和機構要求如何相接
 

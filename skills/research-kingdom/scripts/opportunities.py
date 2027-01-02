@@ -6,7 +6,10 @@ from pathlib import Path
 
 import discovery_records as dr
 
-POLICY = "RK-QD/1"
+import idea_studio as studio
+
+POLICY = studio.POLICY
+LEGACY = "RK-QD/1"
 REPORT = "research-opportunities.md"
 # D1 and D2 need two different sessions each. Shared role names never authorize a shared run.
 JOBS = {
@@ -60,14 +63,16 @@ def request(record, source_sha256, scope, decision):
     binding = dict(policy=POLICY, review_sha256=dr.digest(record.read_bytes()), source_sha256=source_sha256,
                    scope=scope, decision=decision)
     if root.exists():
-        dr.require(dr.locked(root, "request") == binding, "Review changed. Use a new record path.")
+        prior = dr.locked(root, "request")
+        if prior == {**binding, "policy": LEGACY}:
+            check(record)
+        else:
+            dr.require(prior == binding, "Review changed. Use a new record path.")
         return root
     root.mkdir(mode=0o700)
     dr.freeze(root, "request", binding)
     (root / REPORT).write_text(PENDING, encoding="utf-8")
-    dr.save(root / "screen.json", {**session(), **dict.fromkeys(FINDINGS.split(), ""),
-                                   "candidate_questions": [], "no_candidate_reason": ""})
-    dr.save(root / "candidate-template.json", dict.fromkeys(CANDIDATE.split(), ""))
+    dr.save(root / "frame.json", {**session(), **dict.fromkeys(studio.FRAME.split(), "")})
     return root
 
 
@@ -77,7 +82,7 @@ def handoff(record, source_sha256, scope, decision):
     complete = (root / "receipt.json").is_file()
     if complete:
         check(Path(record))
-    print("RK-QD/1", "VERIFIED" if complete else "PENDING", root / REPORT, file=sys.stderr)
+    print(binding(Path(record))["policy"], "VERIFIED" if complete else "PENDING", root / REPORT, file=sys.stderr)
     return root
 
 
@@ -92,7 +97,9 @@ def snapshot(parent, label, result, source_sha256, scope, decision):
 
 def binding(record):
     b = dr.locked(paths(record), "request")
-    dr.require(b["review_sha256"] == dr.digest(record.read_bytes()) and b["policy"] == POLICY,
+    # Only read finalized v1 receipts. No new review can enter through the retired protocol.
+    historical = b["policy"] == LEGACY and (paths(record) / "receipt.json").is_file()
+    dr.require(b["review_sha256"] == dr.digest(record.read_bytes()) and (b["policy"] == POLICY or historical),
                "Stale review or version")
     return b
 
@@ -114,11 +121,27 @@ def participants(record):
     return used
 
 
+def generate(record):
+    return studio.generate(paths(record), binding(record), participants(record))
+
+
+def pool(record):
+    return studio.pool(paths(record), binding(record), participants(record), session(), CANDIDATE)
+
+
+def register_screen(root, b, screen, used):
+    if b["policy"] == POLICY:
+        studio.verify(root, b, screen, used)
+    dr.register(screen, used)
+
+
 def prepare(record):
     root = paths(record)
     b = binding(record)
+    dr.require(b["policy"] == POLICY and (root / "studio" / "sealed.json").is_file(),
+               "Seal all eight discovery methods with generate and pool before the six tests")
     screen = dr.read(root / "screen.json")
-    dr.register(screen, participants(record))
+    register_screen(root, b, screen, participants(record))
     dr.fields(screen, FINDINGS)
     proposals = screen["candidate_questions"]
     dr.require(isinstance(proposals, list), "Give a list of hypotheses")
@@ -127,6 +150,8 @@ def prepare(record):
     if not proposals:
         dr.fields(screen, "no_candidate_reason")
     jobs, questions = [], set()
+    private = ("hypothesis", "mechanism", "predicted_difference", "force_a", "force_b",
+               "deep_question", "changed_assumption", "boundary")
     for n, c in enumerate(proposals):
         dr.fields(c, CANDIDATE)
         q = c["question"].strip().casefold()
@@ -137,8 +162,8 @@ def prepare(record):
             prefix = "stripped_" if slot == "D5" else ""
             payload = {"setting": c[prefix + "setting"], "question": c[prefix + "question"], "task": task}
             visible = " ".join(payload.values()).casefold()
-            for key in ("hypothesis", "mechanism", "predicted_difference"):
-                dr.require(c[key].strip().casefold() not in visible, "Answer in packet")
+            for key in private:
+                dr.require(studio.normalized(c[key]) not in studio.normalized(visible), "Answer in packet")
             jobs.append(({"candidate": n, "slot": slot, "role": role}, payload, keys))
     return dr.dispatch(root, jobs, {"binding": b, "screen": screen})
 
@@ -149,7 +174,7 @@ def context(record):
     screen = dr.read(root / "screen.json")
     dr.require(m["private"] == {"binding": binding(record), "screen": screen}, "Screen changed")
     used = participants(record)
-    dr.register(screen, used)
+    register_screen(root, binding(record), screen, used)
     return root, screen, m["index"], used
 
 
@@ -229,7 +254,7 @@ def render(record, decision):
     proposals = screen["candidate_questions"]
     choices = decision["comparison"]
     dr.require(isinstance(choices, list) and len(choices) == len(proposals), "Missing adjudication")
-    lines = ["# 研究機會報告 · Research opportunity report", "RK-QD/1 · Taste · Institute for Economic Question Discovery",
+    lines = ["# 研究機會報告 · Research opportunity report", b["policy"] + " · Taste · Institute for Economic Question Discovery",
              "Advisory only. New conjectures carry no author credit, score, clearance or edit authority.",
              f"Scope — {b['scope']} · Original decision — {b['decision']}",
              f"Source SHA-256 — {b['source_sha256']}\n\nReview SHA-256 — {b['review_sha256']}",
@@ -237,6 +262,11 @@ def render(record, decision):
     def add(row, keys):
         for k in keys.split():
             lines.append("**" + k.replace("_", " ").capitalize() + "** — " + row[k])
+    if b["policy"] == POLICY and len(proposals) > 1:
+        # Keep all the questions together before the detailed evidence and reviewer trail.
+        lines.insert(3, "## 待研究的問題 · Questions and dispositions\n\n" + "\n\n".join(
+            f"**{n} · {choice['verdict']}** {c['puzzle']}\n\n{c['deep_question']}\n\n{choice['rationale']}"
+            for n, (c, choice) in enumerate(zip(proposals, choices), 1)))
     add(screen, FINDINGS)
     if not proposals:
         lines += ["## NO FIND", screen["no_candidate_reason"], "D1–D6 not run. No candidate was advanced."]
@@ -244,11 +274,19 @@ def render(record, decision):
         replies = {item["job"]["slot"]: locked["responses"][token]["reply"] for token, item in index.items()
                    if item["job"]["candidate"] == n}
         verdict, evidence = adjudicate(c, replies, choice)
-        lines.append(f"## {n + 1} · {verdict} · {c['question']}")
+        if b["policy"] == POLICY:
+            lines.append(f"## {n + 1} · {verdict} · {c['puzzle']}")
+            lines.append("**" + c["deep_question"] + "**")
+            lines.append("Methods — " + ", ".join(c["methods"]))
+            add(c, "baseline changed_assumption force_a force_b boundary question")
+        else:
+            lines.append(f"## {n + 1} · {verdict} · {c['question']}")
         add(c, "setting hypothesis mechanism comparison predicted_difference existing_evidence new_evidence falsifier significance")
         add(choice, DECISIONS)
         lines.append("**Feasibility checked** — " + str(choice["feasible"]))
         lines.extend(evidence)
+    if b["policy"] == POLICY:
+        lines.extend(studio.report(root, screen))
     lines += ["## Independent check", decision["independent_check"],
               "Session evidence remains with the coordinator. Source checks and semantic judgments require human or independent review."]
     return ("\n\n".join(lines) + "\n").encode()
@@ -280,7 +318,8 @@ def check(record, source=None):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    actions = {"prepare": prepare, "collect": collect, "finish": finish, "check": check}
+    actions = {"generate": generate, "pool": pool, "prepare": prepare,
+               "collect": collect, "finish": finish, "check": check}
     p.add_argument("action", choices=["open", "deliver", *actions])
     p.add_argument("--also", type=Path, action="append", default=[], help="Additional sealed review in this delivery")
     p.add_argument("record", type=Path)
@@ -296,8 +335,11 @@ def main():
             dr.require(len(set(p.resolve() for p in reports)) == len(records), "Duplicated delivery")
             used = dr.sessions()
             for record in records:
+                for key, values in participants(record).items():
+                    used[key].update(values)
+            for record in records:
                 root = paths(record)
-                dr.register(dr.read(root / "screen.json"), used)
+                register_screen(root, binding(record), dr.read(root / "screen.json"), used)
                 dr.verify(root, used)
                 dr.register(dr.read(root / "decision.json"), used)
             print(dr.encoded({"opportunity_reports": "VERIFIED", "files": list(map(str, reports))}).decode())

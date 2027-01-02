@@ -4,7 +4,7 @@ description: Review papers, theses, slides and portfolios. Discover economics qu
 license: MIT
 metadata:
   author: "Peiyuan Cai (CPYMSU)"
-  version: "5.1.0"
+  version: "5.2.0"
   source: https://github.com/CPYMSU/research-kingdom
 ---
 
@@ -44,7 +44,9 @@ Credit [supported author reasoning](references/argument-review.md). In economics
 - `revision` External comments or minimal changes. Bind the [decisions and four questions](references/revision-opinions.md#check-each-highlight). Check [earlier decisions](references/revision-scope.md) when an analysis returns or disappears. Use [surgical-revision](https://github.com/CPYMSU/research-kingdom/tree/main/skills/surgical-revision) for minimal Word edits.
 - `writing` Joint interpretation, revision plans or authorized writing. [Chair, seven experts and liaison](references/writing-work.md). Save edits in a new file. Use authorial **we** in English. Check [each sentence](references/sentence-check.md) and the [assembled work](references/delivery-review.md).
 - `readiness` 逐人六項審核. Lock roster, claim maps, rendering and evidence for the [six decisions](references/readiness.md). Recheck after changes.
-- `discovery` [經濟學問題發現研究所 · six blind tests and reverse calibration](references/question-discovery.md).
+- `discovery` [經濟學問題發現研究所 · eight idea methods before six blind tests](references/question-discovery.md).
+- `frontier` [理論延伸盲測](references/theory-frontier.md).
+- `cases` [四個標準問題與二十部諾獎得主代表作](references/question-atlas.md). Training only.
 - `assessment` 評估論文. [Desk](references/taste-desk.md) (two to reject), [level](references/research-levels.md), [whole book](references/taste-desk.md#a-thesis-or-a-book). Lock or build the [benchmark](references/benchmark.md). [Assess](references/assessment-work.md) by [three institutes](references/three-institutes.md) with [separate advice](references/independent-opinions.md). [Count](references/institute-scores.md) every score from 0 to 100 and compare with the [ruler](references/ruler.md). Estimate [influence](references/expected-influence.md). Use [capacity rules](references/comprehensive-research-score.md) for economics scores and [governance](references/governance.md) for portfolios. For one section use [scoped assignments](references/agent-reviews.md).
 - `language` Readability, argument or closeout. Inspect [openings](references/reading-path.md) and use the [paragraph pass](references/paragraph-review.md), [sentence check](references/sentence-check.md) and [L/Q/W guidance](references/language.md).
 - `expression` 專業表達與開頭. [Write and review](references/expression-base.md) by field base.

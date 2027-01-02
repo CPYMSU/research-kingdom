@@ -235,3 +235,63 @@ With a fixed premium and loss, less risk reduces the gain from insurance. Callin
 Where else should the mechanism work and where should it fail?
 
 To transfer a rationing argument from machines to appointments, identify capacity, reservation priority and unused slots. It fails with unlimited simultaneous service.
+
+## research_discovery_dual
+
+Which two forces does one decision set in motion?
+
+A faster checkout saves time per customer and can attract a longer queue. Compare waiting time at the same arrival rate before allowing arrivals to respond.
+
+## research_discovery_erosion
+
+Can a successful mechanism destroy the reason to sustain it?
+
+Shared testing may lower the detected risk enough to end funding. Hold underlying risk fixed and look at participation after testing declines.
+
+## research_discovery_aggregation
+
+Which shared constraint prevents a private improvement from adding up?
+
+Shorter delivery routes for each driver cannot increase the sum of distances with the same trips. Check whether the number of trips has changed.
+
+## research_discovery_news
+
+When do material payoffs and informational content point in opposite directions?
+
+A buyer doubling an advance payment may ease a producer’s working-capital constraint or reveal delivery pressure. Compare publicly explained advances with unexplained ones.
+
+## research_discovery_legacy
+
+Which inherited asset carries a cost that cannot simply be discarded?
+
+An old network offers access to households. Where service obligations survive migration it can also delay a change of technology. Check who is free to abandon the network.
+
+## research_discovery_surplus
+
+Who creates, captures and pays for each marginal benefit?
+
+A published price guide might save buyers money but generate no subscriptions. Separate a price transfer from the value of hours no longer spent searching.
+
+## research_discovery_adaptation
+
+Which adjustment changes the effect of the rule that induced it?
+
+A repair deadline may speed service or move difficult cases outside the reporting population. Retain the original intake cohort.
+
+## research_discovery_history_dependence
+
+What survives after the original disturbance has ended?
+
+Returning fares to yesterday’s level need not restore ridership if households bought cars. Compare a temporary schedule delay with a change in the stock of vehicles.
+
+## research_discovery_synthesis
+
+Which question survives an ordinary explanation and has two defensible answers?
+
+If two questions predict identical adoption but different renewal, preserve the renewal contrast. Show what was combined and what would still distinguish the two.
+
+## research_discovery_frontier
+
+Does the proposed question open a new economic margin beyond the accepted result?
+
+A location change alone adds little. If earlier agents took verification as given, letting them choose who pays for it can change participation. Require an observable difference rather than a match to an example.

@@ -1,6 +1,6 @@
 # Research Kingdom
 
-**Can an obvious answer survive a review?** A lower probability of failure can explain why a buyer buys less insurance. The harder question is whether a backup market can disappear even when buyers would collectively pay to keep it open. The [Institute for Economic Question Discovery](skills/research-kingdom/references/question-discovery.md) now works under Taste. Its ten non-voting roles deliver a separate research opportunity report after every review, including a rejection. It tests candidate questions in six blind exercises. [Reverse calibration](skills/research-kingdom/references/question-discovery.md#reverse-calibration) separates recognition, transfer and false positives. Run `python skills/research-kingdom/scripts/guide.py route discovery`.
+**Can successful price competition drive out the very rival that keeps prices low?** The [Institute for Economic Question Discovery](skills/research-kingdom/references/question-discovery.md) under Taste now generates economic questions through eight independent approaches before six blind tests. Every new review includes a separate report, even after rejection. The [teaching atlas](skills/research-kingdom/references/question-atlas.md) contains four two-layer standards and questions drawn from twenty works by economics laureates. The [new exercise](skills/research-kingdom/references/theory-frontier.md) gives readers an established result and asks for a new question. Run `python skills/research-kingdom/scripts/guide.py route discovery`.
 
 **How does a paper speak the language of its field without sounding inflated?** A concept of the field belongs in a text when the text has earned it, and then it takes the place of a description. The [expression base](skills/research-kingdom/references/expression-base.md) gives for each concept its meaning, the condition that earns it, its nearest neighbour and a sentence of a published work that uses it. Writers choose the relation first and the word second. Reviewers find concepts that are described and never named, terms without their condition, and stories in place of analysis. After a revision `compare` lists crowded sentences, repeated phrases and lost numbers. [How a work begins](skills/research-kingdom/references/openings.md) shows how laureates open 69 dissertations, articles, books and lectures, and separates a dissertation from a book for the public. Economics is ready to use, and the same template builds a base for any other field. Run `python skills/research-kingdom/scripts/guide.py route expression`.
 
@@ -215,7 +215,7 @@ What is one claim your field sees too often, and what evidence would settle it? 
 
 ## Install the skill
 
-In Claude Code one line installs all six Skills and 38 roles including ten non-voting discovery specialists.
+In Claude Code one line installs all six Skills and 48 roles including twenty non-voting discovery specialists.
 
 ```text
 /plugin install research-kingdom --marketplace CPYMSU/research-kingdom

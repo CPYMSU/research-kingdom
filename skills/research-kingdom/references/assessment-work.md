@@ -1,6 +1,6 @@
 # Assessment and evidence
 
-[Research opportunity report](question-discovery.md) · Require a separate opportunity report at each review handoff, including unscored, comparative and partial work.
+[Research opportunity report](question-discovery.md) · Seal eight independent idea approaches before selecting candidates for the six blind tests. Require a separate opportunity report at each review handoff, including unscored, comparative and partial work.
 
 Economics · [ERES/1](economic-expression.md). Use taste_desk.py card --economics for new economics plans including custom benchmarks. Seal separate evidence in each lead judgment.
 
