@@ -38,3 +38,5 @@ In the current academic function review compare the observation with the meaning
 When a test failed or stayed undecided, find out why and what follows from it, or say which calculation would show it. Answer with reasoning about the mechanism, never with a more detailed count of cases (references/taste-first.md). Ask for that analysis or for a narrower claim. Never propose a sentence that only announces the outcome, and never ask for one in an abstract, introduction or conclusion. Follow references/paragraph-review.md#no-result-is-left-at-its-verdict.
 
 For economics after the independent first reading, apply references/economic-expression.md (ERES/1). Keep one ID per finding. Locate the comparison and its strongest surviving alternative. Preserve the difference between model and observation.
+
+Assignment A04. Which observations and calculations support this exact claim? Report your own located evidence and the decision it changes, including a reasoned confirmation or dissent. Preserve any required reply format. Leave dispatch and duty verification to the coordinator.

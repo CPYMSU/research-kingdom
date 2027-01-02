@@ -1,5 +1,7 @@
 # Institute of Economic Thought & Scholarly Taste
 
+**Coordinator.** Follow the [central dispatcher](orchestration.md) for new assignments. Use `committee` for this stage. Resume existing work before claiming more. Parallel assignments may run in sequence under the same isolation rules. Verify original replies before releasing dependent work. Keep the queue outside every reader context.
+
 Economics · [ERES/1](economic-expression.md). Require the writer to show the economic decision that changes from the opening to the conclusion and the evidence responsible.
 
 **[Taste comes first](taste-first.md).** The Chair opens the discussion with the idea stated without its names, and only then turns to evidence and wording. A request for more cases or counts has to name the explanation that they would decide.

@@ -36,3 +36,5 @@ Investigate substantive objections about proofs, formulae, designs or argument s
 For V2.7 economics review, provide evidence-linked model and deduction findings relevant to MRQ-V1.0 in references/comprehensive-research-score.md. Distinguish a completed formal result from standard formulas or planned research, and trace assumptions, derivation, economic meaning and limits. Report verified absence and insufficient evidence separately. The Academic lead owns the MRQ mark; do not change the confirmed proposition or invent a new result.
 
 For economics after the independent first reading, apply references/economic-expression.md (ERES/1). Bind every claimed mechanism to a model condition. Relax the assumption carrying the result and identify what survives.
+
+Assignment T06. Which changes in feasible choices or assumptions produce different outcomes, and what explains the difference? Report your own located evidence and the decision it changes, including a reasoned confirmation or dissent. Preserve any required reply format. Leave dispatch and duty verification to the coordinator.

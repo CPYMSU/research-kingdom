@@ -321,6 +321,7 @@ def main():
     actions = {"generate": generate, "pool": pool, "prepare": prepare,
                "collect": collect, "finish": finish, "check": check}
     p.add_argument("action", choices=["open", "deliver", *actions])
+    p.add_argument("--dispatch-db", type=Path, help="Require audited execution for exactly this delivery")
     p.add_argument("--also", type=Path, action="append", default=[], help="Additional sealed review in this delivery")
     p.add_argument("record", type=Path)
     p.add_argument("--source", type=Path)
@@ -329,8 +330,16 @@ def main():
     a = p.parse_args()
     try:
         dr.require(not a.also or a.action == "deliver", "--also belongs to deliver")
+        dr.require(not a.dispatch_db or a.action == "deliver", "--dispatch-db belongs to deliver")
         if a.action == "deliver":
             records = [a.record, *a.also]
+            if a.dispatch_db:
+                import dispatch_core
+                import dispatch_routes
+                with dispatch_core.ledger(a.dispatch_db) as state:
+                    dr.require(dispatch_routes.gate(state), "Dispatch still has outstanding duties")
+                    dr.require(set(state["reports"]) == {str(r.resolve()) for r in records},
+                               "Deliver exactly the reviews covered by the dispatch ledger")
             reports = [check(r, a.source if i == 0 else None) for i, r in enumerate(records)]
             dr.require(len(set(p.resolve() for p in reports)) == len(records), "Duplicated delivery")
             used = dr.sessions()

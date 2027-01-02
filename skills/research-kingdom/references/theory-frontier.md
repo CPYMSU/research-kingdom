@@ -1,5 +1,7 @@
 # 從經典理論發現新問題 · Theory extension blind exercise
 
+**Coordinator.** Follow the [central dispatcher](orchestration.md) for new assignments. Use `frontier` for this stage. Resume existing work before claiming more. Parallel assignments may run in sequence under the same isolation rules. Verify original replies before releasing dependent work. Keep the queue outside every reader context.
+
 **RK-TF/1** asks a different question from [reverse discovery](question-discovery.md#reverse-calibration). In reverse discovery the reader sees a setting and reconstructs a known explanation. Here the reader receives the explanation. The task is to find the next worthwhile question **after accepting everything the original result already explains**. Neither exercise substitutes for the [eight approaches and six live tests](question-discovery.md).
 
 ## What counts as an extension

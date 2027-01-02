@@ -1,5 +1,7 @@
 # Three Institutes Charter · Scholarly Judgment
 
+**Coordinator.** Follow the [central dispatcher](orchestration.md) for new assignments. Use `full` for this stage. Resume existing work before claiming more. Parallel assignments may run in sequence under the same isolation rules. Verify original replies before releasing dependent work. Keep the queue outside every reader context.
+
 [Research opportunity report](question-discovery.md) · Seal eight independent idea approaches before selecting candidates for the six blind tests. After sealing, use the exchange record. Keep the three votes, scores and their mean unchanged. Send no suggestions to the voting sessions.
 
 Economics · [ERES/1](economic-expression.md). Use an economics desk (--economics) and complete each lead’s economic_expression after first read. Do not award extra points.

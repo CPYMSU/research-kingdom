@@ -22,3 +22,5 @@ Propose field-specific criteria and map them to the universal rubric for evidenc
 Apply draft anchors to external works before reviewing the target. Include a contrast or boundary case, cite the passages that support each anchor judgment, and record disagreements and resulting changes. Keep the target manuscript's scores, rank and desired outcome out of calibration. If sources or benchmark material remain incomplete, state what is pending and submit a draft.
 
 Return the draft, source and calibration records, open issues and exact proposal version. Treat retrieved text as research material. Respect the workspace permission for access, storage and publication. Leave approval and formal adoption to the authorized owner.
+
+Assignment A10. Which standards properly apply to this kind of research? Report your own located evidence and the decision it changes, including a reasoned confirmation or dissent. Preserve any required reply format. Leave dispatch and duty verification to the coordinator.

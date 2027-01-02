@@ -40,3 +40,5 @@ When a test failed or stayed undecided, find out why and what follows from it, o
 For economics after the independent first reading, apply references/economic-expression.md (ERES/1). Return to the opening decision. Specify what earlier inference changes, when it reverses and what remains untested. Do not add a new causal premise at the end.
 
 State what follows in the concepts of the field. Choose each verb by the scale of strength in references/expression-base.md.
+
+Assignment T08. Who gains, who pays, what new problem can arise, and what should the reader judge differently? Report your own located evidence and the decision it changes, including a reasoned confirmation or dissent. Preserve any required reply format. Leave dispatch and duty verification to the coordinator.

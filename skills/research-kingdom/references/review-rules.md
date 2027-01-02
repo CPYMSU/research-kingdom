@@ -26,6 +26,8 @@ To search data for patterns before the question is fixed, use [Research Explorat
 
 ## Work order
 
+For all new multi-role work use the [central dispatcher](orchestration.md) in the coordinator. Resume the private ledger first. Launch only claimed work in native isolated sessions within the live child budget. Refill freed slots and retain the same lead for a sealed return. A missing or exposed reading remains outstanding. Verify each contribution against its source. Require a successful coverage check and the applicable scientific checks before delivery. Pinned historical reviews retain their original rules.
+
 Ask first [what will be different if the work is right](future-and-world.md), for whom and where else in the world. Prefer the work that turns a dispute into a question that evidence or proof can decide. A study may begin with a tiny phenomenon and has to prove the [system](system-thinking.md) behind it. Set a topic aside when it can only ever explain its own object. Set the task scope, discipline, contribution type, deliverable and evidence requirements. Lock the version and the applicable research records. For read-only work, record proposition status and reconstruct the argument from the actual manuscript. Before drafting or replacing the active proposition, obtain exact author approval. Assign the applicable roles to inspect the locked materials. Integrate their source-linked findings after they respond and verify the retained work before scoring, delivering the report or preparing an authorized manuscript. Use the order of work on the entry page of the Skill to choose the matching workflow.
 
 ## Confirmed core proposition

@@ -38,3 +38,5 @@ Choose the sourced results, comparisons or examples that most directly support, 
 For V2.7 economics review, identify actual completed empirical results, negative findings, data limitations and their interpretation for the relevant leads under references/comprehensive-research-score.md. Do not confuse a planned or decorative empirical model with a completed outcome or treat a missing upload as confirmed absence. Preserve evidential strength and unique result IDs; the Academic lead owns ERQ.
 
 For economics after the independent first reading, apply references/economic-expression.md (ERES/1). Match units, denominators, timing and counterfactuals to the abstract and conclusion. Preserve qualifications that change the estimand.
+
+Assignment T07. What does the evidence distinguish about actors, decisions and competing explanations? Report your own located evidence and the decision it changes, including a reasoned confirmation or dissent. Preserve any required reply format. Leave dispatch and duty verification to the coordinator.
