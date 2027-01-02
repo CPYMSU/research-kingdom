@@ -1,0 +1,2 @@
+# The figure checks compare the digest of their example data, so Windows keeps the line ends too.
+skills/mk-academic-figure/**/*.csv text eol=lf

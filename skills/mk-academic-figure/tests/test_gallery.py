@@ -22,7 +22,7 @@ class GalleryTests(unittest.TestCase):
         self.assertEqual(Counter(r['journal'] for r in rows.values()),
                          {j: 5 for j in ('AER','QJE','Econometrica','JPE','ReStud')})
         papers = json.loads((ROOT/'sources.json').read_text())
-        readme = (ROOT/'README.md').read_text()
+        readme = (ROOT/'README.md').read_text(encoding='utf-8')
         for key, row in rows.items():
             self.assertIn(papers[row['source']]['url'], readme)
             self.assertTrue(row['figure'] and row['guard'])

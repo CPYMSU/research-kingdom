@@ -106,4 +106,4 @@ The Skill provides `references/creative-committee.md`, seven expert definitions 
 
 ## World Economy hearings
 
-For requested 5.2.5 mock defence and dissertation committee deliberation route to [$mk-dissertation-council](skills/mk-dissertation-council/SKILL.md). Use isolated fictional seats and return evidence and dissent without changing institute scores or editing the manuscript.
+For requested 5.2.5 mock defence and dissertation committee deliberation route to [$mk-dissertation-council](https://github.com/CPYMSU/research-kingdom/tree/main/skills/mk-dissertation-council). Use isolated fictional seats and return evidence and dissent without changing institute scores or editing the manuscript.
